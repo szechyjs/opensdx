@@ -35,6 +35,15 @@
     ],
     "resources": {
       "opensdx.sqlite": "opensdx.sqlite"
+    },
+    "macOS": {
+      "signingIdentity": "Developer ID Application: JSS Technologies, LLC (A3DA4JBHAM)",
+      "entitlements": "./entitlements.plist"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "both"
+      }
     }
   }
 }
