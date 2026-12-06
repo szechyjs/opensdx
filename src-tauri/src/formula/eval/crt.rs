@@ -84,7 +84,7 @@ pub fn format_fixed(x: f64, decimals: usize) -> String {
     // value = digits × 10^(exp - 16); we want round(value × 10^decimals).
     let shift = exp - 16 + decimals as i32;
     let scaled: Vec<u8> = if shift >= 0 {
-        digits.iter().copied().chain(std::iter::repeat(0).take(shift as usize)).collect()
+        digits.iter().copied().chain(std::iter::repeat_n(0, shift as usize)).collect()
     } else {
         let drop = (-shift) as usize;
         if drop > digits.len() {

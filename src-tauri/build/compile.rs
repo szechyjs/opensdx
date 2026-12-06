@@ -283,5 +283,5 @@ fn yaml_files(dir: &Path) -> impl Iterator<Item = walkdir::DirEntry> {
         .sort_by_file_name()
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |x| x == "yaml"))
+        .filter(|e| e.path().extension().is_some_and(|x| x == "yaml"))
 }

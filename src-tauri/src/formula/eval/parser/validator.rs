@@ -142,9 +142,7 @@ pub fn validate_decimal_points(formula: &str) -> ParseResult<()> {
     let mut in_number = false;
     let mut has_decimal = false;
 
-    for i in 0..chars.len() {
-        let ch = chars[i];
-
+    for &ch in &chars {
         if ch.is_ascii_digit() {
             in_number = true;
         } else if ch == '.' {

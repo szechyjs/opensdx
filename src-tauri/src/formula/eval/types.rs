@@ -1,4 +1,4 @@
-/// Core types for formula parsing and evaluation
+//! Core types for formula parsing and evaluation
 
 /// Represents the type of formula being processed
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

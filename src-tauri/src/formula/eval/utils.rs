@@ -1,4 +1,4 @@
-/// String manipulation utilities for formula processing
+//! String manipulation utilities for formula processing
 
 use crate::formula::eval::error::{ParseError, ParseResult};
 
@@ -51,12 +51,8 @@ pub fn simplify_consecutive_signs(formula: &mut String) {
 /// Removes consecutive tilde operators (~~) from formula
 /// Since ~ is bitwise NOT, ~~ cancels out
 pub fn remove_double_tildes(formula: &mut String) {
-    loop {
-        if let Some(pos) = formula.find("~~") {
-            formula.replace_range(pos..pos + 2, "");
-        } else {
-            break;
-        }
+    while let Some(pos) = formula.find("~~") {
+        formula.replace_range(pos..pos + 2, "");
     }
 }
 
@@ -92,12 +88,7 @@ pub fn remove_innermost_parentheses(formula: &mut String) -> bool {
 /// The function scans the formula for $ symbols followed by hex digits,
 /// converts them to decimal, and replaces them in-place.
 pub fn hex_to_decimal(formula: &mut String) -> ParseResult<()> {
-    loop {
-        // Find the next $ symbol
-        let dollar_pos = match formula.find('$') {
-            Some(pos) => pos,
-            None => break, // No more $ symbols
-        };
+    while let Some(dollar_pos) = formula.find('$') {
 
         // Find the end of the hex string (non-hex-digit character)
         let chars: Vec<char> = formula.chars().collect();

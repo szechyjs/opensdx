@@ -22,7 +22,7 @@ fn sample_buffer() -> Vec<u8> {
 
 fn error_kind(e: &dyn std::fmt::Debug) -> String {
     let s = format!("{e:?}");
-    s.split(|c| c == '(' || c == ' ').next().unwrap_or("").to_string()
+    s.split(['(', ' ']).next().unwrap_or("").to_string()
 }
 
 fn distinct(db: &Connection, sql: &str) -> Vec<(String, String)> {

@@ -16,20 +16,14 @@ pub fn evaluate_power_operation(
     formula: &mut String,
     formula_type: FormulaType,
 ) -> ParseResult<()> {
-    loop {
-        // Find the next power operation pattern
-        let pattern_start = match formula.find("p{") {
-            Some(pos) => pos,
-            None => break, // No more power operations
-        };
+    while let Some(pattern_start) = formula.find("p{") {
 
         // Find the matching closing brace
         let chars: Vec<char> = formula.chars().collect();
         let mut brace_count = 1; // Start with 1 since we already saw the opening '{'
         let mut pattern_end = None;
 
-        for i in (pattern_start + 2)..chars.len() {
-            let ch = chars[i];
+        for (i, &ch) in chars.iter().enumerate().skip(pattern_start + 2) {
             if ch == '{' {
                 brace_count += 1;
             } else if ch == '}' {
