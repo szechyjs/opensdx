@@ -278,7 +278,7 @@ fn insert_vehicles(conn: &Connection, vehicle_dir: &Path) -> Result<usize> {
     Ok(count)
 }
 
-fn yaml_files(dir: &Path) -> impl Iterator<Item = walkdir::DirEntry> {
+fn yaml_files(dir: &Path) -> impl Iterator<Item = walkdir::DirEntry> + use<> {
     WalkDir::new(dir)
         .sort_by_file_name()
         .into_iter()

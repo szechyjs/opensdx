@@ -16,9 +16,11 @@ OpenSDX is an independent project. It is not affiliated with, endorsed by, or sp
 
 | Tool | Version | Install |
 |---|---|---|
-| Rust | 1.88+ | [rustup.rs](https://rustup.rs) (`rustup update stable`) |
+| Rust | 1.100+ | [rustup.rs](https://rustup.rs) (`rustup update stable`) |
 | Node.js | 20.19+ or 22.12+ | [nodejs.org](https://nodejs.org) |
 | Tauri CLI | 2.x | `cargo install tauri-cli --locked` |
+
+[mise](https://mise.jdx.dev) can install all three at the pinned versions: `mise install`. `mise run ci` then runs the same checks as CI.
 
 On macOS you also need Xcode Command Line Tools:
 ```

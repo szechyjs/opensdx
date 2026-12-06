@@ -1,0 +1,34 @@
+[tools]
+"cargo:tauri-cli" = "latest"
+rust = { version = "1.100", components = "clippy" }
+node = "lts"
+hk = "latest"
+pkl = "latest"
+
+[settings]
+experimental = true
+
+[deps.npm]
+auto = true
+
+[tasks.pre-commit]
+run = "hk run pre-commit"
+
+# CI runs `mise run ci`, so the same checks work locally.
+[tasks.lint]
+run = "npm run lint"
+
+[tasks.test]
+dir = "{{config_root}}/src-tauri"
+run = "cargo test --locked"
+
+[tasks.clippy]
+dir = "{{config_root}}/src-tauri"
+run = "cargo clippy --all-targets --locked -- -D warnings"
+
+[tasks.build]
+description = "Full app build with the real frontend embedded"
+run = "cargo tauri build --no-bundle --debug --ci"
+
+[tasks.ci]
+depends = ["lint", "test", "clippy", "build"]

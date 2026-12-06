@@ -5,8 +5,8 @@ description = "Open-source Ferrari/Maserati diagnostic tool"
 authors = ["Jared Szechy <jared.szechy@gmail.com>"]
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/szechyjs/opensdx"
-edition = "2021"
-rust-version = "1.88"
+edition = "2024"
+rust-version = "1.100"
 
 # Uncomment for faster data rebuilds (~11s -> ~5s per data/ edit), at the cost of
 # ~30s on a clean build.

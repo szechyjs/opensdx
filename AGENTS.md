@@ -6,16 +6,15 @@ instead of the proprietary Waycon SDX VCI. Tauri v2 desktop app: Rust backend
 
 ## Commands
 
+Tool versions (Rust, Node, tauri-cli) are pinned in `mise.toml`; run `mise install` once.
+
 ```
 npm install
 cargo tauri dev                     # run app (starts Vite on :5173)
-npm run lint                        # oxlint
-npm run build                       # tsc -b && vite build
-cd src-tauri && cargo +stable test  # Rust tests
+mise run ci                         # lint + test + clippy + app build, same as CI
+mise run test                       # or: lint, clippy, build individually
 cargo tauri build                   # release bundle
 ```
-
-Requires Rust 1.88+. If the default toolchain is older, use `cargo +stable`.
 
 ## Layout
 
@@ -102,7 +101,7 @@ tools/formula-oracle/ # Windows runner + recorded DLL results; see its README
 - Keep it simple: no new libraries or build tooling without a clear need.
 - Security is non-negotiable: validate all frontend→backend inputs in Tauri commands, and
   never write to the ECU without explicit user action.
-- Lint and test after changes (`npm run lint`, `cargo +stable test`, `cargo +stable clippy`).
+- Lint and test after changes (`mise run ci`). CI treats Rust warnings as errors.
 - Commit messages follow conventional commits. Only commit when asked; stage specific
   files, never `git add -A`.
 - Use a temp directory inside the project for test artifacts, not system `/tmp`.

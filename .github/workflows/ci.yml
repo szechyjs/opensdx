@@ -9,6 +9,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Rust warnings are errors in CI.
+  RUSTFLAGS: -D warnings
+
 jobs:
   check:
     strategy:
@@ -26,31 +30,16 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
             libayatana-appindicator3-dev librsvg2-dev libudev-dev
 
-      # Treats Rust warnings as errors (RUSTFLAGS=-D warnings) and caches builds.
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
+      # Rust, Node and tauri-cli at the versions pinned in mise.toml.
+      - uses: jdx/mise-action@v5
         with:
-          components: clippy
-          cache-workspaces: src-tauri
+          install_args: node rust cargo:tauri-cli
 
-      - uses: actions/setup-node@v7
+      - uses: Swatinem/rust-cache@v2
         with:
-          node-version: lts/*
-          cache: npm
+          workspaces: src-tauri
 
       - run: npm ci
-      - run: npm run lint
 
-      # Builds opensdx.sqlite from data/ (build.rs), then runs the unit tests,
-      # the DB corpus, the DLL oracle replay and the YAML schema checks.
-      - name: cargo test
-        run: cargo test --locked
-        working-directory: src-tauri
-
-      - name: cargo clippy
-        run: cargo clippy --all-targets --locked -- -D warnings
-        working-directory: src-tauri
-
-      # Full app build with the real frontend embedded (runs `npm run build`).
-      - run: cargo install tauri-cli --version "^2" --locked
-      - name: cargo tauri build (no bundle)
-        run: cargo tauri build --no-bundle --debug --ci
+      # lint, test, clippy and a full app build; see [tasks] in mise.toml.
+      - run: mise run ci

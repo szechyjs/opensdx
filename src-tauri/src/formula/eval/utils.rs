@@ -66,8 +66,8 @@ pub fn remove_innermost_parentheses(formula: &mut String) -> bool {
     for (i, &ch) in chars.iter().enumerate() {
         if ch == '(' {
             last_open = Some(i);
-        } else if ch == ')' {
-            if let Some(open_pos) = last_open {
+        } else if ch == ')'
+            && let Some(open_pos) = last_open {
                 // Found a matching pair - remove the parentheses
                 let before = &formula[..open_pos];
                 let content = &formula[open_pos + 1..i];
@@ -76,7 +76,6 @@ pub fn remove_innermost_parentheses(formula: &mut String) -> bool {
                 *formula = format!("{}{}{}", before, content, after);
                 return true;
             }
-        }
     }
 
     false

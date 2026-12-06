@@ -89,8 +89,8 @@ pub fn evaluate_bitwise_logical(formula: &mut String, operator: char) -> ParseRe
         for i in 0..chars.len() {
             if chars[i] == '(' {
                 last_open = Some(i);
-            } else if chars[i] == ')' {
-                if let Some(open_pos) = last_open {
+            } else if chars[i] == ')'
+                && let Some(open_pos) = last_open {
                     // Check if this parenthesis pair contains the operator
                     let content = &formula[open_pos + 1..i];
                     if content.contains(operator) {
@@ -137,7 +137,6 @@ pub fn evaluate_bitwise_logical(formula: &mut String, operator: char) -> ParseRe
 
                     last_open = None; // Reset for next pair
                 }
-            }
         }
 
         if !found {
@@ -161,8 +160,8 @@ pub fn evaluate_bit_shifts(formula: &mut String) -> ParseResult<()> {
         for i in 0..chars.len() {
             if chars[i] == '(' {
                 last_open = Some(i);
-            } else if chars[i] == ')' {
-                if let Some(open_pos) = last_open {
+            } else if chars[i] == ')'
+                && let Some(open_pos) = last_open {
                     let content = &formula[open_pos + 1..i];
 
                     // Check for << or >>
@@ -206,7 +205,6 @@ pub fn evaluate_bit_shifts(formula: &mut String) -> ParseResult<()> {
 
                     last_open = None;
                 }
-            }
         }
 
         if !found {
@@ -236,8 +234,8 @@ fn evaluate_arithmetic_in_parens(formula: &mut String, operator: char) -> ParseR
         for i in 0..chars.len() {
             if chars[i] == '(' {
                 last_open = Some(i);
-            } else if chars[i] == ')' {
-                if let Some(open_pos) = last_open {
+            } else if chars[i] == ')'
+                && let Some(open_pos) = last_open {
                     let content = &formula[open_pos + 1..i];
 
                     // For + and -, we need to be careful not to match signs
@@ -319,7 +317,6 @@ fn evaluate_arithmetic_in_parens(formula: &mut String, operator: char) -> ParseR
 
                     last_open = None;
                 }
-            }
         }
 
         if !found {

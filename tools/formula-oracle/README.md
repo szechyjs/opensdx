@@ -16,7 +16,7 @@ refresh it. The DLL is proprietary and is never committed.
 
    ```
    cd src-tauri
-   cargo +stable test write_oracle_cases -- --ignored
+   cargo test write_oracle_cases -- --ignored
    ```
 
 2. Build the runner. The DLL is 32-bit, so the runner must be too:
@@ -39,7 +39,7 @@ refresh it. The DLL is proprietary and is never committed.
 
    ```
    cd src-tauri
-   cargo +stable test replay_dll_results -- --nocapture
+   cargo test replay_dll_results -- --nocapture
    ```
 
 The same `cargo test` run also checks `production_expectations_match_dll`: every hand-written case in
