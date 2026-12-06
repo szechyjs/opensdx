@@ -1,1 +1,133 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Dark Red Satin Background Gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#D60000"/>
+      <stop offset="55%" stop-color="#8B0000"/>
+      <stop offset="100%" stop-color="#220000"/>
+    </radialGradient>
+
+    <!-- Chrome / Metallic Bezel Gradient -->
+    <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#E8E8E8"/>
+      <stop offset="45%" stop-color="#A0A0A0"/>
+      <stop offset="50%" stop-color="#666666"/>
+      <stop offset="60%" stop-color="#E0E0E0"/>
+      <stop offset="100%" stop-color="#BCBCBC"/>
+    </linearGradient>
+
+    <!-- Gold Accent Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5B8"/>
+      <stop offset="30%" stop-color="#E5C158"/>
+      <stop offset="70%" stop-color="#A67C1E"/>
+      <stop offset="100%" stop-color="#543D06"/>
+    </linearGradient>
+
+    <!-- Shield Dark Glass Base -->
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1F1F1F"/>
+      <stop offset="50%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#1A0000"/>
+    </linearGradient>
+
+    <!-- Glowing Cyan Diagnostic Oscilloscope Pulse -->
+    <linearGradient id="cyanLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.0"/>
+      <stop offset="20%" stop-color="#00F0FF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="80%" stop-color="#00F0FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.75"/>
+    </filter>
+    <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#00F0FF" flood-opacity="0.85"/>
+    </filter>
+
+    <!-- Shield Inner Boundary Clip Path -->
+    <clipPath id="shieldInnerClip">
+      <path d="M 0,-163 C 80,-163 140,-151 152,-140 C 152,-20 128,80 0,162 C -128,80 -152,-20 -152,-140 C -140,-151 -80,-163 0,-163 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Squircle Base -->
+  <rect x="16" y="16" width="480" height="480" rx="108" ry="108" fill="url(#bgGrad)" filter="url(#dropShadow)"/>
+
+  <!-- Outer Rim Bevel -->
+  <rect x="16" y="16" width="480" height="480" rx="108" ry="108" fill="none" stroke="url(#chromeGrad)" stroke-width="3" stroke-opacity="0.4"/>
+
+  <!-- Top Glass Reflection Glare Arc -->
+  <path d="M 16,124 C 16,64 64,16 124,16 L 388,16 C 448,16 496,64 496,124 C 496,160 380,180 256,180 C 132,180 16,160 16,124 Z" fill="#FFFFFF" fill-opacity="0.08"/>
+
+  <!-- Center Black Shield Emblem -->
+  <g transform="translate(256, 250)" filter="url(#dropShadow)">
+    <!-- Outer Shield Bezel -->
+    <path d="M 0,-175 C 90,-175 155,-162 168,-150 C 168,-25 142,90 0,180 C -142,90 -168,-25 -168,-150 C -155,-162 -90,-175 0,-175 Z" fill="url(#chromeGrad)"/>
+    <!-- Inner Shield Body -->
+    <path d="M 0,-163 C 80,-163 140,-151 152,-140 C 152,-20 128,80 0,162 C -128,80 -152,-20 -152,-140 C -140,-151 -80,-163 0,-163 Z" fill="url(#shieldGrad)"/>
+
+    <!-- Italian Flag Accent Tri-Color Stripe at Top of Shield -->
+    <rect x="-75" y="-154" width="50" height="9" fill="#009246" rx="2"/>
+    <rect x="-25" y="-154" width="50" height="9" fill="#FFFFFF" rx="2"/>
+    <rect x="25" y="-154" width="50" height="9" fill="#CE2B37" rx="2"/>
+
+    <!-- Inside Shield Content (Clipped strictly inside shield) -->
+    <g clip-path="url(#shieldInnerClip)">
+
+      <!-- OBD2 Female Trapezoid Housing -->
+      <g transform="translate(0, -32)" filter="url(#dropShadow)">
+        <!-- Outer Metallic Housing Path with Rounded Corners -->
+        <path d="M -80,-42 C -84,-42 -87,-39 -86,-35 L -66,35 C -65,39 -61,42 -56,42 L 56,42 C 61,42 65,39 66,35 L 86,-35 C 87,-39 84,-42 80,-42 Z" fill="url(#chromeGrad)" stroke="url(#goldGrad)" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- Inner Black Socket Face Path with Rounded Corners -->
+        <path d="M -72,-34 C -75,-34 -77,-32 -76,-29 L -59,29 C -58,32 -55,34 -51,34 L 51,34 C 55,34 58,32 59,29 L 76,-29 C 77,-32 75,-34 72,-34 Z" fill="#0D0D10"/>
+
+        <!-- Keyway Center Divider Rib -->
+        <rect x="-62" y="-4" width="124" height="4" fill="url(#chromeGrad)" opacity="0.6" rx="1"/>
+
+        <!-- 16 Vertically Aligned Pins cleanly inside inner socket bounds -->
+        <g fill="url(#goldGrad)">
+          <!-- Col 1 -->
+          <rect x="-49" y="-24" width="7" height="13" rx="1.5"/>
+          <rect x="-49" y="7" width="7" height="13" rx="1.5"/>
+
+          <!-- Col 2 -->
+          <rect x="-35" y="-24" width="7" height="13" rx="1.5"/>
+          <rect x="-35" y="7" width="7" height="13" rx="1.5"/>
+
+          <!-- Col 3 -->
+          <rect x="-21" y="-24" width="7" height="13" rx="1.5"/>
+          <rect x="-21" y="7" width="7" height="13" rx="1.5"/>
+
+          <!-- Col 4 -->
+          <rect x="-7" y="-24" width="7" height="13" rx="1.5"/>
+          <rect x="-7" y="7" width="7" height="13" rx="1.5"/>
+
+          <!-- Col 5 -->
+          <rect x="7" y="-24" width="7" height="13" rx="1.5"/>
+          <rect x="7" y="7" width="7" height="13" rx="1.5"/>
+
+          <!-- Col 6 -->
+          <rect x="21" y="-24" width="7" height="13" rx="1.5"/>
+          <rect x="21" y="7" width="7" height="13" rx="1.5"/>
+
+          <!-- Col 7 -->
+          <rect x="35" y="-24" width="7" height="13" rx="1.5"/>
+          <rect x="35" y="7" width="7" height="13" rx="1.5"/>
+
+          <!-- Col 8 -->
+          <rect x="49" y="-24" width="7" height="13" rx="1.5"/>
+          <rect x="49" y="7" width="7" height="13" rx="1.5"/>
+        </g>
+      </g>
+
+      <!-- Oscilloscope Wave Signal Line (Vertically centered inside lower shield) -->
+      <path d="M -130,68 L -70,68 L -50,30 L -30,105 L -10,18 L 10,88 L 30,68 L 130,68" fill="none" stroke="url(#cyanLine)" stroke-width="4.5" filter="url(#cyanGlow)"/>
+
+    </g>
+  </g>
+</svg>
