@@ -45,7 +45,7 @@ automotive_diag = { version = "0.1", default-features = false, features = [
   "kwp2000",
   "std",
 ] }
-thiserror = "1.0"
+thiserror = "2.0"
 
 [dev-dependencies]
 rusqlite = { version = "0.32", features = ["bundled"] }
