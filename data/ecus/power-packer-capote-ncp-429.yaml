@@ -1,0 +1,1418 @@
+id: 429
+name: POWER PACKER CAPOTE [NCP]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 138
+  tx_id: 1968
+  rx_id: 1993
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: ECU STATUS READING
+  parameter_ids:
+  - 39
+  - 40
+  - 41
+  - 42
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+- id: 2
+  name: VEHICLE DYNAMIC PARAMETERS
+  parameter_ids:
+  - 48
+  - 49
+  - 50
+- id: 3
+  name: SENSOR STATUS - ACTUATORS
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+- id: 5
+  name: IDENTIFICATION PARAMETERS
+  parameter_ids:
+  - 56
+  - 57
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(2-12))'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(13-23)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(24)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(25-35)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(36-37)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(38-43)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(44-48)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(49-59)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(60-62)'
+  type: int
+parameters:
+- id: 0
+  name: Front Latch Received
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{0} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{0} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{0} & $03) ?== $03
+    label: ERROR
+- id: 1
+  name: Tension Bow Center
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{0} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{0} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{0} & $0C) ?== $0C
+    label: ERROR
+- id: 2
+  name: Tension Bow Closed
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{0} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{0} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{0} & $30) ?== $30
+    label: ERROR
+- id: 3
+  name: Front Latch Closed
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $C0) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{0} & $C0) ?== $40
+    label: ON
+  - index: 2
+    condition: (b{0} & $C0) ?== $80
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{0} & $C0) ?== $C0
+    label: ERROR
+- id: 4
+  name: Tonneau cover Close
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{1} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{1} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{1} & $03) ?== $03
+    label: ERROR
+- id: 5
+  name: Hood Closed
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{1} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{1} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{1} & $0C) ?== $0C
+    label: ERROR
+- id: 6
+  name: Tension Bow Open
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{1} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{1} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{1} & $30) ?== $30
+    label: ERROR
+- id: 7
+  name: Front Latch Open
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $C0) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{1} & $C0) ?== $40
+    label: ON
+  - index: 2
+    condition: (b{1} & $C0) ?== $80
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{1} & $C0) ?== $C0
+    label: ERROR
+- id: 8
+  name: Tonneau Cover Open
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{2} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{2} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{2} & $03) ?== $03
+    label: ERROR
+- id: 9
+  name: Hood Open
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{2} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{2} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{2} & $0C) ?== $0C
+    label: ERROR
+- id: 10
+  name: Spare hall 1
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{2} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{2} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{2} & $30) ?== $30
+    label: ERROR
+- id: 11
+  name: Spare hall 2
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $C0) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{2} & $C0) ?== $40
+    label: ON
+  - index: 2
+    condition: (b{2} & $C0) ?== $80
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{2} & $C0) ?== $C0
+    label: ERROR
+- id: 12
+  name: Spare hall 3
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{3} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{3} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{3} & $03) ?== $03
+    label: ERROR
+- id: 13
+  name: Spare hall 4
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{3} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{3} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{3} & $0C) ?== $0C
+    label: ERROR
+- id: 14
+  name: Spare hall 6
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{3} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{3} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{3} & $30) ?== $30
+    label: ERROR
+- id: 15
+  name: Spare hall 5
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $C0) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{3} & $C0) ?== $40
+    label: ON
+  - index: 2
+    condition: (b{3} & $C0) ?== $80
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{3} & $C0) ?== $C0
+    label: ERROR
+- id: 16
+  name: Push Button Open
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{4} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{4} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{4} & $03) ?== $03
+    label: ERROR
+- id: 17
+  name: Push Button Close
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{4} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{4} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{4} & $0C) ?== $0C
+    label: ERROR
+- id: 18
+  name: Tonneau Cover Latch Open
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{4} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{4} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{4} & $30) ?== $30
+    label: ERROR
+- id: 19
+  name: Tonneau Cover Latch Closed
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $C0) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{4} & $C0) ?== $40
+    label: ON
+  - index: 2
+    condition: (b{4} & $C0) ?== $80
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{4} & $C0) ?== $C0
+    label: ERROR
+- id: 20
+  name: Spare switch 1
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{5} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{5} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{5} & $03) ?== $03
+    label: ERROR
+- id: 21
+  name: Spare switch 2
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{5} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{5} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{5} & $0C) ?== $0C
+    label: ERROR
+- id: 22
+  name: Spare switch 3
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{5} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{5} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{5} & $30) ?== $30
+    label: ERROR
+- id: 23
+  name: Spare switch 4
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $C0) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{5} & $C0) ?== $40
+    label: ON
+  - index: 2
+    condition: (b{5} & $C0) ?== $80
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{5} & $C0) ?== $C0
+    label: ERROR
+- id: 24
+  name: NTC
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{6} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{6} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{6} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{6} & $03) ?== $03
+    label: ERROR
+- id: 25
+  name: Hydraulic -
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{6} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{6} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{6} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{6} & $0C) ?== $0C
+    label: ERROR
+- id: 26
+  name: Hydraulic +
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{6} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{6} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{6} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{6} & $30) ?== $30
+    label: ERROR
+- id: 27
+  name: Front Latch -
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{6} & $C0) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{6} & $C0) ?== $40
+    label: ON
+  - index: 2
+    condition: (b{6} & $C0) ?== $80
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{6} & $C0) ?== $C0
+    label: ERROR
+- id: 28
+  name: Front Latch +
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{7} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{7} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{7} & $03) ?== $03
+    label: ERROR
+- id: 29
+  name: Valve 1
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{7} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{7} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{7} & $0C) ?== $0C
+    label: ERROR
+- id: 30
+  name: Valve 2
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{7} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{7} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{7} & $30) ?== $30
+    label: ERROR
+- id: 31
+  name: Valve 3
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $C0) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{7} & $C0) ?== $40
+    label: ON
+  - index: 2
+    condition: (b{7} & $C0) ?== $80
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{7} & $C0) ?== $C0
+    label: ERROR
+- id: 32
+  name: Valve 4
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{8} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{8} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{8} & $03) ?== $03
+    label: ERROR
+- id: 33
+  name: Hall Supply
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{8} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{8} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{8} & $0C) ?== $0C
+    label: ERROR
+- id: 34
+  name: Rear Window Left Close
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{8} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{8} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{8} & $30) ?== $30
+    label: ERROR
+- id: 35
+  name: Rear Window Left Open
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8} & $C0) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{8} & $C0) ?== $40
+    label: ON
+  - index: 2
+    condition: (b{8} & $C0) ?== $80
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{8} & $C0) ?== $C0
+    label: ERROR
+- id: 36
+  name: Rear Window Right Close
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{9} & $03) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{9} & $03) ?== $01
+    label: ON
+  - index: 2
+    condition: (b{9} & $03) ?== $02
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{9} & $03) ?== $03
+    label: ERROR
+- id: 37
+  name: Rear Window Right Open
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{9} & $0C) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{9} & $0C) ?== $04
+    label: ON
+  - index: 2
+    condition: (b{9} & $0C) ?== $08
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{9} & $0C) ?== $0C
+    label: ERROR
+- id: 38
+  name: Audio
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{9} & $30) ?== $00
+    label: OFF
+  - index: 1
+    condition: (b{9} & $30) ?== $10
+    label: ON
+  - index: 2
+    condition: (b{9} & $30) ?== $20
+    label: NOT ACTIVE
+  - index: 3
+    condition: (b{9} & $30) ?== $30
+    label: ERROR
+- id: 39
+  name: Movement Counter
+  local_id: $35
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 40
+  name: Movement Start Counter
+  local_id: $36
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 41
+  name: Cold Start Counter
+  local_id: $37
+  service: kwp_local
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 42
+  name: Thermal Protection Counter
+  local_id: $38
+  service: kwp_local
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 43
+  name: Front Window Left status
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $03) ?== $00
+    label: OPEN
+  - index: 1
+    condition: (b{0} & $03) ?== $01
+    label: China
+  - index: 2
+    condition: (b{0} & $03) ?== $02
+    label: ERROR
+  - index: 3
+    condition: (b{0} & $03) ?== $03
+    label: CLOSED
+- id: 44
+  name: Front Window Right status
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0C) ?== $00
+    label: OPEN
+  - index: 1
+    condition: (b{0} & $0C) ?== $04
+    label: China
+  - index: 2
+    condition: (b{0} & $0C) ?== $08
+    label: ERROR
+  - index: 3
+    condition: (b{0} & $0C) ?== $0C
+    label: CLOSED
+- id: 45
+  name: Rear Window Left status
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $30) ?== $00
+    label: OPEN
+  - index: 1
+    condition: (b{0} & $30) ?== $10
+    label: China
+  - index: 2
+    condition: (b{0} & $30) ?== $20
+    label: ERROR
+  - index: 3
+    condition: (b{0} & $30) ?== $30
+    label: CLOSED
+- id: 46
+  name: Rear Window Right status
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $C0) ?== $00
+    label: OPEN
+  - index: 1
+    condition: (b{0} & $C0) ?== $40
+    label: China
+  - index: 2
+    condition: (b{0} & $C0) ?== $80
+    label: ERROR
+  - index: 3
+    condition: (b{0} & $C0) ?== $C0
+    label: CLOSED
+- id: 47
+  name: Trunk Lid Status
+  local_id: $3A
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $03) ?== $00
+    label: NOK
+  - index: 1
+    condition: (b{0} & $03) ?== $01
+    label: OK
+  - index: 2
+    condition: (b{0} & $03) ?== $02
+    label: ERROR
+- id: 48
+  name: VEHICLE SPEED
+  local_id: $3C
+  service: kwp_local
+  type: float
+  formula: b{0,1}*0.1
+  unit: km/h
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 49
+  name: BATTERY VOLTAGE
+  local_id: $3D
+  service: kwp_local
+  type: float
+  formula: b{0}*0.1
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 50
+  name: OUTSIDE TEMPERATURE
+  local_id: $3E
+  service: kwp_local
+  type: float
+  formula: b{0}*0.5-40
+  unit: °C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 51
+  name: Sequence Version Number
+  local_id: $9B
+  service: kwp_local
+  type: ascii
+  formula: 'b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15} '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 52
+  name: Bootloader Version
+  local_id: $9C
+  service: kwp_local
+  type: int
+  formula: b{0,1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 53
+  name: Parameter Version
+  local_id: $9D
+  service: kwp_local
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 54
+  name: Calibration Factor
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 55
+  name: Calibration Offset
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 56
+  name: 'SERIAL NUMBER:'
+  local_id: $24
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 57
+  name: SINCOM AND FACTORY NUMBER
+  local_id: '$82 '
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: Not Initialized
+  local_id: $90 $01
+- id: 1
+  name: WK
+  local_id: $90 $02
+- id: 2
+  name: LX
+  local_id: $90 $03
+- id: 3
+  name: JC
+  local_id: $90 $04
+- id: 4
+  name: DS
+  local_id: $90 $05
+- id: 5
+  name: D2
+  local_id: $90 $07
+- id: 6
+  name: DD
+  local_id: $90 $08
+- id: 7
+  name: DP
+  local_id: $90 $09
+- id: 8
+  name: DJ
+  local_id: $90 $10
+- id: 9
+  name: WD
+  local_id: $90 $15
+- id: 10
+  name: DX
+  local_id: $90 $16
+- id: 11
+  name: LD
+  local_id: $90 $17
+- id: 12
+  name: M156
+  local_id: $90 $18
+- id: 13
+  name: ZD
+  local_id: $90 $19
+- id: 14
+  name: LA
+  local_id: $90 $20
+- id: 15
+  name: RU
+  local_id: $90 $21
+- id: 16
+  name: M161
+  local_id: $90 $22
+- id: 17
+  name: WS
+  local_id: $90 $23
+- id: 18
+  name: DF
+  local_id: $90 $24
+- id: 19
+  name: JL
+  local_id: $90 $31
+- id: 20
+  name: M157
+  local_id: $90 $32
+- id: 21
+  name: RA
+  local_id: $90 $45
+- id: 22
+  name: WL
+  local_id: $90 $46
+- id: 23
+  name: DT
+  local_id: $90 $47
+- id: 24
+  name: DU
+  local_id: $90 $48
+- id: 25
+  name: JT
+  local_id: $90 $49
+- id: 26
+  name: PF
+  local_id: $90 $50
+- id: 27
+  name: KL
+  local_id: $90 $51
+- id: 28
+  name: UF
+  local_id: $90 $52
+- id: 29
+  name: UT
+  local_id: $D6 $01
+- id: 30
+  name: M145
+  local_id: $90 $53
+- id: 31
+  name: M145BD
+  local_id: $90 $54
+- id: 32
+  name: K8
+  local_id: $90 $55
+- id: 33
+  name: Bussed Inputs - Vehicle Line
+  local_id: $90 $56
+- id: 34
+  name: AFLS disabled / DISABLED
+  local_id: $90 $57
+- id: 35
+  name: AFLS enabled / ENABLED
+  local_id: $90 $58
+- id: 36
+  name: AFLS faulted - headlamp leveling / F_HL
+  local_id: $90 $59
+- id: 37
+  name: AFLS faulted - headlamp swiveling / F_HS
+  local_id: $90 $60
+- id: 38
+  name: Bussed Outputs - Advanced Front Lighting System Status
+  local_id: $90 $61
+- id: 39
+  name: Disabled
+  local_id: $90 $62
+- id: 40
+  name: Enabled
+  local_id: $90 $63
+- id: 42
+  name: 'CAN BUS ERROR:'
+  local_id: $D6 $02
+- id: 43
+  name: Bussed Outputs - Advanced Front Lighting System Enabled
+  local_id: $D7 $01
+procedures:
+- id: 0
+  name: Roof Open
+  local_id: $31 $22 $01
+- id: 1
+  name: Roof Close
+  local_id: $31 $22 $02
+- id: 2
+  name: Windows Homing
+  local_id: $31 $13 $00
+- id: 3
+  name: Self Check
+  local_id: $31 $12 $00
+- id: 4
+  name: Pump Motor Off
+  local_id: $30 $01 $07 $00
+  init_bytes: $30 $01 $00
+- id: 5
+  name: Pump Motor Right
+  local_id: $30 $01 $07 $0F
+  init_bytes: $30 $01 $00
+- id: 6
+  name: Pump Motor Left
+  local_id: $30 $01 $07 $F0
+  init_bytes: $30 $01 $00
+- id: 7
+  name: Front Latch Motor Off
+  local_id: $30 $02 $07 $00
+  init_bytes: $30 $02 $00
+- id: 8
+  name: Front Latch Motor Open
+  local_id: $30 $02 $07 $F0
+  init_bytes: $30 $02 $00
+- id: 9
+  name: Front Latch Motor Close
+  local_id: $30 $02 $07 $0F
+  init_bytes: $30 $02 $00
+- id: 10
+  name: Rear Window Right motor Off
+  local_id: $30 $03 $07 $00
+  init_bytes: $30 $03 $00
+- id: 11
+  name: Rear Window Right motor Down
+  local_id: $30 $03 $07 $0F
+  init_bytes: $30 $03 $00
+- id: 12
+  name: Rear Window Right motor Up
+  local_id: $30 $03 $07 $F0
+  init_bytes: $30 $03 $00
+- id: 13
+  name: Rear Window Left motor Off
+  local_id: $30 $04 $07 $00
+  init_bytes: $30 $04 $00
+- id: 14
+  name: Rear Window Right motor Down
+  local_id: $30 $04 $07 $0F
+  init_bytes: $30 $04 $00
+- id: 15
+  name: Rear Window Left motor Up
+  local_id: $30 $04 $07 $F0
+  init_bytes: $30 $04 $00
+- id: 16
+  name: Audio Off
+  local_id: $30 $05 $07 $00
+  init_bytes: $30 $05 $00
+- id: 17
+  name: Audio On
+  local_id: $30 $05 $07 $FF
+  init_bytes: $30 $05 $00
+- id: 18
+  name: Valve 1 Off
+  local_id: $30 $07 $07 $00
+  init_bytes: $30 $07 $00
+- id: 19
+  name: Valve 1 On
+  local_id: $30 $07 $07 $FF
+  init_bytes: $30 $07 $00
+- id: 20
+  name: Valve 2 Off
+  local_id: $30 $08 $07 $00
+  init_bytes: $30 $08 $00
+- id: 21
+  name: Valve 2 On
+  local_id: $30 $08 $07 $FF
+  init_bytes: $30 $08 $00
+- id: 22
+  name: Valve 3 Off
+  local_id: $30 $09 $07 $00
+  init_bytes: $30 $09 $00
+- id: 23
+  name: Valve 3 On
+  local_id: $30 $09 $07 $FF
+  init_bytes: $30 $09 $00

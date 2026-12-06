@@ -1,0 +1,171 @@
+id: 466
+name: TYRE PRESSURE CONTROL [NTP]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 162
+  tx_id: 1968
+  rx_id: 2012
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+faults:
+- id: 0
+  name: ECU HARDWARE
+  local_id: $01 $00
+- id: 1
+  name: CONTROL UNIT NOT CALIBRATED
+  local_id: $02 $01
+- id: 2
+  name: OPERATIONAL STATUS "EIGENWHEEL" NOT REACHED
+  local_id: $02 $03
+- id: 3
+  name: CALIBRATION NOT POSSIBLE
+  local_id: $02 $10
+- id: 4
+  name: VOLTAGE LOW KEY 30, UNDERVOLTAGE
+  local_id: $03 $01
+- id: 5
+  name: VOLTAGE HIGH KEY 30, EXCESS VOLTAGE
+  local_id: $03 $02
+- id: 6
+  name: CAN BUS OFF
+  local_id: $0A $02
+- id: 7
+  name: NO DATA AVAILABLE FOR STATUS_NBC MESSAGE
+  local_id: $0A $10
+- id: 8
+  name: NO DATA AVAILABLE FOR STATUS_B_NCM MESSAGE
+  local_id: $0A $20
+- id: 9
+  name: IMPLAUSIBLE DATA AVAILABLE FOR STATUS_B_NCM MESSAGE
+  local_id: $0A $21
+- id: 10
+  name: NO DATA AVAILABLE FOR VEHICLE_SPEED_ODOMETER MESSAGE
+  local_id: $0A $30
+- id: 11
+  name: IMPLAUSIBLE DATA AVAILABLE FOR VEHICLE_SPEED_ODOMETER MESSAGE
+  local_id: $0A $31
+- id: 12
+  name: NO DATA AVAILABLE FOR STATUS_NPG MESSAGE
+  local_id: $0A $40
+- id: 13
+  name: IMPLAUSIBLE DATA AVAILABLE FOR STATUS_NPG MESSAGE
+  local_id: $0A $41
+- id: 14
+  name: NO DATA AVAILABLE FOR STATUS_NQS MESSAGE
+  local_id: $0A $50
+- id: 15
+  name: RADIO DATA TELEGRAMME NOT RECEIVED FL
+  local_id: $0C $01
+- id: 16
+  name: SENSOR FAULT FL
+  local_id: $0C $10
+- id: 17
+  name: RADIO DATA TELEGRAMME NOT RECEIVED FR
+  local_id: $0D $01
+- id: 18
+  name: SENSOR FAULT FR
+  local_id: $0D $10
+- id: 19
+  name: RADIO DATA TELEGRAMME NOT RECEIVED RL
+  local_id: $0E $01
+- id: 20
+  name: SENSOR FAULT RL
+  local_id: $0E $10
+- id: 21
+  name: RADIO DATA TELEGRAMME NOT RECEIVED RR
+  local_id: $0F $01
+- id: 22
+  name: SENSOR FAULT RR
+  local_id: $0F $10
+- id: 23
+  name: LIN INTERFACE TO TIRGGER FL FAULT
+  local_id: $17 $01
+- id: 24
+  name: LIN INTERFACE TO TIRGGER FR FAULT
+  local_id: $18 $01
+- id: 25
+  name: LIN INTERFACE TO TIRGGER RL FAULT
+  local_id: $19 $01
+- id: 26
+  name: LIN INTERFACE TO TIRGGER RR FAULT
+  local_id: $1A $01
+- id: 27
+  name: LIN INTERFACE TO CENTRAL ANTENNA FAULT
+  local_id: $1B $01
+- id: 28
+  name: TRIGGER FL HW FAULT
+  local_id: $1C $00
+- id: 29
+  name: TRIGGER FR HW FAULT
+  local_id: $1D $00
+- id: 30
+  name: TRIGGER RL HW FAULT
+  local_id: $1E $00
+- id: 31
+  name: TRIGGER RR HW FAULT
+  local_id: $1F $00
+- id: 32
+  name: CENTRAL ANTENNA HW FAULT
+  local_id: $20 $00

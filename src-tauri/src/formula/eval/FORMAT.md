@@ -1,0 +1,234 @@
+# Formula Format Guide
+
+## Overview
+
+This library evaluates formulas with buffer data substitution. Formulas follow a specific format that starts with a type indicator followed by an expression.
+
+## Formula Structure
+
+### Recommended Format
+
+Formulas should be structured as:
+- **Integer formulas**: `i(<expression>)`
+- **Float formulas**: `f(<expression>)`
+
+**Examples:**
+```
+i(b{0}+5)              # Add 5 to buffer byte 0 (integer)
+f((b{0}+b{1})/2.0)     # Average of two buffer bytes (float)
+i((b{0}&$0C)/$04)      # Bitwise AND then divide (integer)
+f(b{0}*191.25/255)     # Scale buffer value (float)
+```
+
+### Legacy Format (Auto-converted)
+
+For backward compatibility, the library also accepts formulas without explicit parentheses:
+```
+ib{0}+5                # Auto-wrapped to i(b{0}+5)
+fb{0}*1.5              # Auto-wrapped to f(b{0}*1.5)
+```
+
+The implementation automatically wraps these in parentheses internally.
+
+### Type Indicators
+
+The type indicator is case-insensitive (`i` or `I`, `f` or `F`), though lowercase is standard in applications.
+
+- **`i`** - Integer formula
+  - Supports: arithmetic (+, -, *, /), bitwise (&, |, ^, ~, <<, >>), buffer substitution, hex values, power operations
+  - Returns: Integer result as string
+
+- **`f`** - Float formula
+  - Supports: arithmetic (+, -, *, /), buffer substitution, hex values, power operations
+  - Does NOT support: bitwise operations
+  - Returns: Float result as string (formatted with specified decimal places)
+
+## Expression Components
+
+### Buffer Substitution
+
+**Single byte:**
+- `b{offset}` - Read unsigned byte at offset
+- `s{offset}` - Read signed byte at offset
+
+**Multi-byte (big-endian):**
+- `b{start,length}` - Read multiple unsigned bytes
+- `s{start,length}` - Read multiple signed bytes
+
+**Examples:**
+```
+i(b{0})           # Read byte at offset 0
+i(b{0,2})         # Read 2 bytes starting at offset 0 (16-bit big-endian)
+i(s{1})           # Read signed byte at offset 1
+f(b{0}+b{1})      # Sum of bytes at offsets 0 and 1
+```
+
+### Hex Values
+
+Prefix with `$` to specify hexadecimal values:
+```
+i($FF)            # 255 in decimal
+i(b{0}&$0C)       # Bitwise AND with 0x0C
+i($10+$20)        # 16 + 32 = 48
+```
+
+### Power Operations
+
+Format: `p{base,exponent}`
+```
+i(p{2,3})         # 2^3 = 8
+f(p{b{0},2.0})    # Square of buffer byte 0
+i(p{10,b{1}})     # 10 raised to the value in buffer byte 1
+```
+
+### Arithmetic Operations
+
+**Supported by both Integer and Float:**
+- `+` Addition
+- `-` Subtraction
+- `*` Multiplication
+- `/` Division
+
+**Operator precedence:**
+1. Parentheses (highest)
+2. Multiplication and division
+3. Addition and subtraction (lowest)
+
+**Examples:**
+```
+i(b{0}+5)              # Addition
+i((b{0}*2)+3)          # Multiplication before addition
+f((b{0}+b{1})/2.0)     # Average (division)
+```
+
+### Bitwise Operations (Integer Only)
+
+- `~` Bitwise NOT
+- `&` Bitwise AND
+- `|` Bitwise OR
+- `^` Bitwise XOR
+- `<<` Left shift
+- `>>` Right shift
+
+**Examples:**
+```
+i(~b{0})              # Bitwise NOT
+i((b{0}&$F0)>>4)      # Mask and shift
+i(b{0}|b{1})          # Bitwise OR
+i(b{0}^$FF)           # Bitwise XOR
+```
+
+## Conditional Expressions
+
+For `eval_check()`, conditions use the format: `<expression>?<operator><value>`
+
+### Comparison Operators
+
+- `?==` Equal
+- `?!=` Not equal
+- `?>` Greater than
+- `?<` Less than
+- `?>=` Greater than or equal
+- `?<=` Less than or equal
+
+**Examples:**
+```rust
+eval_check("i", "b{0}?==5", &buffer)          // Check if b{0} equals 5
+eval_check("i", "(b{0}+b{1})?>10", &buffer)   // Check if sum > 10
+eval_check("i", "b{0}&$01?==$01", &buffer)    // Check if bit 0 is set
+eval_check("f", "(b{0}/2.0)?<5.0", &buffer)   // Float comparison
+```
+
+## Complete Examples
+
+### Integer Formulas
+
+```rust
+use eval::eval_value;
+
+let buffer = vec![0x0C, 0x05, 0x10];
+
+// Simple value
+eval_value("i(b{0})", &buffer, 0);           // "12"
+
+// Arithmetic
+eval_value("i(b{0}+b{1})", &buffer, 0);      // "17" (12 + 5)
+
+// Bitwise operations
+eval_value("i((b{0}&$0C)/$04)", &buffer, 0); // "3" ((12 & 12) / 4)
+
+// Multi-byte
+eval_value("i(b{1,2})", &buffer, 0);         // "1296" (0x0510 big-endian)
+
+// Power operation
+eval_value("i(p{b{1},2})", &buffer, 0);      // "25" (5^2)
+```
+
+### Float Formulas
+
+```rust
+use eval::eval_value;
+
+let buffer = vec![0x0A, 0x14]; // 10, 20
+
+// Average with 2 decimals
+eval_value("f((b{0}+b{1})/2.0)", &buffer, 2);  // "15.00"
+
+// Percentage
+eval_value("f(b{0}*0.15)", &buffer, 2);        // "1.50"
+
+// Scale value
+eval_value("f(b{1}*191.25/255)", &buffer, 2);  // "15.00"
+```
+
+### Conditional Checks
+
+```rust
+use eval::eval_check;
+
+let buffer = vec![0x0C]; // 12
+
+// Range check
+eval_check("i", "b{0}?>=10", &buffer);     // true
+eval_check("i", "b{0}?<=20", &buffer);     // true
+
+// Bit mask check
+eval_check("i", "b{0}&$04?==$04", &buffer); // true (bit 2 is set)
+
+// Expression check
+eval_check("i", "(b{0}/2)?==6", &buffer);  // true (12/2 = 6)
+```
+
+## Best Practices
+
+1. **Use lowercase type indicators** (`i` or `f`) as standard - both cases are supported
+2. **Always use explicit parentheses** in the formula: `i(...)` or `f(...)`
+3. **Use descriptive variable names** in your code when building formulas
+4. **Validate buffer sizes** before calling eval_value/eval_check
+5. **Handle errors** appropriately - all functions return Result types
+6. **Use appropriate types** - don't use bitwise operations on floats
+7. **Format floats** with appropriate decimal places for your use case
+8. **Test edge cases** - division by zero, buffer out of bounds, etc.
+
+## Error Handling
+
+All parsing and evaluation errors are returned as `Result` types:
+
+```rust
+use eval::{eval_value, ParseError};
+
+let buffer = vec![0x05];
+
+match eval_value("i(b{0}/0)", &buffer, 0) {
+    Ok(result) => println!("Result: {}", result),
+    Err(ParseError::DivisionByZero) => println!("Cannot divide by zero!"),
+    Err(e) => println!("Error: {}", e),
+}
+```
+
+Common errors:
+- `InvalidFormulaType` - First character must be 'i' or 'f' (case-insensitive)
+- `DivisionByZero` - Attempted to divide by zero
+- `BufferOutOfBounds` - Buffer access beyond available data
+- `InvalidOperand` - Malformed expression
+- `BitwiseInFloat` - Bitwise operation used in float formula

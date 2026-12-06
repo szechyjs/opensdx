@@ -1,0 +1,2173 @@
+id: 430
+name: NODE BRAKES [NFR]
+protocol: kwp2000
+bus: k_line_iso2
+baud: 10400
+tester_address: 241
+kline:
+  ecu_address: 32
+  keyword: 0
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: PARAMETERS 1
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+- id: 2
+  name: PARAMETERS 2
+  parameter_ids:
+  - 4
+  - 20
+  - 22
+  - 23
+  - 24
+  - 26
+  - 29
+  - 25
+  - 27
+  - 30
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 57
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: FRONT LH WHEEL SPEED
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{0,1} * 0.05625
+  unit: km/h
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1} * 0.05625
+- id: 1
+  name: FRONT RH WHEEL SPEED
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0,1} * 0.05625
+  unit: km/h
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1} * 0.05625
+- id: 2
+  name: REAR LH WHEEL SPEED
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0,1} * 0.05625
+  unit: km/h
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1} * 0.05625
+- id: 3
+  name: REAR RH WHEEL SPEED
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0,1} * 0.05625
+  unit: km/h
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1} * 0.05625
+- id: 4
+  name: BRAKE SWITCH 1
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ON
+- id: 5
+  name: VALVE RELAY
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ON
+- id: 6
+  name: PUMP MOTOR
+  local_id: $36
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 7
+  name: FRONT LH. INLET VALVE
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 8
+  name: FRONT LH. OUTLET VALVE
+  local_id: $38
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 9
+  name: FRONT RH. INLET VALVE
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 10
+  name: FRONT RH. OUTLET VALVE
+  local_id: $3A
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 11
+  name: REAR LH INLET VALVE
+  local_id: $3B
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 12
+  name: BACK LH. OUTLET VALVE
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 13
+  name: BACK RH. OUTLET VALVE
+  local_id: $3D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 14
+  name: BACK RH. OUTLET VALVE
+  local_id: $3E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 15
+  name: PRIMING VALVE 1 (VLV1)
+  local_id: $3F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 16
+  name: PRIMING VALVE 2 (VLV2)
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 17
+  name: PILOT VALVE 1 (USV1)
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 18
+  name: PILOT VALVE 2 (USV2)
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 20
+  name: BRAKE SWITCH 2
+  local_id: $45
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ON
+- id: 22
+  name: BATTERY VOLTAGE
+  local_id: $47
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.080
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0} * 0.080
+- id: 23
+  name: STEERING GEAR ANGLE
+  local_id: $48
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 2.5
+  unit: º
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: s{0,1} * 2.5
+- id: 24
+  name: YAW RATE
+  local_id: $49
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.1222
+  unit: º/s
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: s{0,1} * 0.1222
+- id: 25
+  name: HYDRAULIC CIRCUIT PRESSURE
+  local_id: $4A
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.0153
+  unit: bar
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: s{0,1} * 0.0153
+- id: 26
+  name: SIDE ACCELERATION
+  local_id: $4B
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.027
+  unit: m/s2
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: s{0} * 0.027
+- id: 27
+  name: KEY-ON CYCLES COUNTER
+  local_id: $56
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1}
+- id: 28
+  name: BRAKE LIGHT ACTIVATION FOR IGN.
+  local_id: $57
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 29
+  name: LONGITUDINAL ACCELERATION SENSOR
+  local_id: $67
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.027
+  unit: m/s2
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: s{0,1} * 0.027
+- id: 30
+  name: PROCESS CONTROL BYTE
+  local_id: $20
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 31
+  name: ELECTRONIC CIRCUIT BOARD PRODUCTION BATCH
+  local_id: $82
+  service: kwp_local
+  type: float
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 32
+  name: ELECTRONIC CIRCUIT BOARD PRODUCTION SR. NO.
+  local_id: $83
+  service: kwp_local
+  type: float
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 33
+  name: 'VIN: (VEHICLE IDENTIF.IDENTIF. NUMBER)'
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 34
+  name: LH FRONT WHEEL SENSOR POSITION SIGNAL
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==0
+    label: INVALID
+  - index: 1
+    condition: (b{0} & $02) ?!=0
+    label: VALID
+- id: 35
+  name: LH FRONT WHEEL SENSOR POSITION
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?==0
+    label: OUTSIDE RANGE
+  - index: 1
+    condition: (b{0} & $01) ?!=0
+    label: WITHIN RANGE
+- id: 36
+  name: RH FRONT WHEEL SENSOR POSITION SIGNAL
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?==0
+    label: INVALID
+  - index: 1
+    condition: (b{0} & $08) ?!=0
+    label: VALID
+- id: 37
+  name: RH FRONT WHEEL SENSOR POSITION
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==0
+    label: OUTSIDE RANGE
+  - index: 1
+    condition: (b{0} & $04) ?!=0
+    label: WITHIN RANGE
+- id: 38
+  name: LH REAR WHEEL SENSOR POSITION SIGNAL
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20) ?==0
+    label: INVALID
+  - index: 1
+    condition: (b{0} & $20) ?!=0
+    label: VALID
+- id: 39
+  name: LH REAR WHEEL SENSOR POSITION
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==0
+    label: OUTSIDE RANGE
+  - index: 1
+    condition: (b{0} & $10) ?!=0
+    label: WITHIN RANGE
+- id: 40
+  name: RH REAR WHEEL SENSOR POSITION SIGNAL
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80) ?==0
+    label: INVALID
+  - index: 1
+    condition: (b{0} & $80) ?!=0
+    label: VALID
+- id: 41
+  name: RH REAR WHEEL SENSOR POSITION
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40) ?==0
+    label: OUTSIDE RANGE
+  - index: 1
+    condition: (b{0} & $40) ?!=0
+    label: WITHIN RANGE
+- id: 42
+  name: LH FRONT WHEEL ROTATION DIRECTION SIGNAL
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==0
+    label: INVALID
+  - index: 1
+    condition: (b{0} & $02) ?!=0
+    label: VALID
+- id: 43
+  name: LH FRONT WHEEL ROTATION DIRECTION
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?==0
+    label: LEFT-HAND
+  - index: 1
+    condition: (b{0} & $01) ?!=0
+    label: RIGHT-HAND
+- id: 44
+  name: RH FRONT WHEEL ROTATION DIRECTION SIGNAL
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?==0
+    label: INVALID
+  - index: 1
+    condition: (b{0} & $08) ?!=0
+    label: VALID
+- id: 45
+  name: RH FRONT WHEEL ROTATION DIRECTION
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==0
+    label: LEFT-HAND
+  - index: 1
+    condition: (b{0} & $04) ?!=0
+    label: RIGHT-HAND
+- id: 46
+  name: LH REAR WHEEL ROTATION DIRECTION SIGNAL
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20) ?==0
+    label: INVALID
+  - index: 1
+    condition: (b{0} & $20) ?!=0
+    label: VALID
+- id: 47
+  name: LH REAR WHEEL ROTATION DIRECTION
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==0
+    label: LEFT-HAND
+  - index: 1
+    condition: (b{0} & $10) ?!=0
+    label: RIGHT-HAND
+- id: 48
+  name: RH REAR WHEEL ROTATION DIRECTION SIGNAL
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80) ?==0
+    label: INVALID
+  - index: 1
+    condition: (b{0} & $80) ?!=0
+    label: VALID
+- id: 49
+  name: RH REAR WHEEL ROTATION DIRECTION
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40) ?==0
+    label: LEFT-HAND
+  - index: 1
+    condition: (b{0} & $40) ?!=0
+    label: RIGHT-HAND
+- id: 50
+  name: ABS SAFETY LAMP
+  local_id: $51
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 51
+  name: ESP SAFETY LAMP
+  local_id: $52
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 52
+  name: PASSIVE LAMP
+  local_id: $54
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 53
+  name: EBD LAMP
+  local_id: $55
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ACTIVATED
+- id: 54
+  name: BRAKE SWITCH 1
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?!=0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?==0
+    label: ON
+- id: 55
+  name: BRAKE SWITCH 2
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $FF) ?!=0
+    label: OFF
+  - index: 1
+    condition: (b{1} & $FF) ?==0
+    label: ON
+- id: 56
+  name: HYDRAULIC CIRCUIT PRESSURE
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: s{2,3} * 0.0153
+  unit: bar
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: s{2,3} * 0.0153
+- id: 57
+  name: MONITORING SPEED LIMITER IN DIAGNOSIS
+  local_id: $68
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $FF) ?!=0
+    label: OFF
+  - index: 1
+    condition: (b{1} & $FF) ?==0
+    label: ON
+- id: 58
+  name: WRONG SERIAL NUMBER!
+  local_id: $43
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $FF) ?!=0
+    label: ON
+faults:
+- id: 0
+  name: EOL CONFIGURATION NOT PROGRAMMED INTO THE BODY COMPUTER ECU
+  local_id: $51 $00
+- id: 1
+  name: EOL CONFIGURATION CHANGED
+  local_id: $51 $03
+- id: 2
+  name: 'FRONT RH SPEED SENSOR: ELECTRIC ERROR'
+  local_id: $50 $40
+- id: 3
+  name: 'FRONT LH SPEED SENSOR: ELECTRIC ERROR'
+  local_id: $50 $35
+- id: 4
+  name: 'REAR RH SPEED SENSOR: ELECTRIC ERROR'
+  local_id: $50 $50
+- id: 5
+  name: 'REAR LH SPEED SENSOR: ELECTRIC ERROR'
+  local_id: $50 $45
+- id: 6
+  name: 'FRONT RH SPEED SENSOR: ERROR'
+  local_id: $50 $41
+- id: 7
+  name: 'FRONT LH SPEED SENSOR: ERROR'
+  local_id: $50 $36
+- id: 8
+  name: 'REAR RH SPEED SENSOR: ERROR'
+  local_id: $50 $51
+- id: 9
+  name: 'REAR LH SPEED SENSOR: ERROR'
+  local_id: $50 $46
+- id: 10
+  name: RH FRONT ABS EXHAUST VALVE
+  local_id: $50 $70
+- id: 11
+  name: RH FRONT ABS INTAKE VALVE
+  local_id: $50 $75
+- id: 12
+  name: LH FRONT ABS EXHAUST VALVE
+  local_id: $50 $60
+- id: 13
+  name: LH FRONT ABS INTAKE VALVE
+  local_id: $50 $65
+- id: 14
+  name: RH REAR ABS EXHAUST VALVE
+  local_id: $50 $90
+- id: 15
+  name: RH REAR ABS INTAKE VALVE
+  local_id: $50 $95
+- id: 16
+  name: LH REAR ABS EXHAUST VALVE
+  local_id: $50 $80
+- id: 17
+  name: LH REAR ABS INTAKE VALVE
+  local_id: $50 $85
+- id: 18
+  name: PRIMING VALVE 1 (VLV1)
+  local_id: $51 $41
+- id: 19
+  name: PRIMING VALVE 2 (VLV2)
+  local_id: $51 $51
+- id: 20
+  name: PILOT VALVE 1 (USV1)
+  local_id: $51 $46
+- id: 21
+  name: PILOT VALVE 2 (USV2)
+  local_id: $51 $56
+- id: 22
+  name: PUMP MOTOR
+  local_id: $51 $10
+- id: 23
+  name: VALVE RELAY
+  local_id: $51 $21
+- id: 24
+  name: BRAKE LIGHT SWITCH
+  local_id: $51 $61
+- id: 25
+  name: LONGITUDINAL SENSOR
+  local_id: $53 $35
+- id: 26
+  name: SIDE ACCELERATION SENSOR (AY SENSOR)
+  local_id: $53 $25
+- id: 27
+  name: YAW RATE SENSOR
+  local_id: $53 $15
+- id: 28
+  name: PRESSURE SENSOR
+  local_id: $51 $31
+- id: 29
+  name: LONGITUDINAL SENSOR NOT CALIBRATED
+  local_id: $54 $35
+- id: 30
+  name: STEERING ANGLE SENSOR SIGNAL
+  local_id: $D7 $12
+- id: 31
+  name: STEERING ANGLE SENSOR
+  local_id: $51 $12
+- id: 32
+  name: TEMPORARY INTERFERENCE
+  local_id: $52 $50
+- id: 33
+  name: STEERING ANGLE SENSOR OFFSET COMPENSATION
+  local_id: $55 $12
+- id: 34
+  name: STEERING ANGLE SENSOR NOT CALIBRATED
+  local_id: $54 $12
+- id: 35
+  name: CAN-BUS
+  local_id: $D6 $01
+- id: 36
+  name: SIDE ACCELERATION SENSOR
+  local_id: $D7 $15
+- id: 37
+  name: NO COMMUNICATION WITH FAILURE WARNING LIGHTS
+  local_id: $51 $07
+- id: 38
+  name: BODY COMPUTER CAN MESSAGE ERROR
+  local_id: $D7 $00
+- id: 39
+  name: ECU
+  local_id: $55 $50
+- id: 40
+  name: SUPPLY VOLTAGE
+  local_id: $58 $00
+- id: 41
+  name: VARIANT CODING
+  local_id: $58 $81
+- id: 42
+  name: GEARBOX MESSAGE ERROR
+  local_id: $D7 $11
+- id: 43
+  name: OVERHEATING
+  local_id: $50 $98
+- id: 44
+  name: CLUTCH SWITCH
+  local_id: $51 $33
+- id: 45
+  name: REVERSE SWITCH
+  local_id: $51 $34
+- id: 46
+  name: PARKING BRAKE CAN MESSAGE ERROR
+  local_id: $D7 $13
+- id: 47
+  name: ENGINE CONTROL CAN DATA ERROR
+  local_id: $51 $01
+- id: 48
+  name: ENGINE CONTROL CAN MESSAGE ERROR
+  local_id: $D7 $01
+- id: 49
+  name: RH FRONT MAGNETIC WHEEL
+  local_id: $50 $42
+- id: 50
+  name: FRONT LH MAGNETIC WHEEL
+  local_id: $50 $37
+- id: 51
+  name: REAR RH MAGNETIC WHEEL
+  local_id: $50 $52
+- id: 52
+  name: REAR LH MAGNETIC WHEEL
+  local_id: $50 $47
+- id: 53
+  name: F1 TCS
+  local_id: $55 $55
+- id: 54
+  name: MEMORY PROTECTION UNIT
+  local_id: $55 $56
+- id: 55
+  name: BRAKE LIGHT ACTIVATION FOR IGN.
+  local_id: $51 $62
+procedures:
+- id: 0
+  name: DRAINING
+  local_id: '0'
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: ''
+    request_type: 2
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: 'ONLY THE FOLLOWING BLEEDING SEQUENCE IS PERMITTED: LH REAR, LH FRONT, RH FRONT, RH REAR'
+    instruction: 'ONLY THE FOLLOWING BLEEDING SEQUENCE IS PERMITTED: LH REAR, LH FRONT, RH FRONT, RH REAR'
+    reference: 'ONLY THE FOLLOWING BLEEDING SEQUENCE IS PERMITTED: LH REAR, LH FRONT, RH FRONT, RH REAR'
+    request_type: 2
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: When carrying out these operations, the brake pedal must be pressed and released repeatedly at 0.5-second intervals
+    instruction: When carrying out these operations, the brake pedal must be pressed and released repeatedly at 0.5-second intervals
+    reference: When carrying out these operations, the brake pedal must be pressed and released repeatedly at 0.5-second intervals
+    request_type: 2
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 5
+    title: THE PROCEDURE OF BLEEDING FOR THE LH REAR WHEEL WILL BE EXECUTED
+    instruction: THE PROCEDURE OF BLEEDING FOR THE LH REAR WHEEL WILL BE EXECUTED
+    reference: THE PROCEDURE OF BLEEDING FOR THE LH REAR WHEEL WILL BE EXECUTED
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 6
+    title: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    instruction: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    reference: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 7
+    title: Depress the Brake Pedal at intervals of 0.5 seconds
+    instruction: Depress the Brake Pedal at intervals of 0.5 seconds
+    reference: Depress the Brake Pedal at intervals of 0.5 seconds
+    request_type: 2
+    wait_time_ms: 7500
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 8
+    title: LEFT-HAND REAR WHEEL BLEEDING ACTIVATION
+    instruction: LEFT-HAND REAR WHEEL BLEEDING ACTIVATION
+    reference: LEFT-HAND REAR WHEEL BLEEDING ACTIVATION
+    request_type: 1
+    local_id: $31 $14
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 9
+      status: 1
+  - seq: 9
+    title: Bleeding in progress ...
+    instruction: Bleeding in progress ...
+    reference: Bleeding in progress ...
+    request_type: 1
+    local_id: $33 $14
+    wait_time_ms: 30000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 10
+      status: 1
+  - seq: 10
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 11
+    title: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    instruction: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    reference: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 12
+    title: Depress the Brake Pedal at intervals of 0.5 seconds
+    instruction: Depress the Brake Pedal at intervals of 0.5 seconds
+    reference: Depress the Brake Pedal at intervals of 0.5 seconds
+    request_type: 2
+    wait_time_ms: 7500
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 13
+    title: LEFT-HAND REAR WHEEL BLEEDING ACTIVATION
+    instruction: LEFT-HAND REAR WHEEL BLEEDING ACTIVATION
+    reference: LEFT-HAND REAR WHEEL BLEEDING ACTIVATION
+    request_type: 1
+    local_id: $31 $14
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 14
+    title: Bleeding in progress ...
+    instruction: Bleeding in progress ...
+    reference: Bleeding in progress ...
+    request_type: 1
+    local_id: $33 $14
+    wait_time_ms: 30000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 15
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 16
+    title: PLEASE WAIT ...
+    instruction: PLEASE WAIT ...
+    reference: PLEASE WAIT ...
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 17
+    title: PLEASE WAIT 10 SEC
+    instruction: PLEASE WAIT 10 SEC
+    reference: PLEASE WAIT 10 SEC
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 18
+    title: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    instruction: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    reference: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 19
+    title: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    instruction: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    reference: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 20
+    title: PLEASE WAIT ...
+    instruction: PLEASE WAIT ...
+    reference: PLEASE WAIT ...
+    request_type: 2
+    wait_time_ms: 2000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 21
+    title: THE PROCEDURE OF BLEEDING FOR THE LH FRONT WHEEL WILL BE EXECUTED
+    instruction: THE PROCEDURE OF BLEEDING FOR THE LH FRONT WHEEL WILL BE EXECUTED
+    reference: THE PROCEDURE OF BLEEDING FOR THE LH FRONT WHEEL WILL BE EXECUTED
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 22
+    title: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    instruction: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    reference: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 23
+    title: Depress the Brake Pedal at intervals of 0.5 seconds
+    instruction: Depress the Brake Pedal at intervals of 0.5 seconds
+    reference: Depress the Brake Pedal at intervals of 0.5 seconds
+    request_type: 2
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 24
+    title: LEFT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    instruction: LEFT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    reference: LEFT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    request_type: 1
+    local_id: $31 $15
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 25
+    title: Bleeding in progress ...
+    instruction: Bleeding in progress ...
+    reference: Bleeding in progress ...
+    request_type: 1
+    local_id: $33 $15
+    wait_time_ms: 30000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 26
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 27
+    title: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    instruction: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    reference: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 28
+    title: Depress the Brake Pedal at intervals of 0.5 seconds
+    instruction: Depress the Brake Pedal at intervals of 0.5 seconds
+    reference: Depress the Brake Pedal at intervals of 0.5 seconds
+    request_type: 2
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 29
+    title: LEFT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    instruction: LEFT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    reference: LEFT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    request_type: 1
+    local_id: $31 $15
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 30
+    title: Bleeding in progress ...
+    instruction: Bleeding in progress ...
+    reference: Bleeding in progress ...
+    request_type: 1
+    local_id: $33 $15
+    wait_time_ms: 30000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 31
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 32
+    title: PLEASE WAIT ...
+    instruction: PLEASE WAIT ...
+    reference: PLEASE WAIT ...
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 33
+    title: PLEASE WAIT 10 SEC
+    instruction: PLEASE WAIT 10 SEC
+    reference: PLEASE WAIT 10 SEC
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 34
+    title: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    instruction: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    reference: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 35
+    title: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    instruction: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    reference: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 36
+    title: PLEASE WAIT ...
+    instruction: PLEASE WAIT ...
+    reference: PLEASE WAIT ...
+    request_type: 2
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 37
+    title: THE PROCEDURE OF BLEEDING FOR THE RH FRONT WHEEL WILL BE EXECUTED
+    instruction: THE PROCEDURE OF BLEEDING FOR THE RH FRONT WHEEL WILL BE EXECUTED
+    reference: THE PROCEDURE OF BLEEDING FOR THE RH FRONT WHEEL WILL BE EXECUTED
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 38
+    title: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    instruction: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    reference: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 39
+    title: Depress the Brake Pedal at intervals of 0.5 seconds
+    instruction: Depress the Brake Pedal at intervals of 0.5 seconds
+    reference: Depress the Brake Pedal at intervals of 0.5 seconds
+    request_type: 2
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 40
+    title: RIGHT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    instruction: RIGHT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    reference: RIGHT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    request_type: 1
+    local_id: $31 $16
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 41
+    title: Bleeding in progress ...
+    instruction: Bleeding in progress ...
+    reference: Bleeding in progress ...
+    request_type: 1
+    local_id: $33 $16
+    wait_time_ms: 110000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 42
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 43
+    title: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    instruction: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    reference: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 44
+    title: Depress the Brake Pedal at intervals of 0.5 seconds
+    instruction: Depress the Brake Pedal at intervals of 0.5 seconds
+    reference: Depress the Brake Pedal at intervals of 0.5 seconds
+    request_type: 2
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 45
+    title: RIGHT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    instruction: RIGHT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    reference: RIGHT-HAND FRONT WHEEL BLEEDING ACTIVATION
+    request_type: 1
+    local_id: $31 $16
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 46
+    title: Bleeding in progress ...
+    instruction: Bleeding in progress ...
+    reference: Bleeding in progress ...
+    request_type: 1
+    local_id: $33 $16
+    wait_time_ms: 110000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 47
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 48
+    title: PLEASE WAIT ...
+    instruction: PLEASE WAIT ...
+    reference: PLEASE WAIT ...
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 49
+    title: PLEASE WAIT 10 SEC
+    instruction: PLEASE WAIT 10 SEC
+    reference: PLEASE WAIT 10 SEC
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 50
+    title: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    instruction: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    reference: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 51
+    title: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    instruction: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    reference: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 52
+    title: PLEASE WAIT ...
+    instruction: PLEASE WAIT ...
+    reference: PLEASE WAIT ...
+    request_type: 2
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 53
+    title: THE PROCEDURE OF BLEEDING FOR THE RH REAR WHEEL WILL BE EXECUTED
+    instruction: THE PROCEDURE OF BLEEDING FOR THE RH REAR WHEEL WILL BE EXECUTED
+    reference: THE PROCEDURE OF BLEEDING FOR THE RH REAR WHEEL WILL BE EXECUTED
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 54
+    title: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    instruction: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    reference: Loosen the internal bleeder screw  to start electronic bleeding on internal caliper
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 55
+    title: Depress the Brake Pedal at intervals of 0.5 seconds
+    instruction: Depress the Brake Pedal at intervals of 0.5 seconds
+    reference: Depress the Brake Pedal at intervals of 0.5 seconds
+    request_type: 2
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 56
+    title: RIGHT-HAND REAR WHEEL BLEEDING ACTIVATION
+    instruction: RIGHT-HAND REAR WHEEL BLEEDING ACTIVATION
+    reference: RIGHT-HAND REAR WHEEL BLEEDING ACTIVATION
+    request_type: 1
+    local_id: $31 $17
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 57
+    title: Bleeding in progress ...
+    instruction: Bleeding in progress ...
+    reference: Bleeding in progress ...
+    request_type: 1
+    local_id: $33 $17
+    wait_time_ms: 100000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 58
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 59
+    title: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    instruction: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    reference: Loosen the external bleeder screw to start electronic bleeding on the external caliper
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 60
+    title: Depress the Brake Pedal at intervals of 0.5 seconds
+    instruction: Depress the Brake Pedal at intervals of 0.5 seconds
+    reference: Depress the Brake Pedal at intervals of 0.5 seconds
+    request_type: 2
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 61
+    title: RIGHT-HAND REAR WHEEL BLEEDING ACTIVATION
+    instruction: RIGHT-HAND REAR WHEEL BLEEDING ACTIVATION
+    reference: RIGHT-HAND REAR WHEEL BLEEDING ACTIVATION
+    request_type: 1
+    local_id: $31 $17
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 62
+    title: Bleeding in progress ...
+    instruction: Bleeding in progress ...
+    reference: Bleeding in progress ...
+    request_type: 1
+    local_id: $33 $17
+    wait_time_ms: 100000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 63
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 64
+    title: PLEASE WAIT ...
+    instruction: PLEASE WAIT ...
+    reference: PLEASE WAIT ...
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 65
+    title: PLEASE WAIT 10 SEC
+    instruction: PLEASE WAIT 10 SEC
+    reference: PLEASE WAIT 10 SEC
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 66
+    title: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    instruction: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    reference: CONTINUE WITH MANUAL PUMPING UNTIL THE BRAKE FLUID IS AIR AND BUBBLE FREE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 67
+    title: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    instruction: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    reference: CLOSE INTERNAL BLEEDING SCREW, OPEN EXTERNAL BLEEDING SCREW AND CONTINUE MANUAL PUMPING UNTIL THE BRAKE FLUID IS FREE OF AIR AND BUBBLES
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 68
+    title: PLEASE WAIT ...
+    instruction: PLEASE WAIT ...
+    reference: PLEASE WAIT ...
+    request_type: 2
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 69
+    title: CAUTION!! IF YOU NEED TO REPEAT THE OPERATION, WAIT 5 MINUTES TO LET THE SOLENOID VALVES COOL DOWN
+    instruction: CAUTION!! IF YOU NEED TO REPEAT THE OPERATION, WAIT 5 MINUTES TO LET THE SOLENOID VALVES COOL DOWN
+    reference: CAUTION!! IF YOU NEED TO REPEAT THE OPERATION, WAIT 5 MINUTES TO LET THE SOLENOID VALVES COOL DOWN
+    request_type: 2
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 70
+    title: MAKE SURE THAT ALL THE BLEEDER SCREWS ARE TIGHTENED
+    instruction: MAKE SURE THAT ALL THE BLEEDER SCREWS ARE TIGHTENED
+    reference: MAKE SURE THAT ALL THE BLEEDER SCREWS ARE TIGHTENED
+    request_type: 2
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 71
+    title: WRITING OF PROCESS CONTROL BYTE
+    instruction: WRITING OF PROCESS CONTROL BYTE
+    reference: WRITING OF PROCESS CONTROL BYTE
+    request_type: 1
+    local_id: $3B $20 $7F
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 72
+    title: PROCESS CONTROL BYTE
+    instruction: PROCESS CONTROL BYTE
+    reference: PROCESS CONTROL BYTE
+    request_type: 0
+    local_id: $21 $20
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 73
+    title: ERRORS DELETION
+    instruction: ERRORS DELETION
+    reference: ERRORS DELETION
+    request_type: 1
+    local_id: $14 $FF $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 1
+  name: STEERING ANGLE CALIBRATION
+  local_id: '1'
+  steps:
+  - seq: 1
+    title: OPERATE THE STEERING WHEEL UNTIL THE WHEELS ARE PARALLEL TO THE BODY OF THE VEHIUCLE
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: WRITING OF THE STEERING ANGLE CALIBRATION
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $3B $48 $FF $FF
+    wait_time_ms: 2000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+  - seq: 3
+    title: ERRORS DELETION
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $14 $FF $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 4
+      status: 1
+  - seq: 4
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 5
+      status: 1
+  - seq: 5
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 6
+      status: 1
+  - seq: 6
+    title: 'ERRORS READING: PLEASE WAIT…'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    local_id: $17 $54 $12
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 7
+      status: 1
+  - seq: 7
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 8
+      status: 1
+- id: 2
+  name: LONGITUDINAL ACCELERATION SENSOR CALIBRATION
+  local_id: '2'
+  steps:
+  - seq: 1
+    title: MAKE SURE THAT THE VEHICLE IS PLACED ON AN EVEN SURFACE, WITH A MAXIMUM INCLINATION OF +- 0.57° (1% SLOPE)
+    instruction: MAKE SURE THAT THE VEHICLE IS PLACED ON AN EVEN SURFACE, WITH A MAXIMUM INCLINATION OF +- 0.57° (1% SLOPE)
+    reference: MAKE SURE THAT THE VEHICLE IS PLACED ON AN EVEN SURFACE, WITH A MAXIMUM INCLINATION OF +- 0.57° (1% SLOPE)
+    request_type: 0
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: WRITING THE LONGITUDINAL ACCELERATION SENSOR CALIBRATION
+    instruction: WRITING THE LONGITUDINAL ACCELERATION SENSOR CALIBRATION
+    reference: WRITING THE LONGITUDINAL ACCELERATION SENSOR CALIBRATION
+    request_type: 1
+    local_id: $3B $67 $FF $FF
+    wait_time_ms: 2000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: ERRORS DELETION
+    instruction: ERRORS DELETION
+    reference: ERRORS DELETION
+    request_type: 1
+    local_id: $14 $FF $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 5
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 6
+    title: 'ERRORS READING: PLEASE WAIT…'
+    instruction: 'ERRORS READING: PLEASE WAIT…'
+    reference: 'ERRORS READING: PLEASE WAIT…'
+    request_type: 0
+    local_id: $17 $54 $12
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 7
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 3
+  name: SPEED SENSOR, FRONT LH WHEEL
+  local_id: '3'
+- id: 4
+  name: SPEED SENSOR, FRONT RH WHEEL
+  local_id: '4'
+- id: 5
+  name: SPEED SENSOR, REAR LH WHEEL
+  local_id: '5'
+- id: 6
+  name: SPEED SENSOR, REAR RH WHEEL
+  local_id: '6'
+- id: 7
+  name: FRONT LH INLET AND OUTLET VALVES CONTROL
+  local_id: '7'
+- id: 8
+  name: FRONT RH INLET AND OUTLET VALVES CONTROL
+  local_id: '8'
+- id: 9
+  name: REAR RH INLET AND OUTLET VALVES CONTROL
+  local_id: '9'
+- id: 10
+  name: LH REAR INLET AND OUTLET VALVES CONTROL
+  local_id: '10'
+- id: 11
+  name: 'MSP: LH REAR PRIMING VALVE AND WHEEL DRIVER'
+  local_id: '11'
+- id: 12
+  name: 'MSP: RH REAR PRIMING VALVE AND WHEEL DRIVER'
+  local_id: '12'
+- id: 13
+  name: CHECKOUT OF INPUT AND OUTPUT SIGNALS
+  local_id: '13'
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: VALVE RELAY
+    instruction: VALVE RELAY
+    reference: VALVE RELAY
+    request_type: 5
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: b{0} ?== $FF
+      target_seq: 3
+      status: 1
+    - index: 2
+      condition: b{0} ?!= $FF
+      target_seq: 100
+      status: 1
+  - seq: 3
+    title: PUMP MOTOR
+    instruction: PUMP MOTOR
+    reference: PUMP MOTOR
+    request_type: 5
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: b{0} ?==$00
+      target_seq: 4
+      status: 1
+    - index: 2
+      condition: b{0} ?!= $00
+      target_seq: 100
+      status: 1
+  - seq: 4
+    title: OPERATE THE STEERING WHEEL UNTIL THE WHEELS ARE PARALLEL TO THE BODY OF THE VEHIUCLE
+    instruction: OPERATE THE STEERING WHEEL UNTIL THE WHEELS ARE PARALLEL TO THE BODY OF THE VEHIUCLE
+    reference: OPERATE THE STEERING WHEEL UNTIL THE WHEELS ARE PARALLEL TO THE BODY OF THE VEHIUCLE
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 5
+      status: 1
+  - seq: 5
+    title: STEERING GEAR ANGLE
+    instruction: STEERING GEAR ANGLE
+    reference: STEERING GEAR ANGLE
+    request_type: 5
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: (s{0,1} * 2.5) ?>= 2.8
+      target_seq: 4
+      status: 1
+    - index: 2
+      condition: (s{0,1} * (-2.5)) ?>= 2.8
+      target_seq: 4
+      status: 1
+    - index: 3
+      condition: (s{0,1} * 2.5) ?< 2.8 && (s{0,1} * (-2.5)) ?<= 2.8
+      target_seq: 6
+      status: 1
+  - seq: 6
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 7
+      status: 1
+  - seq: 7
+    title: BRAKE LIGHT SWITCH
+    instruction: BRAKE LIGHT SWITCH
+    reference: BRAKE LIGHT SWITCH
+    request_type: 5
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: b{0} ?== $00
+      target_seq: 7
+      status: 1
+    - index: 2
+      condition: b{0} ?!= $00
+      target_seq: 8
+      status: 1
+  - seq: 8
+    title: BRAKE SWITCH 2
+    instruction: BRAKE SWITCH 2
+    reference: BRAKE SWITCH 2
+    request_type: 5
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: b{0} ?== $FF
+      target_seq: 7
+      status: 1
+    - index: 2
+      condition: b{0} ?!= $FF
+      target_seq: 9
+      status: 1
+  - seq: 9
+    title: HYDRAULIC CIRCUIT PRESSURE
+    instruction: HYDRAULIC CIRCUIT PRESSURE
+    reference: HYDRAULIC CIRCUIT PRESSURE
+    request_type: 5
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: (s{0,1} * 0.3255) ?<= 35.1
+      target_seq: 9
+      status: 1
+  - seq: 10
+    title: THE TEST WAS COMPLETED SUCCESSFULLY
+    instruction: THE TEST WAS COMPLETED SUCCESSFULLY
+    reference: THE TEST WAS COMPLETED SUCCESSFULLY
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 11
+      status: 1
+  - seq: 100
+    title: THE TEST WAS COMPLETED NEGATIVE
+    instruction: THE TEST WAS COMPLETED NEGATIVE
+    reference: THE TEST WAS COMPLETED NEGATIVE
+    request_type: 2
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 101
+      status: 1

@@ -1,0 +1,9599 @@
+id: 457
+name: ECU AIRBAG TRW [NAB]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 1
+  tx_id: 1968
+  rx_id: 2010
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 640
+  - 169
+  - 170
+  - 157
+  - 163
+  - 153
+  - 154
+  - 158
+  - 164
+  - 155
+  - 156
+  - 1
+  - 3
+  - 5
+  - 7
+  - 9
+  - 11
+  - 150
+- id: 3
+  name: REAL TIME STATUS 1
+  parameter_ids:
+  - 611
+  - 612
+  - 613
+  - 614
+  - 615
+  - 616
+  - 617
+  - 618
+  - 619
+  - 620
+  - 621
+  - 622
+  - 625
+  - 626
+  - 627
+  - 628
+  - 629
+  - 630
+  - 631
+  - 632
+  - 633
+  - 634
+  - 635
+- id: 4
+  name: REAL TIME STATUS 2
+  parameter_ids:
+  - 173
+  - 174
+  - 175
+  - 176
+  - 177
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: TYPE 1st Front Driver Side Satellite
+  local_id: $B4
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: SERIAL NUMBER 1st Front Driver Side Satellite
+  local_id: $B4
+  service: kwp_local
+  type: int
+  formula: b{1,2,3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: TYPE 2nd Front Driver Side Satellite
+  local_id: $BA
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: SERIAL NUMBER 2nd Front Driver Side Satellite
+  local_id: $BA
+  service: kwp_local
+  type: int
+  formula: b{1,2,3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: TYPE 1st Front Passenger Side Satellite
+  local_id: $B5
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 5
+  name: SERIAL NUMBER 1st Front Passenger Side Satellite
+  local_id: $B5
+  service: kwp_local
+  type: int
+  formula: b{1,2,3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 6
+  name: TYPE 2nd Front Passenger Side Satellite
+  local_id: $BB
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 7
+  name: SERIAL NUMBER 2nd Front Passenger Side Satellite
+  local_id: $BB
+  service: kwp_local
+  type: int
+  formula: b{1,2,3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 8
+  name: TYPE Left Early Crash Sensor
+  local_id: $B6
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: SERIAL NUMBER Left Early Crash Sensor
+  local_id: $B6
+  service: kwp_local
+  type: int
+  formula: b{1,2,3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: TYPE Right Early Crash Sensor
+  local_id: $B7
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: SERIAL NUMBER Right Early Crash Sensor
+  local_id: $B7
+  service: kwp_local
+  type: int
+  formula: b{1,2,3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: FRONT DRIVER'S SIDE AIRBAG - 1° STAGE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: PRESENT
+- id: 13
+  name: FRONT DRIVER'S SIDE AIRBAG - 2° STAGE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: PRESENT
+- id: 14
+  name: FRONT PASSENGER'S SIDE AIRBAG - 1° STAGE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: PRESENT
+- id: 15
+  name: FRONT PASSENGER'S SIDE AIRBAG - 2° STAGE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: PRESENT
+- id: 16
+  name: DRIVER'S SIDE - FRONT HEAD PROTECTION BAG
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: PRESENT
+- id: 17
+  name: FRONT PASSENGER'S SIDE - HEAD PROTECTION BAG
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: PRESENT
+- id: 18
+  name: FRONT DRIVER'S PRETENSIONER
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: PRESENT
+- id: 19
+  name: FRONT PASSENGER'S PRETENSIONER
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: PRESENT
+- id: 20
+  name: REAR DRIVER'S SIDE PRETENSIONER
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: PRESENT
+- id: 21
+  name: REAR PASSENGER'S SIDE PRETENSIONER
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: PRESENT
+- id: 22
+  name: DRIVER ACTIVE ROLLBAR
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: PRESENT
+- id: 23
+  name: PASSENGER ACTIVE ROLLBAR
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$08 ?== $08
+    label: PRESENT
+- id: 24
+  name: DRIVER'S SIDE BACK BELT SWITCH
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: PRESENT
+- id: 25
+  name: PASSENGER'S SIDE BACK BELT SWITCH
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: PRESENT
+- id: 26
+  name: FRONT DRIVER KNEE BAG
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$40 ?== $40
+    label: PRESENT
+- id: 27
+  name: FRONT PASSENGER KNEE BAG
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: PRESENT
+- id: 28
+  name: DRIVER 2ND SIDE SATELLITE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$01 ?== $01
+    label: PRESENT
+- id: 29
+  name: PASSENGER 2ND SIDE SATELLITE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$02 ?== $02
+    label: PRESENT
+- id: 30
+  name: DRIVER CZS
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$04 ?== $04
+    label: PRESENT
+- id: 31
+  name: PASSENGER CZS
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$08 ?== $08
+    label: PRESENT
+- id: 32
+  name: DRIVER 1ST SIDE SATELLITE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$10 ?== $10
+    label: PRESENT
+- id: 33
+  name: PASSENGER 1ST SIDE SATELLITE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$20 ?== $20
+    label: PRESENT
+- id: 34
+  name: PAD SWITCH
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$40 ?== $40
+    label: PRESENT
+- id: 35
+  name: FRONT SIDE BAGS
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$80 ?== $80
+    label: PRESENT
+- id: 36
+  name: PAD LAMP (1)
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$01 ?== $01
+    label: PRESENT
+- id: 37
+  name: PAD LAMP (2)
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$02 ?== $02
+    label: PRESENT
+- id: 38
+  name: CRASH OUTPUT
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$04 ?== $04
+    label: PRESENT
+- id: 39
+  name: CPOD
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$08 ?== $08
+    label: PRESENT
+- id: 40
+  name: AWS
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$10 ?== $10
+    label: PRESENT
+- id: 41
+  name: FUEL CUT-OFF
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$20 ?== $20
+    label: PRESENT
+- id: 42
+  name: FRONT DRIVER PRETENSIONER 2ND STAGE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$40 ?== $40
+    label: PRESENT
+- id: 43
+  name: FRONT PASSENGER PRETENSIONER 2ND STAGE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$80 ?== $80
+    label: PRESENT
+- id: 44
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$01 ?== $01
+    label: PRESENT
+- id: 45
+  name: FRONT DRIVER’S BELT SWITCH
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$02 ?== $02
+    label: PRESENT
+- id: 46
+  name: FRONT PASSENGER'S BELT SWITCH
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$04 ?== $04
+    label: PRESENT
+- id: 47
+  name: FRONT DRIVER ACTIVE ANTISUBMARINING
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$08 ?== $08
+    label: PRESENT
+- id: 48
+  name: FRONT PASSENGER ACTIVE ANTISUBMARINING
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$10 ?== $10
+    label: PRESENT
+- id: 49
+  name: REAR PAD SWITCH
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$20 ?== $20
+    label: PRESENT
+- id: 50
+  name: REAR SIDE BAGS
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$40 ?== $40
+    label: PRESENT
+- id: 51
+  name: FRONT ACTIVE HEADREST
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$80 ?== $80
+    label: PRESENT
+- id: 52
+  name: REAR CENTRAL PRETENSIONER
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$01 ?== $01
+    label: PRESENT
+- id: 53
+  name: REAR CENTRAL BUCKLE SWITCH
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$02 ?== $02
+    label: PRESENT
+- id: 54
+  name: ACTIVE BONNET DRIVER SIDE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$04 ?== $04
+    label: PRESENT
+- id: 55
+  name: ACTIVE BONNET PASSENGER SIDE
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$08 ?== $08
+    label: PRESENT
+- id: 56
+  name: REAR HEAD BAGS
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$10 ?== $10
+    label: PRESENT
+- id: 57
+  name: LEFT DRIVER /RIGHT DRIVER
+  local_id: $71
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$20 ?== $00
+    label: LEFT-HAND
+  - index: 1
+    condition: b{5}&$20 ?== $20
+    label: RIGHT-HAND
+- id: 58
+  name: FRONT DRIVER'S SIDE AIRBAG - 1° STAGE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: PRESENT
+- id: 59
+  name: FRONT DRIVER'S SIDE AIRBAG - 2° STAGE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: PRESENT
+- id: 60
+  name: FRONT PASSENGER'S SIDE AIRBAG - 1° STAGE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: PRESENT
+- id: 61
+  name: FRONT PASSENGER'S SIDE AIRBAG - 2° STAGE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: PRESENT
+- id: 62
+  name: DRIVER'S SIDE - FRONT HEAD PROTECTION BAG
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: PRESENT
+- id: 63
+  name: FRONT PASSENGER'S SIDE - HEAD PROTECTION BAG
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: PRESENT
+- id: 64
+  name: FRONT DRIVER'S PRETENSIONER
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: PRESENT
+- id: 65
+  name: FRONT PASSENGER'S PRETENSIONER
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: PRESENT
+- id: 66
+  name: REAR DRIVER'S SIDE PRETENSIONER
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: PRESENT
+- id: 67
+  name: REAR PASSENGER'S SIDE PRETENSIONER
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: PRESENT
+- id: 68
+  name: DRIVER ACTIVE ROLLBAR
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: PRESENT
+- id: 69
+  name: PASSENGER ACTIVE ROLLBAR
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$08 ?== $08
+    label: PRESENT
+- id: 70
+  name: DRIVER'S SIDE BACK BELT SWITCH
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: PRESENT
+- id: 71
+  name: PASSENGER'S SIDE BACK BELT SWITCH
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: PRESENT
+- id: 72
+  name: FRONT DRIVER KNEE BAG
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$40 ?== $40
+    label: PRESENT
+- id: 73
+  name: FRONT PASSENGER KNEE BAG
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: PRESENT
+- id: 74
+  name: DRIVER 2ND SIDE SATELLITE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$01 ?== $01
+    label: PRESENT
+- id: 75
+  name: PASSENGER 2ND SIDE SATELLITE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$02 ?== $02
+    label: PRESENT
+- id: 76
+  name: DRIVER CZS
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$04 ?== $04
+    label: PRESENT
+- id: 77
+  name: PASSENGER CZS
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$08 ?== $08
+    label: PRESENT
+- id: 78
+  name: DRIVER 1ST SIDE SATELLITE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$10 ?== $10
+    label: PRESENT
+- id: 79
+  name: PASSENGER 1ST SIDE SATELLITE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$20 ?== $20
+    label: PRESENT
+- id: 80
+  name: PAD SWITCH
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$40 ?== $40
+    label: PRESENT
+- id: 81
+  name: FRONT SIDE BAGS
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$80 ?== $80
+    label: PRESENT
+- id: 82
+  name: PAD LAMP (1)
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$01 ?== $01
+    label: PRESENT
+- id: 83
+  name: PAD LAMP (2)
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$02 ?== $02
+    label: PRESENT
+- id: 84
+  name: CRASH OUTPUT
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$04 ?== $04
+    label: PRESENT
+- id: 85
+  name: CPOD
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$08 ?== $08
+    label: PRESENT
+- id: 86
+  name: AWS
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$10 ?== $10
+    label: PRESENT
+- id: 87
+  name: FUEL CUT-OFF
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$20 ?== $20
+    label: PRESENT
+- id: 88
+  name: FRONT DRIVER PRETENSIONER 2ND STAGE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$40 ?== $40
+    label: PRESENT
+- id: 89
+  name: FRONT PASSENGER PRETENSIONER 2ND STAGE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$80 ?== $80
+    label: PRESENT
+- id: 90
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$01 ?== $01
+    label: PRESENT
+- id: 91
+  name: FRONT DRIVER’S BELT SWITCH
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$02 ?== $02
+    label: PRESENT
+- id: 92
+  name: FRONT PASSENGER'S BELT SWITCH
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$04 ?== $04
+    label: PRESENT
+- id: 93
+  name: FRONT DRIVER ACTIVE ANTISUBMARINING
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$08 ?== $08
+    label: PRESENT
+- id: 94
+  name: FRONT PASSENGER ACTIVE ANTISUBMARINING
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$10 ?== $10
+    label: PRESENT
+- id: 95
+  name: REAR PAD SWITCH
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$20 ?== $20
+    label: PRESENT
+- id: 96
+  name: REAR SIDE BAGS
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$40 ?== $40
+    label: PRESENT
+- id: 97
+  name: FRONT ACTIVE HEADREST
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$80 ?== $80
+    label: PRESENT
+- id: 98
+  name: REAR CENTRAL PRETENSIONER
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$01 ?== $01
+    label: PRESENT
+- id: 99
+  name: REAR CENTRAL BUCKLE SWITCH
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$02 ?== $02
+    label: PRESENT
+- id: 100
+  name: ACTIVE BONNET DRIVER SIDE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$04 ?== $04
+    label: PRESENT
+- id: 101
+  name: ACTIVE BONNET PASSENGER SIDE
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$08 ?== $08
+    label: PRESENT
+- id: 102
+  name: REAR HEAD BAGS
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$10 ?== $10
+    label: PRESENT
+- id: 103
+  name: LEFT DRIVER /RIGHT DRIVER
+  local_id: $22
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$20 ?== $00
+    label: LEFT-HAND
+  - index: 1
+    condition: b{5}&$20 ?== $20
+    label: RIGHT-HAND
+- id: 104
+  name: FRONT DRIVER'S SIDE AIRBAG - 1° STAGE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: PRESENT
+- id: 105
+  name: FRONT DRIVER'S SIDE AIRBAG - 2° STAGE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: PRESENT
+- id: 106
+  name: FRONT PASSENGER'S SIDE AIRBAG - 1° STAGE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: PRESENT
+- id: 107
+  name: FRONT PASSENGER'S SIDE AIRBAG - 2° STAGE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: PRESENT
+- id: 108
+  name: DRIVER'S SIDE - FRONT HEAD PROTECTION BAG
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: PRESENT
+- id: 109
+  name: FRONT PASSENGER'S SIDE - HEAD PROTECTION BAG
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: PRESENT
+- id: 110
+  name: FRONT DRIVER'S PRETENSIONER
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: PRESENT
+- id: 111
+  name: FRONT PASSENGER'S PRETENSIONER
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: PRESENT
+- id: 112
+  name: REAR DRIVER'S SIDE PRETENSIONER
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: PRESENT
+- id: 113
+  name: REAR PASSENGER'S SIDE PRETENSIONER
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: PRESENT
+- id: 114
+  name: DRIVER ACTIVE ROLLBAR
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: PRESENT
+- id: 115
+  name: PASSENGER ACTIVE ROLLBAR
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$08 ?== $08
+    label: PRESENT
+- id: 116
+  name: DRIVER'S SIDE BACK BELT SWITCH
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: PRESENT
+- id: 117
+  name: PASSENGER'S SIDE BACK BELT SWITCH
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: PRESENT
+- id: 118
+  name: FRONT DRIVER KNEE BAG
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$40 ?== $40
+    label: PRESENT
+- id: 119
+  name: FRONT PASSENGER KNEE BAG
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: PRESENT
+- id: 120
+  name: DRIVER 2ND SIDE SATELLITE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$01 ?== $01
+    label: PRESENT
+- id: 121
+  name: PASSENGER 2ND SIDE SATELLITE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$02 ?== $02
+    label: PRESENT
+- id: 122
+  name: DRIVER CZS
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$04 ?== $04
+    label: PRESENT
+- id: 123
+  name: PASSENGER CZS
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$08 ?== $08
+    label: PRESENT
+- id: 124
+  name: DRIVER 1ST SIDE SATELLITE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$10 ?== $10
+    label: PRESENT
+- id: 125
+  name: PASSENGER 1ST SIDE SATELLITE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$20 ?== $20
+    label: PRESENT
+- id: 126
+  name: PAD SWITCH
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$40 ?== $40
+    label: PRESENT
+- id: 127
+  name: FRONT SIDE BAGS
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}&$80 ?== $80
+    label: PRESENT
+- id: 128
+  name: PAD LAMP (1)
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$01 ?== $01
+    label: PRESENT
+- id: 129
+  name: PAD LAMP (2)
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$02 ?== $02
+    label: PRESENT
+- id: 130
+  name: CRASH OUTPUT
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$04 ?== $04
+    label: PRESENT
+- id: 131
+  name: CPOD
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$08 ?== $08
+    label: PRESENT
+- id: 132
+  name: AWS
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$10 ?== $10
+    label: PRESENT
+- id: 133
+  name: FUEL CUT-OFF
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$20 ?== $20
+    label: PRESENT
+- id: 134
+  name: FRONT DRIVER PRETENSIONER 2ND STAGE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$40 ?== $40
+    label: PRESENT
+- id: 135
+  name: FRONT PASSENGER PRETENSIONER 2ND STAGE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$80 ?== $80
+    label: PRESENT
+- id: 136
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$01 ?== $01
+    label: PRESENT
+- id: 137
+  name: FRONT DRIVER’S BELT SWITCH
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$02 ?== $02
+    label: PRESENT
+- id: 138
+  name: FRONT PASSENGER'S BELT SWITCH
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$04 ?== $04
+    label: PRESENT
+- id: 139
+  name: FRONT DRIVER ACTIVE ANTISUBMARINING
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$08 ?== $08
+    label: PRESENT
+- id: 140
+  name: FRONT PASSENGER ACTIVE ANTISUBMARINING
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$10 ?== $10
+    label: PRESENT
+- id: 141
+  name: REAR PAD SWITCH
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$20 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$20 ?== $20
+    label: PRESENT
+- id: 142
+  name: REAR SIDE BAGS
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$40 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$40 ?== $40
+    label: PRESENT
+- id: 143
+  name: FRONT ACTIVE HEADREST
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$80 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{4}&$80 ?== $80
+    label: PRESENT
+- id: 144
+  name: REAR CENTRAL PRETENSIONER
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$01 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$01 ?== $01
+    label: PRESENT
+- id: 145
+  name: REAR CENTRAL BUCKLE SWITCH
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$02 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$02 ?== $02
+    label: PRESENT
+- id: 146
+  name: ACTIVE BONNET DRIVER SIDE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$04 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$04 ?== $04
+    label: PRESENT
+- id: 147
+  name: ACTIVE BONNET PASSENGER SIDE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$08 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$08 ?== $08
+    label: PRESENT
+- id: 148
+  name: REAR HEAD BAGS
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$10 ?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}&$10 ?== $10
+    label: PRESENT
+- id: 149
+  name: LEFT DRIVER /RIGHT DRIVER
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$20 ?== $00
+    label: LEFT-HAND
+  - index: 1
+    condition: b{5}&$20 ?== $20
+    label: RIGHT-HAND
+- id: 150
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 151
+  name: VIN
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 152
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 153
+  name: FRONT DRIVER'S SIDE AIRBAG - 1° STAGE
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  unit: Ohm
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 154
+  name: FRONT DRIVER'S SIDE AIRBAG - 2° STAGE
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  unit: Ohm
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 155
+  name: FRONT PASSENGER'S SIDE AIRBAG - 1° STAGE
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  unit: Ohm
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 156
+  name: FRONT PASSENGER'S SIDE AIRBAG - 2° STAGE
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  unit: Ohm
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 157
+  name: FRONT DRIVER'S PRETENSIONER
+  local_id: $35
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  unit: Ohm
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 158
+  name: FRONT PASSENGER'S PRETENSIONER
+  local_id: $37
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  unit: Ohm
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 159
+  name: REAR DRIVER'S SIDE PRETENSIONER
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 160
+  name: REAR PASSENGER'S SIDE PRETENSIONER
+  local_id: $3D
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 161
+  name: DRIVER'S SIDE FRONT SIDE AIRBAG
+  local_id: $3E
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 162
+  name: PASSENGER'S SIDE FRONT SIDE AIRBAG
+  local_id: $3F
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 163
+  name: DRIVER'S SIDE - FRONT HEAD PROTECTION BAG
+  local_id: $40
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  unit: Ohm
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 164
+  name: FRONT PASSENGER'S SIDE - HEAD PROTECTION BAG
+  local_id: $42
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  unit: Ohm
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 165
+  name: FRONT DRIVER KNEE BAG
+  local_id: $46
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 166
+  name: FRONT PASSENGER KNEE BAG
+  local_id: $47
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 167
+  name: DRIVER ACTIVE ROLLBAR
+  local_id: $48
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 168
+  name: PASSENGER ACTIVE ROLLBAR
+  local_id: $49
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 169
+  name: FRONT DRIVER’S BELT SWITCH
+  local_id: $4A
+  service: kwp_local
+  type: float
+  formula: b{0,1}*37.5/14
+  unit: mA
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 170
+  name: FRONT PASSENGER'S BELT SWITCH
+  local_id: $4B
+  service: kwp_local
+  type: float
+  formula: b{0,1}*37.5/14
+  unit: mA
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 171
+  name: DRIVER'S SIDE BACK BELT SWITCH
+  local_id: $4D
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 172
+  name: PASSENGER'S SIDE BACK BELT SWITCH
+  local_id: $4E
+  service: kwp_local
+  type: float
+  formula: b{0,1}/3
+  decimals: 6
+  min_value: 0.0
+  max_value: 0.0
+- id: 173
+  name: NQS CONNECTION
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: ERROR
+- id: 174
+  name: TRIP CONNECTION
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: ERROR
+- id: 175
+  name: NBC CONNECTION
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: ERROR
+- id: 176
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: OPERATING
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: ERROR
+- id: 177
+  name: PAD LAMP
+  local_id: $70
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: OPERATING
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: ERROR
+- id: 178
+  name: CRASH TYPE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0F ?== $03
+    label: FRONT AIRBAG, 2nd LEVEL
+  - index: 1
+    condition: b{0}&$0F ?== $01
+    label: FRONT PRETENSIONER
+  - index: 2
+    condition: b{0}&$0F ?== $02
+    label: FRONT AIRBAG, 1st LEVEL
+  - index: 3
+    condition: b{0}&$0F ?== $00
+    label: NO CRASH
+  - index: 4
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 5
+    condition: b{0}&$0F ?== $04
+    label: RIGHT-HAND
+  - index: 6
+    condition: b{0}&$0F ?== $05
+    label: DRIVER SIDE
+  - index: 7
+    condition: b{0}&$0F ?== $06
+    label: RIGHT-HAND
+  - index: 8
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 9
+    condition: b{0}&$0F ?!= $07
+    label: ERROR
+- id: 179
+  name: EMERGENCY REQUEST
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $10
+    label: REQUEST SENT
+  - index: 1
+    condition: b{0}&$10 ?== $00
+    label: NO REQUEST
+- id: 180
+  name: CASE ATTACHEMENT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $20
+    label: FASTENING ERROR
+  - index: 1
+    condition: b{0}&$20 ?== $00
+    label: CASE FIXED CORRECTLY
+- id: 181
+  name: 'WARNING LAMP STATE:'
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: BLINKING
+- id: 182
+  name: RECORDING FLAG
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 183
+  name: NQS CONNECTION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: ERROR
+- id: 184
+  name: TRIP CONNECTION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: ERROR
+- id: 185
+  name: NBC CONNECTION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: ERROR
+- id: 186
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: OPERATING
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: ERROR
+- id: 187
+  name: PAD LAMP
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: NO POWER SUPPLY
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: ''
+- id: 188
+  name: PAD LAMP BLINK
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: BLINKING
+- id: 189
+  name: ODOMETER
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{2,3}*10
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 190
+  name: VEHICLE SPEED
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{4}*1
+  unit: km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 191
+  name: REAR PASSENGER PRESENCE DETECTION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $01 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $01 ?==$01
+    label: PRESENT
+- id: 192
+  name: REAR CENTRAL PASSENGER PRESENCE DETECTION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $02 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $02 ?==$02
+    label: PRESENT
+- id: 193
+  name: REAR DRIVER PRESENCE DETECTION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $04 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $04 ?==$04
+    label: PRESENT
+- id: 194
+  name: PRECRASH 1
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $08 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $08 ?==$08
+    label: PRESENT
+- id: 195
+  name: PRECRASH 2
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $10 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $10 ?==$10
+    label: PRESENT
+- id: 196
+  name: CHILD SEAT DETECTED
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $20 ?==$00
+    label: NOT DETECTED
+  - index: 1
+    condition: b{5}& $20 ?==$20
+    label: DETECTED
+- id: 197
+  name: CHILD SEAT CORRECTLY MOUNTED
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $40 ?==$00
+    label: POSITION OK
+  - index: 1
+    condition: b{5}& $40 ?==$40
+    label: WRONG POSITION
+- id: 198
+  name: CPOD STATUS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $80 ?==$00
+    label: CPOD OK
+  - index: 1
+    condition: b{5}& $80 ?==$80
+    label: CPOD DEFECT
+- id: 199
+  name: FRONT PASSENGER - INHIBITION BAG SWITCH STATUS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: REQUEST
+- id: 200
+  name: FRONT PASSENGER - INHIBITION BAG WARNING LIGHT STATUS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{6}&$02 ?== $00
+    label: OFF
+- id: 201
+  name: FRONT PASSENGER - INHIBITION STATUS BAG ECU
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$04 ?== $04
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$04 ?== $00
+    label: ENABLED
+- id: 202
+  name: REAR SIDEBAG  INHIBITION SWITCH STATUS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$08 ?== $08
+    label: REQUEST
+- id: 203
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS ON REAR SEATS DISABLED
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$10 ?== $00
+    label: ON
+  - index: 1
+    condition: b{6}&$10 ?== $10
+    label: OFF
+- id: 204
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS' ECU (REAR SEATS) DISABLED
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$20 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$20 ?== $20
+    label: ENABLED
+- id: 205
+  name: 'WARNING LAMP STATE:'
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$40 ?== $40
+    label: ON
+  - index: 1
+    condition: b{6}&$40 ?== $00
+    label: OFF
+- id: 206
+  name: BELTS WARNING LIGHT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$80 ?== $80
+    label: ON
+  - index: 1
+    condition: b{6}&$80 ?== $00
+    label: OFF
+- id: 207
+  name: SEVERITY CRASH DRIVER'S SIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$03 ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$03 ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$03 ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$03 ?== $00
+    label: NO CRASH
+- id: 208
+  name: SEVERITY CRASH PASSENGER'S SIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$0C ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$0C ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$0C ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$0C ?== $00
+    label: NO CRASH
+- id: 209
+  name: FRONT DRIVER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 210
+  name: FRONTPASSENGER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 211
+  name: DRIVER'S SIDE FRONT BELT SWITCH
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$01 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$01 ?== $01
+    label: FASTENED
+- id: 212
+  name: PASSENGER'S SIDE FRONT BELT SWITCH
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$02 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$02 ?== $02
+    label: FASTENED
+- id: 213
+  name: FRONT CENTRAL BUCKLE SWITCH
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$04 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$04 ?== $04
+    label: FASTENED
+- id: 214
+  name: REAR DRIVER BUCKLE SWITCH
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$08 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$08 ?== $08
+    label: FASTENED
+- id: 215
+  name: REAR PASSENGER BUCKLE SWITCH
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$10 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$10 ?== $02
+    label: FASTENED
+- id: 216
+  name: REAR CENTRAL BUCKLE SWITCH
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$20 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$20 ?== $20
+    label: FASTENED
+- id: 217
+  name: VBATT< 7V FOR T>=100 ms BEFORE CRASH
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: VBatt >= 7 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt < 7 V
+- id: 218
+  name: VBATT> 16V FOR T>=100 ms BEFORE CRASH
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: Vbatt <= 16 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt > 16 V
+- id: 219
+  name: PRETENSIONER SET STATUS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$01 ?== $01
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$01 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 220
+  name: PRETENSIONER SET 1 ACTIVATION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$02 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$02 ?== $02
+    label: IGNITION REACHED
+- id: 221
+  name: PRETENSIONER SET 2 ACTIVATION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$04 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$04 ?== $04
+    label: IGNITION REACHED
+- id: 222
+  name: AIRBAGS SAFING STATUS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$08 ?== $08
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$08 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 223
+  name: DRIVER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$10 ?== $10
+    label: IGNITION REACHED
+- id: 224
+  name: DRIVER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$20 ?== $20
+    label: IGNITION REACHED
+- id: 225
+  name: PASSENGER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$40 ?== $40
+    label: IGNITION REACHED
+- id: 226
+  name: PASSENGER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$80 ?== $80
+    label: IGNITION REACHED
+- id: 227
+  name: PASSENGER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$01 ?== $01
+    label: AUTHORISED
+- id: 228
+  name: DRIVER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$02 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$02 ?== $02
+    label: AUTHORISED
+- id: 229
+  name: ACTIVATION FROM THE FRONT SENSOR DRIVER'S SIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$04 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$04 ?== $04
+    label: AUTHORISED
+- id: 230
+  name: ACTIVATION FROM THE FRONT SENSOR PASSENGER'S SIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$08 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$08 ?== $08
+    label: AUTHORISED
+- id: 231
+  name: ACTIVATION FROM THE BACK SENSOR DRIVER'S SIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$10 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$10 ?== $10
+    label: AUTHORISED
+- id: 232
+  name: ACTIVATION FROM THE BACK SENSOR PASSENGER'S SIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$20 ?== $20
+    label: AUTHORISED
+- id: 233
+  name: CRASH SENSOR, LEFT-HAND SIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$40 ?== $40
+    label: ENABLED
+- id: 234
+  name: CRASH SENSOR, RIGHT-HAND SIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$80 ?== $80
+    label: ENABLED
+- id: 235
+  name: DELTA TIME ROLLBAR ON FRONTAL CRASH
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{12}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 236
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 1
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{13}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 237
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 2
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{14}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 238
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 1
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{15}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 239
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 2
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{16}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 240
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 1 START
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{18}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 241
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 2 START
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{19}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 242
+  name: CRASH TYPE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0F ?== $03
+    label: FRONT AIRBAG, 2nd LEVEL
+  - index: 1
+    condition: b{0}&$0F ?== $01
+    label: FRONT PRETENSIONER
+  - index: 2
+    condition: b{0}&$0F ?== $02
+    label: FRONT AIRBAG, 1st LEVEL
+  - index: 3
+    condition: b{0}&$0F ?== $00
+    label: NO CRASH
+  - index: 4
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 5
+    condition: b{0}&$0F ?== $04
+    label: RIGHT-HAND
+  - index: 6
+    condition: b{0}&$0F ?== $05
+    label: DRIVER SIDE
+  - index: 7
+    condition: b{0}&$0F ?== $06
+    label: RIGHT-HAND
+  - index: 8
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 9
+    condition: b{0}&$0F ?!= $07
+    label: ERROR
+- id: 243
+  name: EMERGENCY REQUEST
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $10
+    label: REQUEST SENT
+  - index: 1
+    condition: b{0}&$10 ?== $00
+    label: NO REQUEST
+- id: 244
+  name: CASE ATTACHEMENT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $20
+    label: FASTENING ERROR
+  - index: 1
+    condition: b{0}&$20 ?== $00
+    label: CASE FIXED CORRECTLY
+- id: 245
+  name: 'WARNING LAMP STATE:'
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: BLINKING
+- id: 246
+  name: RECORDING FLAG
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 247
+  name: NQS CONNECTION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: ERROR
+- id: 248
+  name: TRIP CONNECTION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: ERROR
+- id: 249
+  name: NBC CONNECTION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: ERROR
+- id: 250
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: OPERATING
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: ERROR
+- id: 251
+  name: PAD LAMP
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: NO POWER SUPPLY
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: ''
+- id: 252
+  name: PAD LAMP BLINK
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: BLINKING
+- id: 253
+  name: ODOMETER
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{2,3}*10
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 254
+  name: VEHICLE SPEED
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{4}*1
+  unit: km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 255
+  name: REAR PASSENGER PRESENCE DETECTION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $01 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $01 ?==$01
+    label: PRESENT
+- id: 256
+  name: REAR CENTRAL PASSENGER PRESENCE DETECTION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $02 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $02 ?==$02
+    label: PRESENT
+- id: 257
+  name: REAR DRIVER PRESENCE DETECTION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $04 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $04 ?==$04
+    label: PRESENT
+- id: 258
+  name: PRECRASH 1
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $08 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $08 ?==$08
+    label: PRESENT
+- id: 259
+  name: PRECRASH 2
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $10 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $10 ?==$10
+    label: PRESENT
+- id: 260
+  name: CHILD SEAT DETECTED
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $20 ?==$00
+    label: NOT DETECTED
+  - index: 1
+    condition: b{5}& $20 ?==$20
+    label: DETECTED
+- id: 261
+  name: CHILD SEAT CORRECTLY MOUNTED
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $40 ?==$00
+    label: POSITION OK
+  - index: 1
+    condition: b{5}& $40 ?==$40
+    label: WRONG POSITION
+- id: 262
+  name: CPOD STATUS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $80 ?==$00
+    label: CPOD OK
+  - index: 1
+    condition: b{5}& $80 ?==$80
+    label: CPOD DEFECT
+- id: 263
+  name: FRONT PASSENGER - INHIBITION BAG SWITCH STATUS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: REQUEST
+- id: 264
+  name: FRONT PASSENGER - INHIBITION BAG WARNING LIGHT STATUS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{6}&$02 ?== $00
+    label: OFF
+- id: 265
+  name: FRONT PASSENGER - INHIBITION STATUS BAG ECU
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$04 ?== $04
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$04 ?== $00
+    label: ENABLED
+- id: 266
+  name: REAR SIDEBAG  INHIBITION SWITCH STATUS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$08 ?== $08
+    label: REQUEST
+- id: 267
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS ON REAR SEATS DISABLED
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$10 ?== $00
+    label: ON
+  - index: 1
+    condition: b{6}&$10 ?== $10
+    label: OFF
+- id: 268
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS' ECU (REAR SEATS) DISABLED
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$20 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$20 ?== $20
+    label: ENABLED
+- id: 269
+  name: 'WARNING LAMP STATE:'
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$40 ?== $40
+    label: ON
+  - index: 1
+    condition: b{6}&$40 ?== $00
+    label: OFF
+- id: 270
+  name: BELTS WARNING LIGHT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$80 ?== $80
+    label: ON
+  - index: 1
+    condition: b{6}&$80 ?== $00
+    label: OFF
+- id: 271
+  name: SEVERITY CRASH DRIVER'S SIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$03 ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$03 ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$03 ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$03 ?== $00
+    label: NO CRASH
+- id: 272
+  name: SEVERITY CRASH PASSENGER'S SIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$0C ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$0C ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$0C ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$0C ?== $00
+    label: NO CRASH
+- id: 273
+  name: FRONT DRIVER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 274
+  name: FRONTPASSENGER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 275
+  name: DRIVER'S SIDE FRONT BELT SWITCH
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$01 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$01 ?== $01
+    label: FASTENED
+- id: 276
+  name: PASSENGER'S SIDE FRONT BELT SWITCH
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$02 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$02 ?== $02
+    label: FASTENED
+- id: 277
+  name: FRONT CENTRAL BUCKLE SWITCH
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$04 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$04 ?== $04
+    label: FASTENED
+- id: 278
+  name: REAR DRIVER BUCKLE SWITCH
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$08 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$08 ?== $08
+    label: FASTENED
+- id: 279
+  name: REAR PASSENGER BUCKLE SWITCH
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$10 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$10 ?== $02
+    label: FASTENED
+- id: 280
+  name: REAR CENTRAL BUCKLE SWITCH
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$20 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$20 ?== $20
+    label: FASTENED
+- id: 281
+  name: VBATT< 7V FOR T>=100 ms BEFORE CRASH
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: VBatt >= 7 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt < 7 V
+- id: 282
+  name: VBATT> 16V FOR T>=100 ms BEFORE CRASH
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: Vbatt <= 16 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt > 16 V
+- id: 283
+  name: PRETENSIONER SET STATUS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$01 ?== $01
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$01 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 284
+  name: PRETENSIONER SET 1 ACTIVATION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$02 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$02 ?== $02
+    label: IGNITION REACHED
+- id: 285
+  name: PRETENSIONER SET 2 ACTIVATION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$04 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$04 ?== $04
+    label: IGNITION REACHED
+- id: 286
+  name: AIRBAGS SAFING STATUS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$08 ?== $08
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$08 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 287
+  name: DRIVER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$10 ?== $10
+    label: IGNITION REACHED
+- id: 288
+  name: DRIVER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$20 ?== $20
+    label: IGNITION REACHED
+- id: 289
+  name: PASSENGER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$40 ?== $40
+    label: IGNITION REACHED
+- id: 290
+  name: PASSENGER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$80 ?== $80
+    label: IGNITION REACHED
+- id: 291
+  name: PASSENGER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$01 ?== $01
+    label: AUTHORISED
+- id: 292
+  name: DRIVER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$02 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$02 ?== $02
+    label: AUTHORISED
+- id: 293
+  name: ACTIVATION FROM THE FRONT SENSOR DRIVER'S SIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$04 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$04 ?== $04
+    label: AUTHORISED
+- id: 294
+  name: ACTIVATION FROM THE FRONT SENSOR PASSENGER'S SIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$08 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$08 ?== $08
+    label: AUTHORISED
+- id: 295
+  name: ACTIVATION FROM THE BACK SENSOR DRIVER'S SIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$10 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$10 ?== $10
+    label: AUTHORISED
+- id: 296
+  name: ACTIVATION FROM THE BACK SENSOR PASSENGER'S SIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$20 ?== $20
+    label: AUTHORISED
+- id: 297
+  name: CRASH SENSOR, LEFT-HAND SIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$40 ?== $40
+    label: ENABLED
+- id: 298
+  name: CRASH SENSOR, RIGHT-HAND SIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$80 ?== $80
+    label: ENABLED
+- id: 299
+  name: DELTA TIME ROLLBAR ON FRONTAL CRASH
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{12}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 300
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 1
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{13}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 301
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 2
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{14}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 302
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 1
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{15}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 303
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 2
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{16}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 304
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 1 START
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{18}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 305
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 2 START
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{19}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 306
+  name: CRASH TYPE
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0F ?== $03
+    label: FRONT AIRBAG, 2nd LEVEL
+  - index: 1
+    condition: b{0}&$0F ?== $01
+    label: FRONT PRETENSIONER
+  - index: 2
+    condition: b{0}&$0F ?== $02
+    label: FRONT AIRBAG, 1st LEVEL
+  - index: 3
+    condition: b{0}&$0F ?== $00
+    label: NO CRASH
+  - index: 4
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 5
+    condition: b{0}&$0F ?== $04
+    label: RIGHT-HAND
+  - index: 6
+    condition: b{0}&$0F ?== $05
+    label: DRIVER SIDE
+  - index: 7
+    condition: b{0}&$0F ?== $06
+    label: RIGHT-HAND
+  - index: 8
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 9
+    condition: b{0}&$0F ?!= $07
+    label: ERROR
+- id: 307
+  name: EMERGENCY REQUEST
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $10
+    label: REQUEST SENT
+  - index: 1
+    condition: b{0}&$10 ?== $00
+    label: NO REQUEST
+- id: 308
+  name: CASE ATTACHEMENT
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $20
+    label: FASTENING ERROR
+  - index: 1
+    condition: b{0}&$20 ?== $00
+    label: CASE FIXED CORRECTLY
+- id: 309
+  name: 'WARNING LAMP STATE:'
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: BLINKING
+- id: 310
+  name: RECORDING FLAG
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 311
+  name: NQS CONNECTION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: ERROR
+- id: 312
+  name: TRIP CONNECTION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: ERROR
+- id: 313
+  name: NBC CONNECTION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: ERROR
+- id: 314
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: OPERATING
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: ERROR
+- id: 315
+  name: PAD LAMP
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: NO POWER SUPPLY
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: ''
+- id: 316
+  name: PAD LAMP BLINK
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: BLINKING
+- id: 317
+  name: ODOMETER
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{2,3}*10
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 318
+  name: VEHICLE SPEED
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{4}*1
+  unit: km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 319
+  name: REAR PASSENGER PRESENCE DETECTION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $01 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $01 ?==$01
+    label: PRESENT
+- id: 320
+  name: REAR CENTRAL PASSENGER PRESENCE DETECTION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $02 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $02 ?==$02
+    label: PRESENT
+- id: 321
+  name: REAR DRIVER PRESENCE DETECTION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $04 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $04 ?==$04
+    label: PRESENT
+- id: 322
+  name: PRECRASH 1
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $08 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $08 ?==$08
+    label: PRESENT
+- id: 323
+  name: PRECRASH 2
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $10 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $10 ?==$10
+    label: PRESENT
+- id: 324
+  name: CHILD SEAT DETECTED
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $20 ?==$00
+    label: NOT DETECTED
+  - index: 1
+    condition: b{5}& $20 ?==$20
+    label: DETECTED
+- id: 325
+  name: CHILD SEAT CORRECTLY MOUNTED
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $40 ?==$00
+    label: POSITION OK
+  - index: 1
+    condition: b{5}& $40 ?==$40
+    label: WRONG POSITION
+- id: 326
+  name: CPOD STATUS
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $80 ?==$00
+    label: CPOD OK
+  - index: 1
+    condition: b{5}& $80 ?==$80
+    label: CPOD DEFECT
+- id: 327
+  name: FRONT PASSENGER - INHIBITION BAG SWITCH STATUS
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: REQUEST
+- id: 328
+  name: FRONT PASSENGER - INHIBITION BAG WARNING LIGHT STATUS
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{6}&$02 ?== $00
+    label: OFF
+- id: 329
+  name: FRONT PASSENGER - INHIBITION STATUS BAG ECU
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$04 ?== $04
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$04 ?== $00
+    label: ENABLED
+- id: 330
+  name: REAR SIDEBAG  INHIBITION SWITCH STATUS
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$08 ?== $08
+    label: REQUEST
+- id: 331
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS ON REAR SEATS DISABLED
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$10 ?== $00
+    label: ON
+  - index: 1
+    condition: b{6}&$10 ?== $10
+    label: OFF
+- id: 332
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS' ECU (REAR SEATS) DISABLED
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$20 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$20 ?== $20
+    label: ENABLED
+- id: 333
+  name: 'WARNING LAMP STATE:'
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$40 ?== $40
+    label: ON
+  - index: 1
+    condition: b{6}&$40 ?== $00
+    label: OFF
+- id: 334
+  name: BELTS WARNING LIGHT
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$80 ?== $80
+    label: ON
+  - index: 1
+    condition: b{6}&$80 ?== $00
+    label: OFF
+- id: 335
+  name: SEVERITY CRASH DRIVER'S SIDE
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$03 ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$03 ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$03 ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$03 ?== $00
+    label: NO CRASH
+- id: 336
+  name: SEVERITY CRASH PASSENGER'S SIDE
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$0C ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$0C ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$0C ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$0C ?== $00
+    label: NO CRASH
+- id: 337
+  name: FRONT DRIVER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 338
+  name: FRONTPASSENGER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 339
+  name: DRIVER'S SIDE FRONT BELT SWITCH
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$01 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$01 ?== $01
+    label: FASTENED
+- id: 340
+  name: PASSENGER'S SIDE FRONT BELT SWITCH
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$02 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$02 ?== $02
+    label: FASTENED
+- id: 341
+  name: FRONT CENTRAL BUCKLE SWITCH
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$04 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$04 ?== $04
+    label: FASTENED
+- id: 342
+  name: REAR DRIVER BUCKLE SWITCH
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$08 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$08 ?== $08
+    label: FASTENED
+- id: 343
+  name: REAR PASSENGER BUCKLE SWITCH
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$10 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$10 ?== $02
+    label: FASTENED
+- id: 344
+  name: REAR CENTRAL BUCKLE SWITCH
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$20 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$20 ?== $20
+    label: FASTENED
+- id: 345
+  name: VBATT< 7V FOR T>=100 ms BEFORE CRASH
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: VBatt >= 7 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt < 7 V
+- id: 346
+  name: VBATT> 16V FOR T>=100 ms BEFORE CRASH
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: Vbatt <= 16 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt > 16 V
+- id: 347
+  name: PRETENSIONER SET STATUS
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$01 ?== $01
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$01 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 348
+  name: PRETENSIONER SET 1 ACTIVATION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$02 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$02 ?== $02
+    label: IGNITION REACHED
+- id: 349
+  name: PRETENSIONER SET 2 ACTIVATION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$04 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$04 ?== $04
+    label: IGNITION REACHED
+- id: 350
+  name: AIRBAGS SAFING STATUS
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$08 ?== $08
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$08 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 351
+  name: DRIVER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$10 ?== $10
+    label: IGNITION REACHED
+- id: 352
+  name: DRIVER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$20 ?== $20
+    label: IGNITION REACHED
+- id: 353
+  name: PASSENGER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$40 ?== $40
+    label: IGNITION REACHED
+- id: 354
+  name: PASSENGER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$80 ?== $80
+    label: IGNITION REACHED
+- id: 355
+  name: PASSENGER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$01 ?== $01
+    label: AUTHORISED
+- id: 356
+  name: DRIVER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$02 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$02 ?== $02
+    label: AUTHORISED
+- id: 357
+  name: ACTIVATION FROM THE FRONT SENSOR DRIVER'S SIDE
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$04 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$04 ?== $04
+    label: AUTHORISED
+- id: 358
+  name: ACTIVATION FROM THE FRONT SENSOR PASSENGER'S SIDE
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$08 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$08 ?== $08
+    label: AUTHORISED
+- id: 359
+  name: ACTIVATION FROM THE BACK SENSOR DRIVER'S SIDE
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$10 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$10 ?== $10
+    label: AUTHORISED
+- id: 360
+  name: ACTIVATION FROM THE BACK SENSOR PASSENGER'S SIDE
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$20 ?== $20
+    label: AUTHORISED
+- id: 361
+  name: CRASH SENSOR, LEFT-HAND SIDE
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$40 ?== $40
+    label: ENABLED
+- id: 362
+  name: CRASH SENSOR, RIGHT-HAND SIDE
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$80 ?== $80
+    label: ENABLED
+- id: 363
+  name: DELTA TIME ROLLBAR ON FRONTAL CRASH
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{12}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 364
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 1
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{13}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 365
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 2
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{14}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 366
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 1
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{15}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 367
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 2
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{16}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 368
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 1 START
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{18}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 369
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 2 START
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{19}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 370
+  name: CRASH TYPE
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0F ?== $03
+    label: FRONT AIRBAG, 2nd LEVEL
+  - index: 1
+    condition: b{0}&$0F ?== $01
+    label: FRONT PRETENSIONER
+  - index: 2
+    condition: b{0}&$0F ?== $02
+    label: FRONT AIRBAG, 1st LEVEL
+  - index: 3
+    condition: b{0}&$0F ?== $00
+    label: NO CRASH
+  - index: 4
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 5
+    condition: b{0}&$0F ?== $04
+    label: RIGHT-HAND
+  - index: 6
+    condition: b{0}&$0F ?== $05
+    label: DRIVER SIDE
+  - index: 7
+    condition: b{0}&$0F ?== $06
+    label: RIGHT-HAND
+  - index: 8
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 9
+    condition: b{0}&$0F ?!= $07
+    label: ERROR
+- id: 371
+  name: EMERGENCY REQUEST
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $10
+    label: REQUEST SENT
+  - index: 1
+    condition: b{0}&$10 ?== $00
+    label: NO REQUEST
+- id: 372
+  name: CASE ATTACHEMENT
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $20
+    label: FASTENING ERROR
+  - index: 1
+    condition: b{0}&$20 ?== $00
+    label: CASE FIXED CORRECTLY
+- id: 373
+  name: 'WARNING LAMP STATE:'
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: BLINKING
+- id: 374
+  name: RECORDING FLAG
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 375
+  name: NQS CONNECTION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: ERROR
+- id: 376
+  name: TRIP CONNECTION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: ERROR
+- id: 377
+  name: NBC CONNECTION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: ERROR
+- id: 378
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: OPERATING
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: ERROR
+- id: 379
+  name: PAD LAMP
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: NO POWER SUPPLY
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: ''
+- id: 380
+  name: PAD LAMP BLINK
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: BLINKING
+- id: 381
+  name: ODOMETER
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{2,3}*10
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 382
+  name: VEHICLE SPEED
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{4}*1
+  unit: km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 383
+  name: REAR PASSENGER PRESENCE DETECTION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $01 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $01 ?==$01
+    label: PRESENT
+- id: 384
+  name: REAR CENTRAL PASSENGER PRESENCE DETECTION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $02 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $02 ?==$02
+    label: PRESENT
+- id: 385
+  name: REAR DRIVER PRESENCE DETECTION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $04 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $04 ?==$04
+    label: PRESENT
+- id: 386
+  name: PRECRASH 1
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $08 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $08 ?==$08
+    label: PRESENT
+- id: 387
+  name: PRECRASH 2
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $10 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $10 ?==$10
+    label: PRESENT
+- id: 388
+  name: CHILD SEAT DETECTED
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $20 ?==$00
+    label: NOT DETECTED
+  - index: 1
+    condition: b{5}& $20 ?==$20
+    label: DETECTED
+- id: 389
+  name: CHILD SEAT CORRECTLY MOUNTED
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $40 ?==$00
+    label: POSITION OK
+  - index: 1
+    condition: b{5}& $40 ?==$40
+    label: WRONG POSITION
+- id: 390
+  name: CPOD STATUS
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $80 ?==$00
+    label: CPOD OK
+  - index: 1
+    condition: b{5}& $80 ?==$80
+    label: CPOD DEFECT
+- id: 391
+  name: FRONT PASSENGER - INHIBITION BAG SWITCH STATUS
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: REQUEST
+- id: 392
+  name: FRONT PASSENGER - INHIBITION BAG WARNING LIGHT STATUS
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{6}&$02 ?== $00
+    label: OFF
+- id: 393
+  name: FRONT PASSENGER - INHIBITION STATUS BAG ECU
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$04 ?== $04
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$04 ?== $00
+    label: ENABLED
+- id: 394
+  name: REAR SIDEBAG  INHIBITION SWITCH STATUS
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$08 ?== $08
+    label: REQUEST
+- id: 395
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS ON REAR SEATS DISABLED
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$10 ?== $00
+    label: ON
+  - index: 1
+    condition: b{6}&$10 ?== $10
+    label: OFF
+- id: 396
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS' ECU (REAR SEATS) DISABLED
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$20 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$20 ?== $20
+    label: ENABLED
+- id: 397
+  name: 'WARNING LAMP STATE:'
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$40 ?== $40
+    label: ON
+  - index: 1
+    condition: b{6}&$40 ?== $00
+    label: OFF
+- id: 398
+  name: BELTS WARNING LIGHT
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$80 ?== $80
+    label: ON
+  - index: 1
+    condition: b{6}&$80 ?== $00
+    label: OFF
+- id: 399
+  name: SEVERITY CRASH DRIVER'S SIDE
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$03 ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$03 ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$03 ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$03 ?== $00
+    label: NO CRASH
+- id: 400
+  name: SEVERITY CRASH PASSENGER'S SIDE
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$0C ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$0C ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$0C ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$0C ?== $00
+    label: NO CRASH
+- id: 401
+  name: FRONT DRIVER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 402
+  name: FRONTPASSENGER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 403
+  name: DRIVER'S SIDE FRONT BELT SWITCH
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$01 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$01 ?== $01
+    label: FASTENED
+- id: 404
+  name: PASSENGER'S SIDE FRONT BELT SWITCH
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$02 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$02 ?== $02
+    label: FASTENED
+- id: 405
+  name: FRONT CENTRAL BUCKLE SWITCH
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$04 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$04 ?== $04
+    label: FASTENED
+- id: 406
+  name: REAR DRIVER BUCKLE SWITCH
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$08 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$08 ?== $08
+    label: FASTENED
+- id: 407
+  name: REAR PASSENGER BUCKLE SWITCH
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$10 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$10 ?== $02
+    label: FASTENED
+- id: 408
+  name: REAR CENTRAL BUCKLE SWITCH
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$20 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$20 ?== $20
+    label: FASTENED
+- id: 409
+  name: VBATT< 7V FOR T>=100 ms BEFORE CRASH
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: VBatt >= 7 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt < 7 V
+- id: 410
+  name: VBATT> 16V FOR T>=100 ms BEFORE CRASH
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: Vbatt <= 16 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt > 16 V
+- id: 411
+  name: PRETENSIONER SET STATUS
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$01 ?== $01
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$01 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 412
+  name: PRETENSIONER SET 1 ACTIVATION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$02 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$02 ?== $02
+    label: IGNITION REACHED
+- id: 413
+  name: PRETENSIONER SET 2 ACTIVATION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$04 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$04 ?== $04
+    label: IGNITION REACHED
+- id: 414
+  name: AIRBAGS SAFING STATUS
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$08 ?== $08
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$08 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 415
+  name: DRIVER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$10 ?== $10
+    label: IGNITION REACHED
+- id: 416
+  name: DRIVER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$20 ?== $20
+    label: IGNITION REACHED
+- id: 417
+  name: PASSENGER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$40 ?== $40
+    label: IGNITION REACHED
+- id: 418
+  name: PASSENGER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$80 ?== $80
+    label: IGNITION REACHED
+- id: 419
+  name: PASSENGER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$01 ?== $01
+    label: AUTHORISED
+- id: 420
+  name: DRIVER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$02 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$02 ?== $02
+    label: AUTHORISED
+- id: 421
+  name: ACTIVATION FROM THE FRONT SENSOR DRIVER'S SIDE
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$04 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$04 ?== $04
+    label: AUTHORISED
+- id: 422
+  name: ACTIVATION FROM THE FRONT SENSOR PASSENGER'S SIDE
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$08 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$08 ?== $08
+    label: AUTHORISED
+- id: 423
+  name: ACTIVATION FROM THE BACK SENSOR DRIVER'S SIDE
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$10 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$10 ?== $10
+    label: AUTHORISED
+- id: 424
+  name: ACTIVATION FROM THE BACK SENSOR PASSENGER'S SIDE
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$20 ?== $20
+    label: AUTHORISED
+- id: 425
+  name: CRASH SENSOR, LEFT-HAND SIDE
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$40 ?== $40
+    label: ENABLED
+- id: 426
+  name: CRASH SENSOR, RIGHT-HAND SIDE
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$80 ?== $80
+    label: ENABLED
+- id: 427
+  name: DELTA TIME ROLLBAR ON FRONTAL CRASH
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{12}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 428
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 1
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{13}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 429
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 2
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{14}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 430
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 1
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{15}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 431
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 2
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{16}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 432
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 1 START
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{18}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 433
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 2 START
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{19}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 434
+  name: CRASH TYPE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0F ?== $03
+    label: FRONT AIRBAG, 2nd LEVEL
+  - index: 1
+    condition: b{0}&$0F ?== $01
+    label: FRONT PRETENSIONER
+  - index: 2
+    condition: b{0}&$0F ?== $02
+    label: FRONT AIRBAG, 1st LEVEL
+  - index: 3
+    condition: b{0}&$0F ?== $00
+    label: NO CRASH
+  - index: 4
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 5
+    condition: b{0}&$0F ?== $04
+    label: RIGHT-HAND
+  - index: 6
+    condition: b{0}&$0F ?== $05
+    label: DRIVER SIDE
+  - index: 7
+    condition: b{0}&$0F ?== $06
+    label: RIGHT-HAND
+  - index: 8
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 9
+    condition: b{0}&$0F ?!= $07
+    label: ERROR
+- id: 435
+  name: EMERGENCY REQUEST
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $10
+    label: REQUEST SENT
+  - index: 1
+    condition: b{0}&$10 ?== $00
+    label: NO REQUEST
+- id: 436
+  name: CASE ATTACHEMENT
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $20
+    label: FASTENING ERROR
+  - index: 1
+    condition: b{0}&$20 ?== $00
+    label: CASE FIXED CORRECTLY
+- id: 437
+  name: 'WARNING LAMP STATE:'
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: BLINKING
+- id: 438
+  name: RECORDING FLAG
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 439
+  name: NQS CONNECTION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: ERROR
+- id: 440
+  name: TRIP CONNECTION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: ERROR
+- id: 441
+  name: NBC CONNECTION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: ERROR
+- id: 442
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: OPERATING
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: ERROR
+- id: 443
+  name: PAD LAMP
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: NO POWER SUPPLY
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: ''
+- id: 444
+  name: PAD LAMP BLINK
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: BLINKING
+- id: 445
+  name: ODOMETER
+  local_id: $B0
+  service: kwp_local
+  type: float
+  formula: b{2,3}*10
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 446
+  name: VEHICLE SPEED
+  local_id: $B0
+  service: kwp_local
+  type: float
+  formula: b{4}*1
+  unit: km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 447
+  name: REAR PASSENGER PRESENCE DETECTION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $01 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $01 ?==$01
+    label: PRESENT
+- id: 448
+  name: REAR CENTRAL PASSENGER PRESENCE DETECTION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $02 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $02 ?==$02
+    label: PRESENT
+- id: 449
+  name: REAR DRIVER PRESENCE DETECTION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $04 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $04 ?==$04
+    label: PRESENT
+- id: 450
+  name: PRECRASH 1
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $08 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $08 ?==$08
+    label: PRESENT
+- id: 451
+  name: PRECRASH 2
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $10 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $10 ?==$10
+    label: PRESENT
+- id: 452
+  name: CHILD SEAT DETECTED
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $20 ?==$00
+    label: NOT DETECTED
+  - index: 1
+    condition: b{5}& $20 ?==$20
+    label: DETECTED
+- id: 453
+  name: CHILD SEAT CORRECTLY MOUNTED
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $40 ?==$00
+    label: POSITION OK
+  - index: 1
+    condition: b{5}& $40 ?==$40
+    label: WRONG POSITION
+- id: 454
+  name: CPOD STATUS
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $80 ?==$00
+    label: CPOD OK
+  - index: 1
+    condition: b{5}& $80 ?==$80
+    label: CPOD DEFECT
+- id: 455
+  name: FRONT PASSENGER - INHIBITION BAG SWITCH STATUS
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: REQUEST
+- id: 456
+  name: FRONT PASSENGER - INHIBITION BAG WARNING LIGHT STATUS
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{6}&$02 ?== $00
+    label: OFF
+- id: 457
+  name: FRONT PASSENGER - INHIBITION STATUS BAG ECU
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$04 ?== $04
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$04 ?== $00
+    label: ENABLED
+- id: 458
+  name: REAR SIDEBAG  INHIBITION SWITCH STATUS
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$08 ?== $08
+    label: REQUEST
+- id: 459
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS ON REAR SEATS DISABLED
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$10 ?== $00
+    label: ON
+  - index: 1
+    condition: b{6}&$10 ?== $10
+    label: OFF
+- id: 460
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS' ECU (REAR SEATS) DISABLED
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$20 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$20 ?== $20
+    label: ENABLED
+- id: 461
+  name: 'WARNING LAMP STATE:'
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$40 ?== $40
+    label: ON
+  - index: 1
+    condition: b{6}&$40 ?== $00
+    label: OFF
+- id: 462
+  name: BELTS WARNING LIGHT
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$80 ?== $80
+    label: ON
+  - index: 1
+    condition: b{6}&$80 ?== $00
+    label: OFF
+- id: 463
+  name: SEVERITY CRASH DRIVER'S SIDE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$03 ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$03 ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$03 ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$03 ?== $00
+    label: NO CRASH
+- id: 464
+  name: SEVERITY CRASH PASSENGER'S SIDE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$0C ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$0C ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$0C ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$0C ?== $00
+    label: NO CRASH
+- id: 465
+  name: FRONT DRIVER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+- id: 466
+  name: FRONTPASSENGER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+- id: 467
+  name: DRIVER'S SIDE FRONT BELT SWITCH
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$01 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$01 ?== $01
+    label: FASTENED
+- id: 468
+  name: PASSENGER'S SIDE FRONT BELT SWITCH
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$02 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$02 ?== $02
+    label: FASTENED
+- id: 469
+  name: FRONT CENTRAL BUCKLE SWITCH
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$04 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$04 ?== $04
+    label: FASTENED
+- id: 470
+  name: REAR DRIVER BUCKLE SWITCH
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$08 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$08 ?== $08
+    label: FASTENED
+- id: 471
+  name: REAR PASSENGER BUCKLE SWITCH
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$10 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$10 ?== $02
+    label: FASTENED
+- id: 472
+  name: REAR CENTRAL BUCKLE SWITCH
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$20 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$20 ?== $20
+    label: FASTENED
+- id: 473
+  name: VBATT< 7V FOR T>=100 ms BEFORE CRASH
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: VBatt >= 7 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt < 7 V
+- id: 474
+  name: VBATT> 16V FOR T>=100 ms BEFORE CRASH
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: Vbatt <= 16 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt > 16 V
+- id: 475
+  name: PRETENSIONER SET STATUS
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$01 ?== $01
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$01 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 476
+  name: PRETENSIONER SET 1 ACTIVATION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$02 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$02 ?== $02
+    label: IGNITION REACHED
+- id: 477
+  name: PRETENSIONER SET 2 ACTIVATION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$04 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$04 ?== $04
+    label: IGNITION REACHED
+- id: 478
+  name: AIRBAGS SAFING STATUS
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$08 ?== $08
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$08 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 479
+  name: DRIVER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$10 ?== $10
+    label: IGNITION REACHED
+- id: 480
+  name: DRIVER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$20 ?== $20
+    label: IGNITION REACHED
+- id: 481
+  name: PASSENGER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$40 ?== $40
+    label: IGNITION REACHED
+- id: 482
+  name: PASSENGER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$80 ?== $80
+    label: IGNITION REACHED
+- id: 483
+  name: PASSENGER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$01 ?== $01
+    label: AUTHORISED
+- id: 484
+  name: DRIVER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$02 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$02 ?== $02
+    label: AUTHORISED
+- id: 485
+  name: ACTIVATION FROM THE FRONT SENSOR DRIVER'S SIDE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$04 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$04 ?== $04
+    label: AUTHORISED
+- id: 486
+  name: ACTIVATION FROM THE FRONT SENSOR PASSENGER'S SIDE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$08 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$08 ?== $08
+    label: AUTHORISED
+- id: 487
+  name: ACTIVATION FROM THE BACK SENSOR DRIVER'S SIDE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$10 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$10 ?== $10
+    label: AUTHORISED
+- id: 488
+  name: ACTIVATION FROM THE BACK SENSOR PASSENGER'S SIDE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$20 ?== $20
+    label: AUTHORISED
+- id: 489
+  name: CRASH SENSOR, LEFT-HAND SIDE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$40 ?== $40
+    label: ENABLED
+- id: 490
+  name: CRASH SENSOR, RIGHT-HAND SIDE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$80 ?== $80
+    label: ENABLED
+- id: 491
+  name: DELTA TIME ROLLBAR ON FRONTAL CRASH
+  local_id: $B0
+  service: kwp_local
+  type: float
+  formula: b{12}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 492
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 1
+  local_id: $B0
+  service: kwp_local
+  type: float
+  formula: b{13}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 493
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 2
+  local_id: $B0
+  service: kwp_local
+  type: float
+  formula: b{14}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 494
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 1
+  local_id: $B0
+  service: kwp_local
+  type: float
+  formula: b{15}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 495
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 2
+  local_id: $B0
+  service: kwp_local
+  type: float
+  formula: b{16}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 496
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 1 START
+  local_id: $B0
+  service: kwp_local
+  type: float
+  formula: b{18}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 497
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 2 START
+  local_id: $B0
+  service: kwp_local
+  type: float
+  formula: b{19}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 498
+  name: CRASH TYPE
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0F ?== $03
+    label: FRONT AIRBAG, 2nd LEVEL
+  - index: 1
+    condition: b{0}&$0F ?== $01
+    label: FRONT PRETENSIONER
+  - index: 2
+    condition: b{0}&$0F ?== $02
+    label: FRONT AIRBAG, 1st LEVEL
+  - index: 3
+    condition: b{0}&$0F ?== $00
+    label: NO CRASH
+  - index: 4
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 5
+    condition: b{0}&$0F ?== $04
+    label: RIGHT-HAND
+  - index: 6
+    condition: b{0}&$0F ?== $05
+    label: DRIVER SIDE
+  - index: 7
+    condition: b{0}&$0F ?== $06
+    label: RIGHT-HAND
+  - index: 8
+    condition: b{0}&$0F ?== $07
+    label: ROLLOVER
+  - index: 9
+    condition: b{0}&$0F ?!= $07
+    label: ERROR
+- id: 499
+  name: EMERGENCY REQUEST
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $10
+    label: REQUEST SENT
+  - index: 1
+    condition: b{0}&$10 ?== $00
+    label: NO REQUEST
+- id: 500
+  name: CASE ATTACHEMENT
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $20
+    label: FASTENING ERROR
+  - index: 1
+    condition: b{0}&$20 ?== $00
+    label: CASE FIXED CORRECTLY
+- id: 501
+  name: 'WARNING LAMP STATE:'
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: BLINKING
+- id: 502
+  name: RECORDING FLAG
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 503
+  name: NQS CONNECTION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: ERROR
+- id: 504
+  name: TRIP CONNECTION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: ERROR
+- id: 505
+  name: NBC CONNECTION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: ACTIVE
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: ERROR
+- id: 506
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: OPERATING
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: ERROR
+- id: 507
+  name: PAD LAMP
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: NO POWER SUPPLY
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: ''
+- id: 508
+  name: PAD LAMP BLINK
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: BLINKING
+- id: 509
+  name: ODOMETER
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{2,3}*10
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 510
+  name: VEHICLE SPEED
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{4}*1
+  unit: km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 511
+  name: REAR PASSENGER PRESENCE DETECTION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $01 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $01 ?==$01
+    label: PRESENT
+- id: 512
+  name: REAR CENTRAL PASSENGER PRESENCE DETECTION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $02 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $02 ?==$02
+    label: PRESENT
+- id: 513
+  name: REAR DRIVER PRESENCE DETECTION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $04 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $04 ?==$04
+    label: PRESENT
+- id: 514
+  name: PRECRASH 1
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $08 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $08 ?==$08
+    label: PRESENT
+- id: 515
+  name: PRECRASH 2
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $10 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{5}& $10 ?==$10
+    label: PRESENT
+- id: 516
+  name: CHILD SEAT DETECTED
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $20 ?==$00
+    label: NOT DETECTED
+  - index: 1
+    condition: b{5}& $20 ?==$20
+    label: DETECTED
+- id: 517
+  name: CHILD SEAT CORRECTLY MOUNTED
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $40 ?==$00
+    label: POSITION OK
+  - index: 1
+    condition: b{5}& $40 ?==$40
+    label: WRONG POSITION
+- id: 518
+  name: CPOD STATUS
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{5}& $80 ?==$00
+    label: CPOD OK
+  - index: 1
+    condition: b{5}& $80 ?==$80
+    label: CPOD DEFECT
+- id: 519
+  name: FRONT PASSENGER - INHIBITION BAG SWITCH STATUS
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: REQUEST
+- id: 520
+  name: FRONT PASSENGER - INHIBITION BAG WARNING LIGHT STATUS
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{6}&$02 ?== $00
+    label: OFF
+- id: 521
+  name: FRONT PASSENGER - INHIBITION STATUS BAG ECU
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$04 ?== $04
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$04 ?== $00
+    label: ENABLED
+- id: 522
+  name: REAR SIDEBAG  INHIBITION SWITCH STATUS
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$08 ?== $08
+    label: REQUEST
+- id: 523
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS ON REAR SEATS DISABLED
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$10 ?== $00
+    label: ON
+  - index: 1
+    condition: b{6}&$10 ?== $10
+    label: OFF
+- id: 524
+  name: STATUS OF WARNING LIGHT INDICATING SIDE AIRBAGS' ECU (REAR SEATS) DISABLED
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$20 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{6}&$20 ?== $20
+    label: ENABLED
+- id: 525
+  name: 'WARNING LAMP STATE:'
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$40 ?== $40
+    label: ON
+  - index: 1
+    condition: b{6}&$40 ?== $00
+    label: OFF
+- id: 526
+  name: BELTS WARNING LIGHT
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$80 ?== $80
+    label: ON
+  - index: 1
+    condition: b{6}&$80 ?== $00
+    label: OFF
+- id: 527
+  name: SEVERITY CRASH DRIVER'S SIDE
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$03 ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$03 ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$03 ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$03 ?== $00
+    label: NO CRASH
+- id: 528
+  name: SEVERITY CRASH PASSENGER'S SIDE
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$0C ?== $01
+    label: PRETENSIONERS ONLY
+  - index: 1
+    condition: b{7}&$0C ?== $03
+    label: AIRBAG STAGE 1+2 + PRETENSIONERS
+  - index: 2
+    condition: b{7}&$0C ?== $02
+    label: AIRBAG STAGE 1 + PRETENSIONERS
+  - index: 3
+    condition: b{7}&$0C ?== $00
+    label: NO CRASH
+- id: 529
+  name: FRONT DRIVER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+- id: 530
+  name: FRONTPASSENGER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+- id: 531
+  name: DRIVER'S SIDE FRONT BELT SWITCH
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$01 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$01 ?== $01
+    label: FASTENED
+- id: 532
+  name: PASSENGER'S SIDE FRONT BELT SWITCH
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$02 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$02 ?== $02
+    label: FASTENED
+- id: 533
+  name: FRONT CENTRAL BUCKLE SWITCH
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$04 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$04 ?== $04
+    label: FASTENED
+- id: 534
+  name: REAR DRIVER BUCKLE SWITCH
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$08 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$08 ?== $08
+    label: FASTENED
+- id: 535
+  name: REAR PASSENGER BUCKLE SWITCH
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$10 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$10 ?== $02
+    label: FASTENED
+- id: 536
+  name: REAR CENTRAL BUCKLE SWITCH
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$20 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{8}&$20 ?== $20
+    label: FASTENED
+- id: 537
+  name: VBATT< 7V FOR T>=100 ms BEFORE CRASH
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: VBatt >= 7 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt < 7 V
+- id: 538
+  name: VBATT> 16V FOR T>=100 ms BEFORE CRASH
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: Vbatt <= 16 V
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: Vbatt > 16 V
+- id: 539
+  name: PRETENSIONER SET STATUS
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$01 ?== $01
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$01 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 540
+  name: PRETENSIONER SET 1 ACTIVATION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$02 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$02 ?== $02
+    label: IGNITION REACHED
+- id: 541
+  name: PRETENSIONER SET 2 ACTIVATION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$04 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$04 ?== $04
+    label: IGNITION REACHED
+- id: 542
+  name: AIRBAGS SAFING STATUS
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$08 ?== $08
+    label: THRESHOLD REACHED
+  - index: 1
+    condition: b{9}&$08 ?== $00
+    label: THRESHOLD NOT REACHED
+- id: 543
+  name: DRIVER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$10 ?== $10
+    label: IGNITION REACHED
+- id: 544
+  name: DRIVER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$20 ?== $20
+    label: IGNITION REACHED
+- id: 545
+  name: PASSENGER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$40 ?== $40
+    label: IGNITION REACHED
+- id: 546
+  name: PASSENGER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $00
+    label: IGNITION NOT REACHED
+  - index: 1
+    condition: b{9}&$80 ?== $80
+    label: IGNITION REACHED
+- id: 547
+  name: PASSENGER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$01 ?== $01
+    label: AUTHORISED
+- id: 548
+  name: DRIVER'S BAG ACTIVATION ENABLED BY THE ECU
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$02 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$02 ?== $02
+    label: AUTHORISED
+- id: 549
+  name: ACTIVATION FROM THE FRONT SENSOR DRIVER'S SIDE
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$04 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$04 ?== $04
+    label: AUTHORISED
+- id: 550
+  name: ACTIVATION FROM THE FRONT SENSOR PASSENGER'S SIDE
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$08 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$08 ?== $08
+    label: AUTHORISED
+- id: 551
+  name: ACTIVATION FROM THE BACK SENSOR DRIVER'S SIDE
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$10 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$10 ?== $10
+    label: AUTHORISED
+- id: 552
+  name: ACTIVATION FROM THE BACK SENSOR PASSENGER'S SIDE
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $00
+    label: NOT AUTHORISED
+  - index: 1
+    condition: b{10}&$20 ?== $20
+    label: AUTHORISED
+- id: 553
+  name: CRASH SENSOR, LEFT-HAND SIDE
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$40 ?== $40
+    label: ENABLED
+- id: 554
+  name: CRASH SENSOR, RIGHT-HAND SIDE
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{10}&$80 ?== $80
+    label: ENABLED
+- id: 555
+  name: DELTA TIME ROLLBAR ON FRONTAL CRASH
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{12}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 556
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 1
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{13}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 557
+  name: START TIME FOR DRIVER'S SIDE AIRBAG STAGE 2
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{14}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 558
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 1
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{15}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 559
+  name: START TIME FOR PASSENGER'S SIDE AIRBAG STAGE 2
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{16}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 560
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 1 START
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{18}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 561
+  name: SENSOR'S CLOSING TIME - DRIVER'S SIDE AIRBAG STAGE 2 START
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{19}*1
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 562
+  name: PASSENGER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{0}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 563
+  name: DRIVER'S SIDE - STAGE 1 FRONT AIRBAG ACTIVATION
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{0}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 564
+  name: PASSENGER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{1}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 565
+  name: DRIVER'S SIDE - STAGE 2 FRONT AIRBAG ACTIVATION
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{1}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 566
+  name: FRONT PASSENGER'S PRETENSIONER
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{2}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 567
+  name: FRONT DRIVER'S PRETENSIONER
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{2}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 568
+  name: FRONT PASSENGER PRETENSIONER 2ND STAGE
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{3}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 569
+  name: FRONT DRIVER PRETENSIONER 2ND STAGE
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{3}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 570
+  name: REAR CENTRAL PRETENSIONER
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{4}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 571
+  name: PASSENGER ACTIVE ROLLBAR
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{5}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 572
+  name: DRIVER ACTIVE ROLLBAR
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{5}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 573
+  name: REAR PASSENGER'S SIDE PRETENSIONER
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{6}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 574
+  name: REAR DRIVER'S SIDE PRETENSIONER
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{6}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 575
+  name: FRONT PASSENGER SIDEBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{7}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 576
+  name: FRONT DRIVER SIDEBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{7}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 577
+  name: FRONT PASSENGER HEADBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{8}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 578
+  name: FRONT DRIVER HEADBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{8}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 579
+  name: REAR PASSENGER HEADBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{9}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 580
+  name: REAR DRIVER HEADBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{9}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 581
+  name: REAR PASSENGER SIDEBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{10}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 582
+  name: REAR DRIVER SIDEBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{10}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 583
+  name: FRONT PASSENGER KNEEBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{11}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 584
+  name: FRONT DRIVER KNEEBAG
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{11}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 585
+  name: FRONT PASSENGER ACTIVE ANTISUBMARINING
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{12}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 586
+  name: FRONT DRIVER ACTIVE ANTISUBMARINING
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{12}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 587
+  name: FRONT PASSENGER ACTIVE HEAD REST
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{13}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 588
+  name: FRONT DRIVER ACTIVE HEAD REST
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{13}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 589
+  name: REAR PASSENGER ACTIVE HEAD REST
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{14}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 590
+  name: REAR DRIVER ACTIVE HEAD REST
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{14}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 591
+  name: ACTIVE BONNET PASSENGER SIDE
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{15}& $0F)/3
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 592
+  name: ACTIVE BONNET DRIVER SIDE
+  local_id: $AB
+  service: kwp_local
+  type: float
+  formula: (b{15}& $F0)/48
+  unit: Ohm
+  decimals: 1
+  min_value: 0.0
+- id: 593
+  name: ACCELEROMETER 1
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: NO
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: YES
+- id: 594
+  name: ACCELEROMETER 2
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: NO
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: YES
+- id: 595
+  name: ACCELEROMETER 3
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NO
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: YES
+- id: 596
+  name: ENERGY RESERVE 1
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: NO
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: YES
+- id: 598
+  name: ASIC 1
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: NO
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: YES
+- id: 599
+  name: ASIC 2
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NO
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: YES
+- id: 600
+  name: ASIC 3
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: NO
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: YES
+- id: 601
+  name: MAIN MICROPROCESSOR
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: NO
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: YES
+- id: 602
+  name: EEPROM
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: NO
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: YES
+- id: 603
+  name: VOLTAGE REGULATOR
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?== $00
+    label: NO
+  - index: 1
+    condition: b{1}&$08 ?== $08
+    label: YES
+- id: 604
+  name: ASIC 4
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NO
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: YES
+- id: 605
+  name: ACCELEROMETER 1
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$01 ?== $00
+    label: WIRING TYPE (CONTACT)
+  - index: 1
+    condition: b{2}&$01 ?== $01
+    label: ONLY DRIVER'S SIDE
+- id: 606
+  name: ACCELEROMETER 2
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$02 ?== $00
+    label: DRIVER AND PASSENGER
+  - index: 1
+    condition: b{2}&$02 ?== $02
+    label: VBATT>16 V
+- id: 607
+  name: SAFING MICROPROCESSOR
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$04 ?== $00
+    label: PASSENGER AIRBAG CUT-OUT SWITCH STATUS
+  - index: 1
+    condition: b{2}&$04 ?== $04
+    label: CUT-OUT NOT REQUESTED
+- id: 608
+  name: ECU LIFETIME
+  local_id: $A8
+  service: kwp_local
+  type: float
+  formula: b{0,1,2}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 609
+  name: NUMBER OF K-ON
+  local_id: $A8
+  service: kwp_local
+  type: float
+  formula: b{3}*1
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 610
+  name: ODOMETER
+  local_id: $A8
+  service: kwp_local
+  type: float
+  formula: b{4,5,6}
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 611
+  name: AIRBAG SYSTEM FAILURE LAMP
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$01 ?== $00
+    label: OFF
+- id: 612
+  name: FRONT PASSENGER DEACTIVATION SWITCH STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{0}&$02 ?== $00
+    label: OFF
+- id: 613
+  name: FRONT PASSENGER DEACTIVATION LAMP STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $04
+    label: ON
+  - index: 1
+    condition: b{0}&$04 ?== $00
+    label: OFF
+- id: 614
+  name: FRONT PASSENGER ECU EXECUTION SIDE AND KNEEBAG
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $08
+    label: OFF
+  - index: 1
+    condition: b{0}&$08 ?== $00
+    label: ON
+- id: 615
+  name: FRONT PASSENGER PRESENCE STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: PRESENT
+- id: 616
+  name: CHILD SEAT DETECTED
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: PRESENT
+- id: 617
+  name: CHILD SEAT CORRECTLY MOUNTED
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: POSITION OK
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: WRONG POSITION
+- id: 618
+  name: CPOD STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: CPOD OK
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: CPOD DEFECT
+- id: 619
+  name: FRONT DRIVER’S BELT SWITCH
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: FASTENED
+- id: 620
+  name: FRONT PASSENGER'S BELT SWITCH
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: FASTENED
+- id: 621
+  name: REAR DRIVER’S BELT SWITCH
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: FASTENED
+- id: 622
+  name: REAR PASSENGER'S BELT SWITCH
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?== $00
+    label: NOT FASTENED
+  - index: 1
+    condition: b{1}&$08 ?== $08
+    label: FASTENED
+- id: 623
+  name: PRETENSIONER SET INTERVENTION COUNTER
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$30 ?== $20
+    label: SECOND
+  - index: 1
+    condition: b{1}&$30 ?== $00
+    label: NONE
+  - index: 2
+    condition: b{1}&$30 ?== $30
+    label: LAST PERMITTED
+  - index: 3
+    condition: b{1}&$30 ?== $10
+    label: FIRST
+- id: 624
+  name: CRASH DATA COUNTER OF SIDE AIRBAGS (ON SEATS)
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$C0 ?== $00
+    label: FIRST
+  - index: 1
+    condition: b{1}&$C0 ?== $80
+    label: LAST PERMITTED
+  - index: 2
+    condition: b{1}&$C0 ?== $C0
+    label: NONE
+  - index: 3
+    condition: b{1}&$C0 ?== $40
+    label: SECOND
+- id: 625
+  name: REAR SIDEBAG  INHIBITION SWITCH STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}& $01?== $00
+    label: OFF
+  - index: 1
+    condition: b{2}& $01?== $01
+    label: ON
+- id: 626
+  name: REAR SIDEBAG INHIBITION LAMP STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}& $02?== $00
+    label: OFF
+  - index: 1
+    condition: b{2}& $02?== $02
+    label: ON
+- id: 627
+  name: REAR SIDEBAG INHIBITION ECU STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}& $04?== $00
+    label: ON
+  - index: 1
+    condition: b{2}& $04?== $04
+    label: OFF
+- id: 628
+  name: REAR PASSENGER PRESENCE STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}& $10?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}& $10?== $10
+    label: PRESENT
+- id: 629
+  name: REAR DRIVER PRESENCE STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}& $20?== $00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{2}& $20?== $20
+    label: PRESENT
+- id: 630
+  name: WARNING LAMP BLINKING
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}& $40?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{2}& $40?== $40
+    label: BLINKING
+- id: 631
+  name: PAD LAMP BLINKING
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}& $80?== $00
+    label: NOT BLINKING
+  - index: 1
+    condition: b{2}& $80?== $80
+    label: BLINKING
+- id: 632
+  name: FRONT DRIVER SENSOR (PRESENCE, OC, WEIGHT,POSITION)
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$01 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$01 ?==$01
+    label: PRESENT
+- id: 633
+  name: FRONT PASSENGER SENSOR (Presence, OC, Weight, Position)
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$04 ?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}&$04 ?==$04
+    label: PRESENT
+- id: 634
+  name: FRONT DRIVER SEAT POSITION SENSOR
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}& $10?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}& $10?==$10
+    label: PRESENT
+- id: 635
+  name: FRONT PASSENGER SEAT POSITION SENSOR
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}& $20?==$00
+    label: NOT PRESENT
+  - index: 1
+    condition: b{3}& $20?==$20
+    label: PRESENT
+- id: 636
+  name: BUCKLE SWITCH, 1ST ROW, PASSENGER
+  local_id: $AA
+  service: kwp_local
+  type: float
+  formula: (b{0}&$0F)*37.5/14
+  unit: 'mA '
+  decimals: 2
+  min_value: 0.0
+- id: 637
+  name: BUCKLE SWITCH, 1ST ROW, DRIVER
+  local_id: $AA
+  service: kwp_local
+  type: float
+  formula: (b{0}&$F0)*37.5/224
+  unit: 'mA '
+  decimals: 2
+  min_value: 0.0
+- id: 638
+  name: BUCKLE SWITCH, 2ND ROW, PASSENGER
+  local_id: $AA
+  service: kwp_local
+  type: float
+  formula: (b{2}&$0F)*37.5/14
+  unit: 'mA '
+  decimals: 2
+  min_value: 0.0
+- id: 639
+  name: BUCKLE SWITCH, 2ND ROW, DRIVER
+  local_id: $AA
+  service: kwp_local
+  type: float
+  formula: (b{2}&$F0)*37.5/224
+  unit: 'mA '
+  decimals: 2
+  min_value: 0.0
+- id: 640
+  name: SUPPLY VOLTAGE
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{0,1}*1
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 641
+  name: 'DTC CODE #1'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+- id: 642
+  name: 'DTC STATUS #1'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+- id: 643
+  name: 'LIFE TIMER #1'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{3,4,5}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 644
+  name: 'DTC CODE #2'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{6,7}
+  decimals: 0
+  min_value: 0.0
+- id: 645
+  name: 'DTC STATUS #2'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+- id: 646
+  name: 'LIFE TIMER #2'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{9,10,11}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 647
+  name: 'DTC CODE #3'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{12,13}
+  decimals: 0
+  min_value: 0.0
+- id: 648
+  name: 'DTC STATUS #3'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{14}
+  decimals: 0
+  min_value: 0.0
+- id: 649
+  name: 'LIFE TIMER #3'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{15,16,17}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 650
+  name: 'DTC CODE #4'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{18,19}
+  decimals: 0
+  min_value: 0.0
+- id: 651
+  name: 'DTC STATUS #4'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{20}
+  decimals: 0
+  min_value: 0.0
+- id: 652
+  name: 'LIFE TIMER #4'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{21,22,23}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 653
+  name: 'DTC CODE #5'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{24,25}
+  decimals: 0
+  min_value: 0.0
+- id: 654
+  name: 'DTC STATUS #5'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{26}
+  decimals: 0
+  min_value: 0.0
+- id: 655
+  name: 'LIFE TIMER #5'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{27,28,29}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 656
+  name: 'DTC CODE #6'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{30,31}
+  decimals: 0
+  min_value: 0.0
+- id: 657
+  name: 'DTC STATUS #6'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{32}
+  decimals: 0
+  min_value: 0.0
+- id: 658
+  name: 'LIFE TIMER #6'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{33,34,35}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 659
+  name: 'DTC CODE #7'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{36,37}
+  decimals: 0
+  min_value: 0.0
+- id: 660
+  name: 'DTC STATUS #7'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{38}
+  decimals: 0
+  min_value: 0.0
+- id: 661
+  name: 'LIFE TIMER #7'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{39,40,41}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 662
+  name: 'DTC CODE #8'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{42,43}
+  decimals: 0
+  min_value: 0.0
+- id: 663
+  name: 'DTC STATUS #8'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{44}
+  decimals: 0
+  min_value: 0.0
+- id: 664
+  name: 'LIFE TIMER #8'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{45,46,47}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 665
+  name: 'DTC CODE #10'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{48,49}
+  decimals: 0
+  min_value: 0.0
+- id: 666
+  name: 'DTC STATUS #9'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{50}
+  decimals: 0
+  min_value: 0.0
+- id: 667
+  name: 'LIFE TIMER #9'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{51,52,53}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 668
+  name: 'DTC CODE #10'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{54,55}
+  decimals: 0
+  min_value: 0.0
+- id: 669
+  name: 'DTC STATUS #10'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{56}
+  decimals: 0
+  min_value: 0.0
+- id: 670
+  name: 'LIFE TIMER #10'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{57,58,59}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 671
+  name: 'DTC CODE #11'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{60,61}
+  decimals: 0
+  min_value: 0.0
+- id: 672
+  name: 'DTC STATUS #11'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{62}
+  decimals: 0
+  min_value: 0.0
+- id: 673
+  name: 'LIFE TIMER #11'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{63,64,65}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 674
+  name: 'DTC CODE #12'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{66,67}
+  decimals: 0
+  min_value: 0.0
+- id: 675
+  name: 'DTC STATUS #12'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{68}
+  decimals: 0
+  min_value: 0.0
+- id: 676
+  name: 'LIFE TIMER #12'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{69,70,71}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 677
+  name: 'DTC CODE #13'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{72,73}
+  decimals: 0
+  min_value: 0.0
+- id: 678
+  name: 'DTC STATUS #13'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{74}
+  decimals: 0
+  min_value: 0.0
+- id: 679
+  name: 'LIFE TIMER #13'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{75,76,77}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 680
+  name: 'DTC CODE #14'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{78,79}
+  decimals: 0
+  min_value: 0.0
+- id: 681
+  name: 'DTC STATUS #14'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{80}
+  decimals: 0
+  min_value: 0.0
+- id: 682
+  name: 'LIFE TIMER #14'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{81,82,83}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 683
+  name: 'DTC CODE #15'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{84,85}
+  decimals: 0
+  min_value: 0.0
+- id: 684
+  name: 'DTC STATUS #15'
+  local_id: $A6
+  service: kwp_local
+  type: int
+  formula: b{86}
+  decimals: 0
+  min_value: 0.0
+- id: 685
+  name: 'LIFE TIMER #15'
+  local_id: $A6
+  service: kwp_local
+  type: float
+  formula: b{87,88,89}*10
+  unit: s
+  decimals: 0
+  min_value: 0.0
+- id: 686
+  name: NUMBER OF FLASHROM REWRITINGS
+  local_id: $0B
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+- id: 687
+  name: ODOMETER CONTENT TO THE LAST FROM UPDATING
+  local_id: $0C
+  service: kwp_local
+  type: float
+  formula: 'b{0,1,2} '
+  unit: km
+  decimals: 0
+  min_value: 0.0
+faults:
+- id: 0
+  name: FRONT DRIVER PRETENSIONER 2ND STAGE
+  local_id: $90 $40
+- id: 1
+  name: ECU
+  local_id: $90 $01
+- id: 2
+  name: CONTROL UNIT POWER SUPPLY
+  local_id: $90 $02
+- id: 3
+  name: AIRBAG WARNING LIGHT
+  local_id: $90 $03
+- id: 4
+  name: CASE ATTACHMENT
+  local_id: $90 $04
+- id: 5
+  name: FRONT PASSENGER AIRBAG OFF LAMP
+  local_id: $90 $05
+- id: 6
+  name: CRASH OUTPUT
+  local_id: $90 $06
+- id: 7
+  name: FRONT DRIVER AIRBAG, 1ST STAGE
+  local_id: $90 $08
+- id: 8
+  name: FRONT PASSENGER AIRBAG, 1ST STAGE
+  local_id: $90 $09
+- id: 9
+  name: Front Passenger Airbag 2nd Stage
+  local_id: $90 $0A
+- id: 10
+  name: FRONT DRIVER PRETENSIONER
+  local_id: $90 $0B
+- id: 11
+  name: FRONT PASSENGER PRETENSIONER
+  local_id: $90 $0C
+- id: 12
+  name: FRONT DRIVER SIDEBAG
+  local_id: $90 $0E
+- id: 13
+  name: FRONT PASSENGER SIDEBAG
+  local_id: $90 $0F
+- id: 14
+  name: FRONT DRIVER KNEEBAG
+  local_id: $90 $30
+- id: 15
+  name: CRASH DATA PRETENISONERS
+  local_id: $90 $F1
+- id: 16
+  name: CRASH DATA FRONT AIRBAGS AND PRETENSIONERS
+  local_id: $90 $F2
+- id: 17
+  name: CPOD CHILDSEAT PRESENCE DETECTION
+  local_id: $90 $13
+- id: 18
+  name: CRASH DATA PASSENGER SIDE
+  local_id: $90 $F4
+- id: 19
+  name: 1ST FRONT DRIVER SIDE SATELLITE
+  local_id: $90 $15
+- id: 20
+  name: 2ND FRONT DRIVER SIDE SATELLITE
+  local_id: $90 $16
+- id: 21
+  name: 1ST FRONT PASSENGER SIDE SATELLITE
+  local_id: $90 $17
+- id: 22
+  name: 2ND FRONT PASSENGER SIDE SATELLITE
+  local_id: $90 $18
+- id: 23
+  name: LEFT EARLY CRASH SENSOR
+  local_id: $90 $3A
+- id: 24
+  name: FRONT DRIVER AIRBAG, 2ND STAGE
+  local_id: $90 $1B
+- id: 25
+  name: Front Driver Buckle Switch
+  local_id: $90 $1C
+- id: 26
+  name: Front Passenger Buckle Switch
+  local_id: $90 $1D
+- id: 27
+  name: REAR PASSENGER BUCKLE SWITCH
+  local_id: $90 $1E
+- id: 28
+  name: REAR DRIVER BUCKLE SWITCH
+  local_id: $90 $1F
+- id: 29
+  name: FRONT DRIVER HEADBAG, 1ST STAGE
+  local_id: $90 $21
+- id: 30
+  name: FRONT PASSENGER HEADBAG, 1ST STAGE
+  local_id: $90 $22
+- id: 31
+  name: REARPASSENGER PRETENSIONER
+  local_id: $90 $2B
+- id: 32
+  name: REAR DRIVER PRETENSIONER
+  local_id: $90 $2C
+- id: 33
+  name: RIGHT EARLY CRASH SENSOR
+  local_id: $90 $3B
+- id: 34
+  name: FRONT PASSENGER KNEEBAG
+  local_id: $90 $3D
+- id: 35
+  name: DRIVER ROLLBAR
+  local_id: $90 $42
+- id: 36
+  name: PASSENGER ROLLBAR
+  local_id: $90 $43
+- id: 37
+  name: PROXI CONFIGURATION MISMATCH
+  local_id: $90 $4A
+- id: 38
+  name: INERT CALIBRATION
+  local_id: $90 $4B
+- id: 39
+  name: ECU EVENT MEMORY LOCKED
+  local_id: $90 $F0
+- id: 40
+  name: CRASH DATA DRIVER SIDE
+  local_id: $90 $F3
+- id: 41
+  name: CRASH DATA REAR CRASH
+  local_id: $90 $F5
+- id: 42
+  name: CRASH DATA ROLLOVER
+  local_id: $90 $F6
+- id: 43
+  name: BUS OFF
+  local_id: $D6 $02

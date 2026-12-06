@@ -1,0 +1,14 @@
+- id: 0
+  name: UNDEFINED
+- id: 1
+  name: KEYWORD 2000
+- id: 2
+  name: BRIDGE SD3
+- id: 3
+  name: Vodafone LIN
+- id: 5
+  name: UDS
+- id: 6
+  name: UDSNP
+- id: 7
+  name: UDSLine2

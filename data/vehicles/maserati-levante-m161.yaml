@@ -1,0 +1,95 @@
+id: 47
+name: MASERATI Levante - M161
+code: M161
+make: maserati
+cable: MAS (HW10DIAG-MAS)
+key_ecu_id: 0
+dashboard_ecu_id: 528
+vin:
+  ecu_id: 513
+  rli_id: 1880
+ecus:
+- ecu_id: 513
+  eol_order: 0
+- ecu_id: 533
+  eol_order: 0
+- ecu_id: 171
+  eol_order: 0
+- ecu_id: 520
+  eol_order: 0
+- ecu_id: 528
+  eol_order: 0
+- ecu_id: 539
+  eol_order: 0
+- ecu_id: 500
+  eol_order: 0
+- ecu_id: 516
+  eol_order: 0
+- ecu_id: 534
+  eol_order: 0
+- ecu_id: 517
+  eol_order: 0
+- ecu_id: 518
+  eol_order: 0
+- ecu_id: 525
+  eol_order: 0
+- ecu_id: 526
+  eol_order: 0
+- ecu_id: 542
+  eol_order: 0
+- ecu_id: 521
+  eol_order: 0
+- ecu_id: 531
+  eol_order: 0
+- ecu_id: 523
+  eol_order: 0
+- ecu_id: 524
+  eol_order: 0
+- ecu_id: 535
+  eol_order: 0
+- ecu_id: 538
+  eol_order: 0
+- ecu_id: 536
+  eol_order: 0
+- ecu_id: 512
+  eol_order: 0
+- ecu_id: 532
+  eol_order: 0
+- ecu_id: 511
+  eol_order: 0
+- ecu_id: 507
+  eol_order: 0
+- ecu_id: 506
+  eol_order: 0
+- ecu_id: 510
+  eol_order: 0
+- ecu_id: 501
+  eol_order: 0
+- ecu_id: 509
+  eol_order: 0
+- ecu_id: 508
+  eol_order: 0
+- ecu_id: 515
+  eol_order: 0
+- ecu_id: 519
+  eol_order: 0
+- ecu_id: 541
+  eol_order: 0
+- ecu_id: 522
+  eol_order: 0
+- ecu_id: 527
+  eol_order: 0
+- ecu_id: 529
+  eol_order: 0
+- ecu_id: 530
+  eol_order: 0
+- ecu_id: 537
+  eol_order: 0
+- ecu_id: 514
+  eol_order: 0
+- ecu_id: 544
+  eol_order: 0
+- ecu_id: 545
+  eol_order: 0
+- ecu_id: 540
+  eol_order: 0

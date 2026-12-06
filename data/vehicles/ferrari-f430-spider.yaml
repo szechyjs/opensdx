@@ -1,0 +1,47 @@
+id: 36
+name: FERRARI F430 SPIDER
+code: F131E_SPIDER
+make: ferrari
+cable: L0 (HW10DIAG-L0)
+key_ecu_id: 202
+dashboard_ecu_id: 209
+vin:
+  ecu_id: 325
+  rli_id: 58
+ecus:
+- ecu_id: 206
+  eol_order: 0
+- ecu_id: 213
+  eol_order: 0
+- ecu_id: 209
+  eol_order: 0
+- ecu_id: 210
+  eol_order: 0
+- ecu_id: 208
+  eol_order: 0
+- ecu_id: 205
+  eol_order: 0
+- ecu_id: 204
+  eol_order: 0
+- ecu_id: 219
+  eol_order: 0
+- ecu_id: 203
+  eol_order: 0
+- ecu_id: 211
+  eol_order: 0
+- ecu_id: 212
+  eol_order: 0
+- ecu_id: 207
+  eol_order: 0
+- ecu_id: 201
+  eol_order: 0
+- ecu_id: 267
+  eol_order: 0
+- ecu_id: 268
+  eol_order: 0
+- ecu_id: 200
+  eol_order: 0
+- ecu_id: 199
+  eol_order: 0
+- ecu_id: 202
+  eol_order: 0

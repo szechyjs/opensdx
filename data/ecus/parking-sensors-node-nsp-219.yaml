@@ -1,0 +1,1108 @@
+id: 219
+name: PARKING SENSORS NODE [NSP]
+protocol: bridge_sd3
+bus: k_line_iso1
+baud: 0
+module_function: 5
+tester_address: 6
+kline:
+  ecu_address: 118
+  keyword: 0
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 25
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 12
+  - 13
+  - 10
+  - 11
+  - 14
+  - 15
+infos:
+- id: 1
+  name: 'ECU PART NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(2-10)'
+  type: int
+- id: 2
+  name: 'SW TYPE IN ROM:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(34)'
+  type: int
+- id: 3
+  name: 'SW RELEASE IDENT.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(35-37)'
+  type: int
+parameters:
+- id: 0
+  name: DISTANCE OF EXTERNAL LH FRONT SENSOR 1
+  local_id: $01 1
+  service: kwp_local
+  type: float
+  formula: b{3}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 1
+  name: DISTANCE OF EXTERNAL LH. FRONT SENSOR 2
+  local_id: $01 1
+  service: kwp_local
+  type: float
+  formula: b{6}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5}
+- id: 2
+  name: DISTANCE OF EXTERNAL LH  FRONT SENSOR 3
+  local_id: $01 1
+  service: kwp_local
+  type: float
+  formula: b{9}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8}
+- id: 3
+  name: DISTANCE OF EXTERNAL LH FRONT SENSOR 4
+  local_id: $01 1
+  service: kwp_local
+  type: float
+  formula: b{12}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{11}
+- id: 4
+  name: DISTANCE OF EXTERNAL RH REAR SENSOR 1
+  local_id: $02 1
+  service: kwp_local
+  type: float
+  formula: b{3}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 5
+  name: DISTANCE OF INTERNAL RH REAR SENSOR 2
+  local_id: $02 1
+  service: kwp_local
+  type: float
+  formula: b{6}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5}
+- id: 6
+  name: DISTANCE OF INTERNAL LH REAR SENSOR 3
+  local_id: $02 1
+  service: kwp_local
+  type: float
+  formula: b{9}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8}
+- id: 7
+  name: DISTANCE OF EXTERNAL LH REAR SENSOR 4
+  local_id: $02 1
+  service: kwp_local
+  type: float
+  formula: b{12}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{11}
+- id: 8
+  name: MINIMUM DISTANCE OF FRONT SENSORS
+  local_id: $03 1
+  service: kwp_local
+  type: float
+  formula: b{3}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 9
+  name: MINIMUM DISTANCE OF REAR SENSORS
+  local_id: $03 1
+  service: kwp_local
+  type: float
+  formula: b{6}
+  unit: cm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5}
+- id: 10
+  name: VEHICLE SPEED <  20 KM/H
+  local_id: $03 1
+  service: kwp_local
+  type: float
+  formula: b{9}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8}
+- id: 11
+  name: CORRECT SYSTEM VOLTAGE
+  local_id: $03 1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{12}) ?==$C2
+    label: OK
+  - index: 1
+    condition: (b{12}) ?!=$C2
+    label: NOT OK
+- id: 12
+  name: FRONT BUZZER STATUS
+  local_id: $04 1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3}) ?==$43
+    label: ON
+  - index: 1
+    condition: (b{3}) ?!=$43
+    label: OFF
+- id: 13
+  name: REAR BUZZER STATUS
+  local_id: $04 1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{6}) ?==$43
+    label: ON
+  - index: 1
+    condition: (b{6}) ?!=$43
+    label: OFF
+- id: 14
+  name: REVERSE GEAR STATUS
+  local_id: $04 1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{9}) ?==$45
+    label: ON
+  - index: 1
+    condition: (b{9}) ?!=$45
+    label: OFF
+- id: 15
+  name: TOWING HOOK
+  local_id: $04 1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{12}) ?==$47
+    label: PRESENT
+  - index: 1
+    condition: (b{12}) ?!=$47
+    label: ABSENT
+- id: 25
+  name: ECU CONFIGURATION
+  local_id: $01 4 $00 $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1}) ?==$04
+    label: 4 CHANNELS
+  - index: 1
+    condition: (b{1}) ?!=$04
+    label: 8 CHANNELS
+faults:
+- id: 0
+  name: FRONT/REAR SPEAKER
+  local_id: $06 $07
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 1
+  name: YELLOW LED
+  local_id: $06 $08
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 2
+  name: GREEN LED
+  local_id: $02 $B6
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 3
+  name: EXTERNAL RH REAR SENSOR 1
+  local_id: $06 $09
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 4
+  name: INTERNAL RH REAR SENSOR 2
+  local_id: $06 $0A
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 5
+  name: INTERNAL LH REAR SENSOR 3
+  local_id: $06 $0B
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 6
+  name: EXTERNAL LH REAR SENSOR 4
+  local_id: $06 $0C
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 7
+  name: EXTERNAL LH FRONT SENSOR 1
+  local_id: $06 $5D
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 8
+  name: INTERNAL LH FRONT SENSOR 2
+  local_id: $06 $5C
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 9
+  name: INTERNAL RH FRONT SENSOR 3
+  local_id: $06 $5B
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+- id: 10
+  name: EXTERNAL RH FRONT SENSOR 4
+  local_id: $06 $5A
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 8
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 9
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 12
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+  - id: 13
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+procedures:
+- id: 0
+  name: SET ECU TO 4/8 CHANNELS

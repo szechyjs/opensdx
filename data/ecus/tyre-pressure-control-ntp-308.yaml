@@ -1,0 +1,4001 @@
+id: 308
+name: TYRE PRESSURE CONTROL [NTP]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 162
+  tx_id: 1968
+  rx_id: 2012
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: WHEEL PRESSURE STATUS READING
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 2
+  name: WHEEL STATUS READING
+  parameter_ids:
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 3
+  name: ECU STATUS READING
+  parameter_ids:
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+- id: 4
+  name: STATISTICS ABOUT MESSAGES RECEIVED VIA BUS
+  parameter_ids:
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+- id: 5
+  name: SERVICE NON ACTIVE IN DIAGNOSIS STANDALONE
+  parameter_ids:
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+- id: 6
+  name: RADIO FREQUENCY TRANSMISSION LINES' TEST RESULTS
+  parameter_ids:
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+- id: 7
+  name: SENSORS TEST RESULTS
+  parameter_ids:
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+- id: 8
+  name: IDENTIFICATION CODES AND WHEEL POSITIONS
+  parameter_ids:
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 205
+  - 116
+  - 117
+  - 118
+- id: 9
+  name: AERIAL-LIN INTERFACE TEST
+  parameter_ids:
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+- id: 10
+  name: EVENT MEMORY
+  parameter_ids:
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+  - 130
+  - 131
+  - 132
+- id: 11
+  name: OPERATING FREQUENCIES
+  parameter_ids:
+  - 194
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+infos:
+- id: 1
+  name: 'DRAW N.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(2-12)'
+  type: int
+- id: 2
+  name: 'HW N.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(13-23)'
+  type: int
+- id: 3
+  name: 'SW N.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(25-35)'
+  type: int
+- id: 4
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(44-48)'
+  type: int
+- id: 5
+  name: 'PRODUCTION DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(59-62)'
+  type: int
+parameters:
+- id: 0
+  name: FRONT LH REFERENCE PRESSURE AT 20°
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0} * 0.025
+- id: 1
+  name: FRONT LH PRESSURE AT 20°
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{1} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1} * 0.025
+- id: 2
+  name: FRONT LH PRESSURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{2} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2} * 0.025
+- id: 3
+  name: FRONT LH TEMPERATURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{3} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{3} - 40
+- id: 4
+  name: FRONT RH REFERENCE PRESSURE AT 20°
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{4} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4} * 0.025
+- id: 5
+  name: FRONT RH PRESSURE AT  20°
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{5} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5} * 0.025
+- id: 6
+  name: FRONT RH PRESSURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{6} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{6} * 0.025
+- id: 7
+  name: FRONT RH TEMPERATURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{7} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{7} - 40
+- id: 8
+  name: REAR LH REFERENCE PRESSURE AT 20°
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{8} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8} * 0.025
+- id: 9
+  name: REAR LH PRESSURE AT 20°
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{9} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{9} * 0.025
+- id: 10
+  name: REAR LH PRESSURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{10} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{10} * 0.025
+- id: 11
+  name: REAR LH TEMPERATURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{11} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{11} - 40
+- id: 12
+  name: REAR RH REFERENCE PRESSURE AT 20°
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{12} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{12} * 0.025
+- id: 13
+  name: REAR RH PRESSURE AT 20°
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{13} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{13} * 0.025
+- id: 14
+  name: REAR RH PRESSURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{14} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{14} * 0.025
+- id: 15
+  name: REAR RH TEMPERATURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{15} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{15} - 40
+- id: 16
+  name: REFERENCE PRESSURE ON SPARE WHEEL AT 20°
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{16} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{16} * 0.025
+- id: 17
+  name: SPARE WHEEL PRESSURE AT 20°C
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{17} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{17} * 0.025
+- id: 18
+  name: SPARE WHEEL PRESSURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{18} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{18} * 0.025
+- id: 19
+  name: SPARE WHEEL TEMPERATURE
+  local_id: $01
+  service: kwp_local
+  type: float
+  formula: b{19} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{19} - 40
+- id: 20
+  name: ECU LEARNING STATUS
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{20} & $03) ?==$00
+    label: UNKNOWN
+  - index: 1
+    condition: (b{20} & $03) ?==$01
+    label: EIGENWHEEL
+  - index: 2
+    condition: (b{20} & $03) ?==$02
+    label: ASSIGNED
+  - index: 3
+    condition: (b{20} & $03) ?==$03
+    label: CONFIRMED
+- id: 21
+  name: BALANCING STATE
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{20} & $04) ?==$00
+    label: NOT CALIBRATED
+  - index: 1
+    condition: (b{20} & $04) ?!=$00
+    label: CALIBRATED
+- id: 22
+  name: MONITORING
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{20} & $08) ?==$00
+    label: OFF
+  - index: 1
+    condition: (b{20} & $08) ?!=$00
+    label: ON
+- id: 23
+  name: WHEELS TO BE MONITORED
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{20} & $10) ?==$00
+    label: '4'
+  - index: 1
+    condition: (b{20} & $10) ?!=$00
+    label: '5'
+- id: 24
+  name: FRONT LH BATTERY RESIDUAL CHARGE
+  local_id: $02
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 25
+  name: FRONT RH BATTERY RESIDUAL CHARGE
+  local_id: $02
+  service: kwp_local
+  type: float
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 26
+  name: REAR LH BATTERY RESIDUAL CHARGE
+  local_id: $02
+  service: kwp_local
+  type: float
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4}
+- id: 27
+  name: REAR RH BATTERY RESIDUAL CHARGE
+  local_id: $02
+  service: kwp_local
+  type: float
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{6}
+- id: 28
+  name: REMAINING BATTERY POWER ON SPARE TYRE
+  local_id: $02
+  service: kwp_local
+  type: float
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8}
+- id: 29
+  name: ECU LEARNING STATUS
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{10} & $03) ?==$00
+    label: UNKNOWN
+  - index: 1
+    condition: (b{10} & $03) ?==$01
+    label: EIGENWHEEL
+  - index: 2
+    condition: (b{10} & $03) ?==$02
+    label: ASSIGNED
+  - index: 3
+    condition: (b{10} & $03) ?==$03
+    label: CONFIRMED
+- id: 30
+  name: BALANCING STATE
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{10} & $04) ?==$00
+    label: NOT CALIBRATED
+  - index: 1
+    condition: (b{10} & $04) ?!=$00
+    label: CALIBRATED
+- id: 31
+  name: MONITORING
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{10} & $08) ?==$00
+    label: OFF
+  - index: 1
+    condition: (b{10} & $08) ?!=$00
+    label: ON
+- id: 32
+  name: WHEELS TO BE MONITORED
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{10} & $10) ?==$00
+    label: '4'
+  - index: 1
+    condition: (b{10} & $10) ?!=$00
+    label: '5'
+- id: 33
+  name: SPECIFIC THRESHOLD VALUE
+  local_id: $03
+  service: kwp_local
+  type: float
+  formula: b{1} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1} * 0.025
+- id: 34
+  name: ECU LEARNING STATUS
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $03) ?==$00
+    label: UNKNOWN
+  - index: 1
+    condition: (b{0} & $03) ?==$01
+    label: EIGENWHEEL
+  - index: 2
+    condition: (b{0} & $03) ?==$02
+    label: ASSIGNED
+  - index: 3
+    condition: (b{0} & $03) ?==$03
+    label: CONFIRMED
+- id: 35
+  name: BALANCING STATE
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==$00
+    label: NOT CALIBRATED
+  - index: 1
+    condition: (b{0} & $04) ?!=$00
+    label: CALIBRATED
+- id: 36
+  name: MONITORING
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?==$00
+    label: OFF
+  - index: 1
+    condition: (b{0} & $08) ?!=$00
+    label: ON
+- id: 37
+  name: WHEELS TO BE MONITORED
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==$00
+    label: '4'
+  - index: 1
+    condition: (b{0} & $10) ?!=$00
+    label: '5'
+- id: 38
+  name: MESSAGES RECEIVED FROM FRONT LH WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1}
+- id: 39
+  name: MESSAGES LOST FROM FRONT LH WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2,3}
+- id: 40
+  name: MESSAGES RECEIVED FROM FRONT RH WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{5,6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5,6}
+- id: 41
+  name: MESSAGES LOST FROM FRONT RH WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{7,8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{7,8}
+- id: 42
+  name: MESSAGES RECEIVED FROM REAR LH WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{10,11}
+- id: 43
+  name: MESSAGES LOST FROM REAR LH WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{12,13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{12,13}
+- id: 44
+  name: MESSAGES RECEIVED FROM REAR RH WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{15,16}
+- id: 45
+  name: MESSAGES LOST FROM REAR RH WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{17,18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{17,18}
+- id: 46
+  name: MESSAGES RECEIVED FROM SPARE WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{20,21}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{20,21}
+- id: 47
+  name: MESSAGES LOST FROM SPARE WHEEL
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{22,23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{22,23}
+- id: 48
+  name: FRONT LH ERROR COUNTER
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4}
+- id: 49
+  name: FRONT RH ERROR COUNTER
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{9}
+- id: 50
+  name: REAR LH ERROR COUNTER
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{14}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{14}
+- id: 51
+  name: REAR RH ERROR COUNTER
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{19}
+- id: 52
+  name: SPARE WHEEL ERROR COUNTER
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: b{24}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{24}
+- id: 53
+  name: ECU LEARNING STATUS
+  local_id: $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $03) ?==$00
+    label: UNKNOWN
+  - index: 1
+    condition: (b{25} & $03) ?==$01
+    label: EIGENWHEEL
+  - index: 2
+    condition: (b{25} & $03) ?==$02
+    label: ASSIGNED
+  - index: 3
+    condition: (b{25} & $03) ?==$03
+    label: CONFIRMED
+- id: 54
+  name: BALANCING STATE
+  local_id: $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $04) ?==$00
+    label: NOT CALIBRATED
+  - index: 1
+    condition: (b{25} & $04) ?!=$00
+    label: CALIBRATED
+- id: 55
+  name: MONITORING
+  local_id: $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $08) ?==$00
+    label: OFF
+  - index: 1
+    condition: (b{25} & $08) ?!=$00
+    label: ON
+- id: 56
+  name: WHEELS TO BE MONITORED
+  local_id: $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $10) ?==$00
+    label: '4'
+  - index: 1
+    condition: (b{25} & $10) ?!=$00
+    label: '5'
+- id: 57
+  name: FRONT LH AERIAL INPUT
+  local_id: $05
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.02
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0} * 0.02
+- id: 58
+  name: FRONT RH AERIAL INPUT
+  local_id: $05
+  service: kwp_local
+  type: float
+  formula: b{1} * 0.02
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1} * 0.02
+- id: 59
+  name: REAR LH AERIAL INPUT
+  local_id: $05
+  service: kwp_local
+  type: float
+  formula: b{2} * 0.02
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2} * 0.02
+- id: 60
+  name: REAR RH AERIAL INPUT
+  local_id: $05
+  service: kwp_local
+  type: float
+  formula: b{3} * 0.02
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{3} * 0.02
+- id: 61
+  name: SPARE WHEEL AERIAL INPUT
+  local_id: $05
+  service: kwp_local
+  type: float
+  formula: b{4} * 0.02
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4} * 0.02
+- id: 62
+  name: ECU LEARNING STATUS
+  local_id: $05
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $03) ?==$00
+    label: UNKNOWN
+  - index: 1
+    condition: (b{5} & $03) ?==$01
+    label: EIGENWHEEL
+  - index: 2
+    condition: (b{5} & $03) ?==$02
+    label: ASSIGNED
+  - index: 3
+    condition: (b{5} & $03) ?==$03
+    label: CONFIRMED
+- id: 63
+  name: BALANCING STATE
+  local_id: $05
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $04) ?==$00
+    label: NOT CALIBRATED
+  - index: 1
+    condition: (b{5} & $04) ?!=$00
+    label: CALIBRATED
+- id: 64
+  name: MONITORING
+  local_id: $05
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $08) ?==$00
+    label: OFF
+  - index: 1
+    condition: (b{5} & $08) ?!=$00
+    label: ON
+- id: 65
+  name: WHEELS TO BE MONITORED
+  local_id: $05
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $10) ?==$00
+    label: '4'
+  - index: 1
+    condition: (b{5} & $10) ?!=$00
+    label: '5'
+- id: 66
+  name: REQUEST FOR FRONT LH RF LINE OPEN
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{0} & $01) ?!=$00
+    label: YES
+- id: 67
+  name: REQUEST FOR FRONT RH RF LINE OPEN
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{0} & $02) ?!=$00
+    label: YES
+- id: 68
+  name: REQUEST FOR REAR LH RF LINE OPEN
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{0} & $04) ?!=$00
+    label: YES
+- id: 69
+  name: REQUEST FOR REAR RH RF LINE OPEN
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{0} & $08) ?!=$00
+    label: YES
+- id: 70
+  name: REQUEST FOR SPARE WHEEL RF LINE OPEN
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{0} & $10) ?!=$00
+    label: YES
+- id: 71
+  name: READING OF FRONT LH RF LINE OPEN
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $01) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{1} & $01) ?!=$00
+    label: YES
+- id: 72
+  name: READING OF FRONT RH RF LINE OPEN
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $02) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{1} & $02) ?!=$00
+    label: YES
+- id: 73
+  name: READING OF REAR LH RF LINE OPEN
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $04) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{1} & $04) ?!=$00
+    label: YES
+- id: 74
+  name: READING OF REAR RH RF LINE OPEN
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $08) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{1} & $08) ?!=$00
+    label: YES
+- id: 75
+  name: READING OPEN RF LINE ON SPARE TYRE
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $10) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{1} & $10) ?!=$00
+    label: YES
+- id: 76
+  name: TEST
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $C0) ?==$00
+    label: NOT COMPLETED
+  - index: 1
+    condition: (b{2} & $C0) ?==$40
+    label: NOK
+  - index: 2
+    condition: (b{2} & $C0) ?==$80
+    label: IN PROGRESS
+  - index: 3
+    condition: (b{2} & $C0) ?==$C0
+    label: OK
+- id: 77
+  name: ERROR ON FRONT LH RF LINE
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $01) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{3} & $01) ?!=$00
+    label: YES
+- id: 78
+  name: ERROR ON FRONT RH RF LINE
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $02) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{3} & $02) ?!=$00
+    label: YES
+- id: 79
+  name: ERROR ON REAR LH RF LINE
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $04) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{3} & $04) ?!=$00
+    label: YES
+- id: 80
+  name: ERROR ON REAR RH RF LINE
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $08) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{3} & $08) ?!=$00
+    label: YES
+- id: 81
+  name: ERROR ON SPARE WHEEL RF LINE
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $10) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{3} & $10) ?!=$00
+    label: YES
+- id: 82
+  name: FIRST IDENTIFICATION BYTE
+  local_id: $09
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 83
+  name: SECOND IDENTIFICATION BYTE
+  local_id: $09
+  service: kwp_local
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1}
+- id: 84
+  name: THIRD IDENTIFICATION BYTE
+  local_id: $09
+  service: kwp_local
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 85
+  name: FOURTH IDENTIFICATION BYTE
+  local_id: $09
+  service: kwp_local
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{3}
+- id: 86
+  name: REQUEST FOR ALL RF LINES OPEN
+  local_id: $09
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $20) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{4} & $20) ?!=$00
+    label: YES
+- id: 87
+  name: 'RF LINES STATUS: ALL OPEN'
+  local_id: $09
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $20) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{5} & $20) ?!=$00
+    label: YES
+- id: 88
+  name: ECU STATUS REQUEST
+  local_id: $09
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{6} & $03) ?==$01
+    label: ID. KNOWN
+  - index: 1
+    condition: (b{6} & $03) ?==$02
+    label: ID. UNKNOWN
+  - index: 2
+    condition: 1 ?== 1
+    label: '-------------------------------------------------------------------------------------'
+- id: 89
+  name: ECU STATUS
+  local_id: $09
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $03) ?==$01
+    label: ID. KNOWN
+  - index: 1
+    condition: (b{7} & $03) ?==$02
+    label: ID. UNKNOWN
+- id: 90
+  name: TEST
+  local_id: $09
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8} & $C0) ?==$00
+    label: NOT COMPLETED
+  - index: 1
+    condition: (b{8} & $C0) ?==$40
+    label: NOK
+  - index: 2
+    condition: (b{8} & $C0) ?==$80
+    label: IN PROGRESS
+  - index: 3
+    condition: (b{8} & $C0) ?==$C0
+    label: OK
+- id: 91
+  name: FIRST FRONT LH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 92
+  name: SECOND FRONT LH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1}
+- id: 93
+  name: THIRD FRONT LH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 94
+  name: FOURTH FRONT LH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{3}
+- id: 95
+  name: FIRST FRONT RH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5}
+- id: 96
+  name: SECOND FRONT RH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{6}
+- id: 97
+  name: THIRD FRONT RH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{7}
+- id: 98
+  name: FOURTH FRONT RH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8}
+- id: 99
+  name: FIRST REAR LH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{10}
+- id: 100
+  name: SECOND REAR LH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{11}
+- id: 101
+  name: THIRD REAR LH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{12}
+- id: 102
+  name: FOURTH REAR LH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{13}
+- id: 103
+  name: FIRST REAR RH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{15}
+- id: 104
+  name: SECOND REAR RH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{16}
+- id: 105
+  name: THIRD REAR RH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{17}
+- id: 106
+  name: FOURTH REAR RH IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{18}
+- id: 107
+  name: FIRST SPARE WHEEL IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{20}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{20}
+- id: 108
+  name: SECOND SPARE WHEEL IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{21}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{21}
+- id: 109
+  name: THIRD SPARE WHEEL IDENTIFICATION BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{22}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{22}
+- id: 110
+  name: FOURTH SPARE WHEEL IDENTIFICATION  BYTE
+  local_id: $11
+  service: kwp_local
+  type: int
+  formula: b{23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{23}
+- id: 111
+  name: LEARNING STATUS
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $03) ?==$00
+    label: UNKNOWN
+  - index: 1
+    condition: (b{25} & $03) ?==$01
+    label: EIGENWHEEL
+  - index: 2
+    condition: (b{25} & $03) ?==$02
+    label: ASSIGNED
+  - index: 3
+    condition: (b{25} & $03) ?==$03
+    label: CONFIRMED
+- id: 112
+  name: BALANCING STATE
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $04) ?==$00
+    label: NOT CALIBRATED
+  - index: 1
+    condition: (b{25} & $04) ?!=$00
+    label: CALIBRATED
+- id: 113
+  name: MONITORING STATUS
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $08) ?==$00
+    label: NOT MONITORED
+  - index: 1
+    condition: (b{25} & $08) ?!=$00
+    label: MONITORED
+- id: 114
+  name: NUMBER OF WHEELS TO BE MONITORED
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $10) ?==$00
+    label: '4'
+  - index: 1
+    condition: (b{25} & $10) ?!=$00
+    label: '5'
+- id: 115
+  name: WHEEL A POSITION
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{4} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{4} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{4} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{4} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{4} & $1F) ?==$00
+    label: NONE
+- id: 116
+  name: WHEEL C POSITION
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{14} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{14} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{14} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{14} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{14} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{14} & $1F) ?==$00
+    label: NONE
+- id: 117
+  name: WHEEL D POSITION
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{19} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{19} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{19} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{19} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{19} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{19} & $1F) ?==$00
+    label: NONE
+- id: 118
+  name: WHEEL E POSITION
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{24} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{24} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{24} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{24} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{24} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{24} & $1F) ?==$00
+    label: NONE
+- id: 119
+  name: TEST
+  local_id: $12
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $C0) ?==$00
+    label: NOT COMPLETED
+  - index: 1
+    condition: (b{0} & $C0) ?==$40
+    label: NOK
+  - index: 2
+    condition: (b{0} & $C0) ?==$80
+    label: IN PROGRESS
+  - index: 3
+    condition: (b{0} & $C0) ?==$C0
+    label: OK
+- id: 120
+  name: FRONT LH AERIAL
+  local_id: $12
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $01) ?==$00
+    label: NOT INIT
+  - index: 1
+    condition: (b{1} & $01) ?!=$00
+    label: INIT
+- id: 121
+  name: FRONT RH AERIAL
+  local_id: $12
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $02) ?==$00
+    label: NOT INIT
+  - index: 1
+    condition: (b{1} & $02) ?!=$00
+    label: INIT
+- id: 122
+  name: REAR LH AERIAL
+  local_id: $12
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $04) ?==$00
+    label: NOT INIT
+  - index: 1
+    condition: (b{1} & $04) ?!=$00
+    label: INIT
+- id: 123
+  name: REAR RH AERIAL
+  local_id: $12
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $08) ?==$00
+    label: NOT INIT
+  - index: 1
+    condition: (b{1} & $08) ?!=$00
+    label: INIT
+- id: 124
+  name: SPARE WHEEL AERIAL
+  local_id: $12
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $10) ?==$00
+    label: NOT INIT
+  - index: 1
+    condition: (b{1} & $10) ?!=$00
+    label: INIT
+- id: 125
+  name: EVENT CODE BYTE 0
+  local_id: $14
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 126
+  name: EVENT CODE BYTE 1
+  local_id: $14
+  service: kwp_local
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1}
+- id: 127
+  name: EVENT CODE BYTE 2
+  local_id: $14
+  service: kwp_local
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 128
+  name: EVENT CODE BYTE 3
+  local_id: $14
+  service: kwp_local
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{3}
+- id: 129
+  name: EVENT CODE BYTE 4
+  local_id: $14
+  service: kwp_local
+  type: int
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4}
+- id: 130
+  name: EVENT CODE BYTE 5
+  local_id: $14
+  service: kwp_local
+  type: int
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5}
+- id: 131
+  name: EVENT CODE BYTE 6
+  local_id: $14
+  service: kwp_local
+  type: int
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{6}
+- id: 132
+  name: EVENT CODE BYTE 7
+  local_id: $14
+  service: kwp_local
+  type: int
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{7}
+- id: 133
+  name: FIRST FRONT LH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 134
+  name: SECOND FRONT LH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1}
+- id: 135
+  name: THIRD FRONT LH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 136
+  name: FOURTH FRONT LH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{3}
+- id: 137
+  name: FIRST FRONT RH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5}
+- id: 138
+  name: SECOND FRONT RH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{6}
+- id: 139
+  name: THIRD FRONT RH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{7}
+- id: 140
+  name: FOURTH FRONT RH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8}
+- id: 141
+  name: FIRST REAR LH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{10}
+- id: 142
+  name: SECOND REAR LH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{11}
+- id: 143
+  name: THIRD REAR LH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{12}
+- id: 144
+  name: FOURTH REAR LH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{13}
+- id: 145
+  name: FIRST REAR RH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{15}
+- id: 146
+  name: SECOND REAR RH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{16}
+- id: 147
+  name: THIRD REAR RH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{17}
+- id: 148
+  name: FOURTH REAR RH IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{18}
+- id: 149
+  name: FIRST SPARE WHEEL IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{20}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{20}
+- id: 150
+  name: SECOND SPARE WHEEL IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{21}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{21}
+- id: 151
+  name: THIRD SPARE WHEEL IDENTIFICATION BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{22}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{22}
+- id: 152
+  name: FOURTH SPARE WHEEL IDENTIFICATION  BYTE
+  local_id: $15
+  service: kwp_local
+  type: int
+  formula: b{23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{23}
+- id: 153
+  name: LEARNING STATUS
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{26} & $03) ?==$00
+    label: UNKNOWN
+  - index: 1
+    condition: (b{26} & $03) ?==$01
+    label: EIGENWHEEL
+  - index: 2
+    condition: (b{26} & $03) ?==$02
+    label: ASSIGNED
+  - index: 3
+    condition: (b{26} & $03) ?==$03
+    label: CONFIRMED
+- id: 154
+  name: BALANCING STATE
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{26} & $04) ?==$00
+    label: NOT CALIBRATED
+  - index: 1
+    condition: (b{26} & $04) ?!=$00
+    label: CALIBRATED
+- id: 155
+  name: MONITORING STATUS
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{26} & $08) ?==$00
+    label: NOT MONITORED
+  - index: 1
+    condition: (b{26} & $08) ?!=$00
+    label: MONITORED
+- id: 156
+  name: NUMBER OF WHEELS TO BE MONITORED
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{26} & $10) ?==$00
+    label: '4'
+  - index: 1
+    condition: (b{26} & $10) ?!=$00
+    label: '5'
+- id: 157
+  name: SENDING MODE
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $80) ?==$00
+    label: NORMAL
+  - index: 1
+    condition: (b{25} & $80) ?!=$00
+    label: FAST
+- id: 158
+  name: TEST
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{27} & $C0) ?==$00
+    label: NOT COMPLETED
+  - index: 1
+    condition: (b{27} & $C0) ?==$40
+    label: NOK
+  - index: 2
+    condition: (b{27} & $C0) ?==$80
+    label: IN PROGRESS
+  - index: 3
+    condition: (b{27} & $C0) ?==$C0
+    label: OK
+- id: 159
+  name: WHEEL A POSITION
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{4} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{4} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{4} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{4} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{4} & $1F) ?==$00
+    label: NONE
+- id: 160
+  name: WHEEL B POSITION
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{9} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{9} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{9} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{9} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{9} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{9} & $1F) ?==$00
+    label: NONE
+- id: 161
+  name: WHEEL C POSITION
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{14} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{14} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{14} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{14} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{14} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{14} & $1F) ?==$00
+    label: NONE
+- id: 162
+  name: WHEEL D POSITION
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{19} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{19} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{19} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{19} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{19} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{19} & $1F) ?==$00
+    label: NONE
+- id: 163
+  name: WHEEL E POSITION
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{24} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{24} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{24} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{24} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{24} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{24} & $1F) ?==$00
+    label: NONE
+- id: 164
+  name: FIRST FRONT LH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 165
+  name: SECOND FRONT LH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1}
+- id: 166
+  name: THIRD FRONT LH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 167
+  name: FOURTH FRONT LH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{3}
+- id: 168
+  name: FIRST FRONT RH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5}
+- id: 169
+  name: SECOND FRONT RH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{6}
+- id: 170
+  name: THIRD FRONT RH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{7}
+- id: 171
+  name: FOURTH FRONT RH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8}
+- id: 172
+  name: FIRST REAR LH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{10}
+- id: 173
+  name: SECOND REAR LH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{11}
+- id: 174
+  name: THIRD REAR LH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{12}
+- id: 175
+  name: FOURTH REAR LH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{13}
+- id: 176
+  name: FIRST REAR RH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{15}
+- id: 177
+  name: SECOND REAR RH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{16}
+- id: 178
+  name: THIRD REAR RH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{17}
+- id: 179
+  name: FOURTH REAR RH IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{18}
+- id: 180
+  name: FIRST SPARE WHEEL IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{20}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{20}
+- id: 181
+  name: SECOND SPARE WHEEL IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{21}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{21}
+- id: 182
+  name: THIRD SPARE WHEEL IDENTIFICATION BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{22}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{22}
+- id: 183
+  name: FOURTH SPARE WHEEL IDENTIFICATION  BYTE
+  local_id: $16
+  service: kwp_local
+  type: int
+  formula: b{23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{23}
+- id: 184
+  name: WHEEL A POSITION
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{4} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{4} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{4} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{4} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{4} & $1F) ?==$00
+    label: NONE
+- id: 185
+  name: WHEEL B POSITION
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{9} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{9} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{9} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{9} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{9} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{9} & $1F) ?==$00
+    label: NONE
+- id: 186
+  name: WHEEL C POSITION
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{14} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{14} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{14} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{14} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{14} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{14} & $1F) ?==$00
+    label: NONE
+- id: 187
+  name: WHEEL D POSITION
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{19} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{19} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{19} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{19} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{19} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{19} & $1F) ?==$00
+    label: NONE
+- id: 188
+  name: WHEEL E POSITION
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{24} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{24} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{24} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{24} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{24} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{24} & $1F) ?==$00
+    label: NONE
+- id: 189
+  name: LEARNING STATUS
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $03) ?==$00
+    label: UNKNOWN
+  - index: 1
+    condition: (b{25} & $03) ?==$01
+    label: EIGENWHEEL
+  - index: 2
+    condition: (b{25} & $03) ?==$02
+    label: ASSIGNED
+  - index: 3
+    condition: (b{25} & $03) ?==$03
+    label: CONFIRMED
+- id: 190
+  name: BALANCING STATE
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $04) ?==$00
+    label: NOT CALIBRATED
+  - index: 1
+    condition: (b{25} & $04) ?!=$00
+    label: CALIBRATED
+- id: 191
+  name: MONITORING STATUS
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $08) ?==$00
+    label: NOT MONITORED
+  - index: 1
+    condition: (b{25} & $08) ?!=$00
+    label: MONITORED
+- id: 192
+  name: NUMBER OF WHEELS TO BE MONITORED
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{25} & $10) ?==$00
+    label: '4'
+  - index: 1
+    condition: (b{25} & $10) ?!=$00
+    label: '5'
+- id: 193
+  name: TEST
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{26} & $C0) ?==$00
+    label: NOT COMPLETED
+  - index: 1
+    condition: (b{26} & $C0) ?==$40
+    label: NOK
+  - index: 2
+    condition: (b{26} & $C0) ?==$80
+    label: IN PROGRESS
+  - index: 3
+    condition: (b{26} & $C0) ?==$C0
+    label: OK
+- id: 194
+  name: TEST
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $C0) ?==$00
+    label: NOT COMPLETED
+  - index: 1
+    condition: (b{0} & $C0) ?==$40
+    label: NOK
+  - index: 2
+    condition: (b{0} & $C0) ?==$80
+    label: IN PROGRESS
+  - index: 3
+    condition: (b{0} & $C0) ?==$C0
+    label: OK
+- id: 195
+  name: FRONT LH AERIAL'S FREQUENCY
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $01) ?==$00
+    label: NOT COMPLYING
+  - index: 1
+    condition: (b{1} & $01) ?!=$00
+    label: COMPLYING
+- id: 196
+  name: FRONT RH AERIAL'S FREQUENCY
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $02) ?==$00
+    label: NOT COMPLYING
+  - index: 1
+    condition: (b{1} & $02) ?!=$00
+    label: COMPLYING
+- id: 197
+  name: REAR LH AERIAL'S FREQUENCY
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $04) ?==$00
+    label: NOT COMPLYING
+  - index: 1
+    condition: (b{1} & $04) ?!=$00
+    label: COMPLYING
+- id: 198
+  name: REAR RH AERIAL'S FREQUENCY
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $08) ?==$00
+    label: NOT COMPLYING
+  - index: 1
+    condition: (b{1} & $08) ?!=$00
+    label: COMPLYING
+- id: 199
+  name: SPARE WHEEL AERIAL'S FREQUENCY
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $10) ?==$00
+    label: NOT COMPLYING
+  - index: 1
+    condition: (b{1} & $10) ?!=$00
+    label: COMPLYING
+- id: 200
+  name: FREQUENCY OVERLAPPING
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $40) ?==$00
+    label: NO
+  - index: 1
+    condition: (b{1} & $40) ?!=$00
+    label: YES
+- id: 201
+  name: FRONT LEFT-HAND AERIAL FREQUENCY
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $03) ?==$00
+    label: NOT AVAILABLE
+  - index: 1
+    condition: (b{2} & $03) ?==$01
+    label: 433 MHz
+  - index: 2
+    condition: (b{2} & $03) ?==$02
+    label: 315 MHz
+  - index: 3
+    condition: (b{2} & $03) ?==$03
+    label: DEDICATED
+- id: 202
+  name: FRONT RIGHT-HAND AERIAL FREQUENCY
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $0C) ?==$00
+    label: NOT AVAILABLE
+  - index: 1
+    condition: (b{2} & $0C) ?==$04
+    label: 433 MHz
+  - index: 2
+    condition: (b{2} & $0C) ?==$08
+    label: 315 MHz
+  - index: 3
+    condition: (b{2} & $0C) ?==$0C
+    label: DEDICATED
+- id: 203
+  name: REAR LEFT-HAND AERIAL FREQUENCY
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $30) ?==$00
+    label: NOT AVAILABLE
+  - index: 1
+    condition: (b{2} & $30) ?==$10
+    label: 433 MHz
+  - index: 2
+    condition: (b{2} & $30) ?==$20
+    label: 315 MHz
+  - index: 3
+    condition: (b{2} & $30) ?==$30
+    label: DEDICATED
+- id: 204
+  name: REAR RIGHT-HAND AERIAL FREQUENCY
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $C0) ?==$00
+    label: NOT AVAILABLE
+  - index: 1
+    condition: (b{2} & $C0) ?==$40
+    label: 433 MHz
+  - index: 2
+    condition: (b{2} & $C0) ?==$80
+    label: 315 MHz
+  - index: 3
+    condition: (b{2} & $C0) ?==$C0
+    label: DEDICATED
+- id: 205
+  name: WHEEL B POSITION
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{9} & $01) ?==$01
+    label: FRONT LH
+  - index: 1
+    condition: (b{9} & $02) ?==$02
+    label: FRONT RH
+  - index: 2
+    condition: (b{9} & $04) ?==$04
+    label: REAR LH
+  - index: 3
+    condition: (b{9} & $08) ?==$08
+    label: REAR RH
+  - index: 4
+    condition: (b{9} & $10) ?==$10
+    label: SPARE WHEEL
+  - index: 5
+    condition: (b{9} & $1F) ?==$00
+    label: NONE
+- id: 206
+  name: FRONT LH ID
+  local_id: $11
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3,4,5,6,7}
+- id: 207
+  name: FRONT RH ID
+  local_id: $11
+  service: kwp_local
+  type: float
+  formula: b{5,6,7,8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3,4,5,6,7}
+- id: 208
+  name: REAR LH ID
+  local_id: $11
+  service: kwp_local
+  type: float
+  formula: b{10,11,12,13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3,4,5,6,7}
+- id: 209
+  name: REAR RH ID
+  local_id: $11
+  service: kwp_local
+  type: float
+  formula: b{15,16,17,18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3,4,5,6,7}
+- id: 210
+  name: SPARE WHEEL ID
+  local_id: $11
+  service: kwp_local
+  type: float
+  formula: b{20,21,22,23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3,4,5,6,7}
+- id: 211
+  name: BALANCING STATE
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==$00
+    label: '0'
+  - index: 1
+    condition: (b{0} & $04) ?!=$00
+    label: '1'
+- id: 212
+  name: TEST
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $C0) ?==$00
+    label: '0'
+  - index: 1
+    condition: (b{2} & $C0) ?==$40
+    label: '1'
+  - index: 2
+    condition: (b{2} & $C0) ?==$80
+    label: '2'
+  - index: 3
+    condition: (b{2} & $C0) ?==$C0
+    label: '3'
+- id: 213
+  name: TEST
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $C0) ?==$00
+    label: '0'
+  - index: 1
+    condition: (b{0} & $C0) ?==$40
+    label: '1'
+  - index: 2
+    condition: (b{0} & $C0) ?==$80
+    label: '2'
+  - index: 3
+    condition: (b{0} & $C0) ?==$C0
+    label: '3'
+- id: 214
+  name: TEST
+  local_id: $12
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $C0) ?==$00
+    label: '0'
+  - index: 1
+    condition: (b{0} & $C0) ?==$40
+    label: '1'
+  - index: 2
+    condition: (b{0} & $C0) ?==$80
+    label: '2'
+  - index: 3
+    condition: (b{0} & $C0) ?==$C0
+    label: '3'
+faults:
+- id: 0
+  name: ECU ERROR
+  local_id: $01 $00
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 1
+  name: ECU NOT INITIALISED
+  local_id: $02 $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 2
+  name: INITIALISATION NOT POSSIBLE
+  local_id: $02 $10
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 3
+  name: TOO MANY WHEEL SENSORS
+  local_id: $02 $02
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 4
+  name: WHEEL STATUS NOT REACHED
+  local_id: $02 $03
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 5
+  name: PIN 30 UNDERVOLTAGE
+  local_id: $03 $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 6
+  name: PIN 30 OVERVOLTAGE
+  local_id: $03 $02
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 7
+  name: INTERMITTENT VOLTAGE ON PIN 30
+  local_id: $03 $03
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 8
+  name: CAN GENERAL ERROR
+  local_id: $0A $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 9
+  name: BUS CAN NOT WORKING
+  local_id: $0A $02
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 10
+  name: NO CAN MESSAGE (STATUS_NBC) (0380H)
+  local_id: $0A $10
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 11
+  name: NO CAN MESSAGE (STATUS_B-NCM) (0281H)
+  local_id: $0A $20
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 12
+  name: CAN MESSAGE (STATUS_B-NCM):DATA NOT PLAUSIBLE (0281H)
+  local_id: $0A $21
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 13
+  name: NO CAN MESSAGE (VEHICLE_SPEED & ODOMETER) (02A0H)
+  local_id: $0A $30
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 14
+  name: CAN MESSAGE (VEHICLE_SPEED & ODOMETER):DATA NOT PLAUSIBLE (02A0H)
+  local_id: $0A $31
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 15
+  name: NO CAN MESSAGE (STATUS_NPG) (0388H)
+  local_id: $0A $40
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 16
+  name: CAN MESSAGE (STATUS_NPG):DATA NOT PLAUSIBLE (0388H)
+  local_id: $0A $41
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 17
+  name: NO CAN MESSAGE (STATUS_NIM) (03CEH)
+  local_id: $0A $50
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 18
+  name: CAN LINE ERROR (WIRING)
+  local_id: $0A $03
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 19
+  name: CAN ERROR NOT SETTABLE DUE TO UNDERVOLTAGE/OVERVOLTAGE
+  local_id: $0A $04
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 20
+  name: FRONT LH WHEEL SENSOR ERROR
+  local_id: $0C $10
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 21
+  name: NO RECEPTION FROM FRONT LH WHEEL SENSOR
+  local_id: $0C $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 22
+  name: FRONT RH WHEEL SENSOR ERROR
+  local_id: $0D $10
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 23
+  name: NO RECEPTION FROM FRONT RH WHEEL SENSOR
+  local_id: $0D $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 24
+  name: REAR LH WHEEL SENSOR ERROR
+  local_id: $0E $10
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 25
+  name: NO RECEPTION FROM REAR LH WHEEL SENSOR
+  local_id: $0E $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 26
+  name: REAR RH WHEEL SENSOR ERROR
+  local_id: $0F $10
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 27
+  name: NO RECEPTION FRONT REAR RH WHEEL SENSOR
+  local_id: $0F $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 28
+  name: SPARE WHEEL SENSOR ERROR
+  local_id: $10 $10
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 29
+  name: NO RECEPTION FROM SPARE WHEEL SENSOR
+  local_id: $10 $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 30
+  name: 'ERROR: WHEEL SENSOR WITH UNKNOWN POSITION'
+  local_id: $11 $10
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 31
+  name: NO RECEPTION FROM SENSOR WITH UNKNOWN POSITION
+  local_id: $11 $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 32
+  name: 'FRONT LH WHEEL ERROR: DEFECTIVE AERIAL OR LINE'
+  local_id: $17 $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 33
+  name: 'FRONT RH WHEEL ERROR: DEFECTIVE AERIAL OR LINE'
+  local_id: $18 $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 34
+  name: 'REAR LH WHEEL ERROR: DEFECTIVE AERIAL OR LINE'
+  local_id: $19 $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 35
+  name: 'REAR RH WHEEL ERROR: DEFECTIVE AERIAL OR LINE'
+  local_id: $1A $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 36
+  name: 'SPARE WHEEL ERROR: DEFECTIVE AERIAL OR LINE'
+  local_id: $1B $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 37
+  name: FRONT LH WHEEL AERIAL ERROR
+  local_id: $1C $00
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 38
+  name: FRONT RH WHEEL AERIAL ERROR
+  local_id: $1D $00
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 39
+  name: REAR LH WHEEL AERIAL ERROR
+  local_id: $1E $00
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 40
+  name: REAR RH WHEEL AERIAL ERROR
+  local_id: $1F $00
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 41
+  name: SPARE WHEEL AERIAL ERROR
+  local_id: $20 $00
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 42
+  name: 'ERROR: AERIALS WITH DIFFERENT FREQUENCIES'
+  local_id: $30 $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+procedures:
+- id: 0
+  name: ECU CALIBRATION
+  local_id: $3B $06
+- id: 1
+  name: CHECK OF RF SIGNAL TRANSMISSION HARDWARE
+  local_id: $31 $01 $0F
+- id: 2
+  name: CHECK OF FREQUENCY COUPLING HARDWARE
+  local_id: $31 $09 $20
+- id: 3
+  name: CHECK OF LIN INTERFACE ELECTRONIC HARDWARE
+  local_id: $31 $05 $20
+- id: 4
+  name: PRESSURE FRONT/BACK AXLE
+- id: 5
+  name: WRITING FRONT LEFT WHEEL IDENTIFIER
+  local_id: '1'
+  steps:
+  - seq: 1
+    title: Insert the Identifier of the Front Left Wheel
+    instruction: Insert the Identifier of the Front Left Wheel
+    reference: Insert the Identifier of the Front Left Wheel
+    request_type: 3
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: WRITING FRONT LEFT WHEEL IDENTIFIER
+    instruction: WRITING FRONT LEFT WHEEL IDENTIFIER
+    reference: WRITING FRONT LEFT WHEEL IDENTIFIER
+    request_type: 4
+    local_id: $3B $03 $-- $-- $-- $-- $01
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: Wheel Identifier Written Correctly
+    instruction: Wheel Identifier Written Correctly
+    reference: Wheel Identifier Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 10
+    title: Wheel Identifier Not Written Correctly
+    instruction: Wheel Identifier Not Written Correctly
+    reference: Wheel Identifier Not Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 6
+  name: WRITING FRONT RIGHT WHEEL IDENTIFIER
+  local_id: '2'
+  steps:
+  - seq: 1
+    title: Insert the Identifier of the Front Right Wheel
+    instruction: Insert the Identifier of the Front Right Wheel
+    reference: Insert the Identifier of the Front Right Wheel
+    request_type: 3
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: WRITING FRONT RIGHT WHEEL IDENTIFIER
+    instruction: WRITING FRONT RIGHT WHEEL IDENTIFIER
+    reference: WRITING FRONT RIGHT WHEEL IDENTIFIER
+    request_type: 4
+    local_id: $3B $03 $-- $-- $-- $-- $02
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: Wheel Identifier Written Correctly
+    instruction: Wheel Identifier Written Correctly
+    reference: Wheel Identifier Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 10
+    title: Wheel Identifier Not Written Correctly
+    instruction: Wheel Identifier Not Written Correctly
+    reference: Wheel Identifier Not Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 7
+  name: WRITING REAR LEFT WHEEL IDENTIFIER
+  local_id: '3'
+  steps:
+  - seq: 1
+    title: Insert the Identifier of the Rear Left Wheel
+    instruction: Insert the Identifier of the Rear Left Wheel
+    reference: Insert the Identifier of the Rear Left Wheel
+    request_type: 3
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: WRITING REAR LEFT WHEEL IDENTIFIER
+    instruction: WRITING REAR LEFT WHEEL IDENTIFIER
+    reference: WRITING REAR LEFT WHEEL IDENTIFIER
+    request_type: 4
+    local_id: $3B $03 $-- $-- $-- $-- $04
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: Wheel Identifier Written Correctly
+    instruction: Wheel Identifier Written Correctly
+    reference: Wheel Identifier Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 10
+    title: Wheel Identifier Not Written Correctly
+    instruction: Wheel Identifier Not Written Correctly
+    reference: Wheel Identifier Not Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 8
+  name: WRITING REAR RIGHT WHEEL IDENTIFIER
+  local_id: '4'
+  steps:
+  - seq: 1
+    title: Insert the Identifier of the Rear Right Wheel
+    instruction: Insert the Identifier of the Rear Right Wheel
+    reference: Insert the Identifier of the Rear Right Wheel
+    request_type: 3
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: WRITING REAR RIGHT WHEEL IDENTIFIER
+    instruction: WRITING REAR RIGHT WHEEL IDENTIFIER
+    reference: WRITING REAR RIGHT WHEEL IDENTIFIER
+    request_type: 4
+    local_id: $3B $03 $-- $-- $-- $-- $08
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: Wheel Identifier Written Correctly
+    instruction: Wheel Identifier Written Correctly
+    reference: Wheel Identifier Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 10
+    title: Wheel Identifier Not Written Correctly
+    instruction: Wheel Identifier Not Written Correctly
+    reference: Wheel Identifier Not Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 9
+  name: WRITING SPARE WHEEL IDENTIFIER
+  local_id: '5'
+  steps:
+  - seq: 1
+    title: Insert the Identifier of the Spare Wheel
+    instruction: Insert the Identifier of the Spare Wheel
+    reference: Insert the Identifier of the Spare Wheel
+    request_type: 3
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: WRITING SPARE WHEEL IDENTIFIER
+    instruction: WRITING SPARE WHEEL IDENTIFIER
+    reference: WRITING SPARE WHEEL IDENTIFIER
+    request_type: 4
+    local_id: $3B $03 $-- $-- $-- $-- $10
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: Wheel Identifier Written Correctly
+    instruction: Wheel Identifier Written Correctly
+    reference: Wheel Identifier Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 10
+    title: Wheel Identifier Not Written Correctly
+    instruction: Wheel Identifier Not Written Correctly
+    reference: Wheel Identifier Not Written Correctly
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 10
+  name: SETTING OF THE WHEELS TO BE MONITORED (4 WHEELS)
+  local_id: $3B $01 $00
+- id: 11
+  name: SETTING OF THE WHEELS TO BE MONITORED (5 WHEELS)
+  local_id: $3B $01 $01
+- id: 12
+  name: ENTERING THE REFERENCE PRESSURE (PIRELLI)
+  local_id: $3B $05 $58 $58
+- id: 13
+  name: ENTERING THE REFERENCE PRESSURE (BRIDGESTONE)
+  local_id: $3B $05 $58 $58
+- id: 14
+  name: ENTERING THE REFERENCE PRESSURE (MICHELIN)
+  local_id: $3B $05 $50 $50
+- id: 15
+  name: ENTERING THE REFERENCE PRESSURE (GOODYEAR)
+  local_id: $3B $05 $58 $58
+- id: 16
+  name: ACTIVATION OF THE MONITORING SYSTEM
+  local_id: $3B $02 $01
+- id: 17
+  name: DEACTIVATION OF THE MONITORING SYSTEM
+  local_id: $3B $02 $00

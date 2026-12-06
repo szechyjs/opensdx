@@ -1,0 +1,16 @@
+# Build outputs
+target/
+node_modules/
+dist/
+
+# Tauri build outputs
+src-tauri/target/
+
+# IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Ignore sqlite DB
+src-tauri/opensdx.sqlite
+src-tauri/opensdx.sqlite-*

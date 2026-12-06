@@ -1,0 +1,61 @@
+id: 6
+name: FERRARI 612 Scaglietti
+code: F137
+make: ferrari
+cable: L0 (HW10DIAG-L0)
+key_ecu_id: 175
+dashboard_ecu_id: 184
+vin:
+  ecu_id: 175
+  rli_id: 390
+ecus:
+- ecu_id: 175
+  eol_order: 0
+- ecu_id: 177
+  eol_order: 1
+- ecu_id: 190
+  eol_order: 1
+- ecu_id: 171
+  eol_order: 2
+- ecu_id: 184
+  eol_order: 3
+- ecu_id: 189
+  eol_order: 4
+- ecu_id: 180
+  eol_order: 6
+- ecu_id: 182
+  eol_order: 8
+- ecu_id: 183
+  eol_order: 17
+- ecu_id: 187
+  eol_order: 9
+- ecu_id: 176
+  eol_order: 10
+- ecu_id: 178
+  eol_order: 11
+- ecu_id: 173
+  eol_order: 18
+- ecu_id: 174
+  eol_order: 23
+- ecu_id: 307
+  eol_order: 24
+- ecu_id: 172
+  eol_order: 26
+- ecu_id: 179
+  eol_order: 27
+- ecu_id: 308
+  eol_order: 28
+- ecu_id: 218
+  eol_order: -1
+- ecu_id: 181
+  eol_order: 14
+- ecu_id: 265
+  eol_order: 1
+- ecu_id: 266
+  eol_order: 1
+- ecu_id: 288
+  eol_order: 1
+- ecu_id: 289
+  eol_order: 1
+- ecu_id: 280
+  eol_order: 10

@@ -1,0 +1,318 @@
+id: 459
+name: NODE SUSPENSIONS CHECK [NCS]
+protocol: uds
+bus: can_c
+baud: 500000
+tester_address: 241
+can:
+  ecu_address: 1
+  tx_id: -26406
+  rx_id: -3781
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+infos:
+- id: 0
+  name: 'SPARE PART NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $87)'
+  type: int
+- id: 1
+  name: 'VIN:'
+  local_id: ''
+  service: kwp_local
+  formula: '@v($22 $F1 $90)'
+  type: int
+- id: 2
+  name: 'HW NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $92)'
+  type: int
+- id: 3
+  name: 'HW VERSION:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $93)'
+  type: int
+- id: 4
+  name: 'SW NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $94)'
+  type: int
+- id: 5
+  name: 'SW VERSION:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $95)'
+  type: int
+- id: 6
+  name: 'OMOLOGATION CODE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $96)'
+  type: int
+- id: 7
+  name: 'ISO CODE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $A5)'
+  type: int
+- id: 10
+  name: 'APP SOFTWARE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $81)'
+  type: int
+- id: 11
+  name: 'DATA SOFTWARE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $82)'
+  type: int
+- id: 12
+  name: 'SINCOM:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $A4)'
+  type: int
+- id: 13
+  name: 'BOOT FINGERPRINT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $83)'
+  type: int
+- id: 14
+  name: 'APP FINGERPRINT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $84)'
+  type: int
+- id: 15
+  name: 'DATA FINGERPRINT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $85)'
+  type: int
+- id: 16
+  name: 'ECU SERIAL NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $8C)'
+  type: int
+faults:
+- id: 0
+  name: ECU ERROR
+  local_id: $50 $01 $0E
+- id: 1
+  name: SUPPLY VOLTAGE - NON
+  local_id: $50 $11 $01
+- id: 2
+  name: SUPPLY VOLTAGE - NON
+  local_id: $50 $11 $02
+- id: 3
+  name: SUPPLY VOLTAGE - NON
+  local_id: $50 $11 $08
+- id: 4
+  name: ECU CODING
+  local_id: $50 $12 $04
+- id: 5
+  name: ECU CODING
+  local_id: $50 $12 $08
+- id: 6
+  name: ECU / DAMPER THERMAL ERROR
+  local_id: $50 $13 $01
+- id: 7
+  name: DAMPER TEMPERATURE PLAUSIBILITY
+  local_id: $50 $14 $08
+- id: 8
+  name: LF POSITION SENSOR - NON
+  local_id: $50 $21 $06
+- id: 9
+  name: LF POSITION SENSOR - NON
+  local_id: $50 $21 $07
+- id: 10
+  name: LF POSITION SENSOR - NON
+  local_id: $50 $21 $08
+- id: 11
+  name: LF POSITION SENSOR - NON
+  local_id: $50 $21 $0B
+- id: 12
+  name: RF POSITION SENSOR - NON
+  local_id: $50 $22 $06
+- id: 13
+  name: RF POSITION SENSOR - NON
+  local_id: $50 $22 $07
+- id: 14
+  name: RF POSITION SENSOR - NON
+  local_id: $50 $22 $08
+- id: 15
+  name: RF POSITION SENSOR - NON
+  local_id: $50 $22 $0B
+- id: 16
+  name: LR POSITION SENSOR - NON
+  local_id: $50 $23 $06
+- id: 17
+  name: LR POSITION SENSOR - NON
+  local_id: $50 $23 $07
+- id: 18
+  name: LR POSITION SENSOR - NON
+  local_id: $50 $23 $08
+- id: 19
+  name: LR POSITION SENSOR - NON
+  local_id: $50 $23 $0B
+- id: 20
+  name: RR POSITION SENSOR - NON
+  local_id: $50 $24 $06
+- id: 21
+  name: RR POSITION SENSOR - NON
+  local_id: $50 $24 $07
+- id: 22
+  name: RR POSITION SENSOR - NON
+  local_id: $50 $24 $08
+- id: 23
+  name: RR POSITION SENSOR - NON
+  local_id: $50 $24 $0B
+- id: 24
+  name: LF DAMPER COIL - NON
+  local_id: $52 $01 $06
+- id: 25
+  name: LF DAMPER COIL - NON
+  local_id: $52 $01 $07
+- id: 26
+  name: LF DAMPER COIL - NON
+  local_id: $52 $01 $08
+- id: 27
+  name: LF DAMPER COIL - NON
+  local_id: $52 $01 $0B
+- id: 28
+  name: RF DAMPER COIL
+  local_id: $52 $02 $06
+- id: 29
+  name: RF DAMPER COIL
+  local_id: $52 $02 $07
+- id: 30
+  name: RF DAMPER COIL
+  local_id: $52 $02 $08
+- id: 31
+  name: RF DAMPER COIL
+  local_id: $52 $02 $0B
+- id: 32
+  name: LR DAMPER COIL
+  local_id: $52 $03 $06
+- id: 33
+  name: LR DAMPER COIL
+  local_id: $52 $03 $07
+- id: 34
+  name: LR DAMPER COIL
+  local_id: $52 $03 $08
+- id: 35
+  name: LR DAMPER COIL
+  local_id: $52 $03 $0B
+- id: 36
+  name: RR DAMPER COIL
+  local_id: $52 $04 $06
+- id: 37
+  name: RR DAMPER COIL
+  local_id: $52 $04 $07
+- id: 38
+  name: RR DAMPER COIL
+  local_id: $52 $04 $08
+- id: 39
+  name: RR DAMPER COIL
+  local_id: $52 $04 $0B
+- id: 40
+  name: LF DAMPER COIL AND HARNESS RESISTANCE
+  local_id: $52 $05 $01
+- id: 41
+  name: LF DAMPER COIL AND HARNESS RESISTANCE
+  local_id: $52 $05 $02
+- id: 42
+  name: RF DAMPER COIL AND HARNESS RESISTANCE
+  local_id: $52 $06 $01
+- id: 43
+  name: RF DAMPER COIL AND HARNESS RESISTANCE
+  local_id: $52 $06 $02
+- id: 44
+  name: LR DAMPER COIL AND HARNESS RESISTANCE
+  local_id: $52 $07 $01
+- id: 45
+  name: LR DAMPER COIL AND HARNESS RESISTANCE
+  local_id: $52 $07 $02
+- id: 46
+  name: RR DAMPER COIL AND HARNESS RESISTANCE
+  local_id: $52 $08 $01
+- id: 47
+  name: RR DAMPER COIL AND HARNESS RESISTANCE
+  local_id: $52 $08 $02
+- id: 48
+  name: SENSOR SUPPLY
+  local_id: $53 $01 $01
+- id: 49
+  name: SENSOR SUPPLY
+  local_id: $53 $01 $02
+- id: 50
+  name: VERTICAL BODY ACCEL. 1
+  local_id: $54 $01 $06
+- id: 51
+  name: VERTICAL BODY ACCEL. 1
+  local_id: $54 $01 $07
+- id: 52
+  name: VERTICAL BODY ACCEL. 2
+  local_id: $54 $02 $06
+- id: 53
+  name: VERTICAL BODY ACCEL. 2
+  local_id: $54 $02 $07
+- id: 54
+  name: VERTICAL BODY ACCEL. 3
+  local_id: $54 $02 $07
+- id: 55
+  name: VERTICAL BODY ACCEL. 3
+  local_id: $54 $03 $06
+- id: 56
+  name: NODE BUS - OFF (C
+  local_id: $C0 $01 $87
+- id: 57
+  name: NODE BUS - OFF (C
+  local_id: $C0 $01 $88
+- id: 58
+  name: LOST COMMUNICATIONS WITH NBC
+  local_id: $D7 $00 $86
+- id: 59
+  name: LOST COMMUNICATIONS WITH NBC
+  local_id: $D7 $00 $87
+- id: 60
+  name: LOST COMMUNICATIONS WITH NCM
+  local_id: $D7 $01 $87
+- id: 61
+  name: LOST COMMUNICATIONS WITH NCM
+  local_id: $D7 $01 $88
+- id: 62
+  name: LOST COMMUNICATIONS WITH NFR
+  local_id: $D7 $06 $87
+- id: 63
+  name: LOST COMMUNICATIONS WITH NFR
+  local_id: $D7 $06 $88
+- id: 64
+  name: LOST COMMUNICATIONS WITH NCR
+  local_id: $D7 $11 $87
+- id: 65
+  name: LOST COMMUNICATIONS WITH NCR
+  local_id: $D7 $11 $88
+- id: 66
+  name: LOST COMMUNICATIONS WITH NAS
+  local_id: $D7 $12 $87
+- id: 67
+  name: LOST COMMUNICATIONS WITH NAS
+  local_id: $D7 $12 $88
+- id: 68
+  name: LOST COMMUNICATIONS WITH NYL
+  local_id: $D7 $15 $86
+- id: 69
+  name: LOST COMMUNICATIONS WITH NYL
+  local_id: $D7 $15 $87

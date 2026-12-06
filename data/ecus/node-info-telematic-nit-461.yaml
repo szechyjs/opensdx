@@ -1,0 +1,342 @@
+id: 461
+name: NODE INFO TELEMATIC [NIT]
+protocol: uds
+bus: can_c
+baud: 500000
+tester_address: 241
+can:
+  ecu_address: 1
+  tx_id: -26406
+  rx_id: -3710
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+infos:
+- id: 0
+  name: 'SPARE PART NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $87)'
+  type: int
+- id: 1
+  name: 'VIN:'
+  local_id: ''
+  service: kwp_local
+  formula: '@v($22 $F1 $90)'
+  type: int
+- id: 2
+  name: 'HW NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $92)'
+  type: int
+- id: 3
+  name: 'HW VERSION:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $93)'
+  type: int
+- id: 4
+  name: 'SW NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $94)'
+  type: int
+- id: 5
+  name: 'SW VERSION:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $95)'
+  type: int
+- id: 6
+  name: 'OMOLOGATION CODE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $96)'
+  type: int
+- id: 7
+  name: 'ISO CODE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $A5)'
+  type: int
+- id: 10
+  name: 'APP SOFTWARE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $81)'
+  type: int
+- id: 11
+  name: 'DATA SOFTWARE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $82)'
+  type: int
+- id: 12
+  name: 'SINCOM:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $A4)'
+  type: int
+- id: 13
+  name: 'BOOT FINGERPRINT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $83)'
+  type: int
+- id: 14
+  name: 'APP FINGERPRINT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $84)'
+  type: int
+- id: 15
+  name: 'DATA FINGERPRINT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $85)'
+  type: int
+- id: 16
+  name: 'ECU SERIAL NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $8C)'
+  type: int
+faults:
+- id: 0
+  name: VES VIDEO INPUT
+  local_id: $00 $00 $13
+- id: 1
+  name: FRONT LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $00 $11
+- id: 2
+  name: FRONT LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $00 $12
+- id: 3
+  name: FRONT LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $00 $13
+- id: 4
+  name: FRONT LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $00 $1A
+- id: 5
+  name: FRONT LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $00 $92
+- id: 6
+  name: FRONT RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $04 $11
+- id: 7
+  name: FRONT RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $04 $12
+- id: 8
+  name: FRONT RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $04 $13
+- id: 9
+  name: FRONT RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $04 $1A
+- id: 10
+  name: FRONT RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $04 $92
+- id: 11
+  name: REAR LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $08 $11
+- id: 12
+  name: REAR LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $08 $12
+- id: 13
+  name: REAR LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $08 $13
+- id: 14
+  name: REAR LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $08 $1A
+- id: 15
+  name: REAR LEFT AUDIO SPEAKER OUTPUT
+  local_id: $94 $08 $92
+- id: 16
+  name: REAR RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $0C $11
+- id: 17
+  name: REAR RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $0C $12
+- id: 18
+  name: REAR RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $0C $13
+- id: 19
+  name: REAR RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $0C $1A
+- id: 20
+  name: REAR RIGHT AUDIO SPEAKER OUTPUT
+  local_id: $94 $0C $92
+- id: 21
+  name: RADIO UNIT HIGH TEMPERATURE
+  local_id: $94 $2A $4B
+- id: 22
+  name: MICROPHONE 1
+  local_id: $94 $3A $11
+- id: 23
+  name: MICROPHONE 1
+  local_id: $94 $3A $12
+- id: 24
+  name: MICROPHONE 1
+  local_id: $94 $3A $1A
+- id: 25
+  name: MICROPHONE 2
+  local_id: $94 $3D $11
+- id: 26
+  name: MICROPHONE 2
+  local_id: $94 $3D $12
+- id: 27
+  name: MICROPHONE 2
+  local_id: $94 $3D $1A
+- id: 28
+  name: CABIN EQ MISMATCH PERFORMANCE
+  local_id: $94 $88 $00
+- id: 29
+  name: HEAD UNIT BUTTON
+  local_id: $94 $DA $2A
+- id: 30
+  name: CELLULAR ANTENNA 1
+  local_id: $95 $60 $11
+- id: 31
+  name: CELLULAR ANTENNA 1
+  local_id: $95 $60 $13
+- id: 32
+  name: GPS ANTENNA
+  local_id: $95 $62 $11
+- id: 33
+  name: GPS ANTENNA
+  local_id: $95 $62 $12
+- id: 34
+  name: GPS ANTENNA
+  local_id: $95 $62 $1A
+- id: 35
+  name: SATELLITE RADIO ANTENNA
+  local_id: $95 $6B $13
+- id: 36
+  name: SATELLITE RADIO ANTENNA
+  local_id: $95 $6B $1A
+- id: 37
+  name: VES AUDIO INPUT
+  local_id: $95 $73 $13
+- id: 38
+  name: UNIVERSAL CONSUMER INTERFACE (UCI)
+  local_id: $95 $77 $13
+- id: 39
+  name: AUDIO ANTENNA
+  local_id: $95 $78 $13
+- id: 40
+  name: AUDIO ANTENNA
+  local_id: $95 $78 $1A
+- id: 41
+  name: DIVERSITY ANTENNA
+  local_id: $95 $79 $13
+- id: 42
+  name: DIVERSITY ANTENNA
+  local_id: $95 $79 $1A
+- id: 43
+  name: DAB ANTENNA
+  local_id: $95 $7A $28
+- id: 44
+  name: DAB ANTENNA
+  local_id: $95 $7A $36
+- id: 45
+  name: SATELLITE REGION MISMATCH US/CANADA
+  local_id: $95 $7B $00
+- id: 46
+  name: SATELLITE REGION MISMATCH ROW
+  local_id: $95 $7C $00
+- id: 47
+  name: TOUCH SCREEN LOCKED
+  local_id: $95 $7E $00
+- id: 48
+  name: SYSTEM VOLTAGE LOW
+  local_id: $A1 $0A $16
+- id: 49
+  name: SYSTEM VOLTAGE HIGH
+  local_id: $A1 $0B $17
+- id: 50
+  name: CURRENT VIN MISSING / MISMATCH
+  local_id: $A2 $06 $00
+- id: 51
+  name: RADIO INTERNAL
+  local_id: $A2 $1E $00
+- id: 52
+  name: VEHICLE CONFIGURATION NOT PROGRAMMED
+  local_id: $A2 $2C $00
+- id: 53
+  name: Vehicle Configuration Mismatch
+  local_id: $A2 $3B $00
+- id: 54
+  name: AIRBAG SIGNAL TEST FAILED
+  local_id: $A7 $3F $00
+- id: 55
+  name: C-CAN
+  local_id: $C0 $01 $00
+- id: 56
+  name: C CAN BUS OFF PERFORMANCE
+  local_id: $C0 $02 $00
+- id: 57
+  name: I CAN
+  local_id: $C0 $10 $00
+- id: 58
+  name: I CAN BUS OFF PERFORMANCE
+  local_id: $C0 $11 $00
+- id: 59
+  name: B CAN
+  local_id: $C0 $19 $00
+- id: 60
+  name: B CAN BUS OFF PERFORMANCE
+  local_id: $C0 $20 $00
+- id: 61
+  name: Lost Communication With ECM/PCM
+  local_id: $C1 $00 $00
+- id: 62
+  name: LOST COMMUNICATION WITH ANTI-LOCK BRAKE SYSTEM (ABS) CONTROL MODULE
+  local_id: $C1 $21 $00
+- id: 63
+  name: Lost Communication With Body Control Module
+  local_id: $C1 $40 $00
+- id: 64
+  name: LOST COMMUNICATION WITH MULTI-PURPOSE MODULE
+  local_id: $C1 $43 $00
+- id: 65
+  name: Lost Communication with Occupant Restraint Controller (ORC)
+  local_id: $C1 $51 $00
+- id: 66
+  name: Lost Communication With Cluster/CCN
+  local_id: $C1 $55 $00
+- id: 67
+  name: LOST COMMUNICATION WITH HVAC CONTROL MODULE
+  local_id: $C1 $64 $00
+- id: 68
+  name: LOST COMMUNICATION WITH AUDIO AMPLIFIER
+  local_id: $C1 $86 $00
+- id: 69
+  name: LOST COMMUNICATION WITH DVD PLAYER
+  local_id: $C1 $87 $00
+- id: 70
+  name: LOST COMMUNICATION WITH VEHICLE ENTERTAINMENT CONTROL MODULE - REAR 1
+  local_id: $C1 $96 $00
+- id: 71
+  name: LOST COMMUNICATION WITH DRIVER DOOR MODULE
+  local_id: $C1 $99 $00
+- id: 72
+  name: LOST COMMUNICATION WITH PASSENGER DOOR MODULE
+  local_id: $C2 $00 $00
+- id: 73
+  name: LOST COMMUNICATION WITH POWER FOLDING TOP CONTROL MODULE
+  local_id: $C2 $06 $00
+- id: 74
+  name: LOST COMMUNICATION WITH HEATED SEAT CONTROL MODULE
+  local_id: $C2 $08 $00
+- id: 75
+  name: LOST COMMUNICATION WITH MEMORY SEAT CONTROL MODULE
+  local_id: $C2 $09 $00
+- id: 76
+  name: LOST COMMUNICATION WITH VEHICLE ENTERTAINMENT CONTROL MODULE - REAR 2
+  local_id: $C2 $49 $00
+- id: 77
+  name: LOST COMMUNICATION WITH INTEGRATED CENTER STACK (ICS)
+  local_id: $D1 $B8 $00

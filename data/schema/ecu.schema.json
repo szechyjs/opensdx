@@ -1,0 +1,392 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/opensdx/opensdx/ecu.schema.json",
+  "title": "ECU Definition",
+  "description": "Defines the connection parameters, parameters, faults, and procedures for a single ECU.",
+  "type": "object",
+  "required": ["id", "name", "protocol", "bus"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "Unique numeric ID matching the original SDX ECU ID."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable ECU name e.g. 'Engine Control Unit (NCM_RH)'."
+    },
+    "supplier": {
+      "type": "string",
+      "description": "ECU supplier/manufacturer name."
+    },
+    "protocol": {
+      "type": "string",
+      "enum": ["kwp2000", "uds", "uds_np", "uds_line2", "bridge_sd3", "vodafone_lin"],
+      "description": "Diagnostic protocol used to communicate with this ECU."
+    },
+    "bus": {
+      "type": "string",
+      "enum": ["k_line_iso1", "k_line_iso2", "can_b", "can_c"],
+      "description": "Physical bus this ECU is connected to."
+    },
+    "baud": {
+      "type": "integer",
+      "description": "Communication baud rate (e.g. 10400 for K-Line, 500000 for CAN-C)."
+    },
+    "tester_present": {
+      "type": "boolean",
+      "description": "Whether TesterPresent must be sent to keep the session alive.",
+      "default": false
+    },
+    "module_function": {
+      "type": "integer",
+      "description": "Special module function handler ID (0 = standard).",
+      "default": 0
+    },
+    "kline": {
+      "type": "object",
+      "description": "K-Line / KWP2000 specific connection parameters.",
+      "additionalProperties": false,
+      "required": ["ecu_address"],
+      "properties": {
+        "ecu_address": {
+          "type": "integer",
+          "description": "ECU physical K-Line address byte."
+        },
+        "tester_address": {
+          "type": "integer",
+          "description": "Tester physical address byte."
+        },
+        "keyword": {
+          "type": "integer",
+          "description": "KWP2000 keyword variant."
+        },
+        "session_byte": {
+          "type": "integer",
+          "description": "StartDiagnosticSession sub-function byte."
+        },
+        "timing": {
+          "type": "object",
+          "description": "KWP2000 timing parameters in microseconds.",
+          "additionalProperties": false,
+          "properties": {
+            "w0_min": { "type": "integer" },
+            "w0_max": { "type": "integer" },
+            "w1_min": { "type": "integer" },
+            "w1_max": { "type": "integer" },
+            "w2_min": { "type": "integer" },
+            "w2_max": { "type": "integer" },
+            "w3_min": { "type": "integer" },
+            "w3_max": { "type": "integer" },
+            "w4_min": { "type": "integer" },
+            "w4_max": { "type": "integer" },
+            "w5_min": { "type": "integer" },
+            "w5_max": { "type": "integer" },
+            "p1_min": { "type": "integer" },
+            "p1_max": { "type": "integer" },
+            "p2_min": { "type": "integer" },
+            "p2_max": { "type": "integer" },
+            "p3_min": { "type": "integer" },
+            "p3_max": { "type": "integer" },
+            "p4_min": { "type": "integer" },
+            "p4_max": { "type": "integer" }
+          }
+        },
+        "max_block_length": { "type": "integer" },
+        "init_retry": { "type": "integer" },
+        "char_retry": { "type": "integer" },
+        "block_retry": { "type": "integer" }
+      }
+    },
+    "can": {
+      "type": "object",
+      "description": "CAN / ISO-TP specific connection parameters.",
+      "additionalProperties": false,
+      "required": ["tx_id", "rx_id", "ecu_address"],
+      "properties": {
+        "ecu_address": {
+          "type": "integer",
+          "description": "CAN physical address of the ECU."
+        },
+        "tx_id": {
+          "type": "integer",
+          "description": "CAN arbitration ID used by the tester to send (11-bit or 29-bit)."
+        },
+        "rx_id": {
+          "type": "integer",
+          "description": "CAN arbitration ID used by the ECU to respond."
+        },
+        "extended_addressing": {
+          "type": "boolean",
+          "default": false
+        },
+        "isotp": {
+          "type": "object",
+          "description": "ISO-TP flow control parameters.",
+          "additionalProperties": false,
+          "properties": {
+            "block_size": { "type": "integer" },
+            "st_min": { "type": "integer" },
+            "wft_max": { "type": "integer" },
+            "use_padding": { "type": "boolean" },
+            "padding_byte": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "security_access": {
+      "type": "object",
+      "description": "Seed/key security access parameters.",
+      "additionalProperties": false,
+      "required": ["seed_request", "key_send", "seed_bytes"],
+      "properties": {
+        "seed_request": {
+          "type": "integer",
+          "description": "Sub-function byte for the seed request service."
+        },
+        "key_send": {
+          "type": "integer",
+          "description": "Sub-function byte for sending the key."
+        },
+        "seed_bytes": {
+          "type": "integer",
+          "description": "Number of seed bytes. 1 means ECU expects Electronic Code directly."
+        },
+        "access_parameter": { "type": "integer" },
+        "access_allowed": {
+          "type": "integer",
+          "description": "Bitmask of operations unlocked after successful access."
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "description": "Named parameter groups used to organise the Parameters tab.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "parameter_ids": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "description": "Ordered list of RLI IDs in this group."
+          }
+        }
+      }
+    },
+    "infos": {
+      "type": "array",
+      "description": "Read-only ECU identification items (software version, VIN, etc.).",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "local_id", "service"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "local_id": { "type": "string", "description": "Hex service bytes e.g. '$31'" },
+          "service": { "type": "string" },
+          "formula": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["float", "int", "ascii", "hex", "binary", "lookup"]
+          },
+          "unit": { "type": "string" },
+          "decimals": { "type": "integer" }
+        }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "description": "Live data parameters (RLIs).",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "local_id", "service", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "local_id": { "type": "string", "description": "Hex service bytes e.g. '$31'" },
+          "service": {
+            "type": "string",
+            "description": "Service type: kwp_local ($00/$21), kwp_group ($21), uds_by_id ($22), iocbi ($2F/$30)",
+            "enum": ["kwp_local", "kwp_group", "uds_by_id", "iocbi_kwp", "iocbi_uds"]
+          },
+          "type": {
+            "type": "string",
+            "enum": ["float", "int", "ascii", "hex", "binary", "lookup"]
+          },
+          "formula": {
+            "type": "string",
+            "description": "Formula expression e.g. 'b{0}/10' or 'i(b{0,1}*0.5)'"
+          },
+          "unit": { "type": "string" },
+          "decimals": { "type": "integer", "default": 0 },
+          "writable": { "type": "boolean", "default": false },
+          "min_value": { "type": "number" },
+          "max_value": { "type": "number" },
+          "formula_write": { "type": "string" },
+          "unit_write": { "type": "string" },
+          "lookup_entries": {
+            "type": "array",
+            "description": "For type=lookup: condition/label pairs.",
+            "items": {
+              "type": "object",
+              "required": ["index", "condition", "label"],
+              "additionalProperties": false,
+              "properties": {
+                "index": { "type": "integer" },
+                "condition": { "type": "string" },
+                "label": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "faults": {
+      "type": "array",
+      "description": "Diagnostic trouble codes (DTCs).",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "local_id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "local_id": { "type": "string", "description": "Hex bytes identifying this DTC e.g. '$50 $17'" },
+          "details": {
+            "type": "array",
+            "description": "Sub-byte decoding fields for this DTC.",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "local_id", "service"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "integer" },
+                "name": { "type": "string" },
+                "local_id": { "type": "string" },
+                "service": { "type": "string" },
+                "formula": { "type": "string" },
+                "type": {
+                  "type": "string",
+                  "enum": ["float", "int", "ascii", "hex", "binary", "lookup"]
+                },
+                "unit": { "type": "string" },
+                "decimals": { "type": "integer" },
+                "lookup_entries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["index", "condition", "label"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "index": { "type": "integer" },
+                      "condition": { "type": "string" },
+                      "label": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "environmental_conditions": {
+            "type": "array",
+            "description": "Freeze-frame / environmental condition IDs associated with this DTC.",
+            "items": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "environmental_conditions": {
+      "type": "array",
+      "description": "Freeze-frame field definitions for this ECU.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "local_id", "service", "type"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "local_id": { "type": "string" },
+          "service": { "type": "string" },
+          "formula": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["float", "int", "ascii", "hex", "binary", "lookup"]
+          },
+          "unit": { "type": "string" },
+          "decimals": { "type": "integer" },
+          "lookup_entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["index", "condition", "label"],
+              "additionalProperties": false,
+              "properties": {
+                "index": { "type": "integer" },
+                "condition": { "type": "string" },
+                "label": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "procedures": {
+      "type": "array",
+      "description": "Diagnostic procedures / actuator tests (IOLIs).",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "local_id": { "type": "string" },
+          "init_bytes": { "type": "string", "description": "Initialisation bytes sent before the procedure." },
+          "reboot_after": { "type": "boolean", "default": false },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["seq", "title", "request_type"],
+              "additionalProperties": false,
+              "properties": {
+                "seq": { "type": "integer", "description": "Step sequence number (ordering)." },
+                "title": { "type": "string" },
+                "instruction": { "type": "string" },
+                "reference": { "type": "string" },
+                "request_type": { "type": "integer", "description": "FK → step_request_types.id" },
+                "local_id": { "type": "string" },
+                "wait_time_ms": { "type": "integer" },
+                "min_value": { "type": "number" },
+                "max_value": { "type": "number" },
+                "ends_cycle": { "type": "boolean", "default": false },
+                "phase": { "type": "integer" },
+                "branches": {
+                  "type": "array",
+                  "description": "Conditional branches — on condition, jump to target step.",
+                  "items": {
+                    "type": "object",
+                    "required": ["index", "condition", "target_seq", "status"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "index": { "type": "integer" },
+                      "condition": { "type": "string" },
+                      "target_seq": { "type": "integer" },
+                      "status": { "type": "integer" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

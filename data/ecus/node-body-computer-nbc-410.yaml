@@ -1,0 +1,10407 @@
+id: 410
+name: NODE BODY COMPUTER [NBC]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 4
+  tx_id: 1968
+  rx_id: 1984
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+security_access:
+  seed_request: 3
+  key_send: 4
+  seed_bytes: 1
+  access_parameter: 0
+  access_allowed: 34
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 44
+  - 45
+  - 47
+  - 46
+  - 48
+  - 316
+  - 317
+  - 478
+  - 479
+- id: 3
+  name: ALARM MEMORY
+  parameter_ids:
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 512
+  - 513
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 514
+  - 515
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 516
+  - 517
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 518
+  - 519
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 520
+  - 521
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 522
+  - 523
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 524
+  - 525
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 526
+  - 527
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 528
+  - 529
+  - 129
+  - 130
+  - 131
+  - 132
+  - 133
+  - 134
+  - 135
+  - 136
+  - 137
+  - 530
+  - 531
+  - 138
+  - 139
+  - 140
+- id: 4
+  name: 'Snapshot: Signals IN'
+  parameter_ids:
+  - 29
+  - 4
+  - 5
+  - 7
+  - 10
+  - 12
+  - 532
+  - 9
+  - 30
+  - 28
+  - 26
+  - 19
+  - 11
+  - 6
+  - 23
+  - 511
+  - 14
+  - 508
+  - 13
+  - 509
+  - 15
+  - 510
+  - 18
+  - 17
+  - 20
+  - 21
+  - 16
+  - 22
+  - 24
+  - 25
+  - 27
+  - 8
+- id: 5
+  name: SYSTEM-CONFIGURED NODES DIAGNOSTICS CYCLE
+  parameter_ids:
+  - 141
+  - 142
+  - 143
+  - 144
+  - 145
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 153
+  - 154
+  - 155
+  - 156
+  - 157
+  - 158
+  - 159
+  - 160
+  - 161
+  - 162
+  - 163
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  - 170
+  - 171
+  - 172
+- id: 6
+  name: SYSTEM-ACTIVE NODES DIAGNOSTICS CYCLE
+  parameter_ids:
+  - 173
+  - 174
+  - 175
+  - 176
+  - 177
+  - 178
+  - 179
+  - 180
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  - 192
+  - 193
+  - 194
+  - 195
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+- id: 7
+  name: CAN SYSTEM STORED ERRORS
+  parameter_ids:
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+  - 230
+  - 231
+  - 232
+  - 233
+  - 234
+  - 235
+  - 236
+- id: 8
+  name: CAN SYSTEM PRESENT ERRORS
+  parameter_ids:
+  - 237
+  - 238
+  - 239
+  - 240
+  - 241
+  - 242
+  - 243
+  - 244
+  - 245
+  - 246
+  - 247
+  - 248
+  - 249
+  - 250
+  - 251
+  - 252
+  - 253
+  - 254
+  - 255
+  - 256
+  - 257
+  - 258
+  - 259
+  - 260
+  - 261
+  - 262
+  - 263
+  - 264
+  - 265
+  - 266
+  - 267
+  - 268
+- id: 9
+  name: CAN WIRING PRESENT ERRORS
+  parameter_ids:
+  - 269
+  - 270
+  - 271
+  - 272
+  - 273
+  - 274
+  - 275
+  - 276
+  - 277
+  - 278
+  - 279
+  - 280
+  - 281
+  - 282
+  - 283
+  - 284
+  - 285
+  - 286
+  - 287
+  - 288
+  - 289
+  - 290
+  - 291
+  - 292
+  - 293
+  - 294
+  - 295
+  - 296
+  - 297
+  - 298
+  - 299
+  - 300
+- id: 10
+  name: EOL-CONFIG. FOR CAN SYSTEM
+  parameter_ids:
+  - 318
+  - 319
+  - 320
+  - 321
+  - 322
+  - 323
+  - 324
+  - 325
+  - 326
+  - 327
+  - 328
+  - 329
+  - 330
+  - 331
+  - 332
+  - 333
+  - 334
+  - 335
+  - 336
+  - 337
+  - 338
+  - 339
+  - 340
+  - 341
+  - 342
+  - 343
+  - 344
+  - 345
+  - 346
+  - 347
+  - 348
+  - 349
+- id: 11
+  name: EOL-CONFIG. FOR CAN SYSTEM
+  parameter_ids:
+  - 350
+  - 351
+  - 352
+  - 353
+  - 354
+  - 355
+  - 356
+  - 357
+  - 358
+  - 359
+  - 360
+  - 361
+  - 362
+  - 363
+  - 364
+  - 365
+  - 366
+  - 367
+  - 368
+  - 369
+  - 370
+  - 371
+  - 372
+  - 373
+  - 374
+  - 375
+  - 376
+  - 377
+  - 378
+  - 379
+  - 380
+  - 381
+- id: 12
+  name: EOL-ACTIVE CAN SYSTEM
+  parameter_ids:
+  - 382
+  - 383
+  - 384
+  - 385
+  - 386
+  - 387
+  - 388
+  - 389
+  - 390
+  - 391
+  - 392
+  - 393
+  - 394
+  - 395
+  - 396
+  - 397
+  - 398
+  - 399
+  - 400
+  - 401
+  - 402
+  - 403
+  - 404
+  - 405
+  - 406
+  - 407
+  - 408
+  - 409
+  - 410
+  - 411
+  - 412
+  - 413
+- id: 13
+  name: EOL-EOL CAN SYSTEM
+  parameter_ids:
+  - 414
+  - 415
+  - 416
+  - 417
+  - 418
+  - 419
+  - 420
+  - 421
+  - 422
+  - 423
+  - 424
+  - 425
+  - 426
+  - 427
+  - 428
+  - 429
+  - 430
+  - 431
+  - 432
+  - 433
+  - 434
+  - 435
+  - 436
+  - 437
+  - 438
+  - 439
+  - 440
+  - 441
+  - 442
+  - 443
+  - 444
+  - 445
+- id: 14
+  name: EOL-EOL OK CAN SYSTEM
+  parameter_ids:
+  - 446
+  - 447
+  - 448
+  - 449
+  - 450
+  - 451
+  - 452
+  - 453
+  - 454
+  - 455
+  - 456
+  - 457
+  - 458
+  - 459
+  - 460
+  - 461
+  - 462
+  - 463
+  - 464
+  - 465
+  - 466
+  - 467
+  - 468
+  - 469
+  - 470
+  - 471
+  - 472
+  - 473
+  - 474
+  - 475
+  - 476
+  - 477
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: LH DIRECTION INDICATOR INPUT
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: ACTIVE
+- id: 1
+  name: EMERGENCY INPUT
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: ACTIVE
+- id: 2
+  name: HIGH-BEAM INPUT
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: ACTIVE
+- id: 3
+  name: POWER WINDOW RAISING, PASSENGER SIDE
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: ACTIVE
+- id: 4
+  name: DRIVER SIDE DOOR STATUS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: OPEN
+- id: 5
+  name: PASSENGER DOOR STATUS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: OPEN
+- id: 6
+  name: PASSENGER POWER WINDOW UP SIGNAL FROM DRIVER SIDE
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: ACTIVE
+- id: 7
+  name: LUGGAGE COMPARTMENT CONTROL SWITCH STATUS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: ACTIVE
+- id: 8
+  name: LUGGAGE COMPARTMENT INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: OPEN
+- id: 9
+  name: FUEL LID OPENING - PUSH BUTTON STATUS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: RELEASED
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: PRESSED
+- id: 10
+  name: LUGGAGE COMPARTMENT OPENING HANDLE STATUS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: ACTIVE
+- id: 11
+  name: POWER WINDOW LOWERING, DRIVER SIDE
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{1}&$08 ?== $08
+    label: ACTIVE
+- id: 12
+  name: ENGINE COMPARTMENT STATUS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: OPEN
+- id: 13
+  name: RH DIRECTION INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: ACTIVE
+- id: 14
+  name: POWER WINDOW LOWERING, PASSENGER SIDE
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{3}&$02 ?== $02
+    label: ACTIVE
+- id: 15
+  name: LOW-BEAM INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$08 ?== $08
+    label: ON
+  - index: 1
+    condition: b{3}&$08 ?== $00
+    label: OFF
+- id: 16
+  name: BRAKE PAD INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$10 ?== $10
+    label: ON
+  - index: 1
+    condition: b{3}&$10 ?== $00
+    label: OFF
+- id: 17
+  name: FOG LIGHTS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$20 ?== $20
+    label: ON
+  - index: 1
+    condition: b{3}&$20 ?== $00
+    label: OFF
+- id: 18
+  name: POSITION LIGHT INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$80 ?== $80
+    label: ON
+  - index: 1
+    condition: b{3}&$80 ?== $00
+    label: OFF
+- id: 19
+  name: POWER WINDOW RAISING, DRIVER SIDE
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$01 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$01 ?== $01
+    label: ACTIVE
+- id: 20
+  name: REAR FOG LIGHT INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$02 ?== $02
+    label: ACTIVE
+- id: 21
+  name: HEADLIGHT WASHER INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$04 ?== $04
+    label: ACTIVE
+- id: 22
+  name: BRAKE OIL INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$20 ?== $00
+    label: LOW LEVEL
+  - index: 1
+    condition: b{4}&$20 ?== $20
+    label: PAN FULL
+- id: 23
+  name: PASSENGER POWER WINDOW DOWN SIGNAL FROM DRIVER SIDE
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$40 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$40 ?== $40
+    label: ACTIVE
+- id: 24
+  name: FIS INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$80 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$80 ?== $80
+    label: ACTIVE
+- id: 25
+  name: KEY INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$02 ?== $02
+    label: ACTIVE
+- id: 26
+  name: POSITIVE SIGNAL FROM NPB
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$04 ?== $04
+    label: ACTIVE
+- id: 27
+  name: HAND BRAKE INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $02
+    label: ACTIVATED
+  - index: 1
+    condition: b{6}&$02 ?== $00
+    label: NOT ACTIVATED
+- id: 28
+  name: SIGNAL D+ ALTERNATOR
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$FF ?== $00
+    label: CHARGED
+  - index: 1
+    condition: b{9}&$FF ?!= $00
+    label: ERROR
+- id: 29
+  name: BATTERY VOLTAGE
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{10} * 0.16
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 30
+  name: FUEL LEVEL SIGNAL
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{11}*1
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 44
+  name: SAFETY DATA ACCESS LOCK
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: ACTIVE
+- id: 45
+  name: MULTIPLEX SYSTEM
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: NOT PROGRAMMED
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: PROGRAMMED
+- id: 46
+  name: REMOTE CONTROL DATA (TABLE 2)
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NOT PROGRAMMED
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: PROGRAMMED
+- id: 47
+  name: REMOTE CONTROL DATA (TABLE 1)
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: NOT PROGRAMMED
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: PROGRAMMED
+- id: 48
+  name: IMMOBILIZER DATA
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: NOT PROGRAMMED
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: PROGRAMMED
+- id: 49
+  name: LAST ALARM INFO
+  local_id: $27
+  service: kwp_local
+  type: float
+  formula: b{0}*1
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 50
+  name: ALARM CAUSE 1
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{1}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{1}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{1}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{1}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{1}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{1}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{1}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{1}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{1}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{1}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{1}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{1}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{1}&$0F ?!= $06
+    label: ERROR
+- id: 51
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: OPEN
+- id: 52
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: OPEN
+- id: 53
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{1}&$40 ?== $00
+    label: '-----'
+- id: 54
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{1}&$80 ?== $00
+    label: '-----'
+- id: 55
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{2}&$01 ?== $01
+    label: OPEN
+- id: 56
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{2}&$02 ?== $02
+    label: OPEN
+- id: 57
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{2}&$40 ?== $40
+    label: NOT WORKING
+- id: 58
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{2}&$80 ?== $80
+    label: NOT WORKING
+- id: 59
+  name: ALARM CAUSE 2
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{3}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{3}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{3}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{3}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{3}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{3}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{3}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{3}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{3}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{3}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{3}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{3}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{3}&$0F ?!= $06
+    label: ERROR
+- id: 60
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{3}&$10 ?== $10
+    label: OPEN
+- id: 61
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{3}&$20 ?== $20
+    label: OPEN
+- id: 62
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{3}&$40 ?== $00
+    label: '-----'
+- id: 63
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{3}&$80 ?== $00
+    label: '-----'
+- id: 64
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{4}&$01 ?== $01
+    label: OPEN
+- id: 65
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{4}&$02 ?== $02
+    label: OPEN
+- id: 66
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{4}&$40 ?== $40
+    label: NOT WORKING
+- id: 67
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{4}&$80 ?== $80
+    label: NOT WORKING
+- id: 68
+  name: ALARM CAUSE 3
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{5}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{5}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{5}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{5}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{5}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{5}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{5}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{5}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{5}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{5}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{5}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{5}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{5}&$0F ?!= $06
+    label: ERROR
+- id: 69
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{5}&$10 ?== $10
+    label: OPEN
+- id: 70
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{5}&$20 ?== $20
+    label: OPEN
+- id: 71
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{5}&$40 ?== $00
+    label: '-----'
+- id: 72
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{5}&$80 ?== $00
+    label: '-----'
+- id: 73
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: OPEN
+- id: 74
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{6}&$02 ?== $02
+    label: OPEN
+- id: 75
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{6}&$40 ?== $40
+    label: NOT WORKING
+- id: 76
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{6}&$80 ?== $80
+    label: NOT WORKING
+- id: 77
+  name: ALARM CAUSE 4
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{7}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{7}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{7}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{7}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{7}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{7}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{7}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{7}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{7}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{7}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{7}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{7}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{7}&$0F ?!= $06
+    label: ERROR
+- id: 78
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{7}&$10 ?== $10
+    label: OPEN
+- id: 79
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{7}&$20 ?== $20
+    label: OPEN
+- id: 80
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{7}&$40 ?== $00
+    label: '-----'
+- id: 81
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{7}&$80 ?== $00
+    label: '-----'
+- id: 82
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{8}&$01 ?== $01
+    label: OPEN
+- id: 83
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{8}&$02 ?== $02
+    label: OPEN
+- id: 84
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: NOT WORKING
+- id: 85
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{8}&$80 ?== $80
+    label: NOT WORKING
+- id: 86
+  name: ALARM CAUSE 5
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{9}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{9}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{9}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{9}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{9}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{9}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{9}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{9}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{9}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{9}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{9}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{9}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{9}&$0F ?!= $06
+    label: ERROR
+- id: 87
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{9}&$10 ?== $10
+    label: OPEN
+- id: 88
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{9}&$20 ?== $20
+    label: OPEN
+- id: 89
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{9}&$40 ?== $00
+    label: '-----'
+- id: 90
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{9}&$80 ?== $00
+    label: '-----'
+- id: 91
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{10}&$01 ?== $01
+    label: OPEN
+- id: 92
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{10}&$02 ?== $02
+    label: OPEN
+- id: 93
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{10}&$40 ?== $40
+    label: NOT WORKING
+- id: 94
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{10}&$80 ?== $80
+    label: NOT WORKING
+- id: 95
+  name: ALARM CAUSE 6
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{11}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{11}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{11}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{11}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{11}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{11}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{11}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{11}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{11}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{11}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{11}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{11}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{11}&$0F ?!= $06
+    label: ERROR
+- id: 96
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{11}&$10 ?== $10
+    label: OPEN
+- id: 97
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{11}&$20 ?== $20
+    label: OPEN
+- id: 98
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{11}&$40 ?== $00
+    label: '-----'
+- id: 99
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{11}&$80 ?== $00
+    label: '-----'
+- id: 100
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{12}&$01 ?== $01
+    label: OPEN
+- id: 101
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{12}&$02 ?== $02
+    label: OPEN
+- id: 102
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{12}&$40 ?== $40
+    label: NOT WORKING
+- id: 103
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{12}&$80 ?== $80
+    label: NOT WORKING
+- id: 104
+  name: ALARM CAUSE 7
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{13}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{13}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{13}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{13}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{13}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{13}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{13}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{13}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{13}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{13}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{13}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{13}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{13}&$0F ?!= $06
+    label: ERROR
+- id: 105
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{13}&$10 ?== $10
+    label: OPEN
+- id: 106
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{13}&$20 ?== $20
+    label: OPEN
+- id: 107
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{13}&$40 ?== $00
+    label: '-----'
+- id: 108
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{13}&$80 ?== $00
+    label: '-----'
+- id: 109
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{14}&$01 ?== $01
+    label: OPEN
+- id: 110
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{14}&$02 ?== $02
+    label: OPEN
+- id: 111
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{14}&$40 ?== $40
+    label: NOT WORKING
+- id: 112
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{14}&$80 ?== $80
+    label: NOT WORKING
+- id: 113
+  name: ALARM CAUSE 8
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{15}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{15}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{15}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{15}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{15}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{15}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{15}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{15}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{15}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{15}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{15}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{15}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{15}&$0F ?!= $06
+    label: ERROR
+- id: 114
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{15}&$10 ?== $10
+    label: OPEN
+- id: 115
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{15}&$20 ?== $20
+    label: OPEN
+- id: 116
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{15}&$40 ?== $00
+    label: '-----'
+- id: 117
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{15}&$80 ?== $00
+    label: '-----'
+- id: 118
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{16}&$01 ?== $01
+    label: OPEN
+- id: 119
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{16}&$02 ?== $02
+    label: OPEN
+- id: 120
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{16}&$40 ?== $40
+    label: NOT WORKING
+- id: 121
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{16}&$80 ?== $80
+    label: NOT WORKING
+- id: 122
+  name: ALARM CAUSE 9
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{17}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{17}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{17}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{17}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{17}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{17}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{17}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{17}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{17}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{17}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{17}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{17}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{17}&$0F ?!= $06
+    label: ERROR
+- id: 123
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{17}&$10 ?== $10
+    label: OPEN
+- id: 124
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{17}&$20 ?== $20
+    label: OPEN
+- id: 125
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{17}&$40 ?== $00
+    label: '-----'
+- id: 126
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{17}&$80 ?== $00
+    label: '-----'
+- id: 127
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{18}&$01 ?== $01
+    label: OPEN
+- id: 128
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{18}&$02 ?== $02
+    label: OPEN
+- id: 129
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{18}&$40 ?== $40
+    label: NOT WORKING
+- id: 130
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{18}&$80 ?== $80
+    label: NOT WORKING
+- id: 131
+  name: ALARM CAUSE 10
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$0F ?== $0B
+    label: +30 BODY
+  - index: 1
+    condition: b{19}&$0F ?== $09
+    label: LUGGAGE COMPARTMENT
+  - index: 2
+    condition: b{19}&$0F ?== $00
+    label: NO ALARM
+  - index: 3
+    condition: b{19}&$0F ?== $0A
+    label: '15'
+  - index: 4
+    condition: b{19}&$0F ?== $0E
+    label: LINE INTERRUPTION
+  - index: 5
+    condition: b{19}&$0F ?== $08
+    label: LID
+  - index: 6
+    condition: b{19}&$0F ?== $07
+    label: SIREN CABLES CUTTING
+  - index: 7
+    condition: b{19}&$0F ?== $0C
+    label: WRONG DEACTIVATION CODE
+  - index: 8
+    condition: b{19}&$0F ?== $01
+    label: FRONT RH DOOR
+  - index: 9
+    condition: b{19}&$0F ?== $02
+    label: FRONT LH DOOR
+  - index: 10
+    condition: b{19}&$0F ?== $0D
+    label: CONTROLS ON SERIAL LINE
+  - index: 11
+    condition: b{19}&$0F ?== $05
+    label: ULTRASOUND SENSOR
+  - index: 12
+    condition: b{19}&$0F ?== $06
+    label: INCLINATION SENSOR
+  - index: 13
+    condition: b{19}&$0F ?!= $06
+    label: ERROR
+- id: 132
+  name: LID
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{19}&$10 ?== $10
+    label: OPEN
+- id: 133
+  name: LUGGAGE COMPARTMENT
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{19}&$20 ?== $20
+    label: OPEN
+- id: 134
+  name: ALARM ACTIVATED AUTOMATICALLY
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$40 ?== $40
+    label: m0_100_Ant
+  - index: 1
+    condition: b{19}&$40 ?== $00
+    label: '-----'
+- id: 135
+  name: ALARM ACTIVATED
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$80 ?== $80
+    label: CCM_HZ_Rif
+  - index: 1
+    condition: b{19}&$80 ?== $00
+    label: '-----'
+- id: 136
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{20}&$01 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{20}&$01 ?== $01
+    label: OPEN
+- id: 137
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{20}&$02 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{20}&$02 ?== $02
+    label: OPEN
+- id: 138
+  name: SIREN
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{20}&$40 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{20}&$40 ?== $40
+    label: NOT WORKING
+- id: 139
+  name: SERIAL LINE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{20}&$80 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{20}&$80 ?== $80
+    label: NOT WORKING
+- id: 140
+  name: NUMBER OF ALARM SYSTEM OPERATIONS
+  local_id: $27
+  service: kwp_local
+  type: float
+  formula: b{21,22,23,24}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 141
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: PRESENT
+- id: 142
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: PRESENT
+- id: 143
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: PRESENT
+- id: 144
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: PRESENT
+- id: 145
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: PRESENT
+- id: 146
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: PRESENT
+- id: 147
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: PRESENT
+- id: 148
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: PRESENT
+- id: 149
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: PRESENT
+- id: 150
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: PRESENT
+- id: 151
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: PRESENT
+- id: 152
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$08 ?== $08
+    label: PRESENT
+- id: 153
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: PRESENT
+- id: 154
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: PRESENT
+- id: 155
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$40 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$40 ?== $40
+    label: PRESENT
+- id: 156
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: PRESENT
+- id: 157
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$01 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$01 ?== $01
+    label: PRESENT
+- id: 158
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$02 ?== $02
+    label: PRESENT
+- id: 159
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$04 ?== $04
+    label: PRESENT
+- id: 160
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$08 ?== $08
+    label: PRESENT
+- id: 161
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$10 ?== $10
+    label: PRESENT
+- id: 162
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$20 ?== $20
+    label: PRESENT
+- id: 163
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$40 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$40 ?== $40
+    label: PRESENT
+- id: 164
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$80 ?== $80
+    label: PRESENT
+- id: 165
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$01 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$01 ?== $01
+    label: PRESENT
+- id: 166
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$02 ?== $02
+    label: PRESENT
+- id: 167
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$04 ?== $04
+    label: PRESENT
+- id: 168
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$08 ?== $08
+    label: PRESENT
+- id: 169
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$10 ?== $10
+    label: PRESENT
+- id: 170
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$20 ?== $20
+    label: PRESENT
+- id: 171
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$40 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$40 ?== $40
+    label: PRESENT
+- id: 172
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$80 ?== $80
+    label: PRESENT
+- id: 173
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$01 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$01 ?== $01
+    label: ACTIVE
+- id: 174
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$02 ?== $02
+    label: ACTIVE
+- id: 175
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$04 ?== $04
+    label: ACTIVE
+- id: 176
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$08 ?== $08
+    label: ACTIVE
+- id: 177
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$10 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$10 ?== $10
+    label: ACTIVE
+- id: 178
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$20 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$20 ?== $20
+    label: ACTIVE
+- id: 179
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$40 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$40 ?== $40
+    label: ACTIVE
+- id: 180
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$80 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{4}&$80 ?== $80
+    label: ACTIVE
+- id: 181
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$01 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$01 ?== $01
+    label: ACTIVE
+- id: 182
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$02 ?== $02
+    label: ACTIVE
+- id: 183
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$04 ?== $04
+    label: ACTIVE
+- id: 184
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$08 ?== $08
+    label: ACTIVE
+- id: 185
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$10 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$10 ?== $10
+    label: ACTIVE
+- id: 186
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$20 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$20 ?== $20
+    label: ACTIVE
+- id: 187
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$40 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$40 ?== $40
+    label: ACTIVE
+- id: 188
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$80 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{5}&$80 ?== $80
+    label: ACTIVE
+- id: 189
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: ACTIVE
+- id: 190
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{6}&$02 ?== $02
+    label: ACTIVE
+- id: 191
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{6}&$04 ?== $04
+    label: ACTIVE
+- id: 192
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{6}&$08 ?== $08
+    label: ACTIVE
+- id: 193
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$10 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{6}&$10 ?== $10
+    label: ACTIVE
+- id: 194
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$20 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{6}&$20 ?== $20
+    label: ACTIVE
+- id: 195
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$40 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{6}&$40 ?== $40
+    label: ACTIVE
+- id: 196
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$80 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{6}&$80 ?== $80
+    label: ACTIVE
+- id: 197
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$01 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{7}&$01 ?== $01
+    label: ACTIVE
+- id: 198
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{7}&$02 ?== $02
+    label: ACTIVE
+- id: 199
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{7}&$04 ?== $04
+    label: ACTIVE
+- id: 200
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{7}&$08 ?== $08
+    label: ACTIVE
+- id: 201
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$10 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{7}&$10 ?== $10
+    label: ACTIVE
+- id: 202
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$20 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{7}&$20 ?== $20
+    label: ACTIVE
+- id: 203
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$40 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{7}&$40 ?== $40
+    label: ACTIVE
+- id: 204
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$80 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{7}&$80 ?== $80
+    label: ACTIVE
+- id: 205
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$01 ?== $01
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{8}&$01 ?== $00
+    label: NO ERROR
+- id: 206
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$02 ?== $02
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{8}&$02 ?== $00
+    label: NO ERROR
+- id: 207
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$04 ?== $04
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{8}&$04 ?== $00
+    label: NO ERROR
+- id: 208
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$08 ?== $08
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{8}&$08 ?== $00
+    label: NO ERROR
+- id: 209
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$10 ?== $10
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{8}&$10 ?== $00
+    label: NO ERROR
+- id: 210
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$20 ?== $20
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{8}&$20 ?== $00
+    label: NO ERROR
+- id: 211
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $40
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{8}&$40 ?== $00
+    label: NO ERROR
+- id: 212
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$80 ?== $80
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{8}&$80 ?== $00
+    label: NO ERROR
+- id: 213
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$01 ?== $01
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{9}&$01 ?== $00
+    label: NO ERROR
+- id: 214
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$02 ?== $02
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{9}&$02 ?== $00
+    label: NO ERROR
+- id: 215
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$04 ?== $04
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{9}&$04 ?== $00
+    label: NO ERROR
+- id: 216
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$08 ?== $08
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{9}&$08 ?== $00
+    label: NO ERROR
+- id: 217
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $10
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{9}&$10 ?== $00
+    label: NO ERROR
+- id: 218
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $20
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{9}&$20 ?== $00
+    label: NO ERROR
+- id: 219
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $40
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{9}&$40 ?== $00
+    label: NO ERROR
+- id: 220
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $80
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{9}&$80 ?== $00
+    label: NO ERROR
+- id: 221
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $01
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{10}&$01 ?== $00
+    label: NO ERROR
+- id: 222
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$02 ?== $02
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{10}&$02 ?== $00
+    label: NO ERROR
+- id: 223
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$04 ?== $04
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{10}&$04 ?== $00
+    label: NO ERROR
+- id: 224
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$08 ?== $08
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{10}&$08 ?== $00
+    label: NO ERROR
+- id: 225
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$10 ?== $10
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{10}&$10 ?== $00
+    label: NO ERROR
+- id: 226
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $20
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{10}&$20 ?== $00
+    label: NO ERROR
+- id: 227
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $40
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{10}&$40 ?== $00
+    label: NO ERROR
+- id: 228
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $80
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{10}&$80 ?== $00
+    label: NO ERROR
+- id: 229
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$01 ?== $01
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{11}&$01 ?== $00
+    label: NO ERROR
+- id: 230
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$02 ?== $02
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{11}&$02 ?== $00
+    label: NO ERROR
+- id: 231
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$04 ?== $04
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{11}&$04 ?== $00
+    label: NO ERROR
+- id: 232
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$08 ?== $08
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{11}&$08 ?== $00
+    label: NO ERROR
+- id: 233
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$10 ?== $10
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{11}&$10 ?== $00
+    label: NO ERROR
+- id: 234
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$20 ?== $20
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{11}&$20 ?== $00
+    label: NO ERROR
+- id: 235
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$40 ?== $40
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{11}&$40 ?== $00
+    label: NO ERROR
+- id: 236
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$80 ?== $80
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{11}&$80 ?== $00
+    label: NO ERROR
+- id: 237
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$01 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{12}&$01 ?== $01
+    label: ERROR
+- id: 238
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$02 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{12}&$02 ?== $02
+    label: ERROR
+- id: 239
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$04 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{12}&$04 ?== $04
+    label: ERROR
+- id: 240
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$08 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{12}&$08 ?== $08
+    label: ERROR
+- id: 241
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$10 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{12}&$10 ?== $10
+    label: ERROR
+- id: 242
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$20 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{12}&$20 ?== $20
+    label: ERROR
+- id: 243
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$40 ?== $40
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{12}&$40 ?== $00
+    label: NO ERROR
+- id: 244
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$80 ?== $80
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{12}&$80 ?== $00
+    label: NO ERROR
+- id: 245
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$01 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{13}&$01 ?== $01
+    label: ERROR
+- id: 246
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$02 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{13}&$02 ?== $02
+    label: ERROR
+- id: 247
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$04 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{13}&$04 ?== $04
+    label: ERROR
+- id: 248
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$08 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{13}&$08 ?== $08
+    label: ERROR
+- id: 249
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$10 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{13}&$10 ?== $10
+    label: ERROR
+- id: 250
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$20 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{13}&$20 ?== $20
+    label: ERROR
+- id: 251
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$40 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{13}&$40 ?== $40
+    label: ERROR
+- id: 252
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$80 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{13}&$80 ?== $80
+    label: ERROR
+- id: 253
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$01 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{14}&$01 ?== $01
+    label: ERROR
+- id: 254
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$02 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{14}&$02 ?== $02
+    label: ERROR
+- id: 255
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$04 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{14}&$04 ?== $04
+    label: ERROR
+- id: 256
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$08 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{14}&$08 ?== $08
+    label: ERROR
+- id: 257
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$10 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{14}&$10 ?== $10
+    label: ERROR
+- id: 258
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$20 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{14}&$20 ?== $20
+    label: ERROR
+- id: 259
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$40 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{14}&$40 ?== $40
+    label: ERROR
+- id: 260
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$80 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{14}&$80 ?== $80
+    label: ERROR
+- id: 261
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$01 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{15}&$01 ?== $01
+    label: ERROR
+- id: 262
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$02 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{15}&$02 ?== $02
+    label: ERROR
+- id: 263
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$04 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{15}&$04 ?== $04
+    label: ERROR
+- id: 264
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$08 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{15}&$08 ?== $08
+    label: ERROR
+- id: 265
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$10 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{15}&$10 ?== $10
+    label: ERROR
+- id: 266
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$20 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{15}&$20 ?== $20
+    label: ERROR
+- id: 267
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$40 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{15}&$40 ?== $40
+    label: ERROR
+- id: 268
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$80 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{15}&$80 ?== $80
+    label: ERROR
+- id: 269
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$01 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{16}&$01 ?== $01
+    label: ERROR
+- id: 270
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$02 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{16}&$02 ?== $02
+    label: ERROR
+- id: 271
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$04 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{16}&$04 ?== $04
+    label: ERROR
+- id: 272
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$08 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{16}&$08 ?== $08
+    label: ERROR
+- id: 273
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$10 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{16}&$10 ?== $10
+    label: ERROR
+- id: 274
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$20 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{16}&$20 ?== $20
+    label: ERROR
+- id: 275
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$40 ?== $40
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{16}&$40 ?== $00
+    label: NO ERROR
+- id: 276
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$80 ?== $80
+    label: INTERNAL ERROR
+  - index: 1
+    condition: b{16}&$80 ?== $00
+    label: NO ERROR
+- id: 277
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$01 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{17}&$01 ?== $01
+    label: ERROR
+- id: 278
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$02 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{17}&$02 ?== $02
+    label: ERROR
+- id: 279
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$04 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{17}&$04 ?== $04
+    label: ERROR
+- id: 280
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$08 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{17}&$08 ?== $08
+    label: ERROR
+- id: 281
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$10 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{17}&$10 ?== $10
+    label: ERROR
+- id: 282
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$20 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{17}&$20 ?== $20
+    label: ERROR
+- id: 283
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$40 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{17}&$40 ?== $40
+    label: ERROR
+- id: 284
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$80 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{17}&$80 ?== $80
+    label: ERROR
+- id: 285
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$01 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{18}&$01 ?== $01
+    label: ERROR
+- id: 286
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$02 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{18}&$02 ?== $02
+    label: ERROR
+- id: 287
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$04 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{18}&$04 ?== $04
+    label: ERROR
+- id: 288
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$08 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{18}&$08 ?== $08
+    label: ERROR
+- id: 289
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$10 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{18}&$10 ?== $10
+    label: ERROR
+- id: 290
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$20 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{18}&$20 ?== $20
+    label: ERROR
+- id: 291
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$40 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{18}&$40 ?== $40
+    label: ERROR
+- id: 292
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$80 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{18}&$80 ?== $80
+    label: ERROR
+- id: 293
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$01 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{19}&$01 ?== $01
+    label: ERROR
+- id: 294
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$02 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{19}&$02 ?== $02
+    label: ERROR
+- id: 295
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$04 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{19}&$04 ?== $04
+    label: ERROR
+- id: 296
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$08 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{19}&$08 ?== $08
+    label: ERROR
+- id: 297
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$10 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{19}&$10 ?== $10
+    label: ERROR
+- id: 298
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$20 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{19}&$20 ?== $20
+    label: ERROR
+- id: 299
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$40 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{19}&$40 ?== $40
+    label: ERROR
+- id: 300
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$80 ?== $00
+    label: NO ERROR
+  - index: 1
+    condition: b{19}&$80 ?== $80
+    label: ERROR
+- id: 316
+  name: BLINKING
+  local_id: $25
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: ENABLED
+- id: 317
+  name: COUNTRY CODE
+  local_id: $25
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$F0 ?== $05
+    label: WORLD
+  - index: 1
+    condition: b{0}&$F0 ?== $02
+    label: GREAT BRITAIN
+  - index: 2
+    condition: b{0}&$F0 ?== $03
+    label: BELGIUM
+  - index: 3
+    condition: b{0}&$F0 ?== $00
+    label: ALARM NOT PRESENT
+  - index: 4
+    condition: b{0}&$F0 ?== $04
+    label: HOLLAND
+  - index: 5
+    condition: b{0}&$F0 ?== $01
+    label: EEC
+  - index: 6
+    condition: b{0}&$F0 ?== $0F
+    label: NEW MARKET
+  - index: 7
+    condition: b{0}&$F0 ?!= $0F
+    label: ERROR
+- id: 318
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: PRESENT
+- id: 319
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: PRESENT
+- id: 320
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: PRESENT
+- id: 321
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: PRESENT
+- id: 322
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: PRESENT
+- id: 323
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: PRESENT
+- id: 324
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: PRESENT
+- id: 325
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: PRESENT
+- id: 326
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: PRESENT
+- id: 327
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: PRESENT
+- id: 328
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: PRESENT
+- id: 329
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$08 ?== $08
+    label: PRESENT
+- id: 330
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: PRESENT
+- id: 331
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: PRESENT
+- id: 332
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$40 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$40 ?== $40
+    label: PRESENT
+- id: 333
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$80 ?== $80
+    label: PRESENT
+- id: 334
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$01 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$01 ?== $01
+    label: PRESENT
+- id: 335
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$02 ?== $02
+    label: PRESENT
+- id: 336
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$04 ?== $04
+    label: PRESENT
+- id: 337
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$08 ?== $08
+    label: PRESENT
+- id: 338
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$10 ?== $10
+    label: PRESENT
+- id: 339
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$20 ?== $20
+    label: PRESENT
+- id: 340
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$40 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$40 ?== $40
+    label: PRESENT
+- id: 341
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{2}&$80 ?== $80
+    label: PRESENT
+- id: 342
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$01 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$01 ?== $01
+    label: PRESENT
+- id: 343
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$02 ?== $02
+    label: PRESENT
+- id: 344
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$04 ?== $04
+    label: PRESENT
+- id: 345
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$08 ?== $08
+    label: PRESENT
+- id: 346
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$10 ?== $10
+    label: PRESENT
+- id: 347
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$20 ?== $20
+    label: PRESENT
+- id: 348
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$40 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$40 ?== $40
+    label: PRESENT
+- id: 349
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{3}&$80 ?== $80
+    label: PRESENT
+- id: 350
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{4}&$01 ?== $01
+    label: REQUEST
+- id: 351
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$02 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{4}&$02 ?== $02
+    label: REQUEST
+- id: 352
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$04 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{4}&$04 ?== $04
+    label: REQUEST
+- id: 353
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{4}&$08 ?== $08
+    label: REQUEST
+- id: 354
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$10 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{4}&$10 ?== $10
+    label: REQUEST
+- id: 355
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$20 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{4}&$20 ?== $20
+    label: REQUEST
+- id: 356
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$40 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{4}&$40 ?== $40
+    label: REQUEST
+- id: 357
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$80 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{4}&$80 ?== $80
+    label: REQUEST
+- id: 358
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{5}&$01 ?== $01
+    label: REQUEST
+- id: 359
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$02 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{5}&$02 ?== $02
+    label: REQUEST
+- id: 360
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$04 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{5}&$04 ?== $04
+    label: REQUEST
+- id: 361
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{5}&$08 ?== $08
+    label: REQUEST
+- id: 362
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$10 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{5}&$10 ?== $10
+    label: REQUEST
+- id: 363
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$20 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{5}&$20 ?== $20
+    label: REQUEST
+- id: 364
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$40 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{5}&$40 ?== $40
+    label: REQUEST
+- id: 365
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{5}&$80 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{5}&$80 ?== $80
+    label: REQUEST
+- id: 366
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: REQUEST
+- id: 367
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$02 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$02 ?== $02
+    label: REQUEST
+- id: 368
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$04 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$04 ?== $04
+    label: REQUEST
+- id: 369
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$08 ?== $08
+    label: REQUEST
+- id: 370
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$10 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$10 ?== $10
+    label: REQUEST
+- id: 371
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$20 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$20 ?== $20
+    label: REQUEST
+- id: 372
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$40 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$40 ?== $40
+    label: REQUEST
+- id: 373
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$80 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{6}&$80 ?== $80
+    label: REQUEST
+- id: 374
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$01 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{7}&$01 ?== $01
+    label: REQUEST
+- id: 375
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$02 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{7}&$02 ?== $02
+    label: REQUEST
+- id: 376
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$04 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{7}&$04 ?== $04
+    label: REQUEST
+- id: 377
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$08 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{7}&$08 ?== $08
+    label: REQUEST
+- id: 378
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$10 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{7}&$10 ?== $10
+    label: REQUEST
+- id: 379
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$20 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{7}&$20 ?== $20
+    label: REQUEST
+- id: 380
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$40 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{7}&$40 ?== $40
+    label: REQUEST
+- id: 381
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$80 ?== $00
+    label: NOT REQUESTED
+  - index: 1
+    condition: b{7}&$80 ?== $80
+    label: REQUEST
+- id: 382
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$01 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{8}&$01 ?== $01
+    label: ACTIVE
+- id: 383
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$02 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{8}&$02 ?== $02
+    label: ACTIVE
+- id: 384
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$04 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{8}&$04 ?== $04
+    label: ACTIVE
+- id: 385
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$08 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{8}&$08 ?== $08
+    label: ACTIVE
+- id: 386
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$10 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{8}&$10 ?== $10
+    label: ACTIVE
+- id: 387
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$20 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{8}&$20 ?== $20
+    label: ACTIVE
+- id: 388
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$40 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{8}&$40 ?== $40
+    label: ACTIVE
+- id: 389
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$80 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{8}&$80 ?== $80
+    label: ACTIVE
+- id: 390
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$01 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{9}&$01 ?== $01
+    label: ACTIVE
+- id: 391
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$02 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{9}&$02 ?== $02
+    label: ACTIVE
+- id: 392
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$04 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{9}&$04 ?== $04
+    label: ACTIVE
+- id: 393
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$08 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{9}&$08 ?== $08
+    label: ACTIVE
+- id: 394
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{9}&$10 ?== $10
+    label: ACTIVE
+- id: 395
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{9}&$20 ?== $20
+    label: ACTIVE
+- id: 396
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{9}&$40 ?== $40
+    label: ACTIVE
+- id: 397
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{9}&$80 ?== $80
+    label: ACTIVE
+- id: 398
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{10}&$01 ?== $01
+    label: ACTIVE
+- id: 399
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$02 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{10}&$02 ?== $02
+    label: ACTIVE
+- id: 400
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$04 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{10}&$04 ?== $04
+    label: ACTIVE
+- id: 401
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$08 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{10}&$08 ?== $08
+    label: ACTIVE
+- id: 402
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$10 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{10}&$10 ?== $10
+    label: ACTIVE
+- id: 403
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{10}&$20 ?== $20
+    label: ACTIVE
+- id: 404
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{10}&$40 ?== $40
+    label: ACTIVE
+- id: 405
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{10}&$80 ?== $80
+    label: ACTIVE
+- id: 406
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$01 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{11}&$01 ?== $01
+    label: ACTIVE
+- id: 407
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$02 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{11}&$02 ?== $02
+    label: ACTIVE
+- id: 408
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$04 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{11}&$04 ?== $04
+    label: ACTIVE
+- id: 409
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$08 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{11}&$08 ?== $08
+    label: ACTIVE
+- id: 410
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$10 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{11}&$10 ?== $10
+    label: ACTIVE
+- id: 411
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$20 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{11}&$20 ?== $20
+    label: ACTIVE
+- id: 412
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$40 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{11}&$40 ?== $40
+    label: ACTIVE
+- id: 413
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$80 ?== $00
+    label: PASSIVE
+  - index: 1
+    condition: b{11}&$80 ?== $80
+    label: ACTIVE
+- id: 414
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$01 ?== $00
+    label: OK
+  - index: 1
+    condition: b{12}&$01 ?== $01
+    label: FAILURE PRESENT
+- id: 415
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$02 ?== $00
+    label: OK
+  - index: 1
+    condition: b{12}&$02 ?== $02
+    label: FAILURE PRESENT
+- id: 416
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$04 ?== $00
+    label: OK
+  - index: 1
+    condition: b{12}&$04 ?== $04
+    label: FAILURE PRESENT
+- id: 417
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$08 ?== $00
+    label: OK
+  - index: 1
+    condition: b{12}&$08 ?== $08
+    label: FAILURE PRESENT
+- id: 418
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$10 ?== $00
+    label: OK
+  - index: 1
+    condition: b{12}&$10 ?== $10
+    label: FAILURE PRESENT
+- id: 419
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$20 ?== $00
+    label: OK
+  - index: 1
+    condition: b{12}&$20 ?== $20
+    label: FAILURE PRESENT
+- id: 420
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$40 ?== $00
+    label: OK
+  - index: 1
+    condition: b{12}&$40 ?== $40
+    label: FAILURE PRESENT
+- id: 421
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$80 ?== $00
+    label: OK
+  - index: 1
+    condition: b{12}&$80 ?== $80
+    label: FAILURE PRESENT
+- id: 422
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$01 ?== $00
+    label: OK
+  - index: 1
+    condition: b{13}&$01 ?== $01
+    label: FAILURE PRESENT
+- id: 423
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$02 ?== $00
+    label: OK
+  - index: 1
+    condition: b{13}&$02 ?== $02
+    label: FAILURE PRESENT
+- id: 424
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$04 ?== $00
+    label: OK
+  - index: 1
+    condition: b{13}&$04 ?== $04
+    label: FAILURE PRESENT
+- id: 425
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$08 ?== $00
+    label: OK
+  - index: 1
+    condition: b{13}&$08 ?== $08
+    label: FAILURE PRESENT
+- id: 426
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$10 ?== $00
+    label: OK
+  - index: 1
+    condition: b{13}&$10 ?== $10
+    label: FAILURE PRESENT
+- id: 427
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$20 ?== $00
+    label: OK
+  - index: 1
+    condition: b{13}&$20 ?== $20
+    label: FAILURE PRESENT
+- id: 428
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$40 ?== $00
+    label: OK
+  - index: 1
+    condition: b{13}&$40 ?== $40
+    label: FAILURE PRESENT
+- id: 429
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{13}&$80 ?== $00
+    label: OK
+  - index: 1
+    condition: b{13}&$80 ?== $80
+    label: FAILURE PRESENT
+- id: 430
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$01 ?== $00
+    label: OK
+  - index: 1
+    condition: b{14}&$01 ?== $01
+    label: FAILURE PRESENT
+- id: 431
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$02 ?== $00
+    label: OK
+  - index: 1
+    condition: b{14}&$02 ?== $02
+    label: FAILURE PRESENT
+- id: 432
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$04 ?== $00
+    label: OK
+  - index: 1
+    condition: b{14}&$04 ?== $04
+    label: FAILURE PRESENT
+- id: 433
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$08 ?== $00
+    label: OK
+  - index: 1
+    condition: b{14}&$08 ?== $08
+    label: FAILURE PRESENT
+- id: 434
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$10 ?== $00
+    label: OK
+  - index: 1
+    condition: b{14}&$10 ?== $10
+    label: FAILURE PRESENT
+- id: 435
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$20 ?== $00
+    label: OK
+  - index: 1
+    condition: b{14}&$20 ?== $20
+    label: FAILURE PRESENT
+- id: 436
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$40 ?== $00
+    label: OK
+  - index: 1
+    condition: b{14}&$40 ?== $40
+    label: FAILURE PRESENT
+- id: 437
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$80 ?== $00
+    label: OK
+  - index: 1
+    condition: b{14}&$80 ?== $80
+    label: FAILURE PRESENT
+- id: 438
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$01 ?== $00
+    label: OK
+  - index: 1
+    condition: b{15}&$01 ?== $01
+    label: FAILURE PRESENT
+- id: 439
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$02 ?== $00
+    label: OK
+  - index: 1
+    condition: b{15}&$02 ?== $02
+    label: FAILURE PRESENT
+- id: 440
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$04 ?== $00
+    label: OK
+  - index: 1
+    condition: b{15}&$04 ?== $04
+    label: FAILURE PRESENT
+- id: 441
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$08 ?== $00
+    label: OK
+  - index: 1
+    condition: b{15}&$08 ?== $08
+    label: FAILURE PRESENT
+- id: 442
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$10 ?== $00
+    label: OK
+  - index: 1
+    condition: b{15}&$10 ?== $10
+    label: FAILURE PRESENT
+- id: 443
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$20 ?== $00
+    label: OK
+  - index: 1
+    condition: b{15}&$20 ?== $20
+    label: FAILURE PRESENT
+- id: 444
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$40 ?== $00
+    label: OK
+  - index: 1
+    condition: b{15}&$40 ?== $40
+    label: FAILURE PRESENT
+- id: 445
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$80 ?== $00
+    label: OK
+  - index: 1
+    condition: b{15}&$80 ?== $80
+    label: FAILURE PRESENT
+- id: 446
+  name: CAN NODE (NSP) PARKING SENSORS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$01 ?== $01
+    label: OK
+  - index: 1
+    condition: b{16}&$01 ?== $00
+    label: NOT OK
+- id: 447
+  name: CAN NODE (NSM) ENGINE SIGNALS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$02 ?== $02
+    label: OK
+  - index: 1
+    condition: b{16}&$02 ?== $00
+    label: NOT OK
+- id: 448
+  name: CAN NODE (0 NAB) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$04 ?== $04
+    label: OK
+  - index: 1
+    condition: b{16}&$04 ?== $00
+    label: NOT OK
+- id: 449
+  name: CAN NODE (0 NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$08 ?== $08
+    label: OK
+  - index: 1
+    condition: b{16}&$08 ?== $00
+    label: NOT OK
+- id: 450
+  name: CAN NODE (0 NTP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$10 ?== $10
+    label: OK
+  - index: 1
+    condition: b{16}&$10 ?== $00
+    label: NOT OK
+- id: 451
+  name: CAN NODE (0 NFA) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$20 ?== $20
+    label: OK
+  - index: 1
+    condition: b{16}&$20 ?== $00
+    label: NOT OK
+- id: 452
+  name: CAN NODE (0 NCD) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$40 ?== $40
+    label: OK
+  - index: 1
+    condition: b{16}&$40 ?== $00
+    label: NOT OK
+- id: 453
+  name: CAN NODE (0 NCP) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$80 ?== $80
+    label: OK
+  - index: 1
+    condition: b{16}&$80 ?== $00
+    label: NOT OK
+- id: 454
+  name: CAN NODE (NAC) ADAPTIVE CRUISE CONTROL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$01 ?== $01
+    label: OK
+  - index: 1
+    condition: b{17}&$01 ?== $00
+    label: NOT OK
+- id: 455
+  name: CAN NODE (NPP) PASSENGERS DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$02 ?== $02
+    label: OK
+  - index: 1
+    condition: b{17}&$02 ?== $00
+    label: NOT OK
+- id: 456
+  name: CAN NODE (NAG) DRIVER POSITION
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$04 ?== $04
+    label: OK
+  - index: 1
+    condition: b{17}&$04 ?== $00
+    label: NOT OK
+- id: 457
+  name: CAN NODE (NBA) BRAKE ASSISTANT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$08 ?== $08
+    label: OK
+  - index: 1
+    condition: b{17}&$08 ?== $00
+    label: NOT OK
+- id: 458
+  name: CAN NODE (NPE) PASSIVE ENTRY
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$10 ?== $10
+    label: OK
+  - index: 1
+    condition: b{17}&$10 ?== $00
+    label: NOT OK
+- id: 459
+  name: CAN NODE (NBS) STEERING LOCK
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$20 ?== $20
+    label: OK
+  - index: 1
+    condition: b{17}&$20 ?== $00
+    label: NOT OK
+- id: 460
+  name: CAN NODE (NSC) GEAR SELECTOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$40 ?== $40
+    label: OK
+  - index: 1
+    condition: b{17}&$40 ?== $00
+    label: NOT OK
+- id: 461
+  name: CAN NODE (NAP) PASSENGER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{17}&$80 ?== $80
+    label: OK
+  - index: 1
+    condition: b{17}&$80 ?== $00
+    label: NOT OK
+- id: 462
+  name: CAN NODE (NPG) DRIVER'S DOOR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$01 ?== $01
+    label: OK
+  - index: 1
+    condition: b{18}&$01 ?== $00
+    label: NOT OK
+- id: 463
+  name: CAN NODE (NVB) LUGGAGE COMPARTMENT
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$02 ?== $02
+    label: OK
+  - index: 1
+    condition: b{18}&$02 ?== $00
+    label: NOT OK
+- id: 464
+  name: CAN NODE (NCL) AIR CONDITIONER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$04 ?== $04
+    label: OK
+  - index: 1
+    condition: b{18}&$04 ?== $00
+    label: NOT OK
+- id: 465
+  name: CAN NODE (NCA) AUTOMATIC GEAR
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$08 ?== $08
+    label: OK
+  - index: 1
+    condition: b{18}&$08 ?== $00
+    label: NOT OK
+- id: 466
+  name: CAN NODE (NAS) STEERING ANGLE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$10 ?== $10
+    label: OK
+  - index: 1
+    condition: b{18}&$10 ?== $00
+    label: NOT OK
+- id: 467
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$20 ?== $20
+    label: OK
+  - index: 1
+    condition: b{18}&$20 ?== $00
+    label: NOT OK
+- id: 468
+  name: CAN NODE (NIM) IMPERIALE - ROOF
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$40 ?== $40
+    label: OK
+  - index: 1
+    condition: b{18}&$40 ?== $00
+    label: NOT OK
+- id: 469
+  name: YAW CONTROL CAN NODE (NYL)
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$80 ?== $80
+    label: OK
+  - index: 1
+    condition: b{18}&$80 ?== $00
+    label: NOT OK
+- id: 470
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$01 ?== $01
+    label: OK
+  - index: 1
+    condition: b{19}&$01 ?== $00
+    label: NOT OK
+- id: 471
+  name: CAN NODE (NBC) BODY COMPUTER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$02 ?== $02
+    label: OK
+  - index: 1
+    condition: b{19}&$02 ?== $00
+    label: NOT OK
+- id: 472
+  name: CAN NODE (NGE) ELECTRICAL GUIDE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$04 ?== $04
+    label: OK
+  - index: 1
+    condition: b{19}&$04 ?== $00
+    label: NOT OK
+- id: 473
+  name: CAN NODE (NQS) INSTRUMENT PANEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$08 ?== $08
+    label: OK
+  - index: 1
+    condition: b{19}&$08 ?== $00
+    label: NOT OK
+- id: 474
+  name: CAN NODE (NVO) DRIVING WHEEL
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$10 ?== $10
+    label: OK
+  - index: 1
+    condition: b{19}&$10 ?== $00
+    label: NOT OK
+- id: 475
+  name: CAN NODE (NRR) RADIO RECEIVER
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$20 ?== $20
+    label: OK
+  - index: 1
+    condition: b{19}&$20 ?== $00
+    label: NOT OK
+- id: 476
+  name: CAN NODE (NFR) BRAKES
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$40 ?== $40
+    label: OK
+  - index: 1
+    condition: b{19}&$40 ?== $00
+    label: NOT OK
+- id: 477
+  name: CAN NODE (NIT) TELEMATIC INFO
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{19}&$80 ?== $80
+    label: OK
+  - index: 1
+    condition: b{19}&$80 ?== $00
+    label: NOT OK
+- id: 478
+  name: DATES EOL MAGNETI MARELLI S.E.
+  local_id: $28
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 479
+  name: ECU SW NUMBER MAGNETI MARELLI S.E.
+  local_id: $28
+  service: kwp_local
+  type: int
+  formula: b{11,12,13,14,15,16,17,18,19,20,21,22}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 480
+  name: DRIVER SIDE DOOR STATUS
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: OPEN
+- id: 481
+  name: PASSENGER DOOR STATUS
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: OPEN
+- id: 482
+  name: PASSENGER POWER WINDOW UP SIGNAL FROM DRIVER SIDE
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: ACTIVE
+- id: 483
+  name: LUGGAGE COMPARTMENT CONTROL SWITCH STATUS
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: ACTIVE
+- id: 484
+  name: LUGGAGE COMPARTMENT INPUT
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: OPEN
+- id: 485
+  name: FUEL LID OPENING - PUSH BUTTON STATUS
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: RELEASED
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: PRESSED
+- id: 486
+  name: LUGGAGE COMPARTMENT OPENING HANDLE STATUS
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: ACTIVE
+- id: 487
+  name: POWER WINDOW LOWERING, DRIVER SIDE
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: ACTIVE
+- id: 488
+  name: ENGINE COMPARTMENT STATUS
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: OPEN
+- id: 489
+  name: RH DIRECTION INPUT
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: ACTIVE
+- id: 490
+  name: POWER WINDOW LOWERING, PASSENGER SIDE
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: ACTIVE
+- id: 491
+  name: LOW-BEAM INPUT
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $08
+    label: ON
+  - index: 1
+    condition: b{0}&$08 ?== $00
+    label: OFF
+- id: 492
+  name: BRAKE PAD INPUT
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $10
+    label: ON
+  - index: 1
+    condition: b{0}&$10 ?== $00
+    label: OFF
+- id: 493
+  name: FOG LIGHTS
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $20
+    label: ON
+  - index: 1
+    condition: b{0}&$20 ?== $00
+    label: OFF
+- id: 494
+  name: POSITION LIGHT INPUT
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $80
+    label: ON
+  - index: 1
+    condition: b{0}&$80 ?== $00
+    label: OFF
+- id: 495
+  name: POWER WINDOW RAISING, DRIVER SIDE
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: ACTIVE
+- id: 496
+  name: REAR FOG LIGHT INPUT
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: ACTIVE
+- id: 497
+  name: HEADLIGHT WASHER INPUT
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: ACTIVE
+- id: 498
+  name: BRAKE OIL INPUT
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: LOW LEVEL
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: PAN FULL
+- id: 499
+  name: PASSENGER POWER WINDOW DOWN SIGNAL FROM DRIVER SIDE
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: ACTIVE
+- id: 500
+  name: FIS INPUT
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: ACTIVE
+- id: 501
+  name: KEY INPUT
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: ACTIVE
+- id: 502
+  name: POSITIVE SIGNAL FROM NPB
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: ACTIVE
+- id: 503
+  name: HAND BRAKE INPUT
+  local_id: $36
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $02
+    label: ACTIVATED
+  - index: 1
+    condition: b{0}&$02 ?== $00
+    label: NOT ACTIVATED
+- id: 504
+  name: FUEL FILLER DOOR STATE
+  local_id: $36
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $01
+    label: OPEN
+  - index: 1
+    condition: b{0}&$01 ?== $00
+    label: CLOSED
+- id: 505
+  name: SIGNAL D+ ALTERNATOR
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: CHARGED
+  - index: 1
+    condition: b{0}&$FF ?!= $00
+    label: ERROR
+- id: 506
+  name: BATTERY VOLTAGE
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.16
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 507
+  name: FUEL LEVEL SIGNAL
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: b{11}*1
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 508
+  name: LH DIRECTION INDICATOR INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$01 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{2}&$01 ?== $01
+    label: ACTIVE
+- id: 509
+  name: EMERGENCY INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{2}&$08 ?== $08
+    label: ACTIVE
+- id: 510
+  name: HIGH-BEAM INPUT
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$10 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{2}&$10 ?== $10
+    label: ACTIVE
+- id: 511
+  name: POWER WINDOW RAISING, PASSENGER SIDE
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$20 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{2}&$20 ?== $20
+    label: ACTIVE
+- id: 512
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{2}&$10 ?== $10
+    label: NOT WORKING
+- id: 513
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{2}&$20 ?== $20
+    label: NOT WORKING
+- id: 514
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{4}&$10 ?== $10
+    label: NOT WORKING
+- id: 515
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{4}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{4}&$20 ?== $20
+    label: NOT WORKING
+- id: 516
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{6}&$10 ?== $10
+    label: NOT WORKING
+- id: 517
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{6}&$20 ?== $20
+    label: NOT WORKING
+- id: 518
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{8}&$10 ?== $10
+    label: NOT WORKING
+- id: 519
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{8}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{8}&$20 ?== $20
+    label: NOT WORKING
+- id: 520
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{10}&$10 ?== $10
+    label: NOT WORKING
+- id: 521
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{10}&$20 ?== $20
+    label: NOT WORKING
+- id: 522
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{12}&$10 ?== $10
+    label: NOT WORKING
+- id: 523
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{12}&$20 ?== $20
+    label: NOT WORKING
+- id: 524
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{14}&$10 ?== $10
+    label: NOT WORKING
+- id: 525
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{14}&$20 ?== $20
+    label: NOT WORKING
+- id: 526
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{16}&$10 ?== $10
+    label: NOT WORKING
+- id: 527
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{16}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{16}&$20 ?== $20
+    label: NOT WORKING
+- id: 528
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{18}&$10 ?== $10
+    label: NOT WORKING
+- id: 529
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{18}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{18}&$20 ?== $20
+    label: NOT WORKING
+- id: 530
+  name: ULTRASOUND SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{20}&$10 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{20}&$10 ?== $10
+    label: NOT WORKING
+- id: 531
+  name: INCLINATION SENSOR
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{20}&$20 ?== $00
+    label: '-----'
+  - index: 1
+    condition: b{20}&$20 ?== $20
+    label: NOT WORKING
+- id: 532
+  name: FUEL FILLER DOOR STATE
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $01
+    label: OPEN
+  - index: 1
+    condition: b{6}&$01 ?== $00
+    label: CLOSED
+faults:
+- id: 0
+  name: TRANSPONDER
+  local_id: $90 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 1
+  name: TRANSPONDER AERIAL
+  local_id: $90 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 2
+  name: VEHICLE SPEED
+  local_id: $90 $42
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 3
+  name: REAR LH FOG LIGHTS
+  local_id: $90 $17
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 4
+  name: FRONT CENTRAL CEILING LIGHT
+  local_id: $90 $34
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 5
+  name: RAIN SENSOR
+  local_id: $90 $41
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 6
+  name: SERIAL LINE W
+  local_id: $90 $29
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 7
+  name: 'MINIKRIPT: WRONG CODE'
+  local_id: $D6 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 8
+  name: STOP LIGHTS
+  local_id: $90 $32
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 9
+  name: LEFT PARKING LIGHTS
+  local_id: $90 $13
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 10
+  name: TWILIGHT SENSOR
+  local_id: $90 $40
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 11
+  name: CONNECTED DEVICES RELAY 2 (ON COIL)
+  local_id: $90 $25
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 12
+  name: LUGGAGE COMPARTMENT OPENING RELAY (ON CONTACT)
+  local_id: $90 $19
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 13
+  name: HEADLIGHT WASHER RELAY (ON COIL)
+  local_id: $90 $24
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 14
+  name: RELAY NUMBER PLATE LIGHT AND INTERIOR LIGHTING (ON THE COIL)
+  local_id: $90 $30
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 15
+  name: LOW BEAMS RELAY (ON COIL)
+  local_id: $90 $39
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 16
+  name: SERIAL LINE A-BUS
+  local_id: $90 $04
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 17
+  name: LH DIRECTION INDICATORS
+  local_id: $90 $07
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 18
+  name: INCLINATION SENSOR
+  local_id: $90 $28
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 19
+  name: SIREN
+  local_id: $90 $26
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 20
+  name: RIGHT PARKING LIGHTS
+  local_id: $90 $14
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 21
+  name: REAR RH FOG LIGHTS
+  local_id: $90 $18
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 22
+  name: STOP FUSE
+  local_id: $90 $38
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 23
+  name: FOG LIGHT RELAY (ON COIL)
+  local_id: $90 $21
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 24
+  name: B-CAN LINE ERROR (BUS-OFF)
+  local_id: $D6 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 25
+  name: FUEL LEVEL SENSOR
+  local_id: $90 $06
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 26
+  name: HIGH BEAMS RELAY (ON COIL)
+  local_id: $90 $23
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 27
+  name: ULTRASOUND SENSOR
+  local_id: $90 $27
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 28
+  name: RH DIRECTION INDICATORS
+  local_id: $90 $08
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 29
+  name: C-CAN LINE ERROR (BUS-OFF)
+  local_id: $D6 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 30
+  name: Front CCM wear Percentage 6
+  local_id: $90 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 31
+  name: HEATED REAR WINDOW RELAY (ON COIL)
+  local_id: $90 $22
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 32
+  name: BATTERY VOLTAGE
+  local_id: $90 $05
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 33
+  name: BODY COMPUTER
+  local_id: $90 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+- id: 34
+  name: RELEY REVERSE GEAR LIGHT
+  local_id: $90 $20
+- id: 35
+  name: RH SPOT CEILING LIGHT
+  local_id: $90 $35
+- id: 36
+  name: LH SPOT CEILING LIGHT
+  local_id: $90 $36
+environmental_conditions:
+- id: 0
+  name: HEATED REAR WINDOW PUSH-BUTTON
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$10 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{11}&$10 ?== $10
+    label: FITTED
+- id: 1
+  name: REAR FOG LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$01 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{10}&$01 ?== $01
+    label: FITTED
+- id: 3
+  name: FRONT DOOR, DRIVER'S SIDE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$20 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{10}&$20 ?== $20
+    label: OPEN
+- id: 4
+  name: LOW BEAMS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$40 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{11}&$40 ?== $40
+    label: FITTED
+- id: 5
+  name: Rear CCM wear Percentage 6
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{12}*1
+  decimals: 0
+- id: 6
+  name: FRONT DOOR, PASSENGER'S SIDE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$08 ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{10}&$08 ?== $08
+    label: OPEN
+- id: 7
+  name: HAND BRAKE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$08 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{11}&$08 ?== $08
+    label: ACTIVE
+- id: 8
+  name: HIGH BEAMS / FLASH LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$20 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{11}&$20 ?== $20
+    label: FITTED
+- id: 9
+  name: PARKING LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$80 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{11}&$80 ?== $80
+    label: FITTED
+- id: 10
+  name: DOOR-LOCK
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$40 ?== $00
+    label: DEACTIVATED
+  - index: 1
+    condition: b{10}&$40 ?== $40
+    label: ACTIVE
+- id: 11
+  name: DOOR-LOCK RELEASE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$80 ?== $00
+    label: DEACTIVATED
+  - index: 1
+    condition: b{10}&$80 ?== $80
+    label: ACTIVE
+- id: 12
+  name: KEY PARK
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$01 ?== $00
+    label: DEACTIVATED
+  - index: 1
+    condition: b{11}&$01 ?== $01
+    label: ACTIVE
+- id: 13
+  name: STOP LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$02 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{11}&$02 ?== $02
+    label: FITTED
+- id: 15
+  name: REVERSE LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$04 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{11}&$04 ?== $04
+    label: FITTED
+- id: 16
+  name: VEHICLE SPEED
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{8}
+  unit: km/h
+  decimals: 1
+- id: 17
+  name: BATTERY VOLTAGE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{7}*0.16
+  unit: V
+  decimals: 1
+- id: 18
+  name: RH DIRECTION INDICATORS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$02 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{9}&$02 ?== $02
+    label: FITTED
+- id: 19
+  name: HAZARD LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$01 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{9}&$01 ?== $01
+    label: FITTED
+- id: 20
+  name: BRAKE PADS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$08 ?== $08
+    label: WORN
+  - index: 1
+    condition: b{9}&$08 ?== $00
+    label: OK
+- id: 21
+  name: ENGINE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$20 ?== $20
+    label: WORKING
+  - index: 1
+    condition: b{9}&$20 ?== $00
+    label: STILL
+- id: 22
+  name: LH DIRECTION INDICATORS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$04 ?== $00
+    label: NOT FITTED
+  - index: 1
+    condition: b{9}&$04 ?== $04
+    label: FITTED
+- id: 23
+  name: CRANK WRENCH
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$40 ?== $00
+    label: NOT ACTIVE
+  - index: 1
+    condition: b{9}&$40 ?== $40
+    label: ACTIVE
+- id: 24
+  name: BRAKE FLUID LEVEL
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$10 ?== $00
+    label: OK
+  - index: 1
+    condition: b{9}&$10 ?== $10
+    label: LOW
+- id: 25
+  name: KEY ON
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$80 ?== $00
+    label: STOP
+  - index: 1
+    condition: b{9}&$80 ?== $80
+    label: ON
+- id: 26
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{13}
+  unit: event
+  decimals: 0
+procedures:
+- id: 0
+  name: LH POSITION LIGHTS ACTIVATION
+  local_id: $30 $01 $07 $FF
+  init_bytes: $30 $01 $07 $00
+- id: 1
+  name: RH POSITION LIGHTS ACTIVATION
+  local_id: $30 $02 $07 $FF
+  init_bytes: $30 $02 $07 $00
+- id: 2
+  name: HIGH BEAMS ACTIVATION
+  local_id: $30 $05 $07 $FF
+  init_bytes: $30 $05 $07 $00
+- id: 3
+  name: LOW BEAMS ACTIVATION
+  local_id: $30 $06 $07 $FF
+  init_bytes: $30 $06 $07 $00
+- id: 4
+  name: REAR LH FOG LIGHTS ACTIVATION
+  local_id: $30 $08 $07 $FF
+  init_bytes: $30 $08 $07 $00
+- id: 5
+  name: REAR RH FOG LIGHTS ACTIVATION
+  local_id: $30 $09 $07 $FF
+  init_bytes: $30 $09 $07 $00
+- id: 6
+  name: ACTIVATION FRONT DIRECTION INDICATOR LEFT SIDE
+  local_id: $30 $0A $07 $FF
+  init_bytes: $30 $0A $07 $00
+- id: 7
+  name: ACTIVATION FRONT DIRECTION INDICATOR RIGHT SIDE
+  local_id: $30 $0B $07 $FF
+  init_bytes: $30 $0B $07 $00
+- id: 8
+  name: HAZARD LIGHTS LED ACTIVATION
+  local_id: $30 $0C $07 $FF
+  init_bytes: $30 $0C $07 $00
+- id: 9
+  name: HEATED REAR WINDOW ACTIVATION
+  local_id: $30 $0D $07 $FF
+  init_bytes: $30 $0D $07 $00
+- id: 10
+  name: HEATED REAR WINDOW LED ACTIVATION
+  local_id: $30 $0E $07 $FF
+  init_bytes: $30 $0E $07 $00
+- id: 11
+  name: LUGGAGE COMPARTMENT OPENING
+  local_id: $30 $0F $07 $FF
+  init_bytes: $30 $0F $07 $00
+- id: 12
+  name: ACTIVATION REAR DIRECTION INDICATOR RIGHT SIDE
+  local_id: $30 $12 $07 $FF
+  init_bytes: $30 $12 $07 $00
+- id: 13
+  name: FUEL TANK DOOR RELEASE
+  local_id: $30 $13 $07 $FF
+  init_bytes: $30 $13 $07 $00
+- id: 14
+  name: GLOVE COMP. LID-LUGGAGE COMPARTMENT LIGHT ACTIVATION (SBMT)
+  local_id: $30 $14 $07 $FF
+  init_bytes: $30 $14 $07 $00
+- id: 15
+  name: INTERNAL LIGHTING ACTIVATION
+  local_id: $30 $15 $07 $FF
+  init_bytes: $30 $15 $07 $00
+- id: 16
+  name: FRONT CENTRAL CEILING LIGHT ACTIVATION
+  local_id: $30 $16 $07 $FF
+  init_bytes: $30 $16 $07 $00
+- id: 17
+  name: BEEP ACTIVATION (SOUND)
+  local_id: $30 $19 $07 $FF
+  init_bytes: $30 $19 $07 $00
+- id: 18
+  name: ALARM SYSTEM LED ACTIVATION
+  local_id: $30 $1B $07 $FF
+  init_bytes: $30 $1B $07 $00
+- id: 19
+  name: STOP LIGHT ACTIVATION
+  local_id: $30 $1C $07 $FF
+  init_bytes: $30 $1C $07 $00
+- id: 20
+  name: HEADLIGHT WASHER ACTIVATION
+  local_id: $30 $1E $07 $FF
+  init_bytes: $30 $1E $07 $00
+- id: 21
+  name: INFORMATION ABOUT SIREN STATUS
+  local_id: $30 $21 $07 $FF
+  init_bytes: $30 $21 $07 $00
+- id: 22
+  name: INFORMATION ABOUT ULTRASOUND SENSOR
+  local_id: $30 $22 $07 $FF
+  init_bytes: $30 $22 $07 $00
+- id: 25
+  name: INFORMATION ABOUT WINDSCREEN WASHER/WIPER STATUS
+  local_id: $30 $25 $07 $FF
+  init_bytes: $30 $25 $07 $00
+- id: 26
+  name: ALARM SYSTEM SIREN ACTIVATION
+  local_id: $30 $26 $07 $FF
+  init_bytes: $30 $26 $07 $00

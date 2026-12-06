@@ -1,0 +1,695 @@
+id: 418
+name: NODE PASSENGERS DOOR [NPP]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 13
+  tx_id: 1968
+  rx_id: 2001
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: NUMERICAL PARAMETERS
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 6
+- id: 2
+  name: PARAMETERS FLAG
+  parameter_ids:
+  - 4
+  - 5
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: BATTERY VOLTAGE (LOCAL NPP)
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0}*0.0946
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.0946
+- id: 1
+  name: POWER WINDOW CURRENT
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{0}*0.130
+  unit: A
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.130
+- id: 2
+  name: POTENTIOMETER VERTICAL DEFLECTION MIRROR
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0}*0.01961
+  unit: V
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.01961
+- id: 3
+  name: POTENTIOMETER HORIZONTAL DEFLECTION MIRROR
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0}*0.01961
+  unit: V
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.01961
+- id: 4
+  name: RELEASE INPUT FROM ENGINE BAR
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $01
+    label: UNLOCK
+  - index: 1
+    condition: b{0}&$01 ?== $00
+    label: LOCK
+- id: 5
+  name: WINDOW LIMIT SWITCH
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $40
+    label: SWITCH RELEASED
+  - index: 1
+    condition: b{0}&$40 ?== $00
+    label: SWITCH NOT RELEASED
+- id: 6
+  name: LOGISTIC MODE
+  local_id: $29
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $01
+    label: LOGISTIC MODE
+  - index: 1
+    condition: b{0}&$01 ?== $00
+    label: STANDARD MODE
+faults:
+- id: 0
+  name: STEP LIGHT OUTPUT
+  local_id: $90 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 1
+  name: PTC DISCONNECTION
+  local_id: $90 $06
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 2
+  name: POWER GROUND DISCONNECTION
+  local_id: $90 $07
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 3
+  name: ECU
+  local_id: $90 $10
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 4
+  name: LOCK RETAINING ACTUATION
+  local_id: $90 $11
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 5
+  name: DOOR LOCK RATIO MOTOR
+  local_id: $90 $13
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 6
+  name: DOOR UNLOCK RATIO MOTOR
+  local_id: $90 $14
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 7
+  name: MIRROR DEFROSTER ACTUATION
+  local_id: $90 $17
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 8
+  name: CAN LINE ERROR (WIRING)
+  local_id: $D6 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+environmental_conditions:
+- id: 0
+  name: BATTERY VOLTAGE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{7} * 0.0946
+  unit: V
+  decimals: 2
+- id: 1
+  name: POTENTIOMETER VERTICAL DEFLECTION MIRROR
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{8}*0.01961
+  unit: V
+  decimals: 3
+- id: 2
+  name: POTENTIOMETER HORIZONTAL DEFLECTION MIRROR
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{9}*0.01961
+  unit: V
+  decimals: 3
+- id: 3
+  name: POWER WINDOW CURRENT
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{10} * 0.13
+  unit: A
+  decimals: 2
+- id: 4
+  name: RELEASE INPUT FROM ENGINE BAR
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$01 ?== $01
+    label: UNLOCK
+  - index: 1
+    condition: b{12}&$01 ?== $00
+    label: LOCK
+- id: 5
+  name: WINDOW LIMIT SWITCH
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$40 ?== $40
+    label: SWITCH RELEASED
+  - index: 1
+    condition: b{12}&$40 ?== $00
+    label: SWITCH NOT RELEASED
+- id: 6
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{13}
+  unit: event
+  decimals: 0
+procedures:
+- id: 1
+  name: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+  local_id: '1'
+  init_bytes: $30 $03 $07 $00
+  steps:
+  - seq: 1
+    title: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    request_type: 1
+    local_id: $30 $03 $07 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    request_type: 1
+    local_id: $30 $03 $07 $00
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 2
+  name: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+  local_id: '1'
+  init_bytes: $30 $03 $07 $00
+  steps:
+  - seq: 1
+    title: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    request_type: 1
+    local_id: $30 $03 $07 $02
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    request_type: 1
+    local_id: $30 $03 $07 $00
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 3
+  name: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+  local_id: '1'
+  init_bytes: $30 $03 $07 $00
+  steps:
+  - seq: 1
+    title: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    request_type: 1
+    local_id: $30 $03 $07 $03
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    request_type: 1
+    local_id: $30 $03 $07 $00
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 4
+  name: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+  local_id: '1'
+  init_bytes: $30 $03 $07 $00
+  steps:
+  - seq: 1
+    title: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    request_type: 1
+    local_id: $30 $03 $07 $04
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    request_type: 1
+    local_id: $30 $03 $07 $00
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 5
+  name: POWER WINDOW RAISING, PASSENGER SIDE
+  local_id: '1'
+  init_bytes: $30 $05 $07 $00
+  steps:
+  - seq: 1
+    title: POWER WINDOW RAISING, DRIVER SIDE
+    instruction: POWER WINDOW RAISING, DRIVER SIDE
+    reference: POWER WINDOW RAISING, DRIVER SIDE
+    request_type: 1
+    local_id: $30 $05 $07 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: POWER WINDOW RAISING, DRIVER SIDE
+    instruction: POWER WINDOW RAISING, DRIVER SIDE
+    reference: POWER WINDOW RAISING, DRIVER SIDE
+    request_type: 1
+    local_id: $30 $05 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 6
+  name: POWER WINDOW LOWERING, PASSENGER SIDE
+  local_id: '1'
+  init_bytes: $30 $05 $07 $00
+  steps:
+  - seq: 1
+    title: POWER WINDOW LOWERING, DRIVER SIDE
+    instruction: POWER WINDOW LOWERING, DRIVER SIDE
+    reference: POWER WINDOW LOWERING, DRIVER SIDE
+    request_type: 1
+    local_id: $30 $05 $07 $02
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: POWER WINDOW LOWERING, DRIVER SIDE
+    instruction: POWER WINDOW LOWERING, DRIVER SIDE
+    reference: POWER WINDOW LOWERING, DRIVER SIDE
+    request_type: 1
+    local_id: $30 $05 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 7
+  name: ELECTRIC LOCK ACTIVATION
+  local_id: '1'
+  init_bytes: $30 $08 $07 $00
+  steps:
+  - seq: 1
+    title: ELECTRIC LOCK ACTIVATION
+    instruction: ELECTRIC LOCK ACTIVATION
+    reference: ELECTRIC LOCK ACTIVATION
+    request_type: 1
+    local_id: $30 $08 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: ELECTRIC LOCK ACTIVATION
+    instruction: ELECTRIC LOCK ACTIVATION
+    reference: ELECTRIC LOCK ACTIVATION
+    request_type: 1
+    local_id: $30 $08 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 8
+  name: RELEASE LOCK ELECTRICAL DOOR-LOCK
+  local_id: '1'
+  init_bytes: $30 $08 $07 $00
+  steps:
+  - seq: 1
+    title: RELEASE LOCK ELECTRICAL DOOR-LOCK
+    instruction: RELEASE LOCK ELECTRICAL DOOR-LOCK
+    reference: RELEASE LOCK ELECTRICAL DOOR-LOCK
+    request_type: 1
+    local_id: $30 $08 $07 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: RELEASE LOCK ELECTRICAL DOOR-LOCK
+    instruction: RELEASE LOCK ELECTRICAL DOOR-LOCK
+    reference: RELEASE LOCK ELECTRICAL DOOR-LOCK
+    request_type: 1
+    local_id: $30 $08 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 9
+  name: PASSENGER SIDE MIRROR TILTING/OPENING
+  local_id: '1'
+  init_bytes: $30 $0B $07 $00
+  steps:
+  - seq: 1
+    title: DRIVER SIDE MIRROR TILT/OPENING
+    instruction: DRIVER SIDE MIRROR TILT/OPENING
+    reference: DRIVER SIDE MIRROR TILT/OPENING
+    request_type: 1
+    local_id: $30 $0B $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: DRIVER SIDE MIRROR TILT/OPENING
+    instruction: DRIVER SIDE MIRROR TILT/OPENING
+    reference: DRIVER SIDE MIRROR TILT/OPENING
+    request_type: 1
+    local_id: $30 $0B $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 10
+  name: MIRROR DEFROSTER ACTIVATION, PASSENGER SIDE
+  local_id: '1'
+  init_bytes: $30 $0C $07 $00
+  steps:
+  - seq: 1
+    title: MIRROR DEFROSTER ACTIVATION, DRIVER SIDE
+    instruction: MIRROR DEFROSTER ACTIVATION, DRIVER SIDE
+    reference: MIRROR DEFROSTER ACTIVATION, DRIVER SIDE
+    request_type: 1
+    local_id: $30 $0C $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: MIRROR DEFROSTER ACTIVATION, DRIVER SIDE
+    instruction: MIRROR DEFROSTER ACTIVATION, DRIVER SIDE
+    reference: MIRROR DEFROSTER ACTIVATION, DRIVER SIDE
+    request_type: 1
+    local_id: $30 $0C $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1

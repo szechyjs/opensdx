@@ -1,0 +1,1070 @@
+id: 419
+name: STEERING WHEEL NODE [NVO]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 143
+  tx_id: 1968
+  rx_id: 1988
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: KNOB
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $01
+    label: NORMAL
+  - index: 1
+    condition: b{0}&$FF ?== $02
+    label: SPORT
+  - index: 2
+    condition: b{0}&$FF ?== $04
+    label: RACE
+  - index: 3
+    condition: b{0}&$FF ?== $08
+    label: CT OFF
+  - index: 4
+    condition: b{0}&$FF ?== $10
+    label: ESP OFF
+  - index: 5
+    condition: b{0}&$FF ?== $20
+    label: POSITION UNDEFINED
+  - index: 6
+    condition: b{0}&$FF ?!= $20
+    label: ERROR
+- id: 1
+  name: WIPER LEVER
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $01
+    label: REST
+  - index: 1
+    condition: b{0}&$FF ?== $04
+    label: INTERMITTENCE
+  - index: 2
+    condition: b{0}&$FF ?== $08
+    label: SPEED 1
+  - index: 3
+    condition: b{0}&$FF ?== $10
+    label: SPEED 2
+  - index: 4
+    condition: b{0}&$0F ?!= $10
+    label: ERROR
+- id: 2
+  name: BEAMS HEADLIGHTS  LEVER
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$07 ?== $01
+    label: BEAMS HEADLIGHTS FLASH
+  - index: 1
+    condition: b{0}&$07 ?== $02
+    label: FIXED BEAM HEADLIGHTS
+  - index: 2
+    condition: b{0}&$07 ?== $04
+    label: REST
+  - index: 3
+    condition: b{0}&$07 ?!= $04
+    label: ERROR
+- id: 3
+  name: CROWN LED 1
+  local_id: $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 4
+  name: CROWN LED 2
+  local_id: $05
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 5
+  name: CROWN LED 3
+  local_id: $06
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 6
+  name: CROWN LED 4
+  local_id: $07
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 7
+  name: CROWN LED 5
+  local_id: $08
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 8
+  name: BUTTON UP
+  local_id: $09
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 9
+  name: BUTTON DOWN
+  local_id: $0A
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 10
+  name: VR/TEL BUTTON
+  local_id: $0B
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 11
+  name: SCAN UP BUTTON
+  local_id: $0C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 12
+  name: SCAN DOWN BUTTON
+  local_id: $0D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 13
+  name: SOURCE BUTTON
+  local_id: $0E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 14
+  name: BUTTON SUSPENSIONS
+  local_id: $0F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 15
+  name: RH DIRECTION INDICATORS
+  local_id: $10
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ACTIVE
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: NOT ACTIVE
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 16
+  name: LH DIRECTION INDICATORS
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ACTIVE
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: NOT ACTIVE
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 17
+  name: KNOB LED ESP OFF
+  local_id: $13
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 18
+  name: KNOB LED NORMAL (WET)
+  local_id: $14
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 19
+  name: KNOB LED SPORT
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 20
+  name: KNOB LED RACE
+  local_id: $16
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 21
+  name: KNOB LED CT OFF
+  local_id: $17
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: OFF
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 22
+  name: BUTTON WIPER LEVER PUSH
+  local_id: $18
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 23
+  name: BUTTON WIPER LEVER PULL
+  local_id: $19
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 24
+  name: BUTTON LIGHTS LEVER PUSH
+  local_id: $1A
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 25
+  name: BUTTON LIGHTS LEVER PULL
+  local_id: $1B
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: RELEASED
+  - index: 2
+    condition: b{0}&$03 ?!= $02
+    label: ERROR
+- id: 26
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 27
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: INDICATORE DI DIREZIONE DESTRO
+  local_id: $01 $01
+  environmental_conditions:
+  - 0
+- id: 1
+  name: INDICATORE DI DIREZIONE SINISTRO
+  local_id: $01 $02
+  environmental_conditions:
+  - 0
+- id: 2
+  name: BUTTON SUSPENSIONS
+  local_id: $01 $03
+  environmental_conditions:
+  - 0
+- id: 3
+  name: FIXED BEAM HEADLIGHTS
+  local_id: $01 $04
+  environmental_conditions:
+  - 0
+- id: 4
+  name: BEAMS HEADLIGHTS FLASH
+  local_id: $01 $05
+  environmental_conditions:
+  - 0
+- id: 5
+  name: TASTO VOLUME UP
+  local_id: $01 $06
+  environmental_conditions:
+  - 0
+- id: 6
+  name: TASTO VOLUME DOWN
+  local_id: $01 $07
+  environmental_conditions:
+  - 0
+- id: 7
+  name: VR/TEL BUTTON
+  local_id: $01 $08
+  environmental_conditions:
+  - 0
+- id: 8
+  name: SCAN UP BUTTON
+  local_id: $01 $09
+  environmental_conditions:
+  - 0
+- id: 9
+  name: SCAN DOWN BUTTON
+  local_id: $01 $0A
+  environmental_conditions:
+  - 0
+- id: 10
+  name: SOURCE BUTTON
+  local_id: $01 $0B
+  environmental_conditions:
+  - 0
+- id: 11
+  name: WIPER LEVER PULL POSITION
+  local_id: $01 $0C
+  environmental_conditions:
+  - 0
+- id: 12
+  name: WIPER LEVER PUSH POSITION
+  local_id: $01 $0D
+  environmental_conditions:
+  - 0
+- id: 13
+  name: KNOB
+  local_id: $01 $0E
+  environmental_conditions:
+  - 0
+- id: 14
+  name: CROWN LED 1
+  local_id: $01 $0F
+  environmental_conditions:
+  - 0
+- id: 15
+  name: CROWN LED 2
+  local_id: $01 $10
+  environmental_conditions:
+  - 0
+- id: 16
+  name: CROWN LED 3
+  local_id: $01 $11
+  environmental_conditions:
+  - 0
+- id: 17
+  name: CROWN LED 4
+  local_id: $01 $12
+  environmental_conditions:
+  - 0
+- id: 18
+  name: CROWN LED 5
+  local_id: $01 $13
+  environmental_conditions:
+  - 0
+- id: 19
+  name: ERROR NODE NVO
+  local_id: $D6 $01
+  environmental_conditions:
+  - 0
+- id: 20
+  name: ERROR NODE NVO
+  local_id: $D6 $02
+  environmental_conditions:
+  - 0
+- id: 21
+  name: ERROR NODE NBC
+  local_id: $D7 $00
+  environmental_conditions:
+  - 0
+- id: 22
+  name: ERROR NODE NCM
+  local_id: $D7 $01
+  environmental_conditions:
+  - 0
+- id: 23
+  name: ERROR NODE NQS
+  local_id: $D7 $03
+  environmental_conditions:
+  - 0
+- id: 24
+  name: ERROR NODE NFR
+  local_id: $D7 $06
+  environmental_conditions:
+  - 0
+- id: 25
+  name: ERROR NODE NCD
+  local_id: $D7 $19
+  environmental_conditions:
+  - 0
+- id: 26
+  name: ERROR NODE NCS
+  local_id: $D7 $1B
+  environmental_conditions:
+  - 0
+environmental_conditions:
+- id: 0
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{13}
+  unit: event
+  decimals: 0
+procedures:
+- id: 0
+  name: CROWN LED CYCLE
+  local_id: '1'
+  init_bytes: '1'
+  steps:
+  - seq: 0
+    title: CROWN LED 1 ON
+    instruction: CROWN LED 1 ON
+    reference: CROWN LED 1 ON
+    request_type: 1
+    local_id: $30 $01 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 1
+      status: 1
+  - seq: 1
+    title: CROWN LED 2 ON
+    instruction: CROWN LED 2 ON
+    reference: CROWN LED 2 ON
+    request_type: 1
+    local_id: $30 $02 $07 $FF
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: CROWN LED 3 ON
+    instruction: CROWN LED 3 ON
+    reference: CROWN LED 3 ON
+    request_type: 1
+    local_id: $30 $03 $07 $FF
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+  - seq: 3
+    title: CROWN LED 4 ON
+    instruction: CROWN LED 4 ON
+    reference: CROWN LED 4 ON
+    request_type: 1
+    local_id: $30 $04 $07 $FF
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 4
+      status: 1
+  - seq: 4
+    title: CROWN LED 5 ON
+    instruction: CROWN LED 5 ON
+    reference: CROWN LED 5 ON
+    request_type: 1
+    local_id: $30 $05 $07 $FF
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 5
+      status: 1
+  - seq: 5
+    title: CROWN LED 1 OFF
+    instruction: CROWN LED 1 OFF
+    reference: CROWN LED 1 OFF
+    request_type: 1
+    local_id: $30 $01 $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 6
+      status: 1
+  - seq: 6
+    title: CROWN LED 2 OFF
+    instruction: CROWN LED 2 OFF
+    reference: CROWN LED 2 OFF
+    request_type: 1
+    local_id: $30 $02 $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 7
+      status: 1
+  - seq: 7
+    title: CROWN LED 3 OFF
+    instruction: CROWN LED 3 OFF
+    reference: CROWN LED 3 OFF
+    request_type: 1
+    local_id: $30 $03 $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 8
+      status: 1
+  - seq: 8
+    title: CROWN LED 4 OFF
+    instruction: CROWN LED 4 OFF
+    reference: CROWN LED 4 OFF
+    request_type: 1
+    local_id: $30 $04 $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 9
+      status: 1
+  - seq: 9
+    title: CROWN LED 5 OFF
+    instruction: CROWN LED 5 OFF
+    reference: CROWN LED 5 OFF
+    request_type: 1
+    local_id: $30 $05 $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 10
+      status: 1
+- id: 1
+  name: KNOB LED CYCLE
+  local_id: '1'
+  init_bytes: '1'
+  steps:
+  - seq: 0
+    title: KNOB LED ESP OFF
+    instruction: KNOB LED ESP OFF
+    reference: KNOB LED ESP OFF
+    request_type: 1
+    local_id: $30 $09 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 1
+      status: 1
+  - seq: 1
+    title: KNOB LED NORMAL (WET)
+    instruction: KNOB LED NORMAL (WET)
+    reference: KNOB LED NORMAL (WET)
+    request_type: 1
+    local_id: $30 $0A $07 $FF
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: KNOB LED SPORT
+    instruction: KNOB LED SPORT
+    reference: KNOB LED SPORT
+    request_type: 1
+    local_id: $30 $0B $07 $FF
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+  - seq: 3
+    title: KNOB LED RACE
+    instruction: KNOB LED RACE
+    reference: KNOB LED RACE
+    request_type: 1
+    local_id: $30 $0C $07 $FF
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 4
+      status: 1
+  - seq: 4
+    title: KNOB LED CT OFF
+    instruction: KNOB LED CT OFF
+    reference: KNOB LED CT OFF
+    request_type: 1
+    local_id: $30 $07 $07 $FF
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 5
+      status: 1
+  - seq: 5
+    title: KNOB LED ESP OFF
+    instruction: KNOB LED ESP OFF
+    reference: KNOB LED ESP OFF
+    request_type: 1
+    local_id: $30 $09 $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 6
+      status: 1
+  - seq: 6
+    title: KNOB LED NORMAL (WET)
+    instruction: KNOB LED NORMAL (WET)
+    reference: KNOB LED NORMAL (WET)
+    request_type: 1
+    local_id: $30 $0A $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 7
+      status: 1
+  - seq: 7
+    title: KNOB LED SPORT
+    instruction: KNOB LED SPORT
+    reference: KNOB LED SPORT
+    request_type: 1
+    local_id: $30 $0B $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 8
+      status: 1
+  - seq: 8
+    title: KNOB LED RACE
+    instruction: KNOB LED RACE
+    reference: KNOB LED RACE
+    request_type: 1
+    local_id: $30 $0C $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 9
+      status: 1
+  - seq: 9
+    title: KNOB LED CT OFF
+    instruction: KNOB LED CT OFF
+    reference: KNOB LED CT OFF
+    request_type: 1
+    local_id: $30 $07 $00
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 10
+      status: 1

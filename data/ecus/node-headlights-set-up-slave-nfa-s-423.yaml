@@ -1,0 +1,995 @@
+id: 423
+name: NODE HEADLIGHTS SET-UP SLAVE [NFA_S]
+protocol: kwp2000
+bus: can_c
+baud: 500000
+tester_present: true
+tester_address: 241
+can:
+  ecu_address: 41
+  tx_id: 1968
+  rx_id: 2013
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: CHECK DATA
+  parameter_ids:
+  - 10
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+- id: 2
+  name: HEADLIGHT PARAMETERS
+  parameter_ids:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 68
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: TYPE OF HEADLIGHT
+  local_id: $20
+  service: kwp_local
+  type: int
+  formula: b{0}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: HEADLIGHT ID AVAC TABLE
+  local_id: $20
+  service: kwp_local
+  type: int
+  formula: b{1}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: VERTICAL CENTRAL POSITION
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{3,2}
+  unit: HalfSteps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: MINIMUM VERTICAL POSITION
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{5,4}
+  unit: HalfSteps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: MAXIMUM VERTICAL POSITION
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{7,6}
+  unit: HalfSteps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 5
+  name: VERTICAL RADIUS
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{9,8}/60
+  unit: mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 6
+  name: HORIZONTAL CENTRAL
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{11,10}
+  unit: HalfSteps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 7
+  name: MINIMUM HORIZONTAL POSITION
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{13,12}
+  unit: HalfSteps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 8
+  name: MAXIMUM HORIZONTAL POSITION
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{15,14}
+  unit: HalfSteps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: HORIZONTAL RADIUS
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{17,16}/60
+  unit: mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: SECURITY OFFSET
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{18}
+  unit: HalfSteps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: VEHICLE TYPE
+  local_id: $21
+  service: kwp_local
+  type: int
+  formula: b{0}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: VEHICLE ID TABLE
+  local_id: $21
+  service: kwp_local
+  type: int
+  formula: b{1}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: FRONT INCLINATION
+  local_id: $21
+  service: kwp_local
+  type: float
+  formula: b{3,2}/10
+  unit: mV/mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: REAR INCLINATION
+  local_id: $21
+  service: kwp_local
+  type: float
+  formula: b{5,4}/10
+  unit: mV/mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: WHEEL BASE
+  local_id: $21
+  service: kwp_local
+  type: float
+  formula: b{6}*20
+  unit: mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 16
+  name: ACCELERATION FILTER TIME
+  local_id: $21
+  service: kwp_local
+  type: float
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 17
+  name: STEERING ANGLE FACTOR
+  local_id: $21
+  service: kwp_local
+  type: float
+  formula: b{9,8}
+  unit: mV/mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 18
+  name: CONVERSION FACTOR FOR YAW (SWERVE)
+  local_id: $21
+  service: kwp_local
+  type: float
+  formula: b{11,10}
+  unit: mV/mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 19
+  name: GUIDE
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 20
+  name: AVAC TYPE
+  local_id: $22
+  service: kwp_local
+  type: int
+  formula: b{0}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 21
+  name: ID AVAC TABLE
+  local_id: $22
+  service: kwp_local
+  type: int
+  formula: b{1}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 22
+  name: UPPER DYNAMIC LIMIT
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{2}/10
+  unit: m/s^2
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 23
+  name: DISCONNECTED ROAD TOLLERANCE
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 24
+  name: UPPER FILTER MAXIMUM
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{4}*10
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 25
+  name: LOWER FILTER MAXIMUM
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{5}*10
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 26
+  name: UPPER FILTER MIDDLE
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{6}*10
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 27
+  name: LOWER FILTER MIDDLE
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{7}*10
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 28
+  name: UPPER FILTER MINIMUM
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{8}*10
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 29
+  name: LOWER FILTER MINIMUM
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{9}*10
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 30
+  name: CURRENT FILTER DIMENSIONS
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{25}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 31
+  name: CURRENT OPT FILTER DIMENSIONS
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{26}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 32
+  name: CURRENT TRACE OF FILTER
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{27}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 33
+  name: CURRENT TRACE OF OPT FILTER
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{28}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 34
+  name: LEFT MINIMUM
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{29}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 35
+  name: RIGHT MINIMUM
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{30}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 36
+  name: MINIMUM PARAMETER
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{32,31}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 37
+  name: EXIT MAXIMUM
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{33}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 38
+  name: EXIT MINIMUM
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{34}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 39
+  name: CG CORR
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{35}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 40
+  name: CUT FILTER HLA
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{36}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 41
+  name: TYPE OF DYNAMIC BENDING LIGHT
+  local_id: $23
+  service: kwp_local
+  type: int
+  formula: b{0}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 42
+  name: DYNAMIC BENDING LIGHT ID TABLE
+  local_id: $23
+  service: kwp_local
+  type: int
+  formula: b{1}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 43
+  name: VELOCITY (SPEED) V0
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{18}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 44
+  name: VELOCITY (SPEED) V1
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{19}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 45
+  name: VELOCITY (SPEED) V2
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{20}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 46
+  name: VELOCITY (SPEED) V3
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{21}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 47
+  name: VELOCITY (SPEED) V4
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{22}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 48
+  name: MIXER V0
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{23}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 49
+  name: MIXER V1
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{24}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 50
+  name: TYPE OF HEADLIGHT
+  local_id: $30
+  service: kwp_local
+  type: int
+  formula: b{0}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 51
+  name: HEADLIGHT ID AVAC TABLE
+  local_id: $30
+  service: kwp_local
+  type: int
+  formula: b{1}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 52
+  name: VEHICLE TYPE
+  local_id: $30
+  service: kwp_local
+  type: int
+  formula: b{2}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 53
+  name: VEHICLE TYPE ID TABLE
+  local_id: $30
+  service: kwp_local
+  type: int
+  formula: b{3}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 54
+  name: AVAC TYPE
+  local_id: $30
+  service: kwp_local
+  type: int
+  formula: b{4}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 55
+  name: ID AVAC TABLE
+  local_id: $30
+  service: kwp_local
+  type: int
+  formula: b{5}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 56
+  name: TYPE OF ADAPTIVE HEADLIGHTS
+  local_id: $30
+  service: kwp_local
+  type: int
+  formula: b{6}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 57
+  name: ADAPTIVE HEADLAMPS ID TABLE
+  local_id: $30
+  service: kwp_local
+  type: int
+  formula: b{7}
+  unit: Hex
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 58
+  name: SINCOM AND FACTORY
+  local_id: $82 0 6 0 0
+  service: kwp_local
+  type: int
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 59
+  name: ECU SERIAL NUMBER
+  local_id: $83 0 4 0 0
+  service: kwp_local
+  type: int
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 60
+  name: VIN
+  local_id: $90 0 17 0 0
+  service: kwp_local
+  type: int
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 61
+  name: 'COUNTER: FRONT SENSOR VALUE INCORRECT'
+  local_id: $B0
+  service: kwp_local
+  type: int
+  formula: b{0} & $03
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 62
+  name: 'COUNTER: BACK SENSOR VALUE INCORRECT'
+  local_id: $B0
+  service: kwp_local
+  type: int
+  formula: (b{0} & $0C) / $04
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 63
+  name: 'COUNTER: ERROR VEHICLE VELOCITY'
+  local_id: $B0
+  service: kwp_local
+  type: int
+  formula: (b{0} & $30) / $10
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 64
+  name: CALIBRATION OF ZERO TO BE CARRIED OUT
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 65
+  name: WRITING HEADLIGHT PARAMETERS TABLE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 66
+  name: WRITING VEHICLE DATA TABLE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 67
+  name: WRITING AVAC DATA TABLE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 68
+  name: DYNAMIC BENDING LIGHT DATA TABLE
+  local_id: $B0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 69
+  name: POWER SUPPLY VOLTAGE ON TERMINAL 15
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{0} / 10
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 70
+  name: POWER SUPPLY VOLTAGE ON TERMINAL 56B
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{1} / 10
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 71
+  name: POWER SUPPLY VOLTAGE ON TERMINAL 56A
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{2} / 10
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 72
+  name: XENON BULB HEATER VOLTAGE
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{3}
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 73
+  name: XENON BULB HEATER POWER
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{4} / 2
+  unit: W
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 74
+  name: ACTUAL VERTICAL POSITION OF STEPPER MOTOR
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{6,5}
+  unit: 1/2Steps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 75
+  name: ACTUAL HORIZONTAL POSITION OF STEPPER MOTOR
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{8,7}
+  unit: 1/2Steps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 76
+  name: REQUESTED VERTICAL POSITION OF STEPPER MOTOR
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{10,9}
+  unit: 1/2Steps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 77
+  name: REQUESTED HORIZONTAL POSITION OF STEPPER MOTOR
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{12,11}
+  unit: 1/2Steps
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 78
+  name: REAL VALUE FOR FRONT AXEL SENSOR
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{13} / 50
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 79
+  name: REAL VALUE FOR REAR AXEL SENSOR
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{14} / 50
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 80
+  name: VALUE AQUIRED/ MEMORISED BY SENSOR FOR FRONT AXEL IN ZERO POSITION
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{15} / 50
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 81
+  name: VALUE AQUIRED/ MEMORISED BY SENSOR FOR REAR AXEL IN ZERO POSITION
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{16} / 50
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 82
+  name: GEAR DIRECTION INVERTED
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 83
+  name: DYNAMIC MODE OF AVAC ACTIVE CONTROL
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 84
+  name: STATIC MODE OF AVAC ACTIVE CONTROL
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 85
+  name: ACTIVE CONTROL DYNAMIC BENDING LIGHT
+  local_id: $B1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 86
+  name: VEHICLE PITCH
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{19, 18} / 10
+  unit: mRad
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 87
+  name: CAR SPEED
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{21,20} / 10
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 88
+  name: REAL BENDING VALUE
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{23,22} / 10
+  unit: 1/mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: ECU DEFECTIVE
+  local_id: $90 $00
+- id: 1
+  name: ELECTRICAL FAILURE AT ECU OUTPUT TO IGNITOR (OF XENON BULB)
+  local_id: $90 $01
+- id: 2
+  name: MISMATCH MASTER / SLAVE
+  local_id: $90 $02
+- id: 3
+  name: XENON LAMP NOT CONNECTED OR DEFECTIVE
+  local_id: $90 $10
+- id: 4
+  name: XENON BURN VOLTAGE OUT OF SPECIFIED RANGE
+  local_id: $90 $12
+- id: 5
+  name: COMMUNICATION MALFUNCTION BETWEEN MASTER AND SLAVE
+  local_id: $90 $30
+- id: 6
+  name: STEPPER MOTOR (OF AVAC) MALFUNCTION
+  local_id: $90 $40
+- id: 7
+  name: SUPPLY VOLTAGE DROPS (FOR LOW BEAM) CAUSED BY HIGH WIRE IMPEDANCE FOR TERMINAL 56B
+  local_id: $90 $50
+- id: 8
+  name: XENON LAMP OFF DUE TO HIGH SUPPLY VOLTAGE
+  local_id: $90 $51
+- id: 9
+  name: BILITRONIC ACTUATOR MALFUNCTION
+  local_id: $90 $60
+- id: 10
+  name: STEPPER MOTOR (OF DBL) MALFUNCTION
+  local_id: $90 $70
+- id: 11
+  name: (HORIZONTAL) DEVIATION ERROR OF AFS MODULE
+  local_id: $90 $71

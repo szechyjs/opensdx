@@ -1,0 +1,5346 @@
+id: 304
+name: NODE DRIVER DOOR [NPG]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 14
+  tx_id: 1968
+  rx_id: 1992
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: NUMERICAL PARAMETERS
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 6
+  - 7
+  - 8
+- id: 2
+  name: PARAMETERS FLAG
+  parameter_ids:
+  - 3
+  - 4
+  - 5
+  - 9
+  - 10
+  - 15
+  - 16
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: OUTSIDE TEMPERATURE
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: (b{0}/2) - 40
+  unit: °C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{0}/2) - 40
+- id: 1
+  name: BATTERY VOLTAGE (LOCAL NPG)
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0}*0.0946
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.0946
+- id: 2
+  name: POWER WINDOW CURRENT
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{0}*0.130
+  unit: A
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.130
+- id: 3
+  name: MIRROR MOVEMENT DIRECTION
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $03)?==$00
+    label: OPEN
+  - index: 1
+    condition: (b{0} & $03)?==$01
+    label: CLOSED
+  - index: 2
+    condition: (b{0} & $03)?==$02
+    label: Up
+  - index: 3
+    condition: (b{0} & $03)?==$03
+    label: DOWN
+- id: 4
+  name: MIRROR STATUS/SELECTION
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0C)?==$00
+    label: REST
+  - index: 1
+    condition: (b{0} & $0C)?==$04
+    label: MIRROR TILT
+  - index: 2
+    condition: (b{0} & $0C)?==$08
+    label: RH MIRROR
+  - index: 3
+    condition: (b{0} & $0C)?==$0C
+    label: LH MIRROR
+- id: 5
+  name: FAILURE ON MOVE/STATUS MIRROR
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $30)?==$00
+    label: NO SC GND
+  - index: 1
+    condition: (b{0} & $30)?==$10
+    label: SC GND ON JOY-MOVE
+  - index: 2
+    condition: (b{0} & $30)?==$20
+    label: SC GND ON JOY-SEL
+  - index: 3
+    condition: (b{0} & $30)?==$30
+    label: SC GND ON BOTH
+- id: 6
+  name: MIRROR VERTICAL POSITION
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0}*0.01961
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.01961
+- id: 7
+  name: MIRROR HORIZONTAL POSITION
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0}*0.01961
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.01961
+- id: 8
+  name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{0}*0.01961
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.01961
+- id: 9
+  name: RELEASE INPUT FROM ENGINE BAR
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01)?==$01
+    label: UNLOCK
+  - index: 1
+    condition: (b{0} & $01)?!=$01
+    label: LOCK
+- id: 10
+  name: ENTRY LOCK/UNLOCK ON CENTRAL TUNNEL
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02)?==$02
+    label: LOCK
+  - index: 1
+    condition: (b{0} & $02)?!=$02
+    label: UNLOCK
+- id: 11
+  name: EXTERNAL HANDLE SWITCH STATUS
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04)?==$04
+    label: OPENING
+  - index: 1
+    condition: (b{0} & $04)?!=$04
+    label: CLOSING
+- id: 12
+  name: CHILD SAFETY LOCK
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08)?==$08
+    label: CONNECTED
+  - index: 1
+    condition: (b{0} & $08)?!=$08
+    label: NOT CONNECTED
+- id: 13
+  name: MIRROR TILT DRIVER ERROR
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10)?==$10
+    label: PRESENT
+  - index: 1
+    condition: (b{0} & $10)?!=$10
+    label: ABSENT
+- id: 14
+  name: REAR WINDOWS DISABLING RELAY
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20)?==$20
+    label: ON
+  - index: 1
+    condition: (b{0} & $20)?!=$20
+    label: OFF
+- id: 15
+  name: WINDOW LIMIT SWITCH
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40)?==$40
+    label: SWITCH RELEASED
+  - index: 1
+    condition: (b{0} & $40)?!=$40
+    label: SWITCH NOT RELEASED
+- id: 16
+  name: D.S. DOOR LOCKING FROM SMALL DASHBOARD
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80)?==$80
+    label: LOCK REQUEST
+  - index: 1
+    condition: (b{0} & $80)?!=$80
+    label: UNLOCK REQUEST
+faults:
+- id: 0
+  name: STEP LIGHT OUTPUT
+  local_id: $90 $01
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 1
+  name: WINDOW RAISING ACTUATION
+  local_id: $90 $03
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 2
+  name: WINDOW LOWERING ACTUATION
+  local_id: $90 $04
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 3
+  name: FINGER-TRAP PREVENTION SENSOR
+  local_id: $90 $05
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 4
+  name: PTC DISCONNECTION
+  local_id: $90 $06
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 5
+  name: POWER GROUND DISCONNECTION
+  local_id: $90 $07
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 6
+  name: MIRROR MOTORS'S ACTUATIONS
+  local_id: $90 $08
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 7
+  name: OUTSIDE TEMPERATURE SENSOR
+  local_id: $90 $09
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 8
+  name: ECU
+  local_id: $90 $10
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 9
+  name: LOCK RETAINING ACTUATION
+  local_id: $90 $11
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 10
+  name: DOOR LOCK RATIO MOTOR
+  local_id: $90 $13
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 11
+  name: DOOR UNLOCK RATIO MOTOR
+  local_id: $90 $14
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 12
+  name: MIRROR DEFROSTER ACTUATION
+  local_id: $90 $17
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 13
+  name: MIRROR SELECTION JOYSTICK
+  local_id: $90 $18
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 14
+  name: MIRROR MOVEMENT JOYSTICK
+  local_id: $90 $19
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+- id: 15
+  name: CAN LINE ERROR (WIRING)
+  local_id: $D6 $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $02) ?==$02
+      label: O.C.
+  - id: 4
+    name: OUTSIDE TEMPERATURE
+    local_id: $03 $17
+    service: kwp_local
+    formula: (b{0 + 3} * 0.5) - 40
+    type: lookup
+    unit: °C
+  - id: 5
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 4} * 0.0946
+    type: lookup
+    unit: V
+  - id: 6
+    name: POWER WINDOW CURRENT
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 5} * 0.130
+    type: float
+    unit: A
+  - id: 7
+    name: FINGER-TRAP PREVENTION SENSOR'S VALUE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 6} * 0.01961
+    type: float
+    unit: V
+  - id: 8
+    name: OPENING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 9
+    name: CLOSING INPUT FROM ENGINE BAR
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $02)?==$02
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $02)?!=$02
+      label: UNLOCK
+  - id: 10
+    name: EXTERNAL HANDLE SWITCH STATUS
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $04)?==$04
+      label: OPENING
+    - index: 1
+      condition: (b{7} & $04)?!=$04
+      label: CLOSING
+  - id: 11
+    name: CHILD SAFETY LOCK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $08)?==$08
+      label: CONNECTED
+    - index: 1
+      condition: (b{7} & $08)?!=$08
+      label: NOT CONNECTED
+  - id: 12
+    name: MIRROR TILT DRIVER FEEDBACK
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $10)?==$10
+      label: PRESENT
+    - index: 1
+      condition: (b{7} & $10)?!=$10
+      label: ABSENT
+  - id: 13
+    name: REAR WINDOWS LOCK LED
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $20)?==$20
+      label: LOCK
+    - index: 1
+      condition: (b{7} & $20)?!=$20
+      label: UNLOCK
+  - id: 14
+    name: DOOR OPENING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $40)?==$40
+      label: UNLOCK REQUEST
+    - index: 1
+      condition: (b{7} & $40)?!=$40
+      label: LOCK REQUEST
+  - id: 15
+    name: DOOR CLOSING FROM SMALL DASHBOARD
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{7} & $80)?==$80
+      label: LOCK REQUEST
+    - index: 1
+      condition: (b{7} & $80)?!=$80
+      label: UNLOCK REQUEST
+  - id: 16
+    name: ACTION BY JOY-MOVE
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $03)?==$00
+      label: OPEN
+    - index: 1
+      condition: (b{8} & $03)?==$01
+      label: CLOSED
+    - index: 2
+      condition: (b{8} & $03)?==$02
+      label: Up
+    - index: 3
+      condition: (b{8} & $03)?==$03
+      label: DOWN
+  - id: 17
+    name: ACTION BY JOY-SEL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $0C)?==$00
+      label: REST
+    - index: 1
+      condition: (b{8} & $0C)?==$04
+      label: MIRROR TILT
+    - index: 2
+      condition: (b{8} & $0C)?==$08
+      label: RH MIRROR
+    - index: 3
+      condition: (b{8} & $0C)?==$0C
+      label: LH MIRROR
+  - id: 18
+    name: JOY-SEL/JOY-MOVE FAIL
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{8} & $30)?==$00
+      label: NO SC GND
+    - index: 1
+      condition: (b{8} & $30)?==$10
+      label: SC GND ON JOY-MOVE
+    - index: 2
+      condition: (b{8} & $30)?==$20
+      label: SC GND ON JOY-SEL
+    - index: 3
+      condition: (b{8} & $30)?==$30
+      label: SC GND ON BOTH
+  - id: 19
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{0 + 9}
+    type: lookup
+  - id: 20
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $04) ?==$04
+      label: FAULTY LOAD
+  - id: 21
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$00
+      label: FAULTY LOAD
+  - id: 22
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+  - id: 23
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 24
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 25
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+procedures:
+- id: 0
+  name: STEP LIGHTS ACTIVATION
+  local_id: $30 $01 $07 $FF
+  init_bytes: $30 $01 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $01 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $01 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 1
+  name: DOOR LOCK LED ACTIVATION
+  local_id: $30 $02 $07 $01
+  init_bytes: $30 $02 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $02 $07 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $02 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 2
+  name: DOOR UNLOCK LED ACTIVATION
+  local_id: $30 $02 $07 $02
+  init_bytes: $30 $02 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $02 $07 $02
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $02 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 3
+  name: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+  local_id: '1'
+  init_bytes: $30 $03 $07 $00
+  steps:
+  - seq: 1
+    title: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    request_type: 1
+    local_id: $30 $03 $07 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: UPWARDS'
+    request_type: 1
+    local_id: $30 $03 $07 $00
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 4
+  name: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+  local_id: '1'
+  init_bytes: $30 $03 $07 $00
+  steps:
+  - seq: 1
+    title: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    request_type: 1
+    local_id: $30 $03 $07 $02
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: DOWNWARDS'
+    request_type: 1
+    local_id: $30 $03 $07 $00
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 5
+  name: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+  local_id: '1'
+  init_bytes: $30 $03 $07 $00
+  steps:
+  - seq: 1
+    title: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    request_type: 1
+    local_id: $30 $03 $07 $03
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: CLOSING'
+    request_type: 1
+    local_id: $30 $03 $07 $00
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 6
+  name: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+  local_id: '1'
+  init_bytes: $30 $03 $07 $00
+  steps:
+  - seq: 1
+    title: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    request_type: 1
+    local_id: $30 $03 $07 $04
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    instruction: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    reference: 'DRIVER SIDE MIRROR MOVEMENT: OPENING'
+    request_type: 1
+    local_id: $30 $03 $07 $00
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 7
+  name: HANDLE LIGHTING LED ACTIVATION
+  local_id: $30 $04 $07 $FF
+  init_bytes: $30 $04 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $04 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $04 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 8
+  name: POWER WINDOW RAISING, DRIVER SIDE
+  local_id: $30 $05 $07 $01
+  init_bytes: $30 $05 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $05 $07 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $05 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 9
+  name: POWER WINDOW LOWERING, DRIVER SIDE
+  local_id: $30 $05 $07 $02
+  init_bytes: $30 $05 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $05 $07 $02
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $05 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 10
+  name: REAR WINDOWS' LOCK ACTIVATION LED
+  local_id: $30 $06 $07 $FF
+  init_bytes: $30 $06 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $06 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $06 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 11
+  name: IDEOGRAM ACTIVATION LED
+  local_id: $30 $07 $07 $FF
+  init_bytes: $30 $07 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $07 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $07 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 12
+  name: ELECTRIC LOCK ACTIVATION
+  local_id: $30 $08 $07 $FF
+  init_bytes: $30 $08 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $08 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $08 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 13
+  name: RELEASE LOCK ELECTRICAL DOOR-LOCK
+  local_id: $30 $08 $07 $00
+  init_bytes: $30 $08 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $08 $07 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $08 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 14
+  name: LOCK MECHANICAL DOOR-LOCK ACTIVATION
+  local_id: $30 $09 $07 $FF
+  init_bytes: $30 $09 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $09 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $09 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 15
+  name: RELEASE LOCK MECHANICAL DOOR-LOCK
+  local_id: $30 $09 $07 $00
+  init_bytes: $30 $09 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $09 $07 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $09 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 16
+  name: DRIVER SIDE MIRROR TILT/OPENING
+  local_id: $30 $0B $07 $FF
+  init_bytes: $30 $0B $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $0B $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $0B $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 17
+  name: MIRROR DEFROSTER ACTIVATION, DRIVER SIDE
+  local_id: $30 $0C $07 $FF
+  init_bytes: $30 $0C $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $0C $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $0C $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 18
+  name: DRIVER SIDE MIRROR TILT/OPENING
+  local_id: $30 $0D $07 $FF
+  init_bytes: $30 $0D $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $0D $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $0D $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1

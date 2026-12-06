@@ -1,0 +1,1884 @@
+id: 409
+name: AIR CONDITIONG SYSTEM [NCL]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 8
+  tx_id: 1968
+  rx_id: 1994
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 61
+  - 34
+  - 36
+  - 60
+  - 25
+  - 78
+  - 79
+  - 2
+  - 17
+  - 82
+  - 64
+  - 26
+  - 38
+  - 32
+  - 37
+  - 85
+  - 80
+  - 86
+  - 23
+  - 62
+  - 63
+  - 65
+  - 74
+  - 75
+  - 83
+- id: 2
+  name: PARAMETERS 2
+  parameter_ids:
+  - 19
+  - 24
+  - 35
+  - 1
+  - 76
+  - 81
+  - 39
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 20
+  - 84
+  - 33
+  - 0
+  - 18
+  - 21
+  - 22
+- id: 3
+  name: SIGNALS IN
+  parameter_ids:
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+- id: 4
+  name: ACTUATORS
+  parameter_ids:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+- id: 5
+  name: ACTUATORS TRAVEL
+  parameter_ids:
+  - 87
+  - 88
+  - 89
+  - 97
+  - 90
+  - 96
+  - 91
+  - 94
+  - 92
+  - 93
+  - 98
+  - 99
+  - 95
+- id: 6
+  name: ELECTRICAL DATA INPUT
+  parameter_ids:
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: LH CENTRAL VENT ACTUATOR POSITION
+  local_id: $6D
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 1
+  name: RECIRCULATION ACTUATOR POSITION
+  local_id: $63
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 2
+  name: FAN SPEED DIAL
+  local_id: $4B
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$FF ?== $05
+    label: SPEED 4
+  - index: 1
+    condition: b{1}&$FF ?== $02
+    label: SPEED 1
+  - index: 2
+    condition: b{1}&$FF ?== $04
+    label: SPEED 3
+  - index: 3
+    condition: b{1}&$FF ?== $03
+    label: SPEED 2
+  - index: 4
+    condition: b{1}&$FF ?== $01
+    label: AUT
+  - index: 5
+    condition: b{1}&$FF ?== $00
+    label: OFF
+  - index: 6
+    condition: b{1}&$FF ?!= $00
+    label: ERROR
+- id: 3
+  name: RECIRCULATION ACTUATOR POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{0,1}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 4
+  name: REAR VENTS' ACTUATOR POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{2,3}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 5
+  name: RH FLOOR ACTUATOR POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{4,5}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 6
+  name: RH SIDE VENT ACTUATOR POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{6,7}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 7
+  name: RH DEFROSTER ACTUATOR'S POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{8,9}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 8
+  name: RH CENTRAL VENT ACTUATOR POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{10,11}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 9
+  name: LH CENTRAL VENT ACTUATOR POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{12,13}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 10
+  name: LH DEFROSTER ACTUATOR'S POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{14,15}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 11
+  name: MAX. COLD ACTUATOR'S POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{16,17}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 12
+  name: LH SIDE VENT ACTUATOR POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{18,19}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 13
+  name: LH FLOOR ACTUATOR POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{20,21}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 14
+  name: REAR RH BI-LEVEL POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{22,23}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 15
+  name: REAR LH BI-LEVEL POSITION
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{24,25}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 16
+  name: AIR QUALITY SENSOR
+  local_id: $3A
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $05
+    label: LOADER
+  - index: 1
+    condition: b{0}&$FF ?== $23
+    label: CLEAN (15%)
+  - index: 2
+    condition: b{0}&$FF ?== $37
+    label: LOW (35%)
+  - index: 3
+    condition: b{0}&$FF ?== $64
+    label: HIGH (75%)
+  - index: 4
+    condition: b{0}&$FF ?== $4B
+    label: MEDIUM (55%)
+  - index: 5
+    condition: b{0}&$FF ?== $0F
+    label: PRE-HEATING (5%)
+  - index: 6
+    condition: b{0}&$FF ?!= $0F
+    label: ERROR
+- id: 17
+  name: RH TEMPERATURE SETTING DIAL
+  local_id: $4C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$FF ?== $08
+    label: '21'
+  - index: 1
+    condition: b{1}&$FF ?== $06
+    label: '20'
+  - index: 2
+    condition: b{1}&$FF ?== $10
+    label: '25'
+  - index: 3
+    condition: b{1}&$FF ?== $02
+    label: '18'
+  - index: 4
+    condition: b{1}&$FF ?== $04
+    label: '19'
+  - index: 5
+    condition: b{1}&$FF ?== $0C
+    label: '23'
+  - index: 6
+    condition: b{1}&$FF ?== $0E
+    label: '24'
+  - index: 7
+    condition: b{1}&$FF ?== $12
+    label: '26'
+  - index: 8
+    condition: b{1}&$FF ?== $14
+    label: HI
+  - index: 9
+    condition: b{1}&$FF ?== $0A
+    label: '22'
+  - index: 10
+    condition: b{1}&$FF ?== $00
+    label: LO
+  - index: 11
+    condition: b{1}&$FF ?!= $00
+    label: ERROR
+- id: 18
+  name: LH SIDE VENT ACTUATOR POSITION
+  local_id: $6E
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 19
+  name: MAX. COLD ACTUATOR'S POSITION
+  local_id: $60
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 20
+  name: LH FLOOR ACTUATOR POSITION
+  local_id: $6A
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 21
+  name: RH SIDE VENT ACTUATOR POSITION
+  local_id: $6F
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 22
+  name: BLOWER ROTATION SPEED
+  local_id: $7C
+  service: kwp_local
+  type: float
+  formula: b{0}*20
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 23
+  name: HEATED REAR WINDOW STATUS
+  local_id: $A5
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$01 ?== $00
+    label: OFF
+- id: 24
+  name: LH DEFROSTER ACTUATOR'S POSITION
+  local_id: $61
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 25
+  name: ENGINE TEMPERATURE
+  local_id: $3F
+  service: kwp_local
+  type: float
+  formula: b{0,1}*1
+  unit: ° C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 26
+  name: LH SUN RADIATION SENSOR
+  local_id: $37
+  service: kwp_local
+  type: float
+  formula: b{0}*10
+  unit: W/m2
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 27
+  name: CONTROL PLATE LED OFF
+  local_id: $68
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: DEACTIVATED
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: ACTIVATED
+- id: 28
+  name: HEATED REAR WINDOW LED
+  local_id: $68
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: DEACTIVATED
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: ACTIVATED
+- id: 29
+  name: RECIRCULATION LED
+  local_id: $68
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$0C ?== $04
+    label: GREEN (DIN)
+  - index: 1
+    condition: b{1}&$0C ?== $00
+    label: OFF
+  - index: 2
+    condition: b{1}&$0C ?== $08
+    label: AMBER (REC)
+  - index: 3
+    condition: b{1}&$0C ?!= $08
+    label: ERROR
+- id: 30
+  name: DEFROSTING BUTTON LED
+  local_id: $68
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?== $00
+    label: DEACTIVATED
+  - index: 1
+    condition: b{1}&$10 ?== $10
+    label: ACTIVATED
+- id: 31
+  name: REST FUNCTION LED
+  local_id: $68
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?== $00
+    label: DEACTIVATED
+  - index: 1
+    condition: b{1}&$20 ?== $20
+    label: ACTIVATED
+- id: 32
+  name: LH TREATED AIR TEMPERATURE SENSOR
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0}*256+b{1}
+  unit: ° C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 33
+  name: RH CENTRAL VENT ACTUATOR POSITION
+  local_id: $6C
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 34
+  name: VEHICLE SPEED
+  local_id: $40
+  service: kwp_local
+  type: float
+  formula: b{0,1}*0.01
+  unit: km/h
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 35
+  name: RH DEFROSTER ACTUATOR'S POSITION
+  local_id: $62
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 36
+  name: ENGINE REVOLUTION
+  local_id: $3E
+  service: kwp_local
+  type: float
+  formula: b{0,1}*1
+  unit: rpm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 37
+  name: RH AIR DISTRIBUTION DIAL
+  local_id: $45
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$FF ?== $05
+    label: HI-LEVEL
+  - index: 1
+    condition: b{1}&$FF ?== $01
+    label: BI-LEVEL
+  - index: 2
+    condition: b{1}&$FF ?== $04
+    label: DEFROST
+  - index: 3
+    condition: b{1}&$FF ?== $03
+    label: HEAT
+  - index: 4
+    condition: b{1}&$FF ?== $02
+    label: FLOOR
+  - index: 5
+    condition: b{1}&$FF ?== $06
+    label: VENT
+  - index: 6
+    condition: b{1}&$FF ?== $00
+    label: AUT
+  - index: 7
+    condition: b{1}&$FF ?!= $00
+    label: ERROR
+- id: 38
+  name: RH TREATED TEMPERATURE SENSOR
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{0}*256+b{1}
+  unit: ° C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 39
+  name: BACKLIGHTING
+  local_id: $67
+  service: kwp_local
+  type: float
+  formula: b{1}*10
+  unit: '%'
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 40
+  name: BATTERY VOLTAGE
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{1}*0.1
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 41
+  name: INTERIOR COMPARTMENT TEMPERATURE
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{2}*0.5-40
+  unit: ° C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 42
+  name: OUTSIDE TEMPERATURE
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{3,4}*0.25-20
+  unit: ° C
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 43
+  name: LH TREATED AIR TEMPERATURE SENSOR
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{5,6}*1
+  unit: ° C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 44
+  name: RH TREATED TEMPERATURE SENSOR
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{7,8}*1
+  unit: ° C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 45
+  name: LH SUN RADIATION SENSOR
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{9}*10
+  unit: W/m2
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 46
+  name: RH SUN RADIATION SENSOR
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{10}*10
+  unit: W/m2
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 47
+  name: ELECTRIC FAN SPEED
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{11}*1
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 48
+  name: AIR QUALITY SENSOR
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$FF ?== $05
+    label: LOADER
+  - index: 1
+    condition: b{12}&$FF ?== $23
+    label: CLEAN (15%)
+  - index: 2
+    condition: b{12}&$FF ?== $37
+    label: LOW (35%)
+  - index: 3
+    condition: b{12}&$FF ?== $64
+    label: HIGH (75%)
+  - index: 4
+    condition: b{12}&$FF ?== $4B
+    label: MEDIUM (55%)
+  - index: 5
+    condition: b{12}&$FF ?== $0F
+    label: PRE-HEATING (5%)
+  - index: 6
+    condition: b{12}&$FF ?!= $0F
+    label: ERROR
+- id: 49
+  name: DEMISTING SENSOR
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{13}*1
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 50
+  name: WINDSCREEN WIPER CONTROL
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{14}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{14}&$02 ?== $00
+    label: OFF
+- id: 51
+  name: INTERNAL LIGHTS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{15}&$08 ?== $08
+    label: ON
+  - index: 1
+    condition: b{15}&$08 ?== $00
+    label: OFF
+- id: 52
+  name: ENGINE REVOLUTION
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{16,17}*1
+  unit: rpm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 53
+  name: ENGINE TEMPERATURE
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{18,19}*1
+  unit: ° C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 54
+  name: VEHICLE SPEED
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{20,21}*0.01
+  unit: km/h
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 55
+  name: LH TGK VALVE OPENING
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{26}*1
+  unit: '%'
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 56
+  name: HEATED REAR WINDOW STATUS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{22}&$01 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{22}&$01 ?== $01
+    label: ON
+- id: 57
+  name: COMPRESSOR
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{23}&$FF ?== $00
+    label: NOT USED
+  - index: 1
+    condition: b{23}&$FF ?== $01
+    label: NO FROM NCM
+  - index: 2
+    condition: b{23}&$FF ?== $03
+    label: ACTIVATED
+  - index: 3
+    condition: b{23}&$FF ?== $02
+    label: NOT REQUESTED
+  - index: 4
+    condition: b{23}&$FF ?!= $02
+    label: ERROR
+- id: 58
+  name: KEY STATUS
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{24}&$FF ?== $0C
+    label: CRANK + ON
+  - index: 1
+    condition: b{24}&$FF ?== $04
+    label: ON
+  - index: 2
+    condition: b{24}&$FF ?== $00
+    label: INVALID
+  - index: 3
+    condition: b{24}&$FF ?== $01
+    label: STOP
+  - index: 4
+    condition: b{24}&$FF ?== $02
+    label: PARK
+  - index: 5
+    condition: b{24}&$FF ?!= $02
+    label: ERROR
+- id: 59
+  name: RH TGK VALVE OPENING
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{25}*1
+  unit: '%'
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 60
+  name: ENGINE REVOLUTION VALID DATA (CAN)
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: VALID
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: INVALID
+- id: 61
+  name: BATTERY VOLTAGE
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{0}*0.1
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 62
+  name: SPEED STATUS ERROR FROM CAN
+  local_id: $A8
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: ERROR NOT PRESENT
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: ERROR PRESENT
+- id: 63
+  name: INTERNAL LIGHTS
+  local_id: $3D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $08
+    label: ON
+  - index: 1
+    condition: b{0}&$08 ?== $00
+    label: OFF
+- id: 64
+  name: RH SUN RADIATION SENSOR
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: b{0}*10
+  unit: W/m2
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 65
+  name: DRIVER SIDE
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: LEFT-HAND
+  - index: 1
+    condition: b{0}&$10 ?== $01
+    label: RIGHT-HAND
+- id: 74
+  name: LAST BUTTON PRESSED
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$FF ?== $04
+    label: Ripetizioni Audio
+  - index: 1
+    condition: b{1}&$FF ?== $03
+    label: REC
+  - index: 2
+    condition: b{1}&$FF ?== $01
+    label: NO BUTTON
+  - index: 3
+    condition: b{1}&$FF ?== $05
+    label: OFF
+  - index: 4
+    condition: b{1}&$FF ?== $02
+    label: MAX DEF
+  - index: 5
+    condition: b{1}&$FF ?!= $02
+    label: ERROR
+- id: 75
+  name: H2O TEMPERATURE STATUS ERROR FROM CAN
+  local_id: $A6
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: ERROR NOT PRESENT
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: ERROR PRESENT
+- id: 76
+  name: ELECTRIC FAN SPEED
+  local_id: $64
+  service: kwp_local
+  type: float
+  formula: b{0}*1
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 78
+  name: INTERIOR COMPARTMENT TEMPERATURE
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0}*0.5-40
+  unit: ° C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 79
+  name: OUTSIDE TEMPERATURE
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: ' (b{0}*256+b{1})*0.25-20'
+  unit: ° C
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 80
+  name: WINDSCREEN WIPER CONTROL
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{0}&$02 ?== $00
+    label: OFF
+- id: 81
+  name: COMPRESSOR STATUS
+  local_id: $65
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $01
+    label: Ripetizioni Telefono
+  - index: 1
+    condition: b{0}&$03 ?== $02
+    label: Sblocco cassetto
+  - index: 2
+    condition: b{0}&$03 ?== $00
+    label: NOT USED
+  - index: 3
+    condition: b{0}&$03 ?== $03
+    label: Stop and Go
+- id: 82
+  name: LH TEMPERATURE SETTING DIAL
+  local_id: $43
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$FF ?== $08
+    label: '21'
+  - index: 1
+    condition: b{1}&$FF ?== $06
+    label: '20'
+  - index: 2
+    condition: b{1}&$FF ?== $10
+    label: '25'
+  - index: 3
+    condition: b{1}&$FF ?== $02
+    label: '18'
+  - index: 4
+    condition: b{1}&$FF ?== $04
+    label: '19'
+  - index: 5
+    condition: b{1}&$FF ?== $0C
+    label: '23'
+  - index: 6
+    condition: b{1}&$FF ?== $0E
+    label: '24'
+  - index: 7
+    condition: b{1}&$FF ?== $12
+    label: '26'
+  - index: 8
+    condition: b{1}&$FF ?== $14
+    label: HI
+  - index: 9
+    condition: b{1}&$FF ?== $0A
+    label: '22'
+  - index: 10
+    condition: b{1}&$FF ?== $00
+    label: LO
+  - index: 11
+    condition: b{1}&$FF ?!= $00
+    label: ERROR
+- id: 83
+  name: EXTERNAL TEMPERATURE ERROR STATUS FROM CAN
+  local_id: $AA
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: ERROR NOT PRESENT
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: ERROR PRESENT
+- id: 84
+  name: RH FLOOR ACTUATOR POSITION
+  local_id: $6B
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: STEP
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 85
+  name: LH AIR DISTRIBUTION DIAL
+  local_id: $44
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$FF ?== $05
+    label: HI-LEVEL
+  - index: 1
+    condition: b{1}&$FF ?== $01
+    label: BI-LEVEL
+  - index: 2
+    condition: b{1}&$FF ?== $04
+    label: DEFROST
+  - index: 3
+    condition: b{1}&$FF ?== $03
+    label: HEAT
+  - index: 4
+    condition: b{1}&$FF ?== $02
+    label: FLOOR
+  - index: 5
+    condition: b{1}&$FF ?== $06
+    label: VENT
+  - index: 6
+    condition: b{1}&$FF ?== $00
+    label: AUT
+  - index: 7
+    condition: b{1}&$FF ?!= $00
+    label: ERROR
+- id: 86
+  name: KEY STATUS
+  local_id: $A9
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0F ?== $01
+    label: STOP
+  - index: 1
+    condition: b{0}&$0F ?== $0C
+    label: CRANK+ON
+  - index: 2
+    condition: b{0}&$0F ?== $04
+    label: ON
+  - index: 3
+    condition: b{0}&$0F ?== $02
+    label: PARK
+  - index: 4
+    condition: b{0}&$0F ?== $00
+    label: INVALID DATA
+  - index: 5
+    condition: b{0}&$0F ?!= $00
+    label: ERROR
+- id: 87
+  name: RECIRCULATION ACTUATOR POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{0,1}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 88
+  name: REAR VENTS' ACTUATOR POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{2,3}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 89
+  name: RH FLOOR ACTUATOR POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{4,5}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 90
+  name: RH SIDE VENT ACTUATOR POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{6,7}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 91
+  name: RH DEFROSTER ACTUATOR'S POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{8,9}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 92
+  name: RH CENTRAL VENT ACTUATOR POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{10,11}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 93
+  name: LH CENTRAL VENT ACTUATOR POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{12,13}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 94
+  name: LH DEFROSTER ACTUATOR'S POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{14,15}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 95
+  name: MAX. COLD ACTUATOR'S POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{16,17}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 96
+  name: LH SIDE VENT ACTUATOR POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{18,19}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 97
+  name: LH FLOOR ACTUATOR POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{20,21}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 98
+  name: REAR RH BI-LEVEL POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{22,23}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 99
+  name: REAR LH BI-LEVEL POSITION
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{24,25}*0.15
+  unit: rad
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 101
+  name: DUCT TEMPERATURE LS
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 102
+  name: DUCT TEMPERATURE RS
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 103
+  name: SUN LOAD LS
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 104
+  name: SUN LOAD RS
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 105
+  name: FRONT VALVE LS
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 106
+  name: FRONT VALVE RS
+  local_id: $B1
+  service: kwp_local
+  type: float
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+faults:
+- id: 0
+  name: LH TREATED AIR TEMPERATURE SENSOR
+  local_id: $99 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 1
+  name: RH TREATED AIR TEMPERATURE SENSOR
+  local_id: $99 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 2
+  name: LH SIDE RADIATION SENSOR
+  local_id: $99 $04
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 3
+  name: RH SIDE RADIATION SENSOR
+  local_id: $99 $05
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 4
+  name: PASSENGER COMPARTMENT TEMPERATURE SENSOR
+  local_id: $99 $08
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 5
+  name: CONTROL PLATE KEYBOARD ERROR
+  local_id: $99 $60
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 6
+  name: AIR QUALITY SENSOR
+  local_id: $99 $50
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 7
+  name: DEMISTING SENSOR
+  local_id: $99 $51
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 8
+  name: LH DEFROST ACTUATOR
+  local_id: $98 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 9
+  name: RH DEFROST ACTUATOR
+  local_id: $98 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 10
+  name: LH CENTRAL VENT ACTUATOR
+  local_id: $98 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 11
+  name: RH CENTRAL VENT ACTUATOR
+  local_id: $98 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 12
+  name: LH SIDE VENT ACTUATOR
+  local_id: $98 $04
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 13
+  name: RH SIDE VENT ACTUATOR
+  local_id: $98 $05
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 14
+  name: LH FLOOR ACTUATOR
+  local_id: $98 $06
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 15
+  name: RH FLOOR ACTUATOR
+  local_id: $98 $07
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 16
+  name: MAX. COLD ACTUATOR POSITION
+  local_id: $98 $08
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 17
+  name: REAR VENTS ACTUATOR
+  local_id: $98 $09
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 18
+  name: RECIRCULATION ACTUATOR
+  local_id: $98 $10
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 19
+  name: FAN ERROR
+  local_id: $98 $20
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 20
+  name: KEYBOARD CONTROL PLATE INTERNAL ERROR
+  local_id: $99 $10
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 21
+  name: KEYBOARD CONTROL PLATE POWER SUPPLY ERROR
+  local_id: $99 $11
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 22
+  name: KEYBOARD CONTROL PLATE COMMUNICATION ERROR
+  local_id: $99 $12
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 23
+  name: COMPRESSOR
+  local_id: $99 $73
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 24
+  name: LH H2O VALVE ERROR
+  local_id: $99 $20
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 25
+  name: RH H2O VALVE ERROR
+  local_id: $99 $21
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 26
+  name: H2O IDLE PUMP ERROR
+  local_id: $99 $22
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+- id: 27
+  name: CAN LINE ERROR (BUS OFF)
+  local_id: $D6 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+environmental_conditions:
+- id: 0
+  name: INTERNAL TEMPERATURE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{8}*0.5-40
+  unit: ° C
+  decimals: 1
+- id: 1
+  name: BATTERY VOLTAGE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{7}*0.1
+  unit: V
+  decimals: 1
+- id: 2
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{13}
+  unit: event
+  decimals: 0
+procedures:
+- id: 0
+  name: RECIRCULATION ACTUATOR ACTIVATION
+  local_id: $30 $01 $07 $FF
+  init_bytes: $30 $01 $07 $00
+- id: 1
+  name: RH FLOOR ACTUATOR'S ACTIVATION
+  local_id: $30 $03 $07 $FF
+  init_bytes: $30 $03 $07 $00
+- id: 2
+  name: RH SIDE VENT ACTUATOR'S ACTIVATION
+  local_id: $30 $04 $07 $FF
+  init_bytes: $30 $04 $07 $00
+- id: 3
+  name: RH DEFROST ACTUATOR'S ACTIVATION
+  local_id: $30 $05 $07 $FF
+  init_bytes: $30 $05 $07 $00
+- id: 4
+  name: RH CENTRAL VENT ACTUATOR'S ACTIVATION
+  local_id: $30 $06 $07 $FF
+  init_bytes: $30 $06 $07 $00
+- id: 5
+  name: LH CENTRAL VENT ACTUATOR'S ACTIVATION
+  local_id: $30 $07 $07 $FF
+  init_bytes: $30 $07 $07 $00
+- id: 6
+  name: LH DEFROST ACTUATOR'S ACTIVATION
+  local_id: $30 $08 $07 $FF
+  init_bytes: $30 $08 $07 $00
+- id: 7
+  name: MAX. COLD ACTUATOR'S ACTIVATION
+  local_id: $30 $09 $07 $FF
+  init_bytes: $30 $09 $07 $00
+- id: 8
+  name: LH SIDE VENT ACTUATOR'S ACTIVATION
+  local_id: $30 $0A $07 $FF
+  init_bytes: $30 $0A $07 $00
+- id: 9
+  name: LH FLOOR ACTUATOR'S ACTIVATION
+  local_id: $30 $0B $07 $FF
+  init_bytes: $30 $0B $07 $00
+- id: 10
+  name: CENTRAL VENT SX ACTUATOR + SIDE VENT SX ACTUATOR
+  local_id: $30 $0C $07 $FF
+  init_bytes: $30 $0B $07 $00
+- id: 11
+  name: CENTRAL VENT DX Actuator + SIDE VENT DX Actuator
+  local_id: $30 $0D $07 $FF
+  init_bytes: $30 $0B $07 $00
+- id: 12
+  name: ACTIVATION TGK LEFT
+  local_id: $30 $1A $07 $FF
+  init_bytes: $30 $1A $07 $00
+- id: 13
+  name: ACTIVATION TGK RIGHT
+  local_id: $30 $1B $07 $FF
+  init_bytes: $30 $1B $07 $00
+- id: 14
+  name: H2O IDLE PUMP ACTIVATION
+  local_id: $30 $1C $07 $FF
+  init_bytes: $30 $1C $07 $00
+- id: 15
+  name: FAN ACTIVATION
+  local_id: $30 $12 $07 $DD
+  init_bytes: $30 $12 $07 $00
+- id: 16
+  name: COMPRESSOR ACTIVATION REQUEST
+  local_id: $30 $14 $07 $FF
+  init_bytes: $30 $14 $07 $00
+- id: 17
+  name: FERRARI PLATE ACTIVATION LED
+  local_id: $30 $15 $07 $3B
+  init_bytes: $30 $15 $07 $00

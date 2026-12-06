@@ -1,0 +1,2553 @@
+id: 347
+name: STEERING WHEEL NODE MY07-60ANNI [NVO]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 143
+  tx_id: 1968
+  rx_id: 1988
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 10
+  - 11
+  - 12
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+- id: 2
+  name: VEHICLE IDENTIFICATION
+  parameter_ids:
+  - 6
+  - 7
+  - 8
+  - 9
+  - 13
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: MODEL
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?==0
+    label: F131 EVO
+  - index: 1
+    condition: (b{0} & $01) ?!=0
+    label: F141
+- id: 1
+  name: BACKGROUND LIGHTING LEVEL
+  local_id: $21
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0F) ?==$00
+    label: LEVEL 1
+  - index: 1
+    condition: (b{0} & $0F) ?==$01
+    label: LEVEL 2
+  - index: 2
+    condition: (b{0} & $0F) ?==$02
+    label: LEVEL 3
+  - index: 3
+    condition: (b{0} & $0F) ?==$03
+    label: LEVEL 4
+  - index: 4
+    condition: (b{0} & $0F) ?==$04
+    label: LEVEL 5
+  - index: 5
+    condition: (b{0} & $0F) ?==$05
+    label: LEVEL 6
+  - index: 6
+    condition: (b{0} & $0F) ?==$06
+    label: LEVEL 7
+  - index: 7
+    condition: (b{0} & $0F) ?==$07
+    label: LEVEL 8
+  - index: 8
+    condition: 1 ?== 1
+    label: '-------------------------------------------------------------------------------------'
+- id: 2
+  name: KNOB POSITION
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0F) ?==$02
+    label: WET
+  - index: 1
+    condition: (b{0} & $0F) ?==$03
+    label: SPORT
+  - index: 2
+    condition: (b{0} & $0F) ?==$05
+    label: NO CST
+- id: 3
+  name: VOL+
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?==$00
+    label: RELEASED
+  - index: 1
+    condition: (b{0} & $01) ?!=$00
+    label: PRESSED
+- id: 4
+  name: VOICE CONTROLS
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==$00
+    label: RELEASED
+  - index: 1
+    condition: (b{0} & $02) ?!=$00
+    label: PRESSED
+- id: 5
+  name: VOL-
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==$00
+    label: RELEASED
+  - index: 1
+    condition: (b{0} & $04) ?!=$00
+    label: PRESSED
+- id: 6
+  name: SCANNING+
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?==$00
+    label: RELEASED
+  - index: 1
+    condition: (b{0} & $08) ?!=$00
+    label: PRESSED
+- id: 7
+  name: CANCEL
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==$00
+    label: RELEASED
+  - index: 1
+    condition: (b{0} & $10) ?!=$00
+    label: PRESSED
+- id: 8
+  name: SCANNING-
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20) ?==$00
+    label: RELEASED
+  - index: 1
+    condition: (b{0} & $20) ?!=$00
+    label: PRESSED
+- id: 9
+  name: SINCOM AND FACTORY
+  local_id: $82 0 6 0 0
+  service: kwp_local
+  type: ascii
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: ECU SERIAL NUMBER
+  local_id: $83 2 4 0 0
+  service: kwp_local
+  type: ascii
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: VEHICLE IDENTIFICATION NUMBER
+  local_id: $90 0 17 0 0
+  service: kwp_local
+  type: ascii
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: FERRARI PART NUMBER
+  local_id: $91
+  service: kwp_local
+  type: ascii
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: NCD PRESENCE
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==0
+    label: ABSENT
+  - index: 1
+    condition: (b{0} & $10) ?!=0
+    label: PRESENT
+- id: 14
+  name: CROWN LED FUNCTION
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $02) ?!=0
+    label: ON
+faults:
+- id: 0
+  name: KNOB
+  local_id: $90 $01
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 1
+  name: NO CST OUTPUT
+  local_id: $90 $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 2
+  name: START BUTTON
+  local_id: $90 $03
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 3
+  name: VOL UP
+  local_id: $90 $04
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 4
+  name: VOL DOWN
+  local_id: $90 $05
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 5
+  name: VOICE
+  local_id: $90 $06
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 6
+  name: SCAN UP
+  local_id: $90 $08
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 7
+  name: SCAN DOWN
+  local_id: $90 $09
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 8
+  name: CANCEL
+  local_id: $90 $0A
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 9
+  name: CAN STATUS B_NFR NOT RECEIVED
+  local_id: $D6 $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 10
+  name: CAN STATUS B_NCD NOT RECEIVED
+  local_id: $D6 $05
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 11
+  name: ECU Fail STATUS B_NFR
+  local_id: $D6 $07
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+- id: 12
+  name: ECU Fail STATUS B_NCD
+  local_id: $D6 $0A
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: DIAGNOSIS COMPLETED
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: UNCOMPLETED DIAGNOSIS
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: lookup
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==08
+      label: INVALID SIGNAL
+  - id: 5
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: OVER MAXIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==02
+      label: BELOW MIN. THRESHOLD
+  - id: 6
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==04
+      label: NO SIGNAL
+  - id: 7
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==01
+      label: FAIL BIT SET
+  - id: 8
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: OC/SC CROWN LED 0
+  - id: 9
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 10
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 11
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $01) ?!=$00
+      label: STATUS B_NCM
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $02) ?!=$00
+      label: STATUS B_NFR
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $04) ?!=$00
+      label: STATUS B_NCA_NCR
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $08) ?!=$00
+      label: STATUS B_NCS
+  - id: 17
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{3} & $10) ?!=$00
+      label: STATUS B_NCD
+procedures:
+- id: 0
+  name: NO CST MODE LED
+  local_id: $30 $06 $07 $FF
+- id: 1
+  name: WET MODE LED
+  local_id: $30 $14 $07 $FF
+- id: 2
+  name: SPORT MODE LED
+  local_id: $30 $15 $07 $FF
+- id: 3
+  name: BACKLIGHTING
+  local_id: $30 $07 $07 $FF
+- id: 4
+  name: START BUTTON
+  local_id: $30 $08 $07 $FF
+- id: 5
+  name: BUTTON VOL+
+  local_id: $30 $09 $07 $FF
+- id: 6
+  name: VOICE BUTTON
+  local_id: $30 $0A $07 $FF
+- id: 7
+  name: BUTTON VOL-
+  local_id: $30 $0B $07 $FF
+- id: 8
+  name: BUTTON SCAN+
+  local_id: $30 $17 $07 $FF
+- id: 9
+  name: BUTTON CANCEL
+  local_id: $30 $18 $07 $FF
+- id: 10
+  name: BUTTON SCAN-
+  local_id: $30 $19 $07 $FF
+- id: 11
+  name: NO CST OUTPUT – TWISTED CABLE
+  local_id: $30 $11 $07 $FF
+- id: 12
+  name: WET KNOB
+  local_id: $30 $0D $07 $FF
+- id: 13
+  name: SPORT KNOB
+  local_id: $30 $0E $07 $FF
+- id: 14
+  name: NO CST DRIVING MODE CTRL
+  local_id: $30 $10 $07 $FF
+- id: 15
+  name: BACKGROUND LIGHTING LEVEL 1
+  local_id: $30 $12 $07 $01
+- id: 16
+  name: BACKGROUND LIGHTING LEVEL 2
+  local_id: $30 $12 $07 $02
+- id: 17
+  name: BACKGROUND LIGHTING LEVEL 3
+  local_id: $30 $12 $07 $03
+- id: 18
+  name: BACKGROUND LIGHTING LEVEL 4
+  local_id: $30 $12 $07 $04
+- id: 19
+  name: BACKGROUND LIGHTING LEVEL 5
+  local_id: $30 $12 $07 $05
+- id: 20
+  name: BACKGROUND LIGHTING LEVEL 6
+  local_id: $30 $12 $07 $06
+- id: 21
+  name: BACKGROUND LIGHTING LEVEL 7
+  local_id: $30 $12 $07 $07
+- id: 22
+  name: BACKGROUND LIGHTING LEVEL 8
+  local_id: $30 $12 $07 $08
+- id: 23
+  name: BACKGROUND LIGHTING LEVEL 9
+  local_id: $30 $12 $07 $09
+- id: 24
+  name: BACKGROUND LIGHTING LEVEL 10
+  local_id: $30 $12 $07 $0A
+- id: 25
+  name: BACKGROUND LIGHTING LEVEL 11
+  local_id: $30 $12 $07 $0B
+- id: 26
+  name: BACKGROUND LIGHTING LEVEL 12
+  local_id: $30 $12 $07 $0C
+- id: 27
+  name: BACKGROUND LIGHTING LEVEL 13
+  local_id: $30 $12 $07 $0D
+- id: 28
+  name: BACKGROUND LIGHTING LEVEL 14
+  local_id: $30 $12 $07 $0E
+- id: 29
+  name: BACKGROUND LIGHTING LEVEL 15
+  local_id: $30 $12 $07 $0F

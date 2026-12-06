@@ -1,0 +1,180 @@
+id: 468
+name: NODE HEADLIGHTS SET-UP MASTER [NFA_M]
+protocol: kwp2000
+bus: can_c
+baud: 500000
+tester_address: 241
+can:
+  ecu_address: 25
+  tx_id: 1968
+  rx_id: 2013
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+faults:
+- id: 0
+  name: NFA - UNDERVOLTAGE
+  local_id: $90 $01
+- id: 1
+  name: NFA - OVERVOLTAGE
+  local_id: $90 $02
+- id: 2
+  name: NFA - EEPROM DEFECT
+  local_id: $90 $03
+- id: 3
+  name: NFA - CONFIGURATION DEFECT
+  local_id: $90 $04
+- id: 4
+  name: SCL - UNDERVOLTAGE (LEFT)
+  local_id: $91 $05
+- id: 5
+  name: SCL - UNDERVOLTAGE (RIGHT)
+  local_id: $91 $06
+- id: 6
+  name: SCL - STEPLOSS (LEFT)
+  local_id: $91 $07
+- id: 7
+  name: SCL - STEPLOSS (RIGHT)
+  local_id: $91 $08
+- id: 8
+  name: SCL - MOTOR DEFECT (LEFT)
+  local_id: $91 $09
+- id: 9
+  name: SCL - MOTOR DEFECT (RIGHT)
+  local_id: $91 $10
+- id: 10
+  name: DBL - STUCK (LEFT)
+  local_id: $92 $11
+- id: 11
+  name: DBL - STUCK (RIGHT)
+  local_id: $92 $12
+- id: 12
+  name: SCL - LIN COMMUNICATION DEFECT (LEFT)
+  local_id: $91 $01
+- id: 13
+  name: SCL - LIN COMMUNICATION DEFECT (RIGHT)
+  local_id: $91 $02
+- id: 14
+  name: SCL - VDDRESET (LEFT)
+  local_id: $91 $03
+- id: 15
+  name: SCL - VDDRESET (RIGHT)
+  local_id: $91 $04
+- id: 16
+  name: DBL - LIN COMMUNICATION DEFECT (LEFT)
+  local_id: $92 $01
+- id: 17
+  name: DBL - LIN COMMUNICATION DEFECT (RIGHT)
+  local_id: $92 $02
+- id: 18
+  name: DBL - UNDERVOLTAGE (LEFT)
+  local_id: $92 $03
+- id: 19
+  name: DBL - UNDERVOLTAGE (RIGHT)
+  local_id: $92 $04
+- id: 20
+  name: DBL - OVERVOLTAGE (LEFT)
+  local_id: $92 $05
+- id: 21
+  name: DBL - OVERVOLTAGE (RIGHT)
+  local_id: $92 $06
+- id: 22
+  name: DBL - POSITION SENSOR DEFECT (LEFT)
+  local_id: $92 $07
+- id: 23
+  name: DBL - POSITION SENSOR DEFECT (RIGHT)
+  local_id: $92 $08
+- id: 24
+  name: DBL - MOTOR DEFECT (LEFT)
+  local_id: $92 $09
+- id: 25
+  name: DBL - MOTOR DEFECT (RIGHT)
+  local_id: $92 $10
+- id: 26
+  name: FRONT SUSPENSION HEIGHT SENSORS - CALCULATION OF FRONT AXLE HEIGHT IMPOSSIBLE
+  local_id: $93 $01
+- id: 27
+  name: REAR SUSPENSION HEIGHT SENSORS - CALCULATION OF REAR AXLE HEIGHT IMPOSSIBLE
+  local_id: $93 $02
+- id: 28
+  name: CALIBRATION OF THE AUTOMATIC LEVELLING SYSTEM NOT DONE OR FAILED
+  local_id: $93 $03
+- id: 29
+  name: CAN - BUS OFF (SEE CAN NETWORK FAILURES DEFINITION)
+  local_id: $D0 $01
+- id: 30
+  name: CAN - NFA MUTE  (SEE CAN NETWORK FAILURES DEFINITION)
+  local_id: $D0 $02
+- id: 31
+  name: CAN - MISSING FRAME SENT BY NAS
+  local_id: $D0 $03
+- id: 32
+  name: CAN - MISSING FRAME SENT BY NFR
+  local_id: $D0 $04
+- id: 33
+  name: CAN - MISSING FRAME SENT BY NBC
+  local_id: $D0 $05
+- id: 34
+  name: CAN - MISSING FRAME SEND BY NCM
+  local_id: $D0 $06
+- id: 35
+  name: CAN - MISSING FRAME SEND BY NCS(A)
+  local_id: $D0 $08

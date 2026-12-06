@@ -1,0 +1,442 @@
+id: 189
+name: STEERING WHEEL NODE [NVO]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 4
+  tx_id: 964
+  rx_id: 1796
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: STATUS NVO
+  parameter_ids:
+  - 2
+  - 5
+  - 8
+  - 9
+  - 10
+  - 16
+  - 19
+- id: 2
+  name: NWM NVO
+  parameter_ids:
+  - 20
+  - 23
+  - 24
+parameters:
+- id: 0
+  name: VOLUME UP_STS
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $80) ?!=$00
+    label: ACTIVE
+- id: 1
+  name: VOLUME DOWN_STS
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $40) ?!=$00
+    label: ACTIVE
+- id: 2
+  name: CST BUTTON STATUS
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20) ?==$00
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{0} & $20) ?!=$00
+    label: PRESSED
+- id: 3
+  name: AUDIO MODE UP CNTRL
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $10) ?!=$00
+    label: ACTIVE
+- id: 4
+  name: AUDIO MODE DOWN CNTRL
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $08) ?!=$00
+    label: ACTIVE
+- id: 5
+  name: SPORT BUTTON STATUS
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==$00
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{0} & $04) ?!=$00
+    label: PRESSED
+- id: 6
+  name: NVO TYPE
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==$00
+    label: LOW VERSION
+  - index: 1
+    condition: (b{0} & $02) ?!=$00
+    label: HIGH VERSION
+- id: 7
+  name: CDO ESCAPE CNTRL
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $01) ?!=$00
+    label: ACTIVE
+- id: 8
+  name: REAR BUTTON STATUS DOWN
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $01) ?==$00
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{1} & $01) ?!=$00
+    label: PRESSED
+- id: 9
+  name: REAR BUTTON STATUS UP
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $02) ?==$00
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{1} & $02) ?!=$00
+    label: PRESSED
+- id: 10
+  name: REAR BUTTON STATUS ENTER
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $04) ?==$00
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{1} & $04) ?!=$00
+    label: PRESSED
+- id: 11
+  name: FUNZ CNTRL
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $08) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{1} & $08) ?!=$00
+    label: ACTIVE
+- id: 12
+  name: NVO ROGER BEEP CNTRL
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $10) ?==$00
+    label: OFF
+  - index: 1
+    condition: (b{1} & $10) ?!=$00
+    label: ON
+- id: 13
+  name: NVO AIR RECIRCULATION CNTRL
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $20) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{1} & $20) ?!=$00
+    label: ACTIVE
+- id: 14
+  name: VOICE CONTROLS
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $40) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{1} & $40) ?!=$00
+    label: ACTIVE
+- id: 15
+  name: TELEPHONE CALL
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $80) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{1} & $80) ?!=$00
+    label: ACTIVE
+- id: 16
+  name: MODE BUTTON STATUS
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $10) ?==$00
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{2} & $10) ?!=$00
+    label: PRESSED
+- id: 17
+  name: SPORT MODE STS BUTTON
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $20) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{2} & $20) ?!=$00
+    label: ACTIVE
+- id: 18
+  name: SHIFT MODE STS BUTTON
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $40) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{2} & $40) ?!=$00
+    label: ACTIVE
+- id: 19
+  name: DISPLAY BUTTON STATUS
+  local_id: $03 $C4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $80) ?==$00
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{2} & $80) ?!=$00
+    label: PRESSED
+- id: 20
+  name: SYSTEM STATUS
+  local_id: $07 $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $03) ?==$00
+    label: WAKE UP
+  - index: 1
+    condition: (b{1} & $03) ?==$01
+    label: NOT USED
+  - index: 2
+    condition: (b{1} & $03) ?==$02
+    label: ACTIVE
+  - index: 3
+    condition: (b{1} & $03) ?==$03
+    label: NOT USED
+- id: 21
+  name: START SLAVE LOADING
+  local_id: $07 $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $04) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{1} & $04) ?!=$00
+    label: ACTIVE
+- id: 22
+  name: EOL
+  local_id: $07 $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $08) ?==$00
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{1} & $08) ?!=$00
+    label: ACTIVE
+- id: 23
+  name: GENERIC ERROR STATUS
+  local_id: $07 $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $10) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{1} & $10) ?!=$00
+    label: PRESENT
+- id: 24
+  name: CURRENT ERROR STATUS
+  local_id: $07 $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $20) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{1} & $20) ?!=$00
+    label: PRESENT
+- id: 25
+  name: D_ES
+  local_id: $07 $04
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $C0) ?==$00
+    label: ACTIVE ERR.
+  - index: 1
+    condition: (b{1} & $C0) ?==$40
+    label: PASSIVE ERR.
+  - index: 2
+    condition: (b{1} & $C0) ?==$80
+    label: BUS OFF
+  - index: 3
+    condition: (b{1} & $C0) ?==$C0
+    label: NOT USED
+faults:
+- id: 0
+  name: SOLENOID IN SHORT CIRCUIT
+  local_id: $50 $17

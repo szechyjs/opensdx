@@ -1,0 +1,55 @@
+id: 33
+name: FERRARI 612 Scaglietti MY08
+code: F137MY08
+make: ferrari
+cable: L3 (HW10DIAG-L3)
+key_ecu_id: 297
+dashboard_ecu_id: 306
+vin:
+  ecu_id: 297
+  rli_id: 390
+ecus:
+- ecu_id: 297
+  eol_order: 3
+- ecu_id: 352
+  eol_order: 19
+- ecu_id: 353
+  eol_order: 0
+- ecu_id: 171
+  eol_order: 0
+- ecu_id: 306
+  eol_order: 0
+- ecu_id: 310
+  eol_order: 0
+- ecu_id: 301
+  eol_order: 0
+- ecu_id: 303
+  eol_order: 0
+- ecu_id: 304
+  eol_order: 28
+- ecu_id: 305
+  eol_order: 1
+- ecu_id: 187
+  eol_order: 0
+- ecu_id: 298
+  eol_order: 25
+- ecu_id: 358
+  eol_order: 23
+- ecu_id: 173
+  eol_order: 0
+- ecu_id: 174
+  eol_order: 0
+- ecu_id: 307
+  eol_order: 0
+- ecu_id: 294
+  eol_order: 0
+- ecu_id: 179
+  eol_order: 32
+- ecu_id: 308
+  eol_order: 0
+- ecu_id: 292
+  eol_order: 0
+- ecu_id: 302
+  eol_order: 0
+- ecu_id: 347
+  eol_order: 0

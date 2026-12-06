@@ -1,0 +1,510 @@
+id: 200
+name: METASYSTEM ALARM SYSTEM
+protocol: bridge_sd3
+bus: k_line_iso2
+baud: 10400
+module_function: 6
+tester_address: 6
+kline:
+  ecu_address: 171
+  keyword: 0
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+- id: 2
+  name: PERIPHERAL MEMORY
+  parameter_ids:
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+- id: 3
+  name: EVENTS
+  parameter_ids:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+infos:
+- id: 1
+  name: 'IDENTIF. PRODUCT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(2)'
+  type: int
+- id: 2
+  name: 'SW VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(3-4)'
+  type: int
+- id: 3
+  name: 'HW VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(5-6)'
+  type: int
+parameters:
+- id: 0
+  name: KEY IN
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?==0
+    label: DEACTIVATED
+  - index: 1
+    condition: (b{0} & $01) ?==$01
+    label: ACTIVE
+- id: 1
+  name: DOORS
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==0
+    label: CLOSED
+  - index: 1
+    condition: (b{0} & $02) ?==$02
+    label: OPEN
+- id: 2
+  name: FRONT LID/REAR LID
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==0
+    label: CLOSED
+  - index: 1
+    condition: (b{0} & $04) ?==$04
+    label: OPEN
+- id: 3
+  name: FIRST ERROR MEMORY
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $07) ?==0
+    label: NO ALARMS
+  - index: 1
+    condition: (b{0} & $07) ?==1
+    label: KEYALARM
+  - index: 2
+    condition: (b{0} & $07) ?==2
+    label: DOOR ALARM
+  - index: 3
+    condition: (b{0} & $07) ?==3
+    label: FRONT LID ALARM
+  - index: 4
+    condition: (b{0} & $07) ?==4
+    label: VOLUMETRIC ALARM
+  - index: 5
+    condition: (b{0} & $07) ?==5
+    label: LIFTING ALARM
+- id: 4
+  name: SECOND ERROR MEMORY
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $07) ?==0
+    label: NO ALARMS
+  - index: 1
+    condition: (b{1} & $07) ?==1
+    label: KEYALARM
+  - index: 2
+    condition: (b{1} & $07) ?==2
+    label: DOOR ALARM
+  - index: 3
+    condition: (b{1} & $07) ?==3
+    label: FRONT LID ALARM
+  - index: 4
+    condition: (b{1} & $07) ?==4
+    label: VOLUMETRIC ALARM
+  - index: 5
+    condition: (b{1} & $07) ?==5
+    label: LIFTING ALARM
+- id: 5
+  name: THIRD ERROR MEMORY
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $07) ?==0
+    label: NO ALARMS
+  - index: 1
+    condition: (b{2} & $07) ?==1
+    label: KEYALARM
+  - index: 2
+    condition: (b{2} & $07) ?==2
+    label: DOOR ALARM
+  - index: 3
+    condition: (b{2} & $07) ?==3
+    label: FRONT LID ALARM
+  - index: 4
+    condition: (b{2} & $07) ?==4
+    label: VOLUMETRIC ALARM
+  - index: 5
+    condition: (b{2} & $07) ?==5
+    label: LIFTING ALARM
+- id: 6
+  name: FOURTH ERROR MEMORY
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $07) ?==0
+    label: NO ALARMS
+  - index: 1
+    condition: (b{3} & $07) ?==1
+    label: KEYALARM
+  - index: 2
+    condition: (b{3} & $07) ?==2
+    label: DOOR ALARM
+  - index: 3
+    condition: (b{3} & $07) ?==3
+    label: FRONT LID ALARM
+  - index: 4
+    condition: (b{3} & $07) ?==4
+    label: VOLUMETRIC ALARM
+  - index: 5
+    condition: (b{3} & $07) ?==5
+    label: LIFTING ALARM
+- id: 7
+  name: FIFTH ERROR MEMORY
+  local_id: $02
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $07) ?==0
+    label: NO ALARMS
+  - index: 1
+    condition: (b{4} & $07) ?==1
+    label: KEYALARM
+  - index: 2
+    condition: (b{4} & $07) ?==2
+    label: DOOR ALARM
+  - index: 3
+    condition: (b{4} & $07) ?==3
+    label: FRONT LID ALARM
+  - index: 4
+    condition: (b{4} & $07) ?==4
+    label: VOLUMETRIC ALARM
+  - index: 5
+    condition: (b{4} & $07) ?==5
+    label: LIFTING ALARM
+- id: 8
+  name: SIREN COMMUNICATION
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?==0
+    label: ABSENT
+  - index: 1
+    condition: (b{0} & $01) ?==$01
+    label: PRESENT
+- id: 9
+  name: SIREN BATTERY
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==0
+    label: NOK
+  - index: 1
+    condition: (b{0} & $02) ?==$02
+    label: OK
+- id: 10
+  name: SIREN DYNAMIC UNIT
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==0
+    label: NOK
+  - index: 1
+    condition: (b{0} & $04) ?==$04
+    label: OK
+- id: 11
+  name: MOTION SENSOR
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?==0
+    label: NOT ACTIVATED
+  - index: 1
+    condition: (b{0} & $08) ?==$08
+    label: ACTIVATED
+- id: 12
+  name: LIFT SENSOR
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==0
+    label: NOT ACTIVATED
+  - index: 1
+    condition: (b{0} & $10) ?==$10
+    label: ACTIVATED
+- id: 13
+  name: REQ. REMOTE CONTROL
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20) ?==0
+    label: NOT ACTIVATED
+  - index: 1
+    condition: (b{0} & $20) ?==$20
+    label: ACTIVATED
+- id: 14
+  name: REQ. LUGGAGE COMPARTMENT LID RELEASE REMOTE CONTROL
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40) ?==0
+    label: NOT ACTIVATED
+  - index: 1
+    condition: (b{0} & $40) ?==$40
+    label: ACTIVATED
+- id: 15
+  name: REQ. HEADLIGHTS REMOTE CONTROL
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80) ?==0
+    label: NOT ACTIVATED
+  - index: 1
+    condition: (b{0} & $80) ?==$80
+    label: ACTIVE
+faults:
+- id: 0
+  name: DRIVER DOOR LOCK STATUS (SHORT CIRCUIT)
+  local_id: $04 $06
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: O.C.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: FAULT PRESENT AFTER CRASH
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: INTERMITTENT FAULT PRESENT AFTER CRASH
+procedures:
+- id: 0
+  name: DOOR-LOCK RELEASE
+  local_id: $01
+- id: 1
+  name: DOOR-LOCK
+  local_id: $02
+- id: 2
+  name: LUGGAGE COMPARTMENT LID RELEASE
+  local_id: $04
+- id: 3
+  name: LED ACTIVATION
+  local_id: $08
+- id: 4
+  name: COURTESY LIGHTS ACTIVATION
+  local_id: $10
+- id: 5
+  name: HEADLIGHTS ACTIVATION
+  local_id: $20
+- id: 6
+  name: DIRECTION INDICATORS ACTIVATION
+  local_id: $40
+- id: 7
+  name: DELETE EVENTS
+  local_id: $02
+- id: 8
+  name: PERIPHERAL CHECK
+  local_id: $03

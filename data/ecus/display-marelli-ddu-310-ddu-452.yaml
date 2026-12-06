@@ -1,0 +1,333 @@
+id: 452
+name: DISPLAY MARELLI DDU-310 [DDU]
+protocol: bridge_sd3
+bus: k_line_iso2
+baud: 500000
+module_function: 13
+tester_address: 241
+kline:
+  ecu_address: 133
+  keyword: 0
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+- id: 2
+  name: Unknown
+  parameter_ids:
+  - 0
+  - 1
+  - 21
+  - 22
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: ODOMETER
+  local_id: $10
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}/1000
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: VEHICLE IDENTIFICATION NUMBER
+  local_id: $13
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: ERASE FAILED!
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: 2nd ECU - ERASE OK!
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: 2nd ECU - ERASE FAILED!
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 5
+  name: PRINT ALL GROUPS (OK) OR ONLY SELECTED (ESC)?
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 6
+  name: CONFIRM START DIAGNOSIS?
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 7
+  name: SINGLE STEP DIAGNOSIS OK!
+  local_id: $35
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 8
+  name: NO STEP PRESENT!
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: WRONG VALUE!
+  local_id: $37
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: 'SET NEW VALUE:'
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: EXECUTED STEP
+  local_id: $39
+  service: kwp_local
+  type: float
+  formula: s{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: '- RETURNED VALUE:'
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: s{2,3}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: '- ERROR IN FORMULA'
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: s{2,3}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: '- ERROR EVALUETING FORMULA'
+  local_id: $41
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: '- NO CONDITION SATISFIED!'
+  local_id: $42
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 16
+  name: DIAGNOSIS OK!
+  local_id: $43
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 17
+  name: ERROR(S) COMPATTING DB
+  local_id: $44
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 18
+  name: SERIAL NUMBER
+  local_id: $91
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 19
+  name: SERIAL NUMBER EXISTS!
+  local_id: $93
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 20
+  name: CONFIRM ERASE?
+  local_id: $94
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 21
+  name: Unknown
+  local_id: $14
+  service: kwp_local
+  type: float
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 7.0
+- id: 22
+  name: Please connect VCI USB connector to PC and push OK button to automatically detect the connection type or press Cancel to run the scanning procedure of all ports.
+  local_id: $15
+  service: kwp_local
+  type: float
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 7.0

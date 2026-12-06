@@ -1,0 +1,1963 @@
+id: 303
+name: NODE INFO TELEMATIC BOSE [NIT]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 157
+  tx_id: 1968
+  rx_id: 1991
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 35
+  - 36
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 28
+- id: 2
+  name: XM
+  parameter_ids:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: SILVER BOX SUPPLY VOLTAGE
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: (b{0 + 0}) * 0.1
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{0 + 0}) * 0.1
+- id: 1
+  name: SILVER BOX INTERNAL TEMPERATURE
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: (b{0 + 0}) - 40.0
+  unit: °
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{0 + 0}) - 40.0
+- id: 2
+  name: CONTROL DISPLAY
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80)?==0
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $80)?!=0
+    label: ACTIVE
+- id: 3
+  name: CONTROL TUNER
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40)?==0
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $40)?!=0
+    label: ACTIVE
+- id: 4
+  name: CONTROL INTEGRATED TELEPHONE
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20)?==0
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $20)?!=0
+    label: ACTIVE
+- id: 5
+  name: CONTROL AMPLIFIER
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10)?==0
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $10)?!=0
+    label: ACTIVE
+- id: 6
+  name: CONTROL PARKING CAMERA
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08)?==0
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $08)?!=0
+    label: ACTIVE
+- id: 7
+  name: JAPANESE NAVIGATION SYSTEM
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04)?==0
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $04)?!=0
+    label: ACTIVE
+- id: 8
+  name: EXPANSION PORTABLE MEDIA PLAYER
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02)?==0
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{0} & $02)?!=0
+    label: ACTIVE
+- id: 9
+  name: START SILVERBOX
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $80)?==0
+    label: NOT ACTIVE
+  - index: 1
+    condition: (b{1} & $80)?!=0
+    label: ACTIVE
+- id: 10
+  name: SOFTWARE VERSION XM STACK
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: (b{0 + 0})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{0 + 0})
+- id: 11
+  name: SERIAL NUMBER XM ELECTRONIC
+  local_id: $34 0 8 0 0
+  service: kwp_local
+  type: float
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: QUALITY OF SERVICE XM (QOS)
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0}) ?==0
+    label: NO SIGNAL
+  - index: 1
+    condition: (b{0}) ?==1
+    label: WEAK
+  - index: 2
+    condition: (b{0}) ?==2
+    label: MARGINAL
+  - index: 3
+    condition: (b{0}) ?==3
+    label: GOOD
+- id: 13
+  name: CARRIER TERRESTRIAL MODULATION
+  local_id: $36
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0})?==0
+    label: NOT LOCKED
+  - index: 1
+    condition: (b{0})?==1
+    label: LOCKED
+- id: 14
+  name: TDM TERRESTRIAL
+  local_id: $36
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1})?==0
+    label: NOT LOCKED
+  - index: 1
+    condition: (b{1})?==1
+    label: LOCKED
+- id: 15
+  name: QUADRATURE PSK SATELLITE 1
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0})?==0
+    label: NOT LOCKED
+  - index: 1
+    condition: (b{0})?==1
+    label: LOCKED
+- id: 16
+  name: TDM SATELLITE 1
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1})?==0
+    label: NOT LOCKED
+  - index: 1
+    condition: (b{1})?==1
+    label: LOCKED
+- id: 17
+  name: QUADRATURE PSK SATELLITE 2
+  local_id: $38
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0})?==0
+    label: NOT LOCKED
+  - index: 1
+    condition: (b{0})?==1
+    label: LOCKED
+- id: 18
+  name: TDM SATELLITE 2
+  local_id: $38
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1})?==0
+    label: NOT LOCKED
+  - index: 1
+    condition: (b{1})?==1
+    label: LOCKED
+- id: 19
+  name: ANTENNA TERRESTRIAL SATELLITE
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0})?==0
+    label: NOT DETECTED
+  - index: 1
+    condition: (b{0})?==3
+    label: DETECTED
+- id: 20
+  name: TUNER BLOCK
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1})?==0
+    label: NOT LOCKED
+  - index: 1
+    condition: (b{1})?==1
+    label: LOCKED
+- id: 21
+  name: SATELLITE 1 BER
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: b{0 + 0,0 + 1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 0,0 + 1}
+- id: 22
+  name: CARRIER-TO-NOISE RATIO SATELLITE 1
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: b{0 + 2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 2}
+- id: 23
+  name: SATELLITE 2 BER
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: b{0 + 3,0 + 4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 3,0 + 4}
+- id: 24
+  name: CARRIER-TO-NOISE RATIO SATELLITE 2
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: b{0 + 5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 5}
+- id: 25
+  name: BER TERRESTRIAL
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: b{0 + 0,0 + 1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 0,0 + 1}
+- id: 26
+  name: AGC TERRESTRIAL
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: b{0 + 2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 2}
+- id: 27
+  name: AGC SATELLITE
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: b{0 + 3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 3}
+- id: 28
+  name: COLLECT STATE
+  local_id: $40
+  service: kwp_local
+  type: float
+  formula: b{0 + 0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 0}
+- id: 29
+  name: NUMBER OF VISIBLE SATELLITES
+  local_id: $40
+  service: kwp_local
+  type: float
+  formula: b{0 + 1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 1}
+- id: 30
+  name: NUMBER OF SATELLITES USED FOR CALCULATION
+  local_id: $40
+  service: kwp_local
+  type: float
+  formula: b{0 + 2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 2}
+- id: 31
+  name: INPUT VOLTAGE TUNER
+  local_id: $50
+  service: kwp_local
+  type: float
+  formula: b{0 + 0} * 0.1
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 0} * 0.1
+- id: 32
+  name: INTERNAL TEMPERATURE TUNER
+  local_id: $51
+  service: kwp_local
+  type: float
+  formula: b{0 + 0} - 40
+  unit: °
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 0} - 40
+- id: 33
+  name: DISPLAY VOLTAGE INPUT
+  local_id: $70
+  service: kwp_local
+  type: float
+  formula: b{0 + 0} * 0.1
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 0} * 0.1
+- id: 34
+  name: DISPLAY INTERNAL TEMPERATURE
+  local_id: $71
+  service: kwp_local
+  type: float
+  formula: b{0 + 0} - 40
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0 + 0} - 40
+- id: 35
+  name: NAVIGATION SETUP
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0})?==$80
+    label: EUROPE
+  - index: 1
+    condition: (b{0})?==$40
+    label: NORTH AMERICA
+  - index: 2
+    condition: (b{0})?==$20
+    label: JAPAN
+  - index: 3
+    condition: (b{0})?==$00
+    label: REST OF THE WORLD
+  - index: 4
+    condition: (b{0})?==$02
+    label: KUWAIT
+  - index: 5
+    condition: (b{0})?==$04
+    label: ARAB EMIRATES
+  - index: 6
+    condition: (b{0})?==$08
+    label: CHINA
+  - index: 7
+    condition: (b{0})?==$10
+    label: DISABLED VIDEO
+- id: 36
+  name: DVD REGION CODE
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0})?==0
+    label: REGION 0
+  - index: 1
+    condition: (b{0})?==1
+    label: REGION 1
+  - index: 2
+    condition: (b{0})?==2
+    label: REGION 2
+  - index: 3
+    condition: (b{0})?==3
+    label: REGION 3
+  - index: 4
+    condition: ''
+    label: REGION 4
+  - index: 5
+    condition: (b{0})?==4
+    label: REGION 5
+  - index: 6
+    condition: (b{0})?==5
+    label: REGION 6
+  - index: 7
+    condition: (b{0})?==6
+    label: REGION 7
+  - index: 8
+    condition: (b{0})?==7
+    label: REGION 8
+faults:
+- id: 0
+  name: SILVERBOX ECU MALFUNCTION
+  local_id: $C1 $00
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 1
+  name: MALFUNCTION USB SILVERBOX
+  local_id: $C1 $01
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 2
+  name: ERROR HARD DISK SILVERBOX
+  local_id: $C1 $10
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 3
+  name: ERROR INTERNAL OPTICAL UNIT SILVERBOX
+  local_id: $C1 $11
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 4
+  name: CONTINUITY ANTENNA XM SILVERBOX
+  local_id: $C1 $12
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 5
+  name: ERRORS RECV XM SILVERBOX
+  local_id: $C1 $13
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 6
+  name: BUS OFF I-CAN SILVERBOX
+  local_id: $C1 $50
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 7
+  name: ERROR CONNECTION CAN SILVERBOX
+  local_id: $C1 $51
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 8
+  name: BUS OFF B CAN SILVERBOX
+  local_id: $C1 $53
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 9
+  name: ERROR CONNECTION FIAT B CAN SILVERBOX
+  local_id: $C1 $54
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 10
+  name: LOSS COMMUNICATION BETWEEN SILVERBOX AND DISPLAY
+  local_id: $C1 $60
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 11
+  name: LOSS COMMUNICATION BETWEEN SILVERBOX AND TUNER
+  local_id: $C1 $61
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 12
+  name: LOSS COMMUNICATION BETWEEN SILVERBOX AND TV TUNER
+  local_id: $C1 $64
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 13
+  name: MALFUNCTION TUNER
+  local_id: $C2 $00
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 14
+  name: MALFUNCTION CONNECTION RS485 TUNER
+  local_id: $C2 $50
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 15
+  name: LOSS COMMUNICATION BETWEEN TUNER AND SILVERBOX
+  local_id: $C2 $61
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 16
+  name: MALFUNCTION LCD DISPLAY ASSY CONTROL
+  local_id: $C6 $00
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 17
+  name: MALFUNCTION CONNECTION RS232 LCD DISPLAY ASSY
+  local_id: $C6 $50
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+- id: 18
+  name: LOSS COMMUNICATION BETWEEN LCD DISPLAY ASSY AND SILVERBOX
+  local_id: $C6 $51
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==$00
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 3
+    name: 'WARNING LAMP STATE:'
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==$00
+      label: OFF
+    - index: 1
+      condition: (b{0} & $80) ?==$80
+      label: ON
+  - id: 4
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$07
+      label: SC. TO GROUND
+    - index: 1
+      condition: (b{0} & $0F) ?==$0B
+      label: CA.
+    - index: 2
+      condition: (b{0} & $0F) ?==$0E
+      label: IN ERROR CONDITION
+    - index: 3
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+    - index: 4
+      condition: (b{0} & $0F) ?==$02
+      label: BELOW MINIMUM LIMIT
+procedures:
+- id: 0
+  name: TEST ACTIVATION AUDIO CHANNELS
+  local_id: $31 $10
+- id: 1
+  name: DISPLAY TEST
+  local_id: $31 $11
+- id: 2
+  name: TEST MICROPHONE
+  local_id: $31 $12
+- id: 3
+  name: TEST MICROPHONE CALIBRATION
+  local_id: $31 $13
+- id: 4
+  name: ACTIVATION DIAGNOSIS TUNER ON DISPLAY
+  local_id: $30 $10 $07 $01
+  init_bytes: $30 $10 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $10 $07 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $10 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 5
+  name: DEACTIVATION DIAGNOSIS TUNER ON DISPLAY
+  local_id: $30 $10 $07 $00
+  init_bytes: $30 $10 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $10 $07 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $10 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 6
+  name: NAVIGATION SETUP
+  steps:
+  - seq: 1
+    title: NAVIGATION SETUP
+    instruction: NAVIGATION SETUP
+    reference: NAVIGATION SETUP
+    request_type: 14
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0

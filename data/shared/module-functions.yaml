@@ -1,0 +1,28 @@
+- id: 0
+  name: 'NULL'
+- id: 1
+  name: Condizionatore F430
+- id: 2
+  name: Alzacristalli F430
+- id: 3
+  name: Capotte F430
+- id: 4
+  name: Sospensioni F430
+- id: 5
+  name: Nsp F430
+- id: 6
+  name: Antifurto Meta  F430
+- id: 7
+  name: Immobilizer F430
+- id: 8
+  name: Pressione F430
+- id: 9
+  name: NAB F430
+- id: 10
+  name: Abs F430
+- id: 11
+  name: Hitag II
+- id: 12
+  name: Differenziale
+- id: 13
+  name: Quadro F458CHP

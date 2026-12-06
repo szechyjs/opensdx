@@ -1,0 +1,1380 @@
+id: 302
+name: NODE IMPERIAL [NIM]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 167
+  tx_id: 1968
+  rx_id: 1998
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+- id: 2
+  name: INPUT STATUS
+  parameter_ids:
+  - 9
+  - 13
+  - 14
+  - 15
+  - 19
+  - 16
+  - 17
+  - 18
+  - 20
+  - 21
+  - 22
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: CONFIGURATION
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==0
+    label: NOT SPIDER
+  - index: 1
+    condition: (b{0} & $02) ?!=0
+    label: SPIDER
+- id: 1
+  name: CONFIGURATION
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==0
+    label: M139 AD_AL
+  - index: 1
+    condition: (b{0} & $04) ?!=0
+    label: F137MY07
+- id: 2
+  name: NTP VERSION
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?!=0
+    label: PRESENT
+  - index: 1
+    condition: (b{0} & $08) ?==0
+    label: ABSENT
+- id: 3
+  name: NAB DEACTIVATION FUNCTION
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $01) ?!=0
+    label: ACTIVATED
+  - index: 1
+    condition: (b{1} & $01) ?==0
+    label: DISABLED
+- id: 4
+  name: PRODUCTION BATCH
+  local_id: $21
+  service: kwp_local
+  type: float
+  formula: b{1,0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1,0}
+- id: 5
+  name: GLOVE COMPARTMENT TIME
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{1,0}
+  unit: s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1,0}
+- id: 6
+  name: SELESPEED FLUID TIME
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{1,0}
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1,0}
+- id: 7
+  name: ANALOGUE INPUT VBAT
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{1,0}
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 8
+  name: GLOVE COMPARTMENT RELAY STATUS
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?!=0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $02) ?==0
+    label: ON
+- id: 9
+  name: DS_ASA NAB WARNING LIGHT FAULT
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40) ?!=0
+    label: ON
+  - index: 1
+    condition: (b{0} & $40) ?==0
+    label: OFF
+- id: 13
+  name: VEHICLE IDENTIFICATION NUMBER
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 16
+  name: REQUEST INPUT FOR TYRE PRESSURE SETTING
+  local_id: $46
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: OFF
+  - index: 1
+    condition: b{1} ?!=0
+    label: ON
+- id: 17
+  name: FRONT LH HEATING PAD INPUT
+  local_id: $4B
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: OFF
+  - index: 1
+    condition: b{1} ?!=0
+    label: ON
+- id: 18
+  name: FRONT RH HEATING PAD INPUT
+  local_id: $4C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: OFF
+  - index: 1
+    condition: b{1} ?!=0
+    label: ON
+- id: 19
+  name: ENTRY INSUFFICIENT OIL LEVEL GEAR BOX SELESPEED
+  local_id: $45
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: OFF
+  - index: 1
+    condition: b{1} ?!=0
+    label: ON
+- id: 20
+  name: OUTPUT DEACTIVATION PASSENGER AIR-BAG
+  local_id: $05
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: OFF
+  - index: 1
+    condition: b{1} ?!=0
+    label: ON
+- id: 21
+  name: KEY INPUT (+15)
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: OFF
+  - index: 1
+    condition: b{1} ?!=0
+    label: ON
+- id: 22
+  name: INPUT FOR DASHBOARD GLOVE COMPARTMENT BUTTON
+  local_id: $47
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: OFF
+  - index: 1
+    condition: b{1} ?!=0
+    label: ON
+faults:
+- id: 0
+  name: NO CAN MESSAGE (VEHICLE SPEED)
+  local_id: $90 $01
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 1
+  name: NO CAN MESSAGE (STATUS NBC)
+  local_id: $90 $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 2
+  name: NO CAN MESSAGE (STATUS NAB)
+  local_id: $90 $03
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 3
+  name: NO CAN MESSAGE (STATUS TIME&DATE)
+  local_id: $90 $04
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 4
+  name: NO CAN MESSAGE (STATUS NTP)
+  local_id: $90 $05
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 5
+  name: NO CAN MESSAGE (NWM NBC)
+  local_id: $90 $06
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 6
+  name: IT IS IMPOSSIBLE TO SEND CAN MSG (STATUS NIM)
+  local_id: $90 $07
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 7
+  name: ERROR ON PASSENGER AIRBAG DEACTIVATION WARNING LIGHT
+  local_id: $90 $08
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 8
+  name: ERROR IN DASHBOARD GLOVE COMPARTMENT OPENING RELAY
+  local_id: $90 $0A
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 9
+  name: NQS CAN RECEPTION FAILED
+  local_id: $90 $10
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 10
+  name: NCP CAN RECEPTION FAILED
+  local_id: $90 $0F
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+- id: 11
+  name: ERROR FLASH MEMORY BLOCK PROG. APPL.
+  local_id: $90 $11
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $80) ?==0
+      label: WARNING LAMP OFF
+    - index: 1
+      condition: (b{0} & $80) ?!=0
+      label: WARNING LAMP ON
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C. - BELOW MINIMUM THRESHOLD
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT - OVER MAXIMUM THRESHOLD
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+    - index: 4
+      condition: (b{0} & $0F) ?==$04
+      label: NO SIGNAL
+procedures:
+- id: 0
+  name: KEY INPUT (+15)
+  local_id: $30 $40 $07 $FF
+  init_bytes: $30 $40 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $40 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $40 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 1
+  name: AUTOMATIC GEARBOX OIL LEVEL
+  local_id: $30 $45 $07 $FF
+  init_bytes: $30 $45 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $45 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $45 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 2
+  name: TYRE PRESSURE SETTING REQUEST
+  local_id: $30 $46 $07 $FF
+  init_bytes: $30 $46 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $46 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $46 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 3
+  name: GLOVE COMPARTMENT OPENING
+  local_id: $30 $47 $07 $FF
+  init_bytes: $30 $47 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $47 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $47 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 4
+  name: LH HEAT PAD INPUT
+  local_id: $30 $4B $07 $FF
+  init_bytes: $30 $4B $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $4B $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $4B $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1
+- id: 5
+  name: RH HEAT PAD INPUT
+  local_id: $30 $4C $07 $FF
+  init_bytes: $30 $4C $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $4C $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $4C $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 3
+      status: 1

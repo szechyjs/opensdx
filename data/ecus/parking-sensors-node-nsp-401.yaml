@@ -1,0 +1,725 @@
+id: 401
+name: PARKING SENSORS NODE [NSP]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 134
+  tx_id: 1968
+  rx_id: 2008
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 1
+  - 2
+  - 20
+  - 21
+  - 22
+  - 10
+  - 5
+  - 6
+  - 7
+  - 8
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 0
+  - 9
+  - 4
+  - 3
+  - 11
+  - 23
+  - 24
+  - 25
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: HOOK
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $01
+    label: PRESENT
+  - index: 1
+    condition: b{0}&$01 ?== $00
+    label: ABSENT
+- id: 1
+  name: BATTERY VOLTAGE
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{0,1} / 10
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: VEHICLE SPEED
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: Km/h
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: PCB TEMPERATURE
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0,1}-127
+  unit: ° C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 4
+  name: OUTSIDE TEMPERATURE
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0,1}-127
+  unit: ° C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 5
+  name: FRONT SENSORS
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$01 ?== $00
+    label: OFF
+- id: 6
+  name: REAR SENSORS
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $02
+    label: ON
+  - index: 1
+    condition: b{0}&$02 ?== $00
+    label: OFF
+- id: 7
+  name: FRONT BUZZER
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04?== $04
+    label: ON
+  - index: 1
+    condition: b{0}&$04 ?== $00
+    label: OFF
+- id: 8
+  name: REAR BUZZER
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $08
+    label: ON
+  - index: 1
+    condition: b{0}&$08 ?== $00
+    label: OFF
+- id: 9
+  name: TOWING TRAILER STATUS
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $01
+    label: ON
+  - index: 1
+    condition: b{0}&$01 ?== $00
+    label: OFF
+- id: 10
+  name: REVERSE GEAR
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: ON
+- id: 11
+  name: TASTER STATUS
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{0}&$04?== $04
+    label: ON
+- id: 12
+  name: EXTERNAL LH FRONT SENSOR 1
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{0}
+  unit: cm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 13
+  name: INTERNAL LH FRONT SENSOR 2
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{1}
+  unit: cm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 14
+  name: INTERNAL RH FRONT SENSOR 3
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{2}
+  unit: cm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 15
+  name: EXTERNAL RH FRONT SENSOR 4
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{3}
+  unit: cm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 16
+  name: EXTERNAL RH REAR SENSOR 1
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{4}
+  unit: cm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 17
+  name: INTERNAL RH REAR SENSOR 2
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{5}
+  unit: cm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 18
+  name: INTERNAL LH REAR SENSOR 3
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{6}
+  unit: cm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 19
+  name: EXTERNAL LH REAR SENSOR 4
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{7}
+  unit: cm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 20
+  name: VEHICLE MODEL
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$07 ?== $00
+    label: F141
+  - index: 1
+    condition: b{0}&$07 ?== $01
+    label: F137MY07
+  - index: 2
+    condition: b{0}&$07 ?== $02
+    label: M139 AD_AL
+  - index: 3
+    condition: b{0}&$07 ?== $03
+    label: M139 AD_AL
+  - index: 4
+    condition: b{0}&$07 ?== $04
+    label: M139 AD_AL
+  - index: 5
+    condition: b{0}&$07 ?!= $04
+    label: NOT DEFINED
+- id: 21
+  name: SENSORS USED
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$18 ?== $00
+    label: NONE
+  - index: 1
+    condition: b{0}&$18 ?== $08
+    label: REAR SENSORS
+  - index: 2
+    condition: b{0}&$18 ?== $10
+    label: FRONT SENSORS
+  - index: 3
+    condition: b{0}&$18 ?== $18
+    label: BOTH
+- id: 22
+  name: GEARBOX TYPE
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $20
+    label: MANUAL
+  - index: 1
+    condition: b{0}&$20 ?== $00
+    label: AUTOM.
+- id: 23
+  name: ELECTRONIC CIRCUIT BOARD PRODUCTION BATCH
+  local_id: $82
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 24
+  name: ELECTRONIC CIRCUIT BOARD PRODUCTION SR. NO.
+  local_id: $83
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3,4,5,6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 25
+  name: 'VIN: (VEHICLE IDENTIF.IDENTIF. NUMBER)'
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: YELLOW LED
+  local_id: $50 $0B
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 1
+  name: NSP PARKING SENSORS NODE
+  local_id: $50 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 2
+  name: NO CAN MESSAGE (STATUS_NBC) (0380H)
+  local_id: $50 $0E
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 3
+  name: NO MESSAGE 700
+  local_id: $50 $10
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 4
+  name: NO CAN MESSAGE (VEHICLE_SPEED & ODOMETER) (02A0H)
+  local_id: $50 $0D
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 5
+  name: INTERNAL RH FRONT SENSOR 3
+  local_id: $50 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 6
+  name: EXTERNAL RH FRONT SENSOR 4
+  local_id: $50 $04
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 7
+  name: EXTERNAL RH REAR SENSOR 1
+  local_id: $50 $05
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 8
+  name: INTERNAL LH REAR SENSOR 3
+  local_id: $50 $07
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 9
+  name: GREEN LED
+  local_id: $50 $0C
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 10
+  name: EXTERNAL LH REAR SENSOR 4
+  local_id: $50 $08
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 11
+  name: NO CAN MESSAGE (STATUS_NPG) (0388H)
+  local_id: $50 $0F
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 12
+  name: INTERNAL RH REAR SENSOR 2
+  local_id: $50 $06
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 13
+  name: REAR BUZZER
+  local_id: $50 $0A
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 14
+  name: INTERNAL LH FRONT SENSOR 2
+  local_id: $50 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 15
+  name: FRONT BUZZER
+  local_id: $50 $09
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 16
+  name: EXTERNAL LH FRONT SENSOR 1
+  local_id: $50 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 17
+  name: B-CAN LINE ERROR (BUS-OFF)
+  local_id: $D6 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+environmental_conditions:
+- id: 0
+  name: VEHICLE SPEED
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{7}
+  unit: km/h
+  decimals: 0
+- id: 1
+  name: PCB TEMPERATURE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{11}*0.5-40
+  unit: ° C
+  decimals: 0
+- id: 2
+  name: 'DAY:'
+  local_id: ''
+  service: kwp_local
+  type: int
+  formula: b{9}
+  decimals: 0
+- id: 3
+  name: ERROR
+  local_id: ''
+  service: kwp_local
+  type: int
+  formula: b{8}
+  decimals: 0
+- id: 4
+  name: 'MONTH:'
+  local_id: ''
+  service: kwp_local
+  type: int
+  formula: b{10}
+  decimals: 0
+- id: 5
+  name: BATTERY VOLTAGE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{6}*0.1
+  unit: V
+  decimals: 0
+- id: 6
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{12}
+  unit: event
+  decimals: 0
+procedures:
+- id: 0
+  name: YELLOW LED
+  local_id: $30 $01 $07 $FF
+  init_bytes: $30$01$07$00
+- id: 1
+  name: GREEN LED
+  local_id: $30 $02 $07 $FF
+  init_bytes: $30$02$07$00
+- id: 2
+  name: FRONT BUZZER
+  local_id: $30 $03 $07 $FF
+  init_bytes: $30$03$07$00
+- id: 3
+  name: REAR BUZZER
+  local_id: $30 $04 $07 $FF
+  init_bytes: $30$04$07$00

@@ -1,0 +1,1432 @@
+id: 442
+name: NODE PARKING BRAKE [NPB]
+protocol: kwp2000
+bus: can_c
+baud: 500000
+tester_address: 241
+can:
+  ecu_address: 35
+  tx_id: 1968
+  rx_id: 1997
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 21
+  - 22
+- id: 2
+  name: EPB CYCLES COUNTER
+  parameter_ids:
+  - 2
+  - 3
+- id: 3
+  name: EPB INTERNAL DATA FRAME
+  parameter_ids:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: EPB CYCLES COUNTER APPLY
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{0,1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: EPB CYCLES COUNTER APPLY MAX
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: VEHICLE SPEED
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{0}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 5
+  name: EPB BUTTON STATE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$FF ?==$00
+    label: NEUTRAL
+  - index: 1
+    condition: b{1}&$FF ?==$01
+    label: PRESSED
+  - index: 2
+    condition: b{1}&$FF ?==$02
+    label: PRESSED FAILURE
+  - index: 3
+    condition: b{1}&$FF ?==$03
+    label: NEUTRAL FAILURE
+  - index: 4
+    condition: b{1}&$FF ?==$0A
+    label: UNDER/OVER VOLTAGE
+  - index: 5
+    condition: b{1}&$FF ?!=$0A
+    label: ERROR
+- id: 6
+  name: EPB STATE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{2}&$07 ?== $00
+    label: UNDEFINED POSITION
+  - index: 1
+    condition: b{2}&$07 ?== $01
+    label: APPLIED
+  - index: 2
+    condition: b{2}&$07 ?== $02
+    label: RELEASED
+  - index: 3
+    condition: b{2}&$07 ?== $03
+    label: TARGET REACHED
+  - index: 4
+    condition: b{2}&$07 ?== $04
+    label: DURING APPLY
+  - index: 5
+    condition: b{2}&$07 ?== $05
+    label: DURING RELEASE
+  - index: 6
+    condition: b{2}&$07 ?== $06
+    label: DURING CALIBRATION
+  - index: 7
+    condition: b{2}&$07 ?== $07
+    label: STOP JOB
+- id: 7
+  name: BRAKE PEDAL STATE
+  local_id: $A1
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$01 ?== $00
+    label: BRAKE PEDAL NOT PRESSED
+  - index: 1
+    condition: b{3}&$01 ?== $01
+    label: BRAKE PEDAL PRESSED
+- id: 8
+  name: BATTERY VOLTAGE
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{4}*0.1
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: RCD LINE VOLTAGE
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{5}*0.1
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: ECU TEMPERATURE
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{6}
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: MOTOR TEMPERATURE
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{7}
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: APPLIED FORCE
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{0}*6
+  unit: N
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: TARGET FORCE
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{1}*6
+  unit: N
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: MOTOR CIRCUIT VOLTAGE
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{2}*0.1
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: RCD LINE STATE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{3}&$01 ?== $00
+    label: LOW
+  - index: 1
+    condition: b{3}&$01 ?== $01
+    label: HIGH
+- id: 16
+  name: MOTOR SPEED REQUESTED BY ESP
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: 'b{4} '
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 17
+  name: MOTOR SPEED
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{5}*375
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 18
+  name: ECU OPERATING PHASE
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  unit: Rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{6}&$01 ?== $00
+    label: MAIN WAKE UP NOMINAL
+  - index: 1
+    condition: b{6}&$01 ?== $01
+    label: MAIN WAKE UP DEGRADED
+- id: 19
+  name: ESP REQUEST STATUS
+  local_id: $A2
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$07 ?== $00
+    label: NO ACTION
+  - index: 1
+    condition: b{7}&$07 ?== $01
+    label: LOCKING REQUEST
+  - index: 2
+    condition: b{7}&$07 ?== $02
+    label: UNLOCKING REQUEST
+  - index: 3
+    condition: b{7}&$07 ?!= $02
+    label: INVALID SIGNAL
+- id: 20
+  name: MOTOR POSITION
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: (b{8}*8-224)/4
+  unit: Rotation
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 21
+  name: SOFTWARE VERSION
+  local_id: $B7
+  service: kwp_local
+  type: float
+  formula: b{0,1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 22
+  name: FBL VERSION
+  local_id: $BD
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: ECU_EEPROM
+  local_id: $06 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 1
+  name: ECU_RAM
+  local_id: $06 $04
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 2
+  name: ECU_ROM
+  local_id: $06 $05
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 3
+  name: ECU_CONTROLLER_HW
+  local_id: $06 $06
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 4
+  name: PER_POWER_UNDERVOLTAGE
+  local_id: $05 $62
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 5
+  name: PER_POWER_OVERVOLTAGE
+  local_id: $05 $63
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 6
+  name: MECH_CABLE_CALIPER
+  local_id: $55 $50
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 7
+  name: ECU_FORCE
+  local_id: $55 $51
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 8
+  name: MECH_FORCE
+  local_id: $55 $52
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 9
+  name: ECU_TEMP_SENSOR
+  local_id: $55 $53
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 10
+  name: MECH_OVERTEMPERATURE
+  local_id: $55 $54
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 11
+  name: PER_BUTTON
+  local_id: $55 $55
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 12
+  name: ECU_MOTOR_CIRCUIT
+  local_id: $55 $56
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 13
+  name: MECH_SPEED
+  local_id: $55 $59
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 14
+  name: MECH_CALIBRATION
+  local_id: $55 $5A
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 15
+  name: MECH_MANUAL_MOVED
+  local_id: $55 $5E
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 16
+  name: ESP_COHERENCE
+  local_id: $55 $5F
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 17
+  name: ECU_WRONG_REQUEST
+  local_id: $56 $22
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 18
+  name: CAN_BUS
+  local_id: $D0 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 19
+  name: CAN_BUS_OFF
+  local_id: $D0 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 20
+  name: CAN_ESP_ABSENT
+  local_id: $D1 $13
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 21
+  name: CAN_BCU_ABSENT
+  local_id: $D1 $18
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 22
+  name: CAN_ESP_INVALID_SIGNAL
+  local_id: $D2 $13
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 23
+  name: ESP_FRAME
+  local_id: $D3 $13
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 24
+  name: PER_RCD_RX_MAIN_AU
+  local_id: $E0 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 25
+  name: PER_RCD_LINE_BONDED_TO_EARTH
+  local_id: $E0 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 26
+  name: PER_RCD_MAIN_WAU
+  local_id: $E0 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+- id: 27
+  name: PER_RCD_TX_PWAU_STAT_WORD
+  local_id: $E2 $19
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+environmental_conditions:
+- id: 0
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{13}
+  unit: event
+  decimals: 0
+- id: 1
+  name: KL30 MOTOR VOLTAGE
+  local_id: ''
+  service: kwp_local
+  type: binary
+  formula: (b{7}&$0F)*1600
+  unit: mV
+  decimals: 0
+- id: 2
+  name: BUTTON STATE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$30 ?== $00
+    label: SWITCH PRESSED
+  - index: 1
+    condition: b{7}&$30 ?== $10
+    label: SWITCH PRESSED AND FAULT
+  - index: 2
+    condition: b{7}&$30 ?== $20
+    label: SWITCH RELEASED
+  - index: 3
+    condition: b{7}&$30 ?== $30
+    label: SWITCH RELEASED AND FAULT
+- id: 3
+  name: IGNITION
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$40 ?== $00
+    label: IGNITION  OFF
+  - index: 1
+    condition: b{7}&$40 ?== $40
+    label: IGNITION ON
+- id: 4
+  name: UNDERVOLTAGE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7}&$80 ?== $00
+    label: KL30> 8V
+  - index: 1
+    condition: b{7}&$80 ?== $80
+    label: KL30< 7.6V
+- id: 5
+  name: ACTUAL FORCE
+  local_id: ''
+  service: kwp_local
+  type: binary
+  formula: (b{8}&$0F)*96
+  unit: N
+  decimals: 0
+- id: 6
+  name: TARGET FORCE
+  local_id: ''
+  service: kwp_local
+  type: binary
+  formula: (b{8}&$F0)*6
+  unit: N
+  decimals: 0
+- id: 7
+  name: TARGET SPEED BY ESP
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$07 ?== $00
+    label: 35%
+  - index: 1
+    condition: b{9}&$07 ?== $01
+    label: 50%
+  - index: 2
+    condition: b{9}&$07 ?== $02
+    label: 100%
+  - index: 3
+    condition: b{9}&$07 ?== $03
+    label: <10%
+  - index: 4
+    condition: b{9}&$07 ?== $04
+    label: '>100%'
+  - index: 5
+    condition: b{9}&$07 ?== $05
+    label: <35%
+  - index: 6
+    condition: b{9}&$07 ?== $06
+    label: <50%
+  - index: 7
+    condition: b{9}&$07 ?== $07
+    label: <100%
+- id: 8
+  name: ENGINE SPEED
+  local_id: ''
+  service: kwp_local
+  type: binary
+  formula: (b{9}&$F8)*50
+  unit: rpm
+  decimals: 0
+- id: 9
+  name: ACTUATOR STATE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&$FF ?== $01
+    label: UNKNOWN
+  - index: 1
+    condition: b{10}&$FF ?== $02
+    label: APPLIED
+  - index: 2
+    condition: b{10}&$FF ?== $04
+    label: RELEASED
+  - index: 3
+    condition: b{10}&$FF ?== $08
+    label: TARGET REACHED
+  - index: 4
+    condition: b{10}&$FF ?== $10
+    label: DURING APPLY
+  - index: 5
+    condition: b{10}&$FF ?== $20
+    label: DURING RELEASE
+  - index: 6
+    condition: b{10}&$FF ?== $40
+    label: DURING CALIBRATION
+  - index: 7
+    condition: b{10}&$FF ?== $80
+    label: STOPPED
+- id: 17
+  name: INTERNAL EPB STATES
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$07 ?==$00
+    label: INIT WAKE UP
+  - index: 1
+    condition: b{11}&$07 ?==$01
+    label: TRANSITORY WAKE UP
+  - index: 2
+    condition: b{11}&$07 ?==$02
+    label: PARTIAL WAKE UP
+  - index: 3
+    condition: b{11}&$07 ?==$03
+    label: MAIN WAKE UP NOMINAL
+  - index: 4
+    condition: b{11}&$07 ?==$04
+    label: MAIN WAKE UP DEGRADED
+  - index: 5
+    condition: b{11}&$07 ?==$05
+    label: MAIN WAKE UP
+  - index: 6
+    condition: b{11}&$07 ?==$06
+    label: SWITCH OFF
+  - index: 7
+    condition: b{11}&$07 ?==$07
+    label: INVALID WAKE UP
+- id: 18
+  name: ESP REQUEST
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$38 ?== $00
+    label: NO REQUEST
+  - index: 1
+    condition: b{11}&$38 ?== $08
+    label: APPLY REQUESTED
+  - index: 2
+    condition: b{11}&$38 ?== $10
+    label: RELEASE REQUESTED
+  - index: 3
+    condition: b{11}&$38 ?== $38
+    label: INVALID SIGNAL
+  - index: 4
+    condition: b{11}&$38 ?!= $38
+    label: ERROR
+- id: 19
+  name: APPLY PERMISSION
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$40 ?== $00
+    label: V > 10 Km/h
+  - index: 1
+    condition: b{11}&$40 ?== $40
+    label: V < 10 Km/h
+- id: 20
+  name: MAIN WAKEUP
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$01 ?== $00
+    label: VALID SIGNAL
+  - index: 1
+    condition: b{12}&$01 ?== $01
+    label: INVALID SIGNAL
+- id: 21
+  name: EPB REQUEST
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$02 ?== $00
+    label: VALID SIGNAL
+  - index: 1
+    condition: b{12}&$02 ?== $02
+    label: INVALID SIGNAL
+- id: 22
+  name: VEHICLE SPEED
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$04 ?== $00
+    label: VALID SIGNAL
+  - index: 1
+    condition: b{12}&$04 ?== $04
+    label: INVALID SIGNAL
+- id: 23
+  name: ENGINE RPM
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$08 ?== $00
+    label: VALID SIGNAL
+  - index: 1
+    condition: b{12}&$08 ?== $08
+    label: INVALID SIGNAL
+procedures:
+- id: 0
+  name: GARAGE BRANKING
+  local_id: '1'
+  steps:
+  - seq: 1
+    title: 'SPEED CONTROL: SPEED < 35 Km/h ?'
+    instruction: 'SPEED CONTROL: SPEED < 35 Km/h ?'
+    reference: 'SPEED CONTROL: SPEED < 35 Km/h ?'
+    request_type: 5
+    wait_time_ms: -2000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: b{0} ?== $23
+      target_seq: 2
+      status: 0
+    - index: 2
+      condition: b{0} ?!= $23
+      target_seq: 3
+      status: 0
+  - seq: 2
+    title: 'OK: SPEED = 35 Km/h'
+    instruction: 'OK: SPEED = 35 Km/h'
+    reference: 'OK: SPEED = 35 Km/h'
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 2
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 4
+      status: 0
+  - seq: 3
+    title: 'KO: SPEED != 35 Km/h'
+    instruction: 'KO: SPEED != 35 Km/h'
+    reference: 'KO: SPEED != 35 Km/h'
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 2
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 100
+      status: 0
+  - seq: 4
+    title: ERROR REQUEST
+    instruction: ERROR REQUEST
+    reference: ERROR REQUEST
+    request_type: 8
+    local_id: $18 $00 $FF $00
+    wait_time_ms: 1500
+    min_value: 0.0
+    max_value: 0.0
+    phase: 2
+    branches:
+    - index: 1
+      condition: b{14} ?== $00
+      target_seq: 6
+      status: 0
+    - index: 2
+      condition: 1?==1
+      target_seq: 5
+      status: 0
+  - seq: 5
+    title: ERROR PRESENT
+    instruction: ERROR PRESENT
+    reference: ERROR PRESENT
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 2
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 100
+      status: 0
+  - seq: 6
+    title: NO ERROR
+    instruction: NO ERROR
+    reference: NO ERROR
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 2
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 7
+      status: 0
+  - seq: 7
+    title: TIGHTENING PARKING BRAKE
+    instruction: TIGHTENING PARKING BRAKE
+    reference: TIGHTENING PARKING BRAKE
+    request_type: 1
+    local_id: $30 $01 $07 $FF $1C
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 8
+      status: 0
+  - seq: 8
+    title: RELEASE PARKING BRAKE
+    instruction: RELEASE PARKING BRAKE
+    reference: RELEASE PARKING BRAKE
+    request_type: 1
+    local_id: $30 $01 $00
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 9
+      status: 0
+  - seq: 9
+    title: THE TEST WAS COMPLETED SUCCESSFULLY
+    instruction: THE TEST WAS COMPLETED SUCCESSFULLY
+    reference: THE TEST WAS COMPLETED SUCCESSFULLY
+    request_type: 2
+    wait_time_ms: 1500
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 10
+      status: 0
+  - seq: 100
+    title: THE TEST WAS COMPLETED NEGATIVE
+    instruction: 'OK: SPEED = 35 Km/h'
+    reference: 'OK: SPEED = 35 Km/h'
+    request_type: 2
+    wait_time_ms: 1500
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 101
+      status: 0
+- id: 1
+  name: PARKING BRAKE RELEASED
+  local_id: $30 $11 $07 $00
+  init_bytes: $30 $11 $00
+- id: 2
+  name: PARKING BRAKE SETTING UP FOR MOUNTING
+  local_id: $30 $11 $07 $01
+  init_bytes: $30 $11 $00
+- id: 3
+  name: PARKING BRAKE READJUSTMENT
+  local_id: $30 $11 $07 $02
+  init_bytes: $30 $11 $00
+- id: 4
+  name: PARKING BRAKE THIGHTENING
+  local_id: $30 $11 $07 $FF
+  init_bytes: $30 $11 $00
+- id: 5
+  name: CABLE BLEDDING
+  local_id: $30 $12 $07 $C8 $00
+  init_bytes: $30 $12 $00
+- id: 6
+  name: ECU RESET
+  local_id: $31 $03 $B0

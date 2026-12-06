@@ -1,0 +1,2302 @@
+id: 426
+name: AUTOMATIC GEARBOX NODE [NCA]
+protocol: kwp2000
+bus: can_c
+baud: 500000
+tester_present: true
+tester_address: 241
+can:
+  ecu_address: 24
+  tx_id: 1968
+  rx_id: 1995
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: VEHICLE DYNAMIC PARAMETERS
+  parameter_ids:
+  - 6
+  - 7
+  - 5
+  - 12
+  - 21
+  - 25
+  - 101
+  - 10
+  - 24
+  - 52
+  - 3
+  - 58
+  - 112
+- id: 2
+  name: ENGINE STATUS - GEAR SHIFT
+  parameter_ids:
+  - 6
+  - 7
+  - 3
+  - 0
+  - 15
+  - 1
+  - 2
+  - 4
+  - 9
+  - 47
+  - 49
+  - 46
+- id: 3
+  name: SENSOR STATUS - ACTUATORS
+  parameter_ids:
+  - 22
+  - 39
+  - 2
+  - 45
+  - 51
+  - 34
+  - 36
+  - 35
+  - 23
+  - 95
+  - 96
+  - 97
+  - 98
+- id: 4
+  name: GEARSHIFT LEVERS ON STEERING WHEEL STATUS
+  parameter_ids:
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+- id: 5
+  name: TEMPERATURES STATUS
+  parameter_ids:
+  - 1
+  - 0
+  - 13
+  - 15
+  - 11
+  - 16
+  - 14
+- id: 6
+  name: INTERNAL STATUSES - CAN SIGNAL CHECK
+  parameter_ids:
+  - 3
+  - 17
+  - 18
+  - 19
+  - 4
+  - 33
+  - 37
+  - 38
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 45
+  - 48
+  - 8
+  - 20
+  - 43
+  - 44
+  - 42
+  - 40
+  - 100
+  - 99
+- id: 7
+  name: STATUS OF SIGNALS FROM ESP
+  parameter_ids:
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+- id: 8
+  name: GEARSHIFT DEGRADED FUNCTIONS I
+  parameter_ids:
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+- id: 9
+  name: GEARSHIFT DEGRADED FUNCTIONS II
+  parameter_ids:
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+- id: 10
+  name: GEARSHIFT DEGRADED FUNCTIONS III
+  parameter_ids:
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+- id: 11
+  name: GEARSHIFT DEGRADED FUNCTIONS IV
+  parameter_ids:
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+- id: 12
+  name: IDENTIFICATION PARAMETERS
+  parameter_ids:
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: GEARBOX OIL TEMPERATURE
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{0}-40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: ENGINE TEMPERATURE
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0}-48
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: THROTTLE POSITION
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0}*0.392
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: BATTERY VOLTAGE
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0}*0.08
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: ACTUATOR POWER SUPPLY (ECU OUTPUT)
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{0}*0.08
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 5
+  name: GEARBOX OUTPUT RPM (FILTERED VALUE)
+  local_id: $35
+  service: kwp_local
+  type: float
+  formula: b{0}*32
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 6
+  name: ENGINE REVOLUTION
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{0}*32
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 7
+  name: GEARBOX INPUT REVOLUTIONS
+  local_id: $37
+  service: kwp_local
+  type: float
+  formula: b{0}*32
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 8
+  name: AVERAGE DRIVING WHEEL SPEED
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: b{0}*2
+  unit: km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: KEY OFF/ON CYCLE TRANSITION DURATION
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: b{0}*30
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: CURRENT ENGINE TORQUE
+  local_id: $43
+  service: kwp_local
+  type: float
+  formula: b{0}*4-100
+  unit: Nm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: MICROCONTROLLER TEMPERATURE INSIDE ECU
+  local_id: $44
+  service: kwp_local
+  type: float
+  formula: b{0}-40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: GEARBOX OUTPUT RPM (UNFILTERED VALUE)
+  local_id: $4A
+  service: kwp_local
+  type: float
+  formula: b{0}*32
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: GEARBOX OIL TEMPERATURE (SWITCH-OFF WITH ENGINE HOT)
+  local_id: $4B
+  service: kwp_local
+  type: float
+  formula: b{0}-40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: MICROCONTROLLER TEMPERATURE (SWITCH-OFF WITH ENGINE HOT)
+  local_id: $4C
+  service: kwp_local
+  type: float
+  formula: b{0}-40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: GEARBOX OIL TEMPERATURE (UNFILTERED VALUE)
+  local_id: $4F
+  service: kwp_local
+  type: float
+  formula: b{0}-40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 16
+  name: MICROCONTROLLER TEMPERATURE (UNFILTERED VALUE)
+  local_id: $50
+  service: kwp_local
+  type: float
+  formula: b{0}-40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 17
+  name: GEARBOX OIL TEMPERATURE SENSOR VOLTAGE (POSITIVE)
+  local_id: $51
+  service: kwp_local
+  type: float
+  formula: b{0}*0.0196
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 18
+  name: GEARBOX OIL TEMPERATURE SENSOR VOLTAGE (NEGATIVE)
+  local_id: $52
+  service: kwp_local
+  type: float
+  formula: b{0}*0.0196
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 19
+  name: SENSOR SUPPLY VOLTAGE
+  local_id: $53
+  service: kwp_local
+  type: float
+  formula: b{0}*0.08
+  unit: V
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 20
+  name: AVERAGE DRIVING WHEEL SPEED (VALUE READ BY CAN)
+  local_id: $54
+  service: kwp_local
+  type: float
+  formula: b{0}*2
+  unit: km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 21
+  name: CURRENT GEAR
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: b{0} ?==1
+    label: GEAR 1
+  - index: 2
+    condition: b{0} ?==2
+    label: GEAR 2
+  - index: 3
+    condition: b{0} ?==3
+    label: GEAR 3
+  - index: 4
+    condition: b{0} ?==4
+    label: GEAR 4
+  - index: 5
+    condition: b{0} ?==5
+    label: GEAR 5
+  - index: 6
+    condition: b{0} ?==6
+    label: GEAR 6
+  - index: 7
+    condition: b{0} ?==7
+    label: REVERSE GEAR
+- id: 22
+  name: KEY STATUS
+  local_id: $45
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: b{0} ?==0
+    label: INDEFINITE
+  - index: 2
+    condition: b{0} ?==1
+    label: OFF->ON
+  - index: 3
+    condition: b{0} ?==2
+    label: ON
+  - index: 4
+    condition: b{0} ?==3
+    label: ON->OFF
+  - index: 5
+    condition: b{0} ?==4
+    label: OFF
+- id: 23
+  name: MICROCONTROLLER TEMPERATURE SENSOR STATUS
+  local_id: $5F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: b{0} ?==0
+    label: NOT USED
+  - index: 2
+    condition: b{0} ?==1
+    label: WAIT
+  - index: 3
+    condition: b{0} ?==2
+    label: WAITSIG
+  - index: 4
+    condition: b{0} ?==3
+    label: NOT USED
+  - index: 5
+    condition: b{0} ?==4
+    label: OK
+  - index: 6
+    condition: b{0} ?==5
+    label: OK
+  - index: 7
+    condition: b{0} ?==6
+    label: NOT USED
+  - index: 8
+    condition: b{0} ?==7
+    label: NOT USED
+  - index: 9
+    condition: b{0} ?==8
+    label: ERR_0
+  - index: 10
+    condition: b{0} ?==9
+    label: ERR_1
+  - index: 11
+    condition: b{0} ?==10
+    label: TO
+  - index: 12
+    condition: b{0} ?==11
+    label: STUCK
+  - index: 13
+    condition: b{0} ?==12
+    label: MIN
+  - index: 14
+    condition: b{0} ?==13
+    label: MAX
+  - index: 15
+    condition: b{0} ?==14
+    label: ISR
+- id: 24
+  name: TORQUE CONVERTER STATUS
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $1F) ?==0
+    label: NOT DEFINED
+  - index: 2
+    condition: (b{0} & $1F) ?==1
+    label: GEAR 1, NO ENGAGEMENT IN PROGRESS
+  - index: 3
+    condition: (b{0} & $1F) ?==2
+    label: GEAR 2, NO ENGAGEMENT IN PROGRESS
+  - index: 4
+    condition: (b{0} & $1F) ?==3
+    label: GEAR 3, NO ENGAGEMENT IN PROGRESS
+  - index: 5
+    condition: (b{0} & $1F) ?==4
+    label: GEAR 4, NO ENGAGEMENT IN PROGRESS
+  - index: 6
+    condition: (b{0} & $1F) ?==5
+    label: GEAR 5, NO ENGAGEMENT IN PROGRESS
+  - index: 7
+    condition: (b{0} & $1F) ?==6
+    label: GEAR 6, NO ENGAGEMENT IN PROGRESS
+  - index: 8
+    condition: (b{0} & $1F) ?==7
+    label: REVERSE GEAR, NO ENGAGEMENT IN PROGRESS
+  - index: 9
+    condition: (b{0} & $1F) ?==8
+    label: 1->2 IN PROGRESS
+  - index: 10
+    condition: (b{0} & $1F) ?==9
+    label: 2->3 IN PROGRESS
+  - index: 11
+    condition: (b{0} & $1F) ?==10
+    label: 3->4 IN PROGRESS
+  - index: 12
+    condition: (b{0} & $1F) ?==11
+    label: 4->5 IN PROGRESS
+  - index: 13
+    condition: (b{0} & $1F) ?==12
+    label: 5->6 IN PROGRESS
+  - index: 14
+    condition: (b{0} & $1F) ?==13
+    label: 6->5 IN PROGRESS
+  - index: 15
+    condition: (b{0} & $1F) ?==14
+    label: 5->4 IN PROGRESS
+  - index: 16
+    condition: (b{0} & $1F) ?==15
+    label: 4->3 IN PROGRESS
+  - index: 17
+    condition: (b{0} & $1F) ?==16
+    label: 3->2 IN PROGRESS
+  - index: 18
+    condition: (b{0} & $1F) ?==17
+    label: 2->1 IN PROGRESS
+  - index: 19
+    condition: (b{0} & $1F) ?==18
+    label: 1->REVERSE GEAR IN PROGRESS
+  - index: 20
+    condition: (b{0} & $1F) ?==19
+    label: 2->REVERSE GEAR IN PROGRESS
+  - index: 21
+    condition: (b{0} & $1F) ?==20
+    label: REVERSE GEAR->1 IN PROGRESS
+  - index: 22
+    condition: (b{0} & $1F) ?==21
+    label: RETROMARCIA->2 IN CORSO
+  - index: 23
+    condition: (b{0} & $1F) ?==22
+    label: R,TRANSIZIONE DA\A POTENZA INDIETRO IN CORSO
+  - index: 24
+    condition: (b{0} & $1F) ?==23
+    label: D,TRANSIZIONE DA\A POTENZA AVANTI IN CORSO
+  - index: 25
+    condition: (b{0} & $1F) ?==24
+    label: P,TRANSIZIONE DA\A POTENZA INDIETRO IN CORSO
+  - index: 26
+    condition: (b{0} & $1F) ?==25
+    label: NON USATO
+  - index: 27
+    condition: (b{0} & $1F) ?==26
+    label: P,TRANSIZIONE DA\A POTENZA AVANTI IN CORSO
+  - index: 28
+    condition: (b{0} & $1F) ?==27
+    label: NON USATO
+  - index: 29
+    condition: (b{0} & $1F) ?==28
+    label: N,TRANSIZIONE DA\A POTENZA AVANTI IN CORSO
+  - index: 30
+    condition: (b{0} & $1F) ?==29
+    label: N,TRANSIZIONE DA\A POTENZA INDIETRO IN CORSO
+  - index: 31
+    condition: (b{0} & $1F) ?==30
+    label: POSIZIONE P
+  - index: 32
+    condition: (b{0} & $1F) ?==31
+    label: POSIZIONE N
+- id: 25
+  name: GEARSHIFT LEVER
+  local_id: $3D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $F0) ?==$00
+    label: LEVA OLTRE D
+  - index: 2
+    condition: (b{0} & $F0) ?==$10
+    label: LEVA IN D o MANUAL
+  - index: 3
+    condition: (b{0} & $F0) ?==$20
+    label: LEVA OLTRE D
+  - index: 4
+    condition: (b{0} & $F0) ?==$30
+    label: LEVA TRA N e D
+  - index: 5
+    condition: (b{0} & $F0) ?==$40
+    label: LEVA OLTRE D
+  - index: 6
+    condition: (b{0} & $F0) ?==$50
+    label: NON PLAUSIBILE
+  - index: 7
+    condition: (b{0} & $F0) ?==$60
+    label: NON PLAUSIBILE
+  - index: 8
+    condition: (b{0} & $F0) ?==$70
+    label: NON PLAUSIBILE
+  - index: 9
+    condition: (b{0} & $F0) ?==$80
+    label: LEVA OLTRE D
+  - index: 10
+    condition: (b{0} & $F0) ?==$90
+    label: NON PLAUSIBILE
+  - index: 11
+    condition: (b{0} & $F0) ?==$A0
+    label: LEVA TRA R e N
+  - index: 12
+    condition: (b{0} & $F0) ?==$B0
+    label: LEVA IN N
+  - index: 13
+    condition: (b{0} & $F0) ?==$C0
+    label: LEVA TRA P e R
+  - index: 14
+    condition: (b{0} & $F0) ?==$D0
+    label: LEVA IN P
+  - index: 15
+    condition: (b{0} & $F0) ?==$E0
+    label: LEVA IN R
+  - index: 16
+    condition: (b{0} & $F0) ?==$F0
+    label: NON PLAUSIBILE
+- id: 26
+  name: CGT-CCU STATUS TOLERANCE
+  local_id: $3F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{+0} & $40) ?==0
+    label: HIGH
+  - index: 2
+    condition: (b{+0} & $40) ?!=0
+    label: LOW
+- id: 27
+  name: SUBLAYER TEMPERATURE SIGNAL STATUS
+  local_id: $3F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $20) ?!=0
+    label: FAILURE
+- id: 28
+  name: OIL TEMPERATURE SIGNAL STATUS
+  local_id: $3F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $10) ?!=0
+    label: FAILURE
+- id: 29
+  name: LOCK GEARSHIFT LEVER IN PARKING POSITION SENSOR SIGNAL STATUS
+  local_id: $3F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $08) ?!=0
+    label: FAILURE
+- id: 30
+  name: POSITION SENSOR SIGNAL STATUS
+  local_id: $3F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $04) ?!=0
+    label: FAILURE
+- id: 31
+  name: ENGINE RPM SIGNAL STATUS
+  local_id: $3F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $02) ?!=0
+    label: FAILURE
+- id: 32
+  name: OUTPUT SPEED SIGNAL STATUS
+  local_id: $3F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $01) ?!=0
+    label: FAILURE
+- id: 33
+  name: STATUS OF SIGNALS FROM ENGINE CONTROL
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0}) ?==$00
+    label: RPM,PW,TQ TUTTI OK
+  - index: 2
+    condition: (b{0}) ?==$01
+    label: SOSTITUITO TQ
+  - index: 3
+    condition: (b{0}) ?==$40
+    label: SOSTITUITO PW
+  - index: 4
+    condition: (b{0}) ?==$41
+    label: SOSTITUITO PW e TQ
+  - index: 5
+    condition: (b{0}) ?==$80
+    label: SOSTITUITO RPM
+  - index: 6
+    condition: (b{0}) ?==$81
+    label: SOSTITUITO RPM e TQ
+  - index: 7
+    condition: (b{0}) ?==$C0
+    label: SOSTITUITO RPM e PW
+  - index: 8
+    condition: (b{0}) ?==$C1
+    label: SOSTITUITO:RPM,PW,TQ
+- id: 34
+  name: GEARBOX TEMPERATURE SENSOR STATUS AT SWITCH-OFF WITH ENGINE HOT (FILTERED VALUE)
+  local_id: $4D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $30) ?==$00
+    label: OK
+  - index: 2
+    condition: (b{0} & $30) ?==$10
+    label: VALUE REPLACED
+  - index: 3
+    condition: (b{0} & $30) ?==$20
+    label: ERROR
+- id: 35
+  name: MICROCONTROLLER TEMPERATURE SENSOR STATUS AT SWITCH-OFF WITH ENGINE HOT
+  local_id: $4D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $0C) ?==$00
+    label: OK
+  - index: 2
+    condition: (b{0} & $0C) ?==$04
+    label: VALUE REPLACED
+  - index: 3
+    condition: (b{0} & $0C) ?==$08
+    label: ERROR
+- id: 36
+  name: GEARBOX TEMPERATURE STATUS AT SWITCH-OFF WITH ENGINE HOT (UNFILTERED VALUE)
+  local_id: $4D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $03) ?==$00
+    label: OK
+  - index: 2
+    condition: (b{0} & $03) ?==$01
+    label: VALUE REPLACED
+  - index: 3
+    condition: (b{0} & $03) ?==$02
+    label: ERROR
+- id: 37
+  name: BITFIELD SECOND-LEVEL ERROR (LOW BYTE)
+  local_id: $55
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 38
+  name: BITFIELD SECOND-LEVEL ERROR (HIGH BYTE)
+  local_id: $56
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 39
+  name: KICKDOWN FUNCTION
+  local_id: $61
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $80) ?!=0
+    label: ACTIVE
+- id: 40
+  name: REVERSE DRIVING DIRECTION
+  local_id: $61
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20) ?==0
+    label: STRAIGHT OR NOT DEFINED
+  - index: 2
+    condition: (b{0} & $20) ?!=0
+    label: REVERSE GEAR
+- id: 41
+  name: DRIVING DIRECTION
+  local_id: $61
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10) ?==0
+    label: STRAIGHT REVERSE
+  - index: 2
+    condition: (b{0} & $10) ?!=0
+    label: NOT DEFINED
+- id: 42
+  name: A.C. COMPRESSOR STATUS
+  local_id: $61
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $08) ?!=0
+    label: ACTIVE
+- id: 43
+  name: POWER STEERING (ASC)
+  local_id: $61
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $04) ?!=0
+    label: ACTIVE
+- id: 44
+  name: POWER STEERING MODULATION SIGNAL (ASC)
+  local_id: $61
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $01) ?!=0
+    label: ACTIVE
+- id: 45
+  name: BRAKE REQUEST
+  local_id: $62
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $80) ?!=0
+    label: ACTIVE
+- id: 46
+  name: ENGINE START INHIBITED
+  local_id: $62
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $40) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $40) ?!=0
+    label: ACTIVE
+- id: 47
+  name: MIL STATUS
+  local_id: $62
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $20) ?!=0
+    label: ACTIVE
+- id: 48
+  name: TORQUE INTERVENTION ACTIVE
+  local_id: $62
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $10) ?!=0
+    label: ACTIVE
+- id: 49
+  name: CRUISE CONTROL STATUS
+  local_id: $62
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $04) ?!=0
+    label: ACTIVE
+- id: 50
+  name: GEARBOX BLOCK SOLENOID STATUS
+  local_id: $62
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01) ?==0
+    label: DEACTIVATED
+  - index: 2
+    condition: (b{0} & $01) ?!=0
+    label: ACTIVE
+- id: 51
+  name: GEARBOX STATUS (CLUTCH TORQUE CONVERTER)
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $60) ?==$00
+    label: OPEN
+  - index: 2
+    condition: (b{0} & $60) ?==$20
+    label: REGULATED
+  - index: 3
+    condition: (b{0} & $60) ?==$40
+    label: CLOSED
+- id: 52
+  name: BRAKE PEDAL SIGNAL STATUS
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $20) ?!=0
+    label: FAILURE
+- id: 53
+  name: DRIVING DIRECTION SIGNAL STATUS
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $10) ?!=0
+    label: FAILURE
+- id: 54
+  name: REAR LH WHEEL SPEED SENSOR STATUS
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $08) ?!=0
+    label: FAILURE
+- id: 55
+  name: REAR RH WHEEL SPEED SENSOR STATUS
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $04) ?!=0
+    label: FAILURE
+- id: 56
+  name: FRONT LH WHEEL SPEED SENSOR STATUS
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $02) ?!=0
+    label: FAILURE
+- id: 57
+  name: FRONT RH SPEED SENSOR STATUS
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02) ?==0
+    label: OK
+  - index: 2
+    condition: (b{0} & $02) ?!=0
+    label: FAILURE
+- id: 58
+  name: GEARSHIFT LEVERS ON STEERING WHEEL INSTALLED
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80) ?==0
+    label: NO
+  - index: 2
+    condition: (b{0} & $80) ?!=0
+    label: YES
+- id: 59
+  name: TIP UP STATUS (GEARSHIFT LEVER)
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: "( b{0} & $08) ?== 0 \nb{0}"
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $08) ?!= 0
+    label: ACTIVE
+- id: 60
+  name: TIP DOWN STATUS (GEARSHIFT LEVER)
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $04) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $04) ?!= 0
+    label: ACTIVE
+- id: 61
+  name: TIP UP STATUS (LEVER ON STEERING WHEEL)
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $02) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $02) ?!= 0
+    label: ACTIVE
+- id: 62
+  name: TIP DOWN STATUS (LEVER ON STEERING WHEEL)
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $01) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $01) ?!= 0
+    label: ACTIVE
+- id: 63
+  name: SAFETY FUNCTION - MODULATED EMERGENCY PROGRAM (GEAR 3)
+  local_id: $46
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $80) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $80) ?!= 0
+    label: ACTIVE
+- id: 64
+  name: SAFETY FUNCTION - R SELECTION DEACTIVATION
+  local_id: $46
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $40) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $40) ?!= 0
+    label: ACTIVE
+- id: 65
+  name: SAFETY FUNCTION - CONDITIONAL ELECTRIC EMERGENCY PROGRAM (GEAR 3)
+  local_id: $46
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $20) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $20) ?!= 0
+    label: ACTIVE
+- id: 66
+  name: SAFETY FUNCTION - CONDITIONAL ELECTRIC EMERGENCY PROGRAM (GEAR 4)
+  local_id: $46
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $10) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $10) ?!= 0
+    label: ACTIVE
+- id: 67
+  name: SAFETY FUNCTION - CONDITIONAL ELECTRIC EMERGENCY PROGRAM (GEAR 1)
+  local_id: $46
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $08) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $08) ?!= 0
+    label: ACTIVE
+- id: 68
+  name: SAFETY FUNCTION - CONDITIONAL ELECTRIC EMERGENCY PROGRAM (GEAR 2)
+  local_id: $46
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $04) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $04) ?!= 0
+    label: ACTIVE
+- id: 69
+  name: SAFETY FUNCTION - D SELECTION DEACTIVATION
+  local_id: $46
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $02) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $02) ?!= 0
+    label: ACTIVE
+- id: 70
+  name: SAFETY FUNCTION - ELECTRIC EMERGENCY PROGRAM (3-5)
+  local_id: $47
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $80) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $80) ?!= 0
+    label: ACTIVE
+- id: 71
+  name: SAFETY FUNCTION - ELECTRIC EMERGENCY PROGRAM 4
+  local_id: $47
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $40) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $40) ?!= 0
+    label: ACTIVE
+- id: 72
+  name: SAFETY FUNCTION - ELECTRIC EMERGENCY PROGRAM 5
+  local_id: $47
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $20) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $20) ?!= 0
+    label: ACTIVE
+- id: 73
+  name: SAFETY FUNCTION - ELECTRIC EMERGENCY PROGRAM 6
+  local_id: $47
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $10) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $10) ?!= 0
+    label: ACTIVE
+- id: 74
+  name: SAFETY FUNCTION - ELECTRIC EMERGENCY PROGRAM 3
+  local_id: $47
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $08) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $08) ?!= 0
+    label: ACTIVE
+- id: 75
+  name: SAFETY FUNCTION - ELECTRIC EMERGENCY PROGRAM 2
+  local_id: $47
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $04) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $04) ?== 0
+    label: ACTIVE
+- id: 76
+  name: SAFETY FUNCTION - ELECTRIC EMERGENCY PROGRAM 1
+  local_id: $47
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $02) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $02) ?!= 0
+    label: ACTIVE
+- id: 77
+  name: SAFETY FUNCTION - ADJUSTMENT OFF
+  local_id: $47
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $01) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $01) ?!= 0
+    label: ACTIVE
+- id: 78
+  name: SAFETY FUNCTION - TORQUE CONVERTER LOCKED CLOSED
+  local_id: $48
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $80) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $80) ?!= 0
+    label: ACTIVE
+- id: 79
+  name: SAFETY FUNCTION - PROGRAM INPUT LINE WITH SWITCHES DISABLED
+  local_id: $48
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $40) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $40) ?!= 0
+    label: ACTIVE
+- id: 80
+  name: SAFETY FUNCTION - WHEEL SPEED CALCULATED FROM  VEHICLE SPEED
+  local_id: $48
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $20) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $20) ?!= 0
+    label: ACTIVE
+- id: 81
+  name: SAFETY FUNCTION - VEHICLE SPEED CALCULATED FROM WHEEL SPEED
+  local_id: $48
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $10) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $10) ?!= 0
+    label: ACTIVE
+- id: 82
+  name: SAFETY FUNCTION - GEARBOX BLOCK DEACTIVATED
+  local_id: $48
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $08) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $08) ?!= 0
+    label: ACTIVE
+- id: 83
+  name: SAFETY FUNCTION - HOLD SAME GEAR
+  local_id: $48
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $04) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $04) ?!= 0
+    label: ACTIVE
+- id: 84
+  name: SAFETY FUNCTION - GEAR IN 5 AND HOLD GEAR
+  local_id: $48
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $02) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $02) ?!= 0
+    label: ACTIVE
+- id: 85
+  name: SAFETY FUNCTION - GEAR IN 4 AND HOLD GEAR
+  local_id: $48
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $01) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $01) ?!= 0
+    label: ACTIVE
+- id: 86
+  name: SAFETY FUNCTION - MECHANICAL EMERGENCY RETURN
+  local_id: $49
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $80) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $80) ?!= 0
+    label: ACTIVE
+- id: 87
+  name: SAFETY FUNCTION - ADJUST MINIMUM PRESSURE REGULATOR TO 0 MA
+  local_id: $49
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $40) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $40) ?!= 0
+    label: ACTIVE
+- id: 88
+  name: SAFETY FUNCTION - OVERALL MAXIMUM PRESSURE
+  local_id: $49
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $20) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $20) ?!= 0
+    label: ACTIVE
+- id: 89
+  name: SAFETY FUNCTION - ERROR WARNING LIGHT
+  local_id: $49
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $10) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $10) ?!= 0
+    label: ACTIVE
+- id: 90
+  name: SAFETY FUNCTION - MV3 OFF
+  local_id: $49
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $08) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $08) ?!= 0
+    label: ACTIVE
+- id: 91
+  name: SAFETY FUNCTION - MV4 OFF
+  local_id: $49
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $04) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $04) ?!= 0
+    label: ACTIVE
+- id: 92
+  name: SAFETY FUNCTION - FET LOW THRESHOLD OFF
+  local_id: $49
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $02) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $02) ?!= 0
+    label: ACTIVE
+- id: 93
+  name: SAFETY FUNCTION - SBC FUNCTION OFF
+  local_id: $49
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $01) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $01) ?!= 0
+    label: ACTIVE
+- id: 94
+  name: MV1 SOLENOID STATUS (INSIDE MECHATRONIC)
+  local_id: $3E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $80) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $80) ?!= 0
+    label: ACTIVE
+- id: 95
+  name: MV2 SOLENOID STATUS (INSIDE MECHATRONIC)
+  local_id: $3E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $40) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $40) ?!= 0
+    label: ACTIVE
+- id: 96
+  name: KEY SOLENOID STATUS
+  local_id: $3E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $10) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $10) ?!= 0
+    label: ACTIVE
+- id: 97
+  name: SOLENOID STATUS WITH GEARSHIFT LEVER IN “P”
+  local_id: $3E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $08) ?== 0
+    label: NOT ACTIVE
+  - index: 2
+    condition: ( b{0} & $08) ?!= 0
+    label: ACTIVE
+- id: 98
+  name: POSITION OF THE ACCELERATION  PEDAL
+  local_id: $63
+  service: kwp_local
+  type: float
+  formula: b{0}*0.392
+  unit: '%'
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 99
+  name: WAY
+  local_id: $64
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: ( b{0} & $08) ?== 0
+    label: SPORT
+  - index: 2
+    condition: ( b{0} & $08) ?== 1
+    label: NORMAL
+  - index: 3
+    condition: ( b{0} & $08) ?== 2
+    label: ICE
+- id: 102
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 103
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 104
+  name: VIN
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 105
+  name: NUMBER OF THE FIAT PICTURE
+  local_id: $91
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 106
+  name: ECU SERIAL NUMBER (HARDWARE)
+  local_id: $92
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 107
+  name: ECU VERSION (HARDWARE)
+  local_id: $93
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 108
+  name: ECU SERIAL NUMBER (SOFTWARE)
+  local_id: $94
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 109
+  name: ECU VERSION (SOFTWARE)
+  local_id: $95
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 110
+  name: HOMOLOGATION NUMBER
+  local_id: $96
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 111
+  name: ISO CODE
+  local_id: $97
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 112
+  name: STEERING WHEEL LEVER STATUS
+  local_id: $3D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $0F) ?==$01
+    label: MAN TIP+/- SIMULTANEOUS
+  - index: 2
+    condition: (b{0} & $0F) ?==$03
+    label: D TIP+/- SIMULTANEOUS
+  - index: 3
+    condition: (b{0} & $0F) ?==$05
+    label: MANUAL AND TIP UP
+  - index: 4
+    condition: (b{0} & $0F) ?==$07
+    label: D AND TIP UP
+  - index: 5
+    condition: (b{0} & $0F) ?==$09
+    label: MANUAL AND TIP DOWN
+  - index: 6
+    condition: (b{0} & $0F) ?==$0B
+    label: D AND TIP DOWN
+  - index: 7
+    condition: (b{0} & $0F) ?==$0D
+    label: MANUAL
+  - index: 8
+    condition: (b{0} & $0F) ?==$0F
+    label: D
+  - index: 9
+    condition: (b{0} & $0F) ?!= $0F
+    label: ERROR
+faults:
+- id: 0
+  name: TOO HIGH ENGINE SPEED STATUS
+  local_id: $02 $19
+- id: 1
+  name: REAR WHEEL SPEED INVALID (VALUE ON CAN)
+  local_id: $05 $00
+- id: 2
+  name: REAR WHEEL SPEED INCONSISTENT (VALUE ON CAN)
+  local_id: $05 $01
+- id: 3
+  name: VOLTAGE OVER MAXIMUM THRESHOLD
+  local_id: $05 $62
+- id: 4
+  name: VOLTAGE UNDER MINIMUM THRESHOLD
+  local_id: $05 $63
+- id: 5
+  name: BRAKE PEDAL STATUS (VALUE ON CAN)
+  local_id: $05 $71
+- id: 6
+  name: INTERNAL MEMORY, KAM ERROR
+  local_id: $06 $03
+- id: 7
+  name: ROM INTERNAL ERROR
+  local_id: $06 $05
+- id: 8
+  name: ECU INTERNAL ERROR
+  local_id: $06 $07
+- id: 9
+  name: PERFORMANCE MONITORING PROCESSOR INTERNAL ERROR
+  local_id: $06 $0A
+- id: 10
+  name: POSITION OF THE ACCELERATION  PEDAL
+  local_id: $06 $0D
+- id: 11
+  name: MICROPROCESSOR
+  local_id: $06 $13
+- id: 12
+  name: ENGINE AND CLUTCH ECUs INCOMPATIBLE
+  local_id: $06 $14
+- id: 13
+  name: TORQUE CONTROL INTERNAL MODULE (PLAUSIBILITY)
+  local_id: $06 $1B
+- id: 14
+  name: ENGINE/GEARBOX TEMPERATURE TOO HIGH
+  local_id: $06 $34
+- id: 15
+  name: INTERNAL TEMPERATURE SENSOR ERROR
+  local_id: $06 $41
+- id: 16
+  name: GEARBOX TEMPERATURE SENSOR REFERENCE VOLTAGE (BELOW THRESHOLD)
+  local_id: $06 $42
+- id: 17
+  name: GEARBOX TEMPERATURE SENSOR REFERENCE VOLTAGE (ABOVE THRESHOLD)
+  local_id: $06 $43
+- id: 18
+  name: ECU INTERNAL TEMPERATURE
+  local_id: $06 $66
+- id: 19
+  name: ECU INTERNAL TEMPERATURE
+  local_id: $06 $67
+- id: 20
+  name: ECU INTERNAL TEMPERATURE
+  local_id: $06 $68
+- id: 21
+  name: ECU INTERNAL TEMPERATURE
+  local_id: $06 $69
+- id: 22
+  name: GEAR LEVER STATUS ("P" "R" "N" "D" STATUS LEVER INPUT)
+  local_id: $07 $05
+- id: 23
+  name: GEAR LEVER STATUS ("P" "R" "N" "D" STATUS LEVER INPUT PLAUSIBILITY)
+  local_id: $07 $06
+- id: 24
+  name: GEAR LEVER STATUS ("P" "R" "N" "D" STATUS LEVER INPUT BELOW THRESHOLD)
+  local_id: $07 $07
+- id: 25
+  name: GEAR LEVER STATUS ("P" "R" "N" "D" STATUS LEVER INPUT ABOVE THRESHOLD )
+  local_id: $07 $08
+- id: 26
+  name: 'TRANSMISSION FLUID TEMPERATURE: ATF SENSOR'
+  local_id: $07 $10
+- id: 27
+  name: 'TRANSMISSION FLUID TEMPERATURE: ATF SENSOR (PLAUSIBILITY)'
+  local_id: $07 $11
+- id: 28
+  name: 'TRANSMISSION FLUID TEMPERATURE: ATF SENSOR (BELOW THRESHOLD)'
+  local_id: $07 $12
+- id: 29
+  name: 'TRANSMISSION FLUID TEMPERATURE: ATF SENSOR (ABOVE THRESHOLD)'
+  local_id: $07 $13
+- id: 30
+  name: 'TRANSMISSION FLUID TEMPERATURE: ATF SENSOR (INTERMITTENT)'
+  local_id: $07 $14
+- id: 31
+  name: 'GEARBOX INPUT RPM: TURBINE INPUT (PLAUSIBILITY)'
+  local_id: $07 $16
+- id: 32
+  name: 'GEARBOX INPUT RPM: TURBINE INPUT (NO SIGNAL)'
+  local_id: $07 $17
+- id: 33
+  name: 'GEARBOX OUTPUT RPM: OUTPUT (PLAUSIBILITY)'
+  local_id: $07 $21
+- id: 34
+  name: 'GEARBOX OUTPUT RPM: OUTPUT (NO SIGNAL)'
+  local_id: $07 $22
+- id: 35
+  name: ENGINE SPEED INPUT SIGNAL (NO SIGNAL)
+  local_id: $07 $27
+- id: 36
+  name: INCORRECT GEAR RATIO (6TH GEAR)
+  local_id: $07 $29
+- id: 37
+  name: INCORRECT GEAR RATIO
+  local_id: $07 $30
+- id: 38
+  name: INCORRECT GEAR RATIO (1TH GEAR)
+  local_id: $07 $31
+- id: 39
+  name: INCORRECT GEAR RATIO (2TH GEAR)
+  local_id: $07 $32
+- id: 40
+  name: INCORRECT GEAR RATIO (3TH GEAR)
+  local_id: $07 $33
+- id: 41
+  name: INCORRECT GEAR RATIO (4TH GEAR)
+  local_id: $07 $34
+- id: 42
+  name: INCORRECT GEAR RATIO (5TH GEAR)
+  local_id: $07 $35
+- id: 43
+  name: INCORRECT GEAR RATIO (REVERSE GEAR)
+  local_id: $07 $36
+- id: 44
+  name: TORQUE CONVERTER STATUS
+  local_id: $07 $41
+- id: 45
+  name: PRESSURE REGULATOR PR1 (PLAUSIBILITY / LOCKED CLOSED)
+  local_id: $07 $46
+- id: 46
+  name: PRESSURE REGULATOR PR1 (LOCKED OPEN)
+  local_id: $07 $47
+- id: 47
+  name: PRESSURE REGULATOR PR1 (ELECTRICAL CONNECTION)
+  local_id: $07 $48
+- id: 48
+  name: PRESSURE REGULATOR PR1 (INTERMITTENT)
+  local_id: $07 $49
+- id: 49
+  name: GEAR SELECTION SOLENOID VALVE (PLAUSIBILITY / LOCKED CLOSED)
+  local_id: $07 $51
+- id: 50
+  name: GEAR SELECTION SOLENOID VALVE (LOCKED OPEN)
+  local_id: $07 $52
+- id: 51
+  name: GEAR SELECTION SOLENOID VALVE (INTERMITTENT)
+  local_id: $07 $54
+- id: 52
+  name: KEY SOLENOID  (PLAUSIBILITY / LOCKED CLOSED)
+  local_id: $07 $61
+- id: 53
+  name: PRESSURE REGULATOR PR2 (PLAUSIBILITY / LOCKED CLOSED)
+  local_id: $07 $76
+- id: 54
+  name: PRESSURE REGULATOR PR2 (LOCKED OPEN)
+  local_id: $07 $77
+- id: 55
+  name: PRESSURE REGULATOR PR2 (ELECTRICAL CONNECTION)
+  local_id: $07 $78
+- id: 56
+  name: PRESSURE REGULATOR PR2 (INTERMITTENT)
+  local_id: $07 $79
+- id: 57
+  name: GEAR – SELECTION ERROR
+  local_id: $07 $80
+- id: 58
+  name: GEAR 1 – 2 SELECTION ERROR 1 - 2
+  local_id: $07 $81
+- id: 59
+  name: GEAR 2 – 3 SELECTION ERROR 2-3
+  local_id: $07 $82
+- id: 60
+  name: GEAR 3 – 4 SELECTION ERROR 3-4 4-3
+  local_id: $07 $83
+- id: 61
+  name: GEAR 4 – 5 SELECTION ERROR 4 - 5
+  local_id: $07 $84
+- id: 62
+  name: PRESSURE REGULATOR PR3 (PLAUSIBILITY / LOCKED CLOSED)
+  local_id: $07 $96
+- id: 63
+  name: PRESSURE REGULATOR PR3 (LOCKED OPEN)
+  local_id: $07 $97
+- id: 64
+  name: PRESSURE REGULATOR PR3 (ELECTRICAL CONNECTION)
+  local_id: $07 $98
+- id: 65
+  name: PRESSURE REGULATOR PR3 (INTERMITTENT)
+  local_id: $07 $99
+- id: 66
+  name: STARTER DISABLE, OPEN CIRCUIT
+  local_id: $08 $17
+- id: 67
+  name: GEAR 5 – 6 SELECTION ERROR
+  local_id: $08 $29
+- id: 68
+  name: DATA COMMUNICATION FAILURE ON CAN NETWORK
+  local_id: $08 $63
+- id: 69
+  name: RELAY FOR GEARBOX REGULATOR AND SOLENOID POWER SUPPLY CIRCUIT  (PLAUSIBILITY)
+  local_id: $08 $89
+- id: 70
+  name: RELAY FOR GEARBOX REGULATOR AND SOLENOID POWER SUPPLY CIRCUIT(GEARBOX BELOW THRESHOLD)
+  local_id: $08 $90
+- id: 71
+  name: RELAY FOR GEARBOX REGULATOR AND SOLENOID POWER SUPPLY CIRCUIT (ABOVE THRESHOLD)
+  local_id: $08 $91
+- id: 72
+  name: RELAY FOR GEARBOX REGULATOR AND SOLENOID POWER SUPPLY CIRCUIT (INTERMITTENT SIGNAL)
+  local_id: $08 $92
+- id: 73
+  name: GEARBOX OIL DETERIORATION (TEMPERATURE)
+  local_id: $08 $97
+- id: 74
+  name: DOOR POSITION SELECTED (PLAUSIBILITY)
+  local_id: $09 $05
+- id: 75
+  name: DOOR POSITION SELECTED (ABOVE THRESHOLD)
+  local_id: $09 $07
+- id: 76
+  name: GEAR SELECTOR CONTROL SOLENOID LOCK (OPEN CIRCUIT)
+  local_id: $09 $28
+- id: 77
+  name: GEAR SELECTOR CONTROL SOLENOID LOCK (PLAUSIBILITY)
+  local_id: $09 $29
+- id: 78
+  name: GEAR SELECTOR CONTROL SOLENOID LOCK (BELOW THRESHOLD)
+  local_id: $09 $30
+- id: 79
+  name: GEAR SELECTOR CONTROL SOLENOID LOCK (ABOVE THRESHOLD)
+  local_id: $09 $31
+- id: 80
+  name: ENGINE TORQUE PLAUSIBILITY (SIGNAL READ BY CAN)
+  local_id: $26 $37
+- id: 81
+  name: CLUTCH "A" APPLICATION TIME (PLAUSIBILITY)
+  local_id: $27 $00
+- id: 82
+  name: CLUTCH "B" APPLICATION TIME (PLAUSIBILITY)
+  local_id: $27 $01
+- id: 83
+  name: CLUTCH "C" APPLICATION TIME (PLAUSIBILITY)
+  local_id: $27 $02
+- id: 84
+  name: CLUTCH "D" APPLICATION TIME (PLAUSIBILITY)
+  local_id: $27 $03
+- id: 85
+  name: CLUTCH "E" APPLICATION TIME (PLAUSIBILITY)
+  local_id: $27 $04
+- id: 86
+  name: PRESSURE REGULATOR PR4 (PLAUSIBILITY / LOCKED CLOSED)
+  local_id: $27 $14
+- id: 87
+  name: PRESSURE REGULATOR PR4 (LOCKED OPEN)
+  local_id: $27 $15
+- id: 88
+  name: PRESSURE REGULATOR PR4 (ELECTRICAL CONNECTION)
+  local_id: $27 $16
+- id: 89
+  name: PRESSURE REGULATOR PR4 (INTERMITTENT)
+  local_id: $27 $17
+- id: 90
+  name: PRESSURE REGULATOR PR5 [PRIMARY CIRCUIT PRESSURE] (PLAUSIBILITY / LOCKED CLOSED)
+  local_id: $27 $23
+- id: 91
+  name: PRESSURE REGULATOR PR5 [PRIMARY CIRCUIT PRESSURE] (LOCKED OPEN)
+  local_id: $27 $24
+- id: 92
+  name: PRESSURE REGULATOR PR5 [PRIMARY CIRCUIT PRESSURE] (ELECTRICAL CONNECTION)
+  local_id: $27 $25
+- id: 93
+  name: PRESSURE REGULATOR PR5 [PRIMARY CIRCUIT PRESSURE] (INTERMITTENT)
+  local_id: $27 $26
+- id: 94
+  name: PRESSURE REGULATOR PR6 [TORQUE CONVERTER] (PLAUSIBILITY / LOCKED CLOSED)
+  local_id: $27 $32
+- id: 95
+  name: PRESSURE REGULATOR PR6 [TORQUE CONVERTER] (LOCKED OPEN)
+  local_id: $27 $33
+- id: 96
+  name: PRESSURE REGULATOR PR6 [TORQUE CONVERTER] (ELECTRICAL CONNECTION)
+  local_id: $27 $34
+- id: 97
+  name: PRESSURE REGULATOR PR6 [TORQUE CONVERTER] (INTERMITTENT)
+  local_id: $27 $35
+- id: 98
+  name: KICK DOWN SWITCH (PLAUSIBILITY)
+  local_id: $27 $8B
+- id: 99
+  name: C-CAN LINE ERROR (BUS-OFF)
+  local_id: $C0 $01
+- id: 100
+  name: FAILED COMMUNICATION WITH ENGINE CONTROL (NCM)
+  local_id: $C1 $00
+- id: 101
+  name: FAILED COMMUNICATION WITH CRUISE CONTROL (NAC)
+  local_id: $C1 $04
+- id: 102
+  name: FAILED COMMUNICATION WITH ESP ECU (NFR)
+  local_id: $C1 $22
+- id: 103
+  name: FAILED COMMUNICATION WITH STEERING ANGLE SENSOR (NAS)
+  local_id: $C1 $26
+- id: 104
+  name: FAILED COMMUNICATION WITH ELECTRIC PARKING BRAKE (NPB)
+  local_id: $C1 $28
+- id: 105
+  name: FAILED COMMUNICATION WITH BODY COMPUTER (NBC)
+  local_id: $C1 $46
+- id: 106
+  name: INVALID DATA RECEIVED FROM ENGINE CONTROL (NCM)
+  local_id: $C4 $01
+- id: 107
+  name: INVALID DATA RECEIVED FROM CRUISE CONTROL (NAC)
+  local_id: $C4 $05
+- id: 108
+  name: INVALID DATA RECEIVED FROM ESP ECU (NFR)
+  local_id: $C4 $16
+- id: 109
+  name: INVALID DATA RECEIVED FROM ELECTRIC PARKING BRAKE (NPB)
+  local_id: $C4 $17
+- id: 110
+  name: INVALID DATA RECEIVED FROM STEERING ANGLE SENSOR (NAS)
+  local_id: $C4 $28
+- id: 111
+  name: INVALID DATA RECEIVED FROM BODY COMPUTER (NBC)
+  local_id: $C4 $47

@@ -1,0 +1,394 @@
+id: 448
+name: FRONT ELECTRONIC DIFFERENTIAL CONTROL MODULE [NDA]
+protocol: kwp2000
+bus: k_line_iso2
+baud: 10400
+tester_address: 241
+kline:
+  ecu_address: 173
+  keyword: 0
+  session_byte: 129
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+faults:
+- id: 1
+  name: CHECK GEAR1 POSITION SENSOR CONNECTOR (CODE 4 YELLOW)
+  local_id: $17 $41
+- id: 2
+  name: CHECK GEAR2 POSITION SENSOR CONNECTOR (CODE 2 YELLOW)
+  local_id: $17 $42
+- id: 3
+  name: CHECK CLUTCH SX PRESSURE SENSOR CONNECTOR (CODE 10 SILVER)
+  local_id: $17 $10
+- id: 4
+  name: CHECK CLUTCH DX PRESSURE SENSOR CONNECTOR (CODE 7 SILVER)
+  local_id: $17 $21
+- id: 5
+  name: CHECK HYDRAULIC PRESSURE SENSOR CONNECTOR (CODE 8 SILVER)
+  local_id: $17 $20
+- id: 6
+  name: CHECK LUBE PRESSURE SENSOR CONNECTOR (CODE 1 YELLOW)
+  local_id: $10 $00
+- id: 7
+  name: CHECK COOLING OIL TEMP. SENSOR CONNECTOR (CODE 12 SILVER)
+  local_id: $10 $10
+- id: 8
+  name: CHECK HYDRAULIC OIL TEMP. SENSOR CONNECTOR (CODE 4 SILVER)
+  local_id: $10 $20
+- id: 9
+  name: CHECK CLUTCHES OIL TEMP. SENSOR CONNECTOR (CODE 3 YELLOW)
+  local_id: $10 $30
+- id: 10
+  name: SECONDARY SHAFT SPEED
+  local_id: $07 $15
+- id: 11
+  name: KL 15 SWITCH
+  local_id: $10 $40
+- id: 12
+  name: DOOR SWITCH FROM WIRE
+  local_id: $10 $50
+- id: 13
+  name: ENGINE SPEED - INVALID VALUE SENT FROM NCM
+  local_id: $07 $25
+- id: 14
+  name: DCTSTATE - INVALID VALUE SENT FROM NCR
+  local_id: $10 $60
+- id: 15
+  name: DCTGEARENGAGED - INVALID VALUE SENT FROM NCR
+  local_id: $10 $70
+- id: 16
+  name: FUTURESYNCGEAR - INVALID VALUE SENT FROM NCR
+  local_id: $10 $80
+- id: 17
+  name: TORQUELEFTREQUEST - INVALID VALUE SENT FROM ESP
+  local_id: $10 $90
+- id: 18
+  name: AWD ENABLE - INVALID VALUE SENT FROM ESP
+  local_id: $11 $10
+- id: 19
+  name: ESP_STATUS - ESP ASKS FOR PTU RECOVERY ACTIVATION
+  local_id: $11 $20
+- id: 20
+  name: PTURECOVERYREQUEST
+  local_id: $11 $30
+- id: 21
+  name: ENGINETORQUECOPY - INVALID VALUE SENT FROM NCM
+  local_id: $11 $40
+- id: 22
+  name: ENGINEFRICTIONTORQUENOMINALCOPY - INVALID VALUE SENT FROM NCM
+  local_id: $11 $50
+- id: 23
+  name: ENGINE WATER TEMPERATURE (OLD SIGNAL - DELETED)
+  local_id: $11 $60
+- id: 24
+  name: FRONT WHEEL SPEEDS LEFT /RIGHT (OLD SIGNAL - DELETED)
+  local_id: $07 $21
+- id: 25
+  name: ENGINETORQUEDRIVERREQ - INVALID VALUE SENT FROM NCM
+  local_id: $11 $70
+- id: 26
+  name: CAN NODE (OLD SIGNAL)
+  local_id: $06 $00
+- id: 27
+  name: CHECK DISCHARGE VALVE CONNECTOR (CODE 6 SILVER)
+  local_id: $17 $58
+- id: 28
+  name: CHECK CLUTCH SX VALVE CONNECTOR (CODE 5 SILVER)
+  local_id: $11 $80
+- id: 29
+  name: CHECK CLUTCH DX VALVE CONNECTOR (CODE 1 SILVER)
+  local_id: $11 $90
+- id: 30
+  name: CHECK GEAR1 VALVE CONNECTOR (CODE 9 SILVER)
+  local_id: $17 $56
+- id: 31
+  name: CHECK GEAR2 VALVE CONNECTOR (CODE 2 SILVER)
+  local_id: $17 $57
+- id: 32
+  name: CHECK EV SELECT VALVE CONNECTOR (CODE 3 SILVER)
+  local_id: $17 $50
+- id: 33
+  name: CHECK LUBE VALVE CONNECTOR (CODE 11 SILVER)
+  local_id: $12 $00
+- id: 34
+  name: COOLING FAN - ELECTRICAL SUPPLY AND RELAY
+  local_id: $12 $10
+- id: 35
+  name: HYDRAULIC PUMP - ELECTRICAL SUPPLY AND RELAY
+  local_id: $17 $30
+- id: 36
+  name: CLUTCH LEFT/RIGHT - UNINTENDED PRESSURE
+  local_id: $12 $20
+- id: 37
+  name: CLUTCH LEFT/RIGHT - PRESSURE NOT REACHED
+  local_id: $12 $30
+- id: 38
+  name: CLUTCH LEFT/RIGHT - ERROR ON PRESSURE CONTROL
+  local_id: $12 $40
+- id: 39
+  name: CLUTCH LEFT/RIGHT - CURRENT WRONG VALUE
+  local_id: $12 $50
+- id: 40
+  name: GEAR BOX - GEAR NOT DISENGAGED
+  local_id: $17 $75
+- id: 41
+  name: GEAR BOX - WRONG RANK
+  local_id: $17 $70
+- id: 42
+  name: GEAR BOX - RM ENGAGE FAILED - OLD DTC
+  local_id: $12 $60
+- id: 43
+  name: GEAR BOX - UMPLAUSIBLE GEAR RATIO
+  local_id: $12 $70
+- id: 44
+  name: HYDRAULIC CIRCUIT - PUMP OVERHEATING
+  local_id: $17 $78
+- id: 45
+  name: HYDRAULIC CIRCUIT - LEAKAGE TOO HIGH
+  local_id: $17 $77
+- id: 46
+  name: HYDRAULIC CIRCUIT - ACCUMULATOR DISCHARGED
+  local_id: $17 $80
+- id: 47
+  name: HYDRAULIC CIRCUIT - LOW OIL LEVEL / SYSTEM MISUSE
+  local_id: $17 $79
+- id: 48
+  name: HYDRAULIC CIRCUIT - PUMP RELAY STUCK CLOSED
+  local_id: $17 $81
+- id: 49
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - TORQUE MONITORING IN STAND STILL
+  local_id: $12 $80
+- id: 50
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - PTU TORQUE EXCEEDING ENGINE TORQUE
+  local_id: $12 $90
+- id: 51
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - DCT AND PTU UNFITTING GEARS
+  local_id: $13 $00
+- id: 52
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - IMPLAUSIBILITY TORQUE REQUEST IN STAND STILL
+  local_id: $13 $10
+- id: 53
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - IMPLAUSIBILITY TORQUE REQUEST DURING PTU GEARSHIFT
+  local_id: $13 $20
+- id: 54
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - IMPLAUSIBILITY TORQUE REQUEST WITH RESPECT TO DCT/PTU GEAR
+  local_id: $13 $30
+- id: 55
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - IMPLAUSIBILITY TORQUE REQUEST WITH RESPECT TO ENGINE TORQUE
+  local_id: $13 $40
+- id: 56
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - IMPLAUSIBILITY TORQUE REQUEST WITH RESPECT TO ENGINE TORQUE REQUEST
+  local_id: $13 $50
+- id: 57
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - IMPLAUSIBILITY OF GEARSHIFT IN PTU GEARBOX (OLD SIGNAL - DELETED)
+  local_id: $13 $60
+- id: 58
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - IMPLAUSIBILITY OF PTU TARGET FRONT GEAR
+  local_id: $13 $70
+- id: 59
+  name: ESP TORQUE AND GEAR REQUEST SUPERVISOR - IMPLAUSIBILITY OF PTU ACTUAL FRONT GEAR
+  local_id: $13 $80
+- id: 60
+  name: HYDRAULIC CIRCUIT - PRESSURE LOW(2)/PUMP TIMEOUT(8)
+  local_id: $15 $20
+- id: 61
+  name: KEYSTATUS - INVALID VALUE SENT FROM NCM
+  local_id: $15 $10
+- id: 62
+  name: BATTERY VOLTAGE PWRSPLY1 (PIN 27) - BATTERY DISCHARGED / ALTERNATOR NOT CHARGING
+  local_id: $17 $76
+- id: 63
+  name: BATTERY VOLTAGE PWRSPLY1 (PIN 27) - VB1 CA_ERROR
+  local_id: $17 $49
+- id: 64
+  name: PTU GND (PIN 1 AND 2 BOTH DISCONNECTED)
+  local_id: $17 $65
+- id: 65
+  name: FLASH - SELF TUNING VALUES ALTERED
+  local_id: $17 $67
+- id: 66
+  name: SAFETY MICRO PROCESSOR (SMP) / EVALVES DRIVER CUSTOM (SPEEDY1 AND SPEEDY2)
+  local_id: $17 $64
+- id: 67
+  name: MAIN MICRO PROCESSOR (MMP) - A/D CONVERTER
+  local_id: $14 $20
+- id: 68
+  name: POWER LOAD SUPPLY (VB3, VCC OR MAIN POWER SUPPLY LATCH)
+  local_id: $17 $35
+- id: 69
+  name: LEVEL1 CHECK BY LEVEL2 (SFT2 INPUT VALIDATION - INPREPVALFCT)
+  local_id: $14 $40
+- id: 70
+  name: LEVEL1 CHECK BY LEVEL2 - CLUTCH TORQUE ESTIMATION VALIDATION FUNCTION (CLTTQESTVALFCT)
+  local_id: $14 $50
+- id: 71
+  name: LEVEL1 CHECK BY LEVEL2 - GEAR REFERENCE VALIDATION FUNCTION (GEARREQVALFCT)
+  local_id: $14 $60
+- id: 72
+  name: LEVEL1 CHECK BY LEVEL2 - SAFETY MODE VALIDATION FUNCTION (SAFETYMODEVALFCT)
+  local_id: $14 $70
+- id: 73
+  name: LEVEL1 CHECK BY LEVEL2 - CLUTCH CONTROL SUPERVISOR FUNCTION (CLTCTRLVALFCT)
+  local_id: $14 $80
+- id: 74
+  name: LEVEL1 CHECK BY LEVEL2 - GEAR CONTROL SUPERVISOR FUNCTION (GEARCTRLVALFCT)
+  local_id: $14 $90
+- id: 75
+  name: GRID SELFTUNING PROCEDURE NOT EXECUTED
+  local_id: $18 $06
+- id: 76
+  name: COMPLEMENTARY GEAR 1 POSITION SENSOR SIGNAL (ANT)
+  local_id: $17 $43
+- id: 77
+  name: COMPLEMENTARY GEAR 2 POSITION SENSOR SIGNAL (REV)
+  local_id: $17 $44
+- id: 78
+  name: SECONDARY SHAFT SPEED - MECHANICAL OR ELECTRICAL PROBLEM
+  local_id: $18 $36
+- id: 79
+  name: ENGINE SPEED - INVALID VALUE SENT FROM NCM
+  local_id: $18 $20
+- id: 80
+  name: FRONT WHEEL SPEEDS LEFT/RIGHT - INVALID VALUE SENT FROM ASR
+  local_id: $18 $30
+- id: 81
+  name: CAN NODE (OLD SIGNAL)
+  local_id: $16 $00
+- id: 82
+  name: 'HYDRAULIC PUMP - ELECTRICAL SUPPLY (CODING ERROR: SEE 1730)'
+  local_id: $17 $40
+- id: 83
+  name: CLUTCH L / CLUTCH R - UNINTEDED PRESSURE
+  local_id: $18 $31
+- id: 84
+  name: CLUTCH L / CLUTCH R - PRESSURE NOT REACHED
+  local_id: $18 $32
+- id: 85
+  name: CLUTCH L / CLUTCH R - ERROR ON PRESSURE CONTROL
+  local_id: $18 $33
+- id: 86
+  name: CLUTCH L / CLUTCH R - CURRENT WRONG VALUE
+  local_id: $18 $34
+- id: 87
+  name: CLUTCH L / CLUTCH R - TORQUE REQUEST OVER MAX THRESHOLD
+  local_id: $18 $37
+- id: 88
+  name: HYDRAULIC CIRCUIT - WRONG VALUE
+  local_id: $15 $30
+- id: 89
+  name: COOLING CIRCUIT - WRONG VALUE
+  local_id: $18 $38
+- id: 90
+  name: CAN NODE (VEHICLE C-CAN LINE / ESP PRIVATE-CAN LINE)
+  local_id: $18 $35
+- id: 91
+  name: TORQUERIGHTREQUEST - INVALID VALUE SENT FROM ESP
+  local_id: $11 $00
+- id: 92
+  name: COMMON SENSOR GROUND
+  local_id: $18 $07
+- id: 93
+  name: ESP_STATUS - ESP TEMPORARY BACKUP
+  local_id: $18 $08
+- id: 94
+  name: CLUTCH OVERHEATING DETECTION
+  local_id: $18 $09
+- id: 95
+  name: GEAR BOX - 1ST GEAR ENGAGE FAIL - OLD DTC
+  local_id: $12 $61
+- id: 96
+  name: GEAR BOX - 2ND GEAR ENGAGE FAIL - OLD DTC
+  local_id: $12 $62
+- id: 97
+  name: ESP MONITORING - OLD DTC
+  local_id: $11 $21
+- id: 98
+  name: GEAR BOX - RM ENGAGE FAILED
+  local_id: $18 $5D
+- id: 99
+  name: GEAR BOX - 1ST GEAR ENGAGE FAIL
+  local_id: $18 $5E
+- id: 100
+  name: GEAR BOX - 2ND GEAR ENGAGE FAIL
+  local_id: $18 $5F
+- id: 101
+  name: ESP MONITORING
+  local_id: $18 $60

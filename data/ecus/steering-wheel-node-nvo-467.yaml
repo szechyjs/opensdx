@@ -1,0 +1,213 @@
+id: 467
+name: STEERING WHEEL NODE [NVO]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 143
+  tx_id: 1968
+  rx_id: 1988
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+faults:
+- id: 0
+  name: ERROR NODE NCD
+  local_id: $D7 $19
+- id: 1
+  name: ERROR NODE NCM
+  local_id: $D7 $01
+- id: 2
+  name: ERROR NODE NQS
+  local_id: $D7 $03
+- id: 3
+  name: ERROR NODE NVO
+  local_id: $D6 $02
+- id: 4
+  name: ERROR NODE NBC
+  local_id: $D7 $00
+- id: 5
+  name: INDICATORE DI DIREZIONE DESTRO
+  local_id: $01 $01
+- id: 6
+  name: INDICATORE DI DIREZIONE SINISTRO
+  local_id: $01 $02
+- id: 7
+  name: CROWN LED 1
+  local_id: $01 $0F
+- id: 8
+  name: CROWN LED 2
+  local_id: $01 $10
+- id: 9
+  name: CROWN LED 3
+  local_id: $01 $11
+- id: 10
+  name: CROWN LED 4
+  local_id: $01 $12
+- id: 11
+  name: CROWN LED 5
+  local_id: $01 $13
+- id: 12
+  name: LEVA TERGI POSIZIONE  SPINGERE
+  local_id: $01 $0D
+- id: 13
+  name: LEVA TERGI POSIZIONE  TIRARE
+  local_id: $01 $0C
+- id: 14
+  name: FIXED BEAM HEADLIGHTS
+  local_id: $01 $04
+- id: 15
+  name: BEAMS HEADLIGHTS FLASH
+  local_id: $01 $05
+- id: 16
+  name: KNOB
+  local_id: $01 $0E
+- id: 17
+  name: SCAN DOWN BUTTON
+  local_id: $01 $0A
+- id: 18
+  name: SCAN UP BUTTON
+  local_id: $01 $09
+- id: 19
+  name: BUTTON SUSPENSIONS
+  local_id: $01 $03
+- id: 20
+  name: SOURCE BUTTON
+  local_id: $01 $0B
+- id: 21
+  name: TASTO VOLUME DOWN
+  local_id: $01 $07
+- id: 22
+  name: TASTO VOLUME UP
+  local_id: $01 $06
+- id: 23
+  name: VR/TEL BUTTON
+  local_id: $01 $08
+- id: 24
+  name: INDICATORE DI DIREZIONE DESTRO
+  local_id: $81 $01
+- id: 25
+  name: INDICATORE DI DIREZIONE SINISTRO
+  local_id: $81 $02
+- id: 26
+  name: CROWN LED 1
+  local_id: $81 $0F
+- id: 27
+  name: CROWN LED 2
+  local_id: $81 $10
+- id: 28
+  name: CROWN LED 3
+  local_id: $81 $11
+- id: 29
+  name: CROWN LED 4
+  local_id: $81 $12
+- id: 30
+  name: CROWN LED 5
+  local_id: $81 $13
+- id: 31
+  name: LEVA TERGI POSIZIONE  SPINGERE
+  local_id: $81 $0D
+- id: 32
+  name: WIPER LEVER PULL POSITION
+  local_id: $81 $0C
+- id: 33
+  name: FIXED BEAM HEADLIGHTS
+  local_id: $81 $04
+- id: 34
+  name: BEAMS HEADLIGHTS FLASH
+  local_id: $81 $05
+- id: 35
+  name: KNOB
+  local_id: $81 $0E
+- id: 36
+  name: SCAN DOWN BUTTON
+  local_id: $81 $0A
+- id: 37
+  name: SCAN UP BUTTON
+  local_id: $81 $09
+- id: 38
+  name: BUTTON SUSPENSIONS
+  local_id: $81 $03
+- id: 39
+  name: SOURCE BUTTON
+  local_id: $81 $0B
+- id: 40
+  name: TASTO VOLUME DOWN
+  local_id: $81 $07
+- id: 41
+  name: TASTO VOLUME UP
+  local_id: $81 $06
+- id: 42
+  name: VR/TEL BUTTON
+  local_id: $81 $08
+- id: 43
+  name: LAVA-TERGI LUNOTTO
+  local_id: $81 $14
+- id: 45
+  name: ERROR NODE NCS
+  local_id: $D7 $1B
+- id: 46
+  name: ERROR NODE NFR
+  local_id: $D7 $06
+- id: 47
+  name: ERRORE NODO NVO.
+  local_id: $D6 $01

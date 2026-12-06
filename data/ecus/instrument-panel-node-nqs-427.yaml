@@ -1,0 +1,1217 @@
+id: 427
+name: INSTRUMENT PANEL NODE [NQS]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 133
+  tx_id: 1968
+  rx_id: 1987
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 2
+  - 3
+  - 8
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 74
+  - 75
+  - 76
+- id: 2
+  name: SERVICE COUPON INFORMATION
+  parameter_ids:
+  - 6
+  - 3
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+- id: 3
+  name: INPUT STATUS
+  parameter_ids:
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+- id: 4
+  name: IDENTIFICATION PARAMETERS
+  parameter_ids:
+  - 38
+  - 39
+  - 40
+  - 0
+  - 1
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: NUMBER OF RE-WRITING PROCEDURES FOR THE F-ROM
+  local_id: $0B
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: ODOMETER UPDATED TO LATEST F-ROM
+  local_id: $0C
+  service: kwp_local
+  type: float
+  formula: b{0,1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: ODOMETER
+  local_id: $21
+  service: kwp_local
+  type: float
+  formula: b{0,1,2}
+  unit: Km
+  decimals: 0
+  writable: true
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2}
+- id: 3
+  name: NO. OF SERVICE AT AUTHORISED WORKSHOPS
+  local_id: $24
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  writable: true
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 4
+  name: KM RUN AFTER LAST SERVICE
+  local_id: $25
+  service: kwp_local
+  type: float
+  formula: b{0,1,2}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 5
+  name: DATE OF LAST SERVICE
+  local_id: '$26 '
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 6
+  name: MEASUREMENT UNIT SERVICE DISTANCE
+  local_id: $27
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0} ?==$02
+    label: UK (mi)
+  - index: 1
+    condition: b{0} ?==$01
+    label: USA-CANADA (mi)
+  - index: 2
+    condition: b{0} ?==$00
+    label: KM
+- id: 7
+  name: VEHICLE LIFE BEGINNING DATE
+  local_id: '$28 '
+  service: kwp_local
+  type: int
+  formula: b{1,2,3}
+  decimals: 0
+  writable: true
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3}
+- id: 8
+  name: SEATBELT WARNING BUZZER STATUS
+  local_id: $29
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0}) ?==$00
+    label: CUT-OUT
+  - index: 1
+    condition: (b{0}) ?!=$00
+    label: ENABLE
+- id: 9
+  name: KM READING UPON LAST SERVICE
+  local_id: $2A
+  service: kwp_local
+  type: float
+  formula: b{1,2,3}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: DATE OF LAST SERVICE
+  local_id: '$2A '
+  service: kwp_local
+  type: int
+  formula: b{5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: SERVICE COUPON 1 - KM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{1,2,3}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: SERVICE COUPON 2 - KM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{9,10,11}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: SERVICE COUPON 3 - KM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{17,18,19}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: SERVICE COUPON 4 - KM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{25,26,27}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: SERVICE COUPON 5 - KM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{33,34,35}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 16
+  name: SERVICE COUPON 6 - KM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{41,42,43}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 17
+  name: SERVICE COUPON 7 - KM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{49,50,51}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 18
+  name: SERVICE COUPON 8 - KM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{57,58,59}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 19
+  name: SERVICE COUPON 1 - DATE
+  local_id: '$2B '
+  service: kwp_local
+  type: int
+  formula: b{5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 20
+  name: SERVICE COUPON 2 - DATE
+  local_id: $2B
+  service: kwp_local
+  type: int
+  formula: b{13,14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 21
+  name: SERVICE COUPON 3 - DATE
+  local_id: $2B
+  service: kwp_local
+  type: int
+  formula: b{21,22,23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 22
+  name: SERVICE COUPON 4 - DATE
+  local_id: '$2B '
+  service: kwp_local
+  type: int
+  formula: b{29,30,31}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 23
+  name: SERVICE COUPON 5 - DATE
+  local_id: '$2B '
+  service: kwp_local
+  type: int
+  formula: b{37,38,39}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 24
+  name: SERVICE COUPON 6 - DATE
+  local_id: '$2B '
+  service: kwp_local
+  type: int
+  formula: b{45,46,47}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 25
+  name: SERVICE COUPON 7 - DATE
+  local_id: '$2B '
+  service: kwp_local
+  type: int
+  formula: b{53,54,55}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 26
+  name: SERVICE COUPON 8 - DATE
+  local_id: '$2B '
+  service: kwp_local
+  type: int
+  formula: b{61,62,63}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 27
+  name: CAR SPEED
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 28
+  name: ENGINE REVOLUTION
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 29
+  name: WATER TEMPERATURE
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0,1} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 30
+  name: FUEL LEVEL
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 31
+  name: BATTERY VOLTAGE
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: (b{0,1} * 0.1) + 6
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 32
+  name: CURRENT GEAR
+  local_id: $36
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1}) ?==$01
+    label: GEAR 1
+  - index: 1
+    condition: (b{1}) ?==$02
+    label: GEAR 2
+  - index: 2
+    condition: (b{1}) ?==$44
+    label: GEAR 3
+  - index: 3
+    condition: (b{1}) ?==$4C
+    label: GEAR 4
+  - index: 4
+    condition: (b{1}) ?==$03
+    label: GEAR 5
+  - index: 5
+    condition: (b{1}) ?==$04
+    label: GEAR 6
+  - index: 6
+    condition: (b{1}) ?==$05
+    label: GEAR 7
+  - index: 7
+    condition: (b{1}) ?==$06
+    label: P
+  - index: 8
+    condition: (b{1}) ?==$07
+    label: R
+  - index: 9
+    condition: (b{1}) ?==$50
+    label: P
+  - index: 10
+    condition: (b{1}) ?==$52
+    label: R
+  - index: 11
+    condition: (b{1}) ?==$4E
+    label: N
+- id: 33
+  name: OUTSIDE TEMPERATURE
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: s{0,1}
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 34
+  name: KM LEFT BEFORE NEXT SERVICE
+  local_id: $39
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 35
+  name: NUMBER OF DAYS LEFT BEFORE NEXT SERVICE
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 36
+  name: BRIGHTNESS LEVEL
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 37
+  name: BUZZER VOLUME LEVEL (SOUND)
+  local_id: $3C
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 38
+  name: SINCOM AND FACTORY NUMBER
+  local_id: '$82 '
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 39
+  name: ECU SERIAL NUMBER
+  local_id: '$83 '
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 40
+  name: VIN
+  local_id: '$90 '
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 41
+  name: KEY
+  local_id: $A0
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: OFF
+  - index: 1
+    condition: b{1} ?!=0
+    label: ON
+- id: 42
+  name: MODE BUTTON +
+  local_id: $A3
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: PRESSED
+  - index: 1
+    condition: b{1} ?!=0
+    label: NOT PRESSED
+- id: 43
+  name: MODE BUTTON -
+  local_id: $A4
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: PRESSED
+  - index: 1
+    condition: b{1} ?!=0
+    label: NOT PRESSED
+- id: 44
+  name: BUTTON MODE
+  local_id: $A5
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: PRESSED
+  - index: 1
+    condition: b{1} ?!=0
+    label: NOT PRESSED
+- id: 45
+  name: DIRECT EOBD INPUT
+  local_id: $A7
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: LED OFF
+  - index: 1
+    condition: b{1} ?!=0
+    label: LED ON
+- id: 46
+  name: CAF FAILURE WARNING LIGHT INPUT
+  local_id: $AC
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: VCC
+  - index: 1
+    condition: b{1} ?!=0
+    label: GND
+- id: 47
+  name: INPUT FOR POWER STEERING SERVO FAILURE WARNING LIGHT
+  local_id: $AD
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: VCC
+  - index: 1
+    condition: b{1} ?!=0
+    label: GND
+- id: 48
+  name: WINDOW WASHER FLUID LEVEL
+  local_id: $AE
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: VCC
+  - index: 1
+    condition: b{1} ?!=0
+    label: GND
+- id: 49
+  name: ENGINE OIL LEVEL
+  local_id: $AF
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1} ?==0
+    label: VCC
+  - index: 1
+    condition: b{1} ?!=0
+    label: GND
+- id: 50
+  name: SERVICE COUPON 1 - DATE YY
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 51
+  name: SERVICE COUPON 1 - DATE MM
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 52
+  name: SERVICE COUPON 1 - DATE DD
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 53
+  name: SERVICE COUPON 2 - DATE YY
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 54
+  name: SERVICE COUPON 2 - DATE MM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{14}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 55
+  name: SERVICE COUPON 2 - DATE DD
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 56
+  name: SERVICE COUPON 3 - DATE YY
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{21}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 57
+  name: SERVICE COUPON 3 - DATE MM
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{22}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 58
+  name: SERVICE COUPON 3 - DATE DD
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: b{23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 59
+  name: SERVICE COUPON 4 - DATE YY
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{29}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 60
+  name: SERVICE COUPON 4 - DATE MM
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{30}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 61
+  name: SERVICE COUPON 4 - DATE DD
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{31}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 62
+  name: SERVICE COUPON 5 - DATE YY
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{37}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 63
+  name: SERVICE COUPON 5 - DATE MM
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{38}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 64
+  name: SERVICE COUPON 5 - DATE DD
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{39}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 65
+  name: SERVICE COUPON 6 - DATE YY
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{45}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 66
+  name: SERVICE COUPON 6 - DATE MM
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{46}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 67
+  name: SERVICE COUPON 6 - DATE DD
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{47}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 68
+  name: SERVICE COUPON 7 - DATE YY
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{53}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 69
+  name: SERVICE COUPON 7 - DATE MM
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{54}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 70
+  name: SERVICE COUPON 7 - DATE DD
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{55}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 71
+  name: SERVICE COUPON 8 - DATE YY
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{61}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 72
+  name: SERVICE COUPON 8 - DATE MM
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{62}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 73
+  name: SERVICE COUPON 8 - DATE DD
+  local_id: '$2B '
+  service: kwp_local
+  type: float
+  formula: b{63}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 74
+  name: VEHICLE LIFE BEGINNING DATE - YY
+  local_id: '$28 '
+  service: kwp_local
+  type: float
+  formula: b{1}
+  decimals: 0
+  writable: true
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3}
+- id: 75
+  name: VEHICLE LIFE BEGINNING DATE - MM
+  local_id: '$28 '
+  service: kwp_local
+  type: float
+  formula: b{2}
+  decimals: 0
+  writable: true
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3}
+- id: 76
+  name: VEHICLE LIFE BEGINNING DATE - DD
+  local_id: '$28 '
+  service: kwp_local
+  type: float
+  formula: b{3}
+  decimals: 0
+  writable: true
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3}
+faults:
+- id: 0
+  name: GENERIC FAILURE WARNING LIGHT (INTERNAL FAULT)
+  local_id: $90 $01
+- id: 1
+  name: CAN LINE ERROR (BUS-OFF)
+  local_id: $D6 $02
+procedures:
+- id: 0
+  name: WARNING LIGHT FOR EXCESSIVE WATER TEMPERATURE COMING ON
+  local_id: $30 $01 $07 $FF
+  init_bytes: $30 $01 $00
+- id: 1
+  name: LOW FUEL WARNING LIGHT SWITCHING ON
+  local_id: $30 $02 $07 $FF
+  init_bytes: $30 $02 $00
+- id: 2
+  name: ALTERNATOR FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $03 $07 $FF
+  init_bytes: $30 $03 $00
+- id: 3
+  name: WARNING LIGHT FOR INSUFFICIENT OIL PRESSURE SWITCHING ON
+  local_id: $30 $04 $07 $FF
+  init_bytes: $30 $04 $00
+- id: 4
+  name: EOBD WARNING LIGHT SWITCHING ON (MIL)
+  local_id: $30 $05 $07 $FF
+  init_bytes: $30 $05 $00
+- id: 5
+  name: BRAKE DEFECT  WARNING LIGHT SWITCHING ON
+  local_id: $30 $06 $07 $FF
+  init_bytes: $30 $06 $00
+- id: 6
+  name: POSITION LIGHTS INDICATOR LAMP SWITCHING ON
+  local_id: $30 $07 $07 $FF
+  init_bytes: $30 $07 $08
+- id: 7
+  name: HIGH BEAMS INDICATOR LAMP SWITCHING ON
+  local_id: $30 $08 $07 $FF
+  init_bytes: $30 $08 $00
+- id: 8
+  name: LH DIRECTION INDICATOR WARNING LIGHT SWITCHING ON
+  local_id: $30 $09 $07 $FF
+  init_bytes: $30 $09 $00
+- id: 9
+  name: RH DIRECTION INDICATOR WARNING LIGHT SWITCHING ON
+  local_id: $30 $0A $07 $FF
+  init_bytes: $30 $0A $00
+- id: 10
+  name: IMMOBILIZER WARNING LIGHT SWITCHING ON
+  local_id: $30 $0C $07 $FF
+  init_bytes: $30 $0C $00
+- id: 11
+  name: REAR FOG LIGHTS INDICATOR LAMP SWITCHING ON
+  local_id: $30 $0D $07 $FF
+  init_bytes: $30 $0D $00
+- id: 12
+  name: ABS FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $14 $07 $FF
+  init_bytes: $30 $14 $00
+- id: 13
+  name: FOG LIGHTS INDICATOR LAMP SWITCHING ON
+  local_id: $30 $15 $07 $FF
+  init_bytes: $30 $15 $00
+- id: 14
+  name: F1 GEARBOX FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $16 $07 $FF
+  init_bytes: $30 $16 $00
+- id: 15
+  name: ASR/VDC WARNING LIGHT SWITCHING ON
+  local_id: $30 $18 $07 $FF
+  init_bytes: $30 $18 $00
+- id: 16
+  name: AIRBAG FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $21 $07 $FF
+  init_bytes: $30 $21 $00
+- id: 17
+  name: PASSENGER AIRBAG WARNING LIGHT SWITCHING ON
+  local_id: $30 $22 $07 $FF
+  init_bytes: $30 $22 $00
+- id: 18
+  name: SEAT BELT UNFASTENED WARNING LIGHT SWITCHING ON
+  local_id: $30 $23 $07 $FF
+  init_bytes: $30 $23 $00
+- id: 19
+  name: BRAKE PAD WORN WARNING LIGHT SWITCHING ON
+  local_id: $30 $24 $07 $FF
+  init_bytes: $30 $24 $00
+- id: 20
+  name: HAND BRAKE OPERATED WARNING LIGHT SWITCHING ON
+  local_id: $30 $25 $07 $FF
+  init_bytes: $30 $25 $00
+- id: 21
+  name: PARKING LIGHTS INDICATOR LAMP SWITCHING ON
+  local_id: $30 $26 $07 $FF
+  init_bytes: $30 $26 $00
+- id: 22
+  name: EPB FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $27 $07 $FF
+  init_bytes: $30 $27 $00
+- id: 23
+  name: TPMS
+  local_id: $30 $28 $07 $FF
+  init_bytes: $30 $28 $00
+- id: 24
+  name: CHECK  FOR SAFETY SEAT BELTS FASTENED CUT-OUT
+  local_id: $30 $50 $08 $00
+- id: 25
+  name: CHECK ACTIVATED FOR SAFETY SEAT BELTS FASTENED
+  local_id: $30 $50 $08 $01
+- id: 26
+  name: ODOMETER RESET
+  local_id: $30 $60 $08
+- id: 27
+  name: SERVICE INFORMATION RESET
+  local_id: $30 $61 $08
+- id: 28
+  name: TFT DISPLAY TEST
+  local_id: $30 $68 $08
+- id: 29
+  name: ENGINE WATER TEMP. GAUGES SWITCHING ON
+  local_id: $30 $70 $07 $FF
+  init_bytes: $30 $70 $00
+- id: 30
+  name: FUEL LEVEL GAUGES SWITCHING ON
+  local_id: $30 $71 $07 $FF
+  init_bytes: $30 $71 $00
+- id: 31
+  name: SPEED LEVEL GAUGES SWITCHING ON
+  local_id: $30 $72 $07 $FF
+  init_bytes: $30 $72 $00
+- id: 32
+  name: ENGINE RPM INDICATORS SWITCHING ON
+  local_id: $30 $73 $07 $FF
+  init_bytes: $30 $73 $00
+- id: 33
+  name: POINTER MOVEMENT ON WATER TEMPERATURE GAUGE TFT
+  local_id: $30 $74 $07 $00 $04
+  init_bytes: $30 $74 $00
+- id: 34
+  name: FUEL LEVEL POINTER MOVEMENT
+  local_id: $30 $75 $07 $00 $04
+  init_bytes: $30 $75 $00
+- id: 35
+  name: TACHOMETER POINTER MOVEMENT
+  local_id: $30 $76 $07 $00 $08
+  init_bytes: $30 $76 $00
+- id: 36
+  name: REVOLUTION COUNTER POINTER MOVEMENT
+  local_id: $30 $77 $07 $00 $08
+  init_bytes: $30 $77 $00
+- id: 37
+  name: TFT SWITCHING ON
+  local_id: $30 $7C $07 $FF
+  init_bytes: $30 $7C $00
+- id: 38
+  name: DISPLAY DIMMER ACTIVATION
+  local_id: $30 $7D $07 $FF
+  init_bytes: $30 $7D $00
+- id: 39
+  name: BUZZER ACTIVATION (SOUND)
+  local_id: $30 $80 $07 $FF
+  init_bytes: $30 $80 $00
+- id: 40
+  name: SELF-TEST RUNNING
+  local_id: $30 $FF $07
+  init_bytes: $30 $FF $00
+- id: 41
+  name: WRITING ODOMETER VALUE
+  local_id: '0'
+  steps:
+  - seq: 1
+    title: KEY ON
+    instruction: KEY ON
+    reference: KEY ON
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: 'ENGINE STATUS: OFF'
+    instruction: 'ENGINE STATUS: OFF'
+    reference: 'ENGINE STATUS: OFF'
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: READING ODOMETER VALUE
+    instruction: READING ODOMETER VALUE
+    reference: READING ODOMETER VALUE
+    request_type: 3
+    wait_time_ms: 2000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 4
+      status: 1
+  - seq: 4
+    title: WRITING ODOMETER VALUE
+    instruction: WRITING ODOMETER VALUE
+    reference: WRITING ODOMETER VALUE
+    request_type: 4
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 5
+      status: 1
+  - seq: 5
+    title: THE TEST WAS COMPLETED SUCCESSFULLY
+    instruction: THE TEST WAS COMPLETED SUCCESSFULLY
+    reference: THE TEST WAS COMPLETED SUCCESSFULLY
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+  - seq: 100
+    title: THE TEST WAS COMPLETED NEGATIVE
+    instruction: THE TEST WAS COMPLETED NEGATIVE
+    reference: THE TEST WAS COMPLETED NEGATIVE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0

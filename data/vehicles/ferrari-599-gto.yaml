@@ -1,0 +1,49 @@
+id: 10
+name: FERRARI 599 GTO
+code: F141 GTO
+make: ferrari
+cable: L3 (HW10DIAG-L3)
+key_ecu_id: 297
+dashboard_ecu_id: 306
+vin:
+  ecu_id: 297
+  rli_id: 390
+ecus:
+- ecu_id: 410
+  eol_order: 0
+- ecu_id: 405
+  eol_order: 1
+- ecu_id: 404
+  eol_order: 1
+- ecu_id: 171
+  eol_order: 2
+- ecu_id: 403
+  eol_order: 3
+- ecu_id: 407
+  eol_order: 4
+- ecu_id: 402
+  eol_order: 6
+- ecu_id: 304
+  eol_order: 8
+- ecu_id: 305
+  eol_order: 17
+- ecu_id: 409
+  eol_order: 10
+- ecu_id: 406
+  eol_order: 11
+- ecu_id: 173
+  eol_order: 18
+- ecu_id: 174
+  eol_order: 23
+- ecu_id: 401
+  eol_order: 24
+- ecu_id: 400
+  eol_order: 26
+- ecu_id: 240
+  eol_order: 27
+- ecu_id: 308
+  eol_order: 28
+- ecu_id: 292
+  eol_order: -1
+- ecu_id: 411
+  eol_order: 14

@@ -1,0 +1,327 @@
+id: 411
+name: NODE IMPERIAL [NIM]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 167
+  tx_id: 1968
+  rx_id: 1998
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 1
+  - 7
+  - 2
+  - 9
+  - 0
+  - 3
+  - 4
+  - 5
+  - 6
+  - 8
+  - 10
+  - 11
+  - 12
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: PRODUCTION BATCH
+  local_id: $21
+  service: kwp_local
+  type: float
+  formula: b{1,0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 1
+  name: ANALOGUE INPUT VBAT
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{1,0}
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 2
+  name: GLOVE COMPARTMENT TIME
+  local_id: $22
+  service: kwp_local
+  type: float
+  formula: b{1,0}
+  unit: s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 3
+  name: CONFIGURATION
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: NOT SPIDER
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: SPIDER
+- id: 4
+  name: MODEL
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: M139 AD_AL
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: F141
+- id: 5
+  name: NTP VERSION
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: PRESENT
+- id: 6
+  name: NAB DEACTIVATION FUNCTION
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: DISABLED
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: ENABLED
+- id: 7
+  name: GLOVE COMPARTMENT RELAY STATUS
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: ON
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: OFF
+- id: 8
+  name: DS_ASA NAB WARNING LIGHT FAULT
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: ON
+- id: 9
+  name: SELESPEED FLUID TIME
+  local_id: $23
+  service: kwp_local
+  type: float
+  formula: b{1,0}
+  unit: ms
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 10
+  name: VEHICLE IDENTIFICATION NUMBER
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: NCP CAN RECEPTION FAILED
+  local_id: $90 $0F
+- id: 1
+  name: ERROR FLASH MEMORY BLOCK PROG. APPL.
+  local_id: $90 $11
+- id: 2
+  name: NQS CAN RECEPTION FAILED
+  local_id: $90 $10
+- id: 3
+  name: ERROR ON PASSENGER AIRBAG DEACTIVATION WARNING LIGHT
+  local_id: $90 $08
+- id: 4
+  name: IT IS IMPOSSIBLE TO SEND CAN MSG (STATUS NIM)
+  local_id: $90 $07
+- id: 5
+  name: NO CAN MESSAGE (NWM NBC)
+  local_id: $90 $06
+- id: 6
+  name: NO CAN MESSAGE (STATUS NAB)
+  local_id: $90 $03
+- id: 7
+  name: NO CAN MESSAGE (STATUS NTP)
+  local_id: $90 $05
+- id: 8
+  name: NO CAN MESSAGE (STATUS NBC)
+  local_id: $90 $02
+- id: 9
+  name: NO CAN MESSAGE (STATUS TIME&DATE)
+  local_id: $90 $04
+- id: 10
+  name: ERROR IN DASHBOARD GLOVE COMPARTMENT OPENING RELAY
+  local_id: $90 $0A
+- id: 11
+  name: NO CAN MESSAGE (VEHICLE SPEED)
+  local_id: $90 $01
+procedures:
+- id: 0
+  name: GLOVE COMPARTMENT RELAY OUTPUT
+  local_id: $30$04$07$FF
+  init_bytes: $30$04$07$00
+- id: 1
+  name: DEACTIVATION OUTLET PASSENGER AIRBAG
+  local_id: $30$05$07$FF
+  init_bytes: $30$05$07$00
+- id: 2
+  name: KEY INPUT (+15)
+  local_id: $30$40$07$FF
+  init_bytes: $30$40$07$00
+- id: 3
+  name: AUTOMATIC GEARBOX OIL LEVEL
+  local_id: $30$45$07$FF
+  init_bytes: $30$45$07$00
+- id: 4
+  name: TYRE PRESSURE SETTING REQUEST
+  local_id: $30$46$07$FF
+  init_bytes: $30$46$07$00
+- id: 5
+  name: GLOVE COMPARTMENT OPENING
+  local_id: $30$47$07$FF
+  init_bytes: $30$47$07$00
+- id: 6
+  name: LH HEAT PAD INPUT
+  local_id: $30$4B$07$FF
+  init_bytes: $30$4B$07$00
+- id: 7
+  name: RH HEAT PAD INPUT
+  local_id: $30$4C$07$FF
+  init_bytes: $30$4C$07$00

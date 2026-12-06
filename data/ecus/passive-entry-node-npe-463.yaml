@@ -1,0 +1,495 @@
+id: 463
+name: PASSIVE ENTRY NODE [NPE]
+protocol: uds
+bus: can_c
+baud: 500000
+tester_address: 241
+can:
+  ecu_address: 1
+  tx_id: -26406
+  rx_id: -3696
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+infos:
+- id: 0
+  name: 'SPARE PART NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $87)'
+  type: int
+- id: 1
+  name: 'VIN:'
+  local_id: ''
+  service: kwp_local
+  formula: '@v($22 $F1 $90)'
+  type: int
+- id: 2
+  name: 'HW NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $92)'
+  type: int
+- id: 3
+  name: 'HW VERSION:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $93)'
+  type: int
+- id: 4
+  name: 'SW NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $94)'
+  type: int
+- id: 5
+  name: 'SW VERSION:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $95)'
+  type: int
+- id: 6
+  name: 'OMOLOGATION CODE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $96)'
+  type: int
+- id: 7
+  name: 'ISO CODE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $A5)'
+  type: int
+- id: 10
+  name: 'APP SOFTWARE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $81)'
+  type: int
+- id: 11
+  name: 'DATA SOFTWARE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $82)'
+  type: int
+- id: 12
+  name: 'SINCOM:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($22 $F1 $A4)'
+  type: int
+- id: 13
+  name: 'BOOT FINGERPRINT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $83)'
+  type: int
+- id: 14
+  name: 'APP FINGERPRINT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $84)'
+  type: int
+- id: 15
+  name: 'DATA FINGERPRINT:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $85)'
+  type: int
+- id: 16
+  name: 'ECU SERIAL NUMBER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($22 $F1 $8C)'
+  type: int
+faults:
+- id: 0
+  name: OPERATIONAL MODE STATUS INFO 1
+  local_id: $50 $40 $64
+- id: 1
+  name: TIRE PRESSURE SENSOR 1  (FRONT LEFT)
+  local_id: $55 $01 $07
+- id: 2
+  name: TIRE PRESSURE SENSOR 1  (FRONT LEFT)
+  local_id: $55 $01 $16
+- id: 3
+  name: TIRE PRESSURE SENSOR 1  (FRONT LEFT)
+  local_id: $55 $01 $64
+- id: 4
+  name: TIRE PRESSURE SENSOR 1  (FRONT LEFT)
+  local_id: $55 $01 $86
+- id: 5
+  name: TIRE PRESSURE SENSOR 2  (FRONT RIGHT)
+  local_id: $55 $02 $07
+- id: 6
+  name: TIRE PRESSURE SENSOR 2  (FRONT RIGHT)
+  local_id: $55 $02 $16
+- id: 7
+  name: TIRE PRESSURE SENSOR 2  (FRONT RIGHT)
+  local_id: $55 $02 $64
+- id: 8
+  name: TIRE PRESSURE SENSOR 2  (FRONT RIGHT)
+  local_id: $55 $02 $86
+- id: 9
+  name: TIRE PRESSURE SENSOR 3  (REAR LEFT)
+  local_id: $55 $03 $07
+- id: 10
+  name: TIRE PRESSURE SENSOR 3  (REAR LEFT)
+  local_id: $55 $03 $16
+- id: 11
+  name: TIRE PRESSURE SENSOR 3  (REAR LEFT)
+  local_id: $55 $03 $64
+- id: 12
+  name: TIRE PRESSURE SENSOR 3  (REAR LEFT)
+  local_id: $55 $03 $86
+- id: 13
+  name: TIRE PRESSURE SENSOR 4  (REAR RIGHT)
+  local_id: $55 $04 $07
+- id: 14
+  name: TIRE PRESSURE SENSOR 4  (REAR RIGHT)
+  local_id: $55 $04 $16
+- id: 15
+  name: TIRE PRESSURE SENSOR 4  (REAR RIGHT)
+  local_id: $55 $04 $64
+- id: 16
+  name: TIRE PRESSURE SENSOR 4  (REAR RIGHT)
+  local_id: $55 $04 $86
+- id: 17
+  name: TIRE PRESSURE SENSORS CALIBRATION
+  local_id: $55 $10 $54
+- id: 18
+  name: TPM SENSOR LOCATION UNDETERMINED
+  local_id: $55 $12 $88
+- id: 19
+  name: TIRE PRESSURE SENSORS SYSTEM
+  local_id: $55 $97 $53
+- id: 20
+  name: TIRE PRESSURE SENSORS PROCEDURE (PLACARD VALUE)
+  local_id: $55 $CB $51
+- id: 21
+  name: RKE FOB 1
+  local_id: $90 $01 $21
+- id: 22
+  name: RKE FOB 1
+  local_id: $90 $01 $64
+- id: 23
+  name: RKE FOB 2
+  local_id: $90 $02 $21
+- id: 24
+  name: RKE FOB 2
+  local_id: $90 $02 $64
+- id: 25
+  name: RKE FOB 3
+  local_id: $90 $03 $21
+- id: 26
+  name: RKE FOB 3
+  local_id: $90 $03 $64
+- id: 27
+  name: RKE FOB 4
+  local_id: $90 $04 $21
+- id: 28
+  name: RKE FOB 4
+  local_id: $90 $04 $64
+- id: 29
+  name: RKE FOB 5
+  local_id: $90 $05 $21
+- id: 30
+  name: RKE FOB 5
+  local_id: $90 $05 $64
+- id: 31
+  name: RKE FOB 6
+  local_id: $90 $06 $21
+- id: 32
+  name: RKE FOB 6
+  local_id: $90 $06 $64
+- id: 33
+  name: RKE FOB 7
+  local_id: $90 $07 $21
+- id: 34
+  name: RKE FOB 7
+  local_id: $90 $07 $64
+- id: 35
+  name: RKE FOB 8
+  local_id: $90 $08 $21
+- id: 36
+  name: RKE FOB 8
+  local_id: $90 $08 $264
+- id: 37
+  name: PASSIVE ENTRY ANTENNA 1
+  local_id: $90 $21 $01
+- id: 38
+  name: PASSIVE ENTRY ANTENNA 1
+  local_id: $90 $21 $11
+- id: 39
+  name: PASSIVE ENTRY ANTENNA 1
+  local_id: $90 $21 $12
+- id: 40
+  name: PASSIVE ENTRY ANTENNA 1
+  local_id: $90 $21 $13
+- id: 41
+  name: PASSIVE ENTRY ANTENNA 2
+  local_id: $90 $22 $01
+- id: 42
+  name: PASSIVE ENTRY ANTENNA 2
+  local_id: $90 $22 $11
+- id: 43
+  name: PASSIVE ENTRY ANTENNA 2
+  local_id: $90 $22 $12
+- id: 44
+  name: PASSIVE ENTRY ANTENNA 2
+  local_id: $90 $22 $13
+- id: 45
+  name: PASSIVE ENTRY ANTENNA 3
+  local_id: $90 $23 $01
+- id: 46
+  name: PASSIVE ENTRY ANTENNA 3
+  local_id: $90 $23 $11
+- id: 47
+  name: PASSIVE ENTRY ANTENNA 3
+  local_id: $90 $23 $12
+- id: 48
+  name: PASSIVE ENTRY ANTENNA 3
+  local_id: $90 $23 $13
+- id: 49
+  name: PASSIVE ENTRY ANTENNA 4
+  local_id: $90 $24 $01
+- id: 50
+  name: PASSIVE ENTRY ANTENNA 4
+  local_id: $90 $24 $11
+- id: 51
+  name: PASSIVE ENTRY ANTENNA 4
+  local_id: $90 $24 $12
+- id: 52
+  name: PASSIVE ENTRY ANTENNA 4
+  local_id: $90 $24 $13
+- id: 53
+  name: PASSIVE ENTRY ANTENNA 5
+  local_id: $90 $25 $01
+- id: 54
+  name: PASSIVE ENTRY ANTENNA 5
+  local_id: $90 $25 $11
+- id: 55
+  name: PASSIVE ENTRY ANTENNA 5
+  local_id: $90 $25 $12
+- id: 56
+  name: PASSIVE ENTRY ANTENNA 5
+  local_id: $90 $25 $13
+- id: 57
+  name: REMOTE START ANTENNA
+  local_id: $90 $31 $01
+- id: 58
+  name: RF BUTTON CODIFY
+  local_id: $90 $32 $31
+- id: 59
+  name: OPERATIONAL MODE STATUS 1
+  local_id: $90 $33 $64
+- id: 60
+  name: OPERATIONAL MODE STATUS 2
+  local_id: $90 $34 $64
+- id: 61
+  name: BUTTON PRESSED
+  local_id: $90 $35 $01
+- id: 62
+  name: BUTTON PRESSED
+  local_id: $90 $35 $71
+- id: 63
+  name: Ignition Start
+  local_id: $90 $36 $12
+- id: 64
+  name: Ignition Start
+  local_id: $90 $36 $14
+- id: 65
+  name: TRANSPONDER CODE ERROR
+  local_id: $90 $37 $64
+- id: 66
+  name: TRANSPONDER HW/SW ERROR
+  local_id: $90 $38 $64
+- id: 67
+  name: TRUNK LOCK SWITCH
+  local_id: $90 $39 $11
+- id: 68
+  name: RFHM ELECTRIC FAILURE 1
+  local_id: $90 $41 $16
+- id: 69
+  name: RFHM ELECTRIC FAILURE 1
+  local_id: $90 $41 $17
+- id: 70
+  name: RFHM ELECTRIC FAILURE 2
+  local_id: $90 $42 $42
+- id: 71
+  name: RFHM ELECTRIC FAILURE 3
+  local_id: $90 $43 $12
+- id: 72
+  name: FRONT DRIVER DOOR HANDLE SENSE
+  local_id: $90 $45 $01
+- id: 73
+  name: FRONT DRIVER DOOR HANDLE SENSE
+  local_id: $90 $45 $11
+- id: 74
+  name: FRONT DRIVER DOOR HANDLE SENSE
+  local_id: $90 $45 $49
+- id: 75
+  name: FRONT PASSENGER DOOR HANDLE SENSE
+  local_id: $90 $46 $01
+- id: 76
+  name: FRONT PASSENGER DOOR HANDLE SENSE
+  local_id: $90 $46 $11
+- id: 77
+  name: FRONT PASSENGER DOOR HANDLE SENSE
+  local_id: $90 $46 $49
+- id: 78
+  name: RFHM NOT PROGRAMMED
+  local_id: $90 $50 $51
+- id: 79
+  name: RFHM PROXI PROCEDURE
+  local_id: $90 $51 $55
+- id: 80
+  name: RFHM PROXI PROCEDURE
+  local_id: $90 $51 $81
+- id: 81
+  name: CAN LINE
+  local_id: $C0 $01 $87
+- id: 82
+  name: CAN LINE
+  local_id: $C0 $01 $88
+- id: 83
+  name: BCM_CODE_TRM_REQUEST
+  local_id: $D0 $01 $64
+- id: 84
+  name: FOB SEARCH REQUEST
+  local_id: $D0 $05 $64
+- id: 85
+  name: BODY CONTROL MODULE (BCM)
+  local_id: $D7 $00 $86
+- id: 86
+  name: BODY CONTROL MODULE (BCM)
+  local_id: $D7 $00 $87
+- id: 87
+  name: ENGINE CONTROL MODULE (ECM)
+  local_id: $D7 $01 $86
+- id: 88
+  name: ENGINE CONTROL MODULE (ECM)
+  local_id: $D7 $01 $87
+- id: 89
+  name: INSTRUMENT PANEL CLUSTER (IPC)
+  local_id: $D7 $03 $86
+- id: 90
+  name: INSTRUMENT PANEL CLUSTER (IPC)
+  local_id: $D7 $03 $87
+- id: 91
+  name: BRAKING SYSTEM CONTROL MODULE (BSM)
+  local_id: $D7 $06 $86
+- id: 92
+  name: BRAKING SYSTEM CONTROL MODULE (BSM)
+  local_id: $D7 $06 $87
+- id: 93
+  name: DUAL CLUTCH TRANSMISSION MODULE (DCTM)
+  local_id: $D7 $11 $86
+- id: 94
+  name: DUAL CLUTCH TRANSMISSION MODULE (DCTM)
+  local_id: $D7 $11 $87
+- id: 95
+  name: CRC AND MESSAGE COUNTER BCM_COMMAND
+  local_id: $D9 $50 $83
+- id: 96
+  name: CRC AND MESSAGE COUNTER BRAKE1
+  local_id: $D9 $52 $83
+- id: 97
+  name: CRC AND MESSAGE COUNTER ENGINE1
+  local_id: $D9 $60 $83
+- id: 98
+  name: CRC AND MESSAGE COUNTER TRANSM2
+  local_id: $D9 $7C $83
+- id: 99
+  name: WHEEL/INFO CRC FAIL STATUS
+  local_id: $E0 $20 $64
+- id: 100
+  name: BCM_CODE_TRM_REQUEST MESSAGE
+  local_id: $E0 $51 $87
+- id: 101
+  name: BATTERY_INFO MESSAGE
+  local_id: $E0 $52 $87
+- id: 102
+  name: BCM_COMMAND MESSAGE 1
+  local_id: $E0 $53 $87
+- id: 103
+  name: BCM_COMMAND MESSAGE 2
+  local_id: $E0 $54 $87
+- id: 104
+  name: BCM_COMMAND MESSAGE 3
+  local_id: $E0 $55 $87
+- id: 105
+  name: BODY2 MESSAGE
+  local_id: $E0 $56 $87
+- id: 106
+  name: BODY3 MESSAGE
+  local_id: $E0 $57 $87
+- id: 107
+  name: BODY4 MESSAGE
+  local_id: $E0 $58 $87
+- id: 108
+  name: BODY4 FAST MESSAGE
+  local_id: $E0 $59 $87
+- id: 109
+  name: BRAKE 1 FAST MESSAGE
+  local_id: $E0 $60 $87
+- id: 110
+  name: BRAKE 1 MESSAGE
+  local_id: $E0 $61 $87
+- id: 111
+  name: CLUSTER 1 (KEY IDENTIFICATION VF) MESSAGE
+  local_id: $E0 $62 $87
+- id: 112
+  name: CLUSTER 1 (VIN VF) MESSAGE
+  local_id: $E0 $63 $87
+- id: 113
+  name: CLUSTER 2 (REMOTE CONTROL VF) MESSAGE
+  local_id: $E0 $64 $87
+- id: 114
+  name: ENGINE 1 (KEYLESS IGNITION VF) MESSAGE
+  local_id: $E0 $65 $87
+- id: 115
+  name: ENGINE 1 (IGNITION WORKING CONDITION VF) MESSAGE
+  local_id: $E0 $66 $87
+- id: 116
+  name: MOT_TRANSM4 MESSAGE
+  local_id: $E0 $67 $87
+- id: 117
+  name: TIME AND DATE MESSAGE
+  local_id: $E0 $68 $87
+- id: 118
+  name: TRANSM2 MESSAGE
+  local_id: $E0 $69 $87
+- id: 119
+  name: VIN MESSAGE
+  local_id: $E0 $70 $87
+- id: 120
+  name: BCM_COMMAND MESSAGE IN SNA STATUS
+  local_id: $E0 $71 $87
+- id: 121
+  name: BODY4 PLAUSIBILITY MESSAGE
+  local_id: $E0 $72 $64
+- id: 122
+  name: BRAKE 1 PLAUSIBILITY MESSAGE
+  local_id: $E0 $73 $64
+- id: 123
+  name: WHEEL SPEED MESSAGE
+  local_id: $E0 $81 $87
+- id: 124
+  name: WHEEL INFO MESSAGE
+  local_id: $E0 $82 $87
+- id: 125
+  name: EXTERNAL TEMPERATURE MESSAGE
+  local_id: $E0 $83 $64
+- id: 126
+  name: EXTERNAL TEMPERATURE MESSAGE
+  local_id: $E0 $83 $87
+- id: 127
+  name: TIRE PRESSURE SENSOR INFO
+  local_id: $E0 $84 $87
+- id: 128
+  name: ATMOSPHERIC PRESSURE MESSAGE
+  local_id: $E0 $85 $64

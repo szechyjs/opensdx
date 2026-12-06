@@ -1,0 +1,388 @@
+id: 439
+name: NODE HEADLIGHTS SET-UP MASTER [NFA_M]
+protocol: kwp2000
+bus: can_c
+baud: 500000
+tester_present: true
+tester_address: 241
+can:
+  ecu_address: 25
+  tx_id: 1968
+  rx_id: 2013
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: LEFT DBL ACTUATOR POSITION
+  local_id: $F1
+  service: kwp_local
+  type: float
+  formula: s{0,1}
+  unit: step
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: RIGHT DBL ACTUATOR POSITION
+  local_id: $F9
+  service: kwp_local
+  type: float
+  formula: s{0,1}
+  unit: step
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: LEFT LEVELING ACTUATOR POSITION
+  local_id: $F0
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: step
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: RIGHT LEVELING ACTUATOR POSITION
+  local_id: $F8
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: step
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 1
+  name: NFA - UNDERVOLTAGE
+  local_id: $90 $01
+  environmental_conditions:
+  - 0
+  - 1
+- id: 2
+  name: NFA - OVERVOLTAGE
+  local_id: $90 $02
+  environmental_conditions:
+  - 0
+  - 1
+- id: 3
+  name: NFA - EEPROM DEFECT
+  local_id: $90 $03
+  environmental_conditions:
+  - 0
+  - 1
+- id: 4
+  name: NFA - CONFIGURATION DEFECT
+  local_id: $90 $04
+  environmental_conditions:
+  - 0
+  - 1
+- id: 5
+  name: SCL - LIN COMMUNICATION DEFECT LEFT
+  local_id: $91 $01
+  environmental_conditions:
+  - 0
+  - 1
+- id: 6
+  name: SCL - LIN COMMUNICATION DEFECT RIGHT
+  local_id: $91 $02
+  environmental_conditions:
+  - 0
+  - 1
+- id: 7
+  name: SCL - VDD RESET LEFT
+  local_id: $91 $03
+  environmental_conditions:
+  - 0
+  - 1
+- id: 8
+  name: SCL - VDD RESET RIGHT
+  local_id: $91 $04
+  environmental_conditions:
+  - 0
+  - 1
+- id: 9
+  name: SCL - UNDERVOLTAGE LEFT
+  local_id: $91 $05
+  environmental_conditions:
+  - 0
+  - 1
+- id: 10
+  name: SCL - UNDERVOLTAGE RIGHT
+  local_id: $91 $06
+  environmental_conditions:
+  - 0
+  - 1
+- id: 11
+  name: SCL - STEPLOSS LEFT
+  local_id: $91 $07
+  environmental_conditions:
+  - 0
+  - 1
+- id: 12
+  name: SCL - STEPLOSS RIGHT
+  local_id: $91 $08
+  environmental_conditions:
+  - 0
+  - 1
+- id: 13
+  name: SCL - MOTOR DEFECT LEFT
+  local_id: $91 $09
+  environmental_conditions:
+  - 0
+  - 1
+- id: 14
+  name: SCL - MOTOR DEFECT RIGHT
+  local_id: $91 $10
+  environmental_conditions:
+  - 0
+  - 1
+- id: 15
+  name: DBL - LIN COMMUNICATION DEFECT LEFT
+  local_id: $92 $01
+  environmental_conditions:
+  - 0
+  - 1
+- id: 16
+  name: DBL - LIN COMMUNICATION DEFECT RIGHT
+  local_id: $92 $02
+  environmental_conditions:
+  - 0
+  - 1
+- id: 17
+  name: DBL - UNDERVOLTAGE LEFT
+  local_id: $92 $03
+  environmental_conditions:
+  - 0
+  - 1
+- id: 18
+  name: DBL - UNDERVOLTAGE RIGHT
+  local_id: $92 $04
+  environmental_conditions:
+  - 0
+  - 1
+- id: 19
+  name: DBL - OVERVOLTAGE LEFT
+  local_id: $92 $05
+  environmental_conditions:
+  - 0
+  - 1
+- id: 20
+  name: DBL - OVERVOLTAGE RIGHT
+  local_id: $92 $06
+  environmental_conditions:
+  - 0
+  - 1
+- id: 21
+  name: DBL -POSITION SENSOR DEFECT LEFT
+  local_id: $92 $07
+  environmental_conditions:
+  - 0
+  - 1
+- id: 22
+  name: DBL - POSITION SENSOR DEFECT RIGHT
+  local_id: $92 $08
+  environmental_conditions:
+  - 0
+  - 1
+- id: 23
+  name: DBL -MOTOR DEFECT LEFT
+  local_id: $92 $09
+  environmental_conditions:
+  - 0
+  - 1
+- id: 24
+  name: DBL -MOTOR DEFECT RIGHT
+  local_id: $92 $10
+  environmental_conditions:
+  - 0
+  - 1
+- id: 25
+  name: DBL -STUCK LEFT
+  local_id: $92 $11
+  environmental_conditions:
+  - 0
+  - 1
+- id: 26
+  name: DBL -STUCK RIGHT
+  local_id: $92 $12
+  environmental_conditions:
+  - 0
+  - 1
+- id: 27
+  name: FRONT SUSPENSION HEIGHT SENSORS
+  local_id: $93 $01
+  environmental_conditions:
+  - 0
+  - 1
+- id: 28
+  name: REAR SUSPENSION HEIGHT SENSORS
+  local_id: $93 $02
+  environmental_conditions:
+  - 0
+  - 1
+- id: 29
+  name: CALIBRATION OF THE AUTOMATIC LEVELLING SYSTEM NOT DONE OR FAILED
+  local_id: $93 $03
+  environmental_conditions:
+  - 0
+  - 1
+- id: 30
+  name: CAN BUS OFF
+  local_id: $D0 $01
+  environmental_conditions:
+  - 0
+  - 1
+- id: 31
+  name: CAN NFA MUTE
+  local_id: $D0 $02
+  environmental_conditions:
+  - 0
+  - 1
+- id: 32
+  name: CAN MISSING FRAME SENT BY NAS
+  local_id: $D0 $03
+  environmental_conditions:
+  - 0
+  - 1
+- id: 33
+  name: CAN MISSING FRAME SENT BY NFR
+  local_id: $D0 $04
+  environmental_conditions:
+  - 0
+  - 1
+- id: 34
+  name: CAN MISSING FRAME SENT BY NBC
+  local_id: $D0 $05
+  environmental_conditions:
+  - 0
+  - 1
+- id: 35
+  name: CAN MISSING FRAME SENT BY NCM
+  local_id: $D0 $06
+  environmental_conditions:
+  - 0
+  - 1
+- id: 36
+  name: CAN MISSING FRAME SENT BY NCS
+  local_id: $D0 $08
+  environmental_conditions:
+  - 0
+  - 1
+environmental_conditions:
+- id: 0
+  name: ODOMETER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{7,8,9}
+  unit: Km
+  decimals: 0
+- id: 1
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{13}
+  unit: event
+  decimals: 0
+procedures:
+- id: 0
+  name: LEFT DBL ACTUATOR POSITION MIN
+  local_id: $30 $F1 $07 $FF $2A
+  init_bytes: $30 $F1 $00
+- id: 1
+  name: LEFT DBL ACTUATOR POSITION ZERO
+  local_id: $30 $F1 $07 $00 $00
+  init_bytes: $30 $F1 $00
+- id: 2
+  name: LEFT DBL ACTUATOR POSITION MAX
+  local_id: $30 $F1 $07 $00 $D6
+  init_bytes: $30 $F1 $00
+- id: 3
+  name: RIGHT DBL ACTUATOR POSITION MIN
+  local_id: $30 $F9 $07 $FF $2A
+  init_bytes: $30 $F9 $00
+- id: 4
+  name: RIGHT DBL ACTUATOR POSITION ZERO
+  local_id: $30 $F9 $07 $00 $00
+  init_bytes: $30 $F9 $00
+- id: 5
+  name: RIGHT DBL ACTUATOR POSITION MAX
+  local_id: $30 $F9 $07 $00 $D6
+  init_bytes: $30 $F9 $00
+- id: 6
+  name: LEFT LEVELING ACTUATOR POSITION MIN
+  local_id: $30 $F0 $07 $00 $00
+  init_bytes: $30 $F0 $00
+- id: 7
+  name: LEFT LEVELING ACTUATOR POSITION MAX
+  local_id: $30 $F0 $07 $01 $2C
+  init_bytes: $30 $F0 $00
+- id: 8
+  name: RIGHT LEVELING ACTUATOR POSITION MIN
+  local_id: $30 $F8 $07 $00 $00
+  init_bytes: $30 $F8 $00
+- id: 9
+  name: RIGHT LEVELING ACTUATOR POSITION MAX
+  local_id: $30 $F8 $07 $01 $2C
+  init_bytes: $30 $F8 $00

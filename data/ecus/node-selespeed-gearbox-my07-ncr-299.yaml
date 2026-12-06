@@ -1,0 +1,123 @@
+id: 299
+name: NODE SELESPEED GEARBOX MY07 [NCR]
+protocol: kwp2000
+bus: k_line_iso1
+baud: 10400
+tester_address: 241
+kline:
+  ecu_address: 24
+  keyword: 0
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: DYNAMIC PARAMETERS
+- id: 2
+  name: STATUS PARAMETERS
+- id: 3
+  name: ENGAGEMENT THRESHOLDS
+- id: 4
+  name: SELECTION THRESHOLDS
+- id: 5
+  name: STATISTICAL PARAMETERS
+- id: 6
+  name: SYSTEM SETUP - SNAPSHOT A6
+- id: 7
+  name: SYSTEM SETUP - SNAPSHOT A7
+- id: 8
+  name: SYSTEM SETUP - SNAPSHOT A8
+- id: 9
+  name: SYSTEM SETUP - SNAPSHOT A9
+- id: 10
+  name: SYSTEM SETUP - SNAPSHOT AA
+- id: 11
+  name: SYSTEM SETUP - SNAPSHOT AB
+- id: 12
+  name: SYSTEM SETUP - SNAPSHOT AC
+- id: 13
+  name: SYSTEM SETUP - SNAPSHOT AD
+- id: 14
+  name: SYSTEM SETTING – AE SNAPSHOT
+- id: 15
+  name: SYSTEM SETTING – AF SNAPSHOT
+infos:
+- id: 1
+  name: 'DRAW N.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(2-12)'
+  type: int
+- id: 2
+  name: 'MM HW N.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(13-23)'
+  type: int
+- id: 3
+  name: 'MM HW VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(24)'
+  type: int
+- id: 4
+  name: 'MM SW N.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(25-35)'
+  type: int
+- id: 5
+  name: 'MM SW VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(36-37)'
+  type: int
+- id: 6
+  name: HOMOL. NR.
+  local_id: ''
+  service: kwp_local
+  formula: '@a(38-43)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(44-48)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(49-58)'
+  type: int
+- id: 9
+  name: 'PROGRAMMING DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(59-62)'
+  type: int

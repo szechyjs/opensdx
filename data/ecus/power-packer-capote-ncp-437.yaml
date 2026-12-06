@@ -1,0 +1,2734 @@
+id: 437
+name: POWER PACKER CAPOTE [NCP]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 28
+  tx_id: 1968
+  rx_id: 2015
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 64
+  - 65
+  - 1
+- id: 2
+  name: ECU STATUS READING
+- id: 3
+  name: VEHICLE DYNAMIC PARAMETERS
+  parameter_ids:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+- id: 4
+  name: SENSOR STATUS - ACTUATORS
+  parameter_ids:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: NUMBER OF FLASHROM REWRITINGS
+  local_id: $0B
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: LOGISTIC MODE
+  local_id: $29
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?==$00
+    label: STANDARD POWER
+  - index: 1
+    condition: b{0}&$01 ?==$01
+    label: LOGISTIC MODE
+- id: 2
+  name: HALL SENSOR HS31 (MAIN ROOF OPEN)
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{0}&$03 ?== $01
+    label: ACTIVE
+  - index: 2
+    condition: b{0}&$03 ?!= $01
+    label: ERROR
+- id: 3
+  name: HALL SENSOR HS40 (TONNEAU COVER CLOSED LEFT HAND SIDE)
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0C ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{0}&$0C ?== $04
+    label: ACTIVE
+  - index: 2
+    condition: b{0}&$0C ?!= $04
+    label: ERROR
+- id: 4
+  name: HALL SENSOR HS41 (TONNEAU COVER CLOSED RIGHT HAND SIDE)
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$30 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{0}&$30 ?== $10
+    label: ACTIVE
+  - index: 2
+    condition: b{0}&$30 ?!= $10
+    label: ERROR
+- id: 5
+  name: HALL SENSOR HS43 (TONNEAU COVER COMPLETELY OPEN)
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$C0 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{0}&$C0 ?== $40
+    label: ACTIVE
+  - index: 2
+    condition: b{0}&$C0 ?!= $40
+    label: ERROR
+- id: 6
+  name: HALL SENSOR HS10 (MAIN ROOF CLOSED/FRONT LATCH READY TO LOCK)
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$03 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{1}&$03 ?== $01
+    label: ACTIVE
+  - index: 2
+    condition: b{1}&$03 ?!= $01
+    label: ERROR
+- id: 7
+  name: HALL SENSOR HS11 (FRONT LATCH CLOSED)
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$0C ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{1}&$0C ?== $04
+    label: ACTIVE
+  - index: 2
+    condition: b{1}&$0C ?!= $04
+    label: ERROR
+- id: 8
+  name: MICROSWITCH MS12 (FRONT LATCH/ROOF LATCH UNLOCKED)
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$30 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{1}&$30 ?== $10
+    label: ACTIVE
+  - index: 2
+    condition: b{1}&$30 ?!= $10
+    label: ERROR
+- id: 9
+  name: MICROSWITCH MS13 (FRONT LATCH/ROOF LATCH LOCED)
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$C0 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{1}&$C0 ?== $40
+    label: ACTIVE
+  - index: 2
+    condition: b{1}&$C0 ?!= $40
+    label: ERROR
+- id: 10
+  name: SUPPLY VOLTAGE
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{1,2}*0.0184
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: HYDRAULIC PUMP TEMPERATURE
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $00
+    label: LOW
+  - index: 1
+    condition: b{0}&$03 ?== $01
+    label: MEDIUM
+  - index: 2
+    condition: b{0}&$03 ?== $02
+    label: HIGH
+  - index: 3
+    condition: b{0}&$03 ?== $03
+    label: NOT SUPPORTED
+- id: 12
+  name: HYDRAULIC VALVES TEMPERATURE
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0C ?== $00
+    label: LOW
+  - index: 1
+    condition: b{0}&$0C ?== $04
+    label: MEDIUM
+  - index: 2
+    condition: b{0}&$0C ?== $08
+    label: HIGH
+  - index: 3
+    condition: b{0}&$0C ?== $0C
+    label: NOT SUPPORTED
+- id: 13
+  name: OUTPUT STAGE TEMPERATURE
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$30 ?== $00
+    label: LOW
+  - index: 1
+    condition: b{0}&$30 ?== $10
+    label: MEDIUM
+  - index: 2
+    condition: b{0}&$30 ?== $20
+    label: HIGH
+  - index: 3
+    condition: b{0}&$30 ?== $30
+    label: NOT SUPPORTED
+- id: 14
+  name: EXTERNAL TEMPERATURE
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$C0 ?== $00
+    label: LOW
+  - index: 1
+    condition: b{0}&$C0 ?== $40
+    label: MEDIUM
+  - index: 2
+    condition: b{0}&$C0 ?== $80
+    label: HIGH
+  - index: 3
+    condition: b{0}&$C0 ?== $C0
+    label: NOT SUPPORTED
+- id: 15
+  name: EDRIVE BACK WINDOW TEMPERATURE
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$03 ?== $00
+    label: LOW
+  - index: 1
+    condition: b{1}&$03 ?== $01
+    label: MEDIUM
+  - index: 2
+    condition: b{1}&$03 ?== $02
+    label: HIGH
+  - index: 3
+    condition: b{1}&$03 ?== $03
+    label: NOT SUPPORTED
+- id: 16
+  name: EDRIVE LATCH TEMPERATURE
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$0C ?== $00
+    label: LOW
+  - index: 1
+    condition: b{1}&$0C ?== $04
+    label: MEDIUM
+  - index: 2
+    condition: b{1}&$0C ?== $08
+    label: HIGH
+  - index: 3
+    condition: b{1}&$0C ?== $0C
+    label: NOT SUPPORTED
+- id: 17
+  name: CONTROL BUTTON STATE ROOF OPEN
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $00
+    label: RELEASED
+  - index: 1
+    condition: b{0}&$03 ?== $01
+    label: PRESSED
+  - index: 2
+    condition: b{0}&$03 ?!= $01
+    label: ERROR
+- id: 18
+  name: CONTROL BUTTON STATE ROOF CLOSE
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0C ?== $00
+    label: RELEASED
+  - index: 1
+    condition: b{0}&$0C ?== $04
+    label: PRESSED
+  - index: 2
+    condition: b{0}&$0C ?!= $04
+    label: ERROR
+- id: 19
+  name: CONTROL BUTTON STATE BACK WINDOW OPEN
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$30 ?== $00
+    label: RELEASED
+  - index: 1
+    condition: b{0}&$30 ?== $10
+    label: PRESSED
+  - index: 2
+    condition: b{0}&$30 ?!= $10
+    label: ERROR
+- id: 20
+  name: CONTROL BUTTON STATE BACK WINDOWCLOSE
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$C0 ?== $00
+    label: RELEASED
+  - index: 1
+    condition: b{0}&$C0 ?== $40
+    label: PRESSED
+  - index: 2
+    condition: b{0}&$C0 ?!= $40
+    label: ERROR
+- id: 21
+  name: ROOF OPEN BY DOOR KEY SWITCH
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$03 ?== $00
+    label: VPSDoorKeySignal != OPEN CONTINUOUS
+  - index: 1
+    condition: b{1}&$03 ?== $01
+    label: VPSDoorKeySignal == OPEN CONTINUOUS
+  - index: 2
+    condition: b{1}&$03 ?!= $01
+    label: ACTIVATION TIMEOUT
+- id: 22
+  name: ROOF CLOSE BY DOOR KEY SWITCH
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$0C ?== $00
+    label: VPSDoorKeySignal != CLOSE CONTINUOUS
+  - index: 1
+    condition: b{1}&$0C ?== $04
+    label: VPSDoorKeySignal == CLOSE CONTINUOUS
+  - index: 2
+    condition: b{1}&$0C ?!= $04
+    label: ACTIVATION TIMEOUT
+- id: 23
+  name: VEHICLE SPEED RANGE
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0F ?== $00
+    label: SPEED <= 30 Km/h
+  - index: 1
+    condition: b{0}&$0F ?== $02
+    label: SPEED > 30 Km/h
+  - index: 2
+    condition: b{0}&$0F ?== $03
+    label: FAIL STATUS PRESENT
+  - index: 3
+    condition: b{0}&$0F ?== $04
+    label: CAN SIGNAL MISSING
+  - index: 4
+    condition: b{0}&$0F ?!= $04
+    label: ERROR
+- id: 24
+  name: ROOF MOVEMENT CYCLES
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 25
+  name: HYDRAULIC VALVE S1
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 2
+    condition: b{0}&$03 ?!= $01
+    label: ERROR
+- id: 26
+  name: HYDRAULIC VALVE S2
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0C ?==$00
+    label: OFF
+  - index: 1
+    condition: b{0}&$0C ?==$04
+    label: ON
+  - index: 2
+    condition: b{0}&$0C ?!=$04
+    label: ERROR
+- id: 27
+  name: HYDRAULIC VALVE S3
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$30 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{0}&$30 ?== $10
+    label: ON
+  - index: 2
+    condition: b{0}&$30 ?!= $10
+    label: ERROR
+- id: 28
+  name: HYDRAULIC VALVE S4
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$C0 ?==$00
+    label: OFF
+  - index: 1
+    condition: b{0}&$C0 ?==$40
+    label: ON
+  - index: 2
+    condition: b{0}&$C0 ?!=$40
+    label: ERROR
+- id: 29
+  name: HYDRAULIC PUMP
+  local_id: $38
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{0}&$03 ?== $01
+    label: ON
+  - index: 2
+    condition: b{0}&$03 ?!= $01
+    label: ERROR
+- id: 30
+  name: AUDIO AMPLIFIER STATE
+  local_id: $39
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $00
+    label: HIGH IMPEDANCE OR 0 V
+  - index: 1
+    condition: b{0}&$03 ?== $01
+    label: 12 V
+  - index: 2
+    condition: b{0}&$03 ?!= $01
+    label: ERROR
+- id: 31
+  name: EXTERNAL TEMPERATURE IGNORED
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 32
+  name: ACTUAL BACK WINDOW RANGE
+  local_id: $3B
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: CLOSED
+  - index: 1
+    condition: b{0}&$FF ?== $01
+    label: INTERMEDIATE 1
+  - index: 2
+    condition: b{0}&$FF ?== $02
+    label: SHORT DROP 1
+  - index: 3
+    condition: b{0}&$FF ?== $03
+    label: INTERMEDIATE 2
+  - index: 4
+    condition: b{0}&$FF ?== $04
+    label: MIDDLE
+  - index: 5
+    condition: b{0}&$FF ?== $05
+    label: INTERMEDIATE 3
+  - index: 6
+    condition: b{0}&$FF ?== $06
+    label: SHORT DROP 2
+  - index: 7
+    condition: b{0}&$FF ?== $07
+    label: INTERMEDIATE 4
+  - index: 8
+    condition: b{0}&$FF ?== $08
+    label: CLEARANCE
+  - index: 9
+    condition: b{0}&$FF ?== $09
+    label: INTERMEDIATE 5
+  - index: 10
+    condition: b{0}&$FF ?== $0A
+    label: OPEN
+  - index: 11
+    condition: b{0}&$FF ?== $0B
+    label: POSITION OUT OF RANGE
+  - index: 12
+    condition: b{0}&$FF ?!= $0B
+    label: ERROR
+- id: 33
+  name: ACTUAL BACK WINDOW POSITION
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 34
+  name: BACK WINDOW NORMALIZED
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: 'TRUE'
+- id: 35
+  name: BACK WINDOW INITIALIZED
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: 'TRUE'
+- id: 36
+  name: BACK WINDOW INITOPENED
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: 'TRUE'
+- id: 37
+  name: BACK WINDOW INITCLOSED
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: 'TRUE'
+- id: 38
+  name: BACK WINDOW MOVING
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: 'TRUE'
+- id: 39
+  name: BACK WINDOW OPENING
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$20 ?== $20
+    label: 'TRUE'
+- id: 40
+  name: BACK WINDOW CLOSING
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: 'TRUE'
+- id: 41
+  name: BACK WINDOW BLOCK
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: 'TRUE'
+- id: 42
+  name: BACK WINDOW HALL SENSOR ERROR
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{1}&$01 ?== $01
+    label: 'TRUE'
+- id: 43
+  name: BACK WINDOW OUTPUT ERROR
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{1}&$02 ?== $02
+    label: 'TRUE'
+- id: 44
+  name: BACK WINDOW UNEXPECTED STALL
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{1}&$04 ?== $04
+    label: 'TRUE'
+- id: 45
+  name: BACK WINDOW TIMEOUT
+  local_id: $3C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{1}&$08 ?== $08
+    label: 'TRUE'
+- id: 46
+  name: BACK WINDOW FINISHED STATES
+  local_id: $3D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: NONE
+  - index: 1
+    condition: b{0}&$FF ?== $01
+    label: STOP BY REQUEST
+  - index: 2
+    condition: b{0}&$FF ?== $02
+    label: STOP BY FAULT
+  - index: 3
+    condition: b{0}&$FF ?== $03
+    label: STOP BY POSITIONING
+  - index: 4
+    condition: b{0}&$FF ?== $04
+    label: STOP BY STALL
+  - index: 5
+    condition: b{0}&$FF ?!= $04
+    label: ERROR
+- id: 47
+  name: BACK WINDOW LAST BLOCK POSITION
+  local_id: $3E
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 48
+  name: BACK WINDOW LAST BLOCK COUNTER
+  local_id: $3E
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 49
+  name: LATCH MOTOR STATE
+  local_id: $3F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: STOP
+  - index: 1
+    condition: b{0}&$FF ?== $01
+    label: MOVING
+  - index: 2
+    condition: b{0}&$FF ?!= $01
+    label: ERROR
+- id: 50
+  name: LATCH MOVING
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$01 ?== $01
+    label: 'TRUE'
+- id: 51
+  name: LATCH OPENING
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$02 ?== $02
+    label: 'TRUE'
+- id: 52
+  name: LATCH CLOSING
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$04 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$04 ?== $04
+    label: 'TRUE'
+- id: 53
+  name: LATCH TIMEOUT
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$08 ?== $08
+    label: 'TRUE'
+- id: 54
+  name: LATCH OUTPUT ERROR
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?== $00
+    label: 'FALSE'
+  - index: 1
+    condition: b{0}&$10 ?== $10
+    label: 'TRUE'
+- id: 55
+  name: RELEASED FUNCTION CODE
+  local_id: $50
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: START ROOF OPENING
+  - index: 1
+    condition: b{0}&$FF ?== $01
+    label: RESTART ROOF OPENING
+  - index: 2
+    condition: b{0}&$FF ?== $02
+    label: CHECK VALVES ROOF OPENING
+  - index: 3
+    condition: b{0}&$FF ?== $03
+    label: OPEN SIDE WINDOWS ROOF OPENING
+  - index: 4
+    condition: b{9}&$FF ?== $04
+    label: UNLOCK TONNEAU COVER ROOF OPENING
+  - index: 5
+    condition: b{0}&$FF ?== $05
+    label: OPEN TONNEAU COVER ROOF OPENING
+  - index: 6
+    condition: b{0}&$FF ?== $06
+    label: UNLOCK ROOF LATCH ROOF OPENING
+  - index: 7
+    condition: b{0}&$FF ?== $07
+    label: SHORT DROP BACK WINDOW ROOF OPENING
+  - index: 8
+    condition: b{0}&$FF ?== $08
+    label: OPEN MAIN ROOF ROOF OPENING
+  - index: 9
+    condition: b{0}&$FF ?== $09
+    label: OPEN BACK WINDOW ROOF OPENING
+  - index: 10
+    condition: b{0}&$FF ?== $0A
+    label: CLOSE TONNEAU COVER ROOF OPENING
+  - index: 11
+    condition: b{0}&$FF ?== $0B
+    label: HYDRAULIC POST RUN ROOF OPENING
+  - index: 12
+    condition: b{0}&$FF ?== $0C
+    label: CLOSE BACK WINDOW ROOF OPENING
+  - index: 13
+    condition: b{0}&$FF ?== $0D
+    label: CLOSE SIDE WINDOWS ROOF OPENING
+  - index: 14
+    condition: b{0}&$FF ?== $0E
+    label: LOCK ROOF LATCH ROOF OPENING
+  - index: 15
+    condition: b{0}&$FF ?== $0F
+    label: START ROOF CLOSING
+  - index: 16
+    condition: b{0}&$FF ?== $10
+    label: RESRART ROOF CLOSING
+  - index: 17
+    condition: b{0}&$FF ?== $11
+    label: CHECK VALVES ROOF CLOSING
+  - index: 18
+    condition: b{0}&$FF ?== $12
+    label: OPEN SIDE WINDOWS ROOF CLOSING
+  - index: 19
+    condition: b{0}&$FF ?== $13
+    label: OPEN BACK WINDOW ROOF CLOSING
+  - index: 20
+    condition: b{0}&$FF ?== $14
+    label: UNLOCK ROOF LATCH ROOF CLOSING
+  - index: 21
+    condition: b{0}&$FF ?== $15
+    label: UNLOCK TONNEAU COVER ROOF CLOSING
+  - index: 22
+    condition: b{0}&$FF ?== $16
+    label: OPEN TONNEAU COVER ROOF CLOSING
+  - index: 23
+    condition: b{0}&$FF ?== $17
+    label: CLOSE MAIN ROOF ROOF CLOSING
+  - index: 24
+    condition: b{0}&$FF ?== $18
+    label: LOCK ROOF LATCH ROOF CLOSING
+  - index: 25
+    condition: b{0}&$FF ?== $19
+    label: CLOSE TONNEAU COVER STEP1 ROOF CLOSING
+  - index: 26
+    condition: b{0}&$FF ?== $1A
+    label: CLOSE TONNEAU COVER STEP2 ROOF CLOSING
+  - index: 27
+    condition: b{0}&$FF ?== $1B
+    label: HYDRAULIC POST RUN ROOF CLOSING
+  - index: 28
+    condition: b{0}&$FF ?== $1C
+    label: CLOSE SIDE WINDOWS ROOF CLOSING
+  - index: 29
+    condition: b{0}&$FF ?== $1D
+    label: CLOSE BACK WINDOW ROOF CLOSING
+  - index: 30
+    condition: b{0}&$FF ?== $1E
+    label: PRE HOLD MODE
+  - index: 31
+    condition: b{0}&$FF ?== $1F
+    label: HOLD MODE
+  - index: 32
+    condition: b{0}&$FF ?== $20
+    label: POWER DOWN MODE
+  - index: 33
+    condition: b{0}&$FF ?== $21
+    label: START BACK WINDOW OPENING
+  - index: 34
+    condition: b{0}&$FF ?== $22
+    label: OPEN BACK WINDOW
+  - index: 35
+    condition: b{0}&$FF ?== $23
+    label: START BACK WINDOW OPENING
+  - index: 36
+    condition: b{0}&$FF ?== $24
+    label: CLOSE BACK WINDOW
+  - index: 37
+    condition: b{0}&$FF ?== $FF
+    label: DEFAULT
+- id: 56
+  name: REJECTED FUNCTION 0
+  local_id: $51
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: START ROOF OPENING
+  - index: 1
+    condition: b{0}&$FF ?== $01
+    label: RESTART ROOF OPENING
+  - index: 2
+    condition: b{0}&$FF ?== $02
+    label: CHECK VALVES ROOF OPENING
+  - index: 3
+    condition: b{0}&$FF ?== $03
+    label: OPEN SIDE WINDOWS ROOF OPENING
+  - index: 4
+    condition: b{9}&$FF ?== $04
+    label: UNLOCK TONNEAU COVER ROOF OPENING
+  - index: 5
+    condition: b{0}&$FF ?== $05
+    label: OPEN TONNEAU COVER ROOF OPENING
+  - index: 6
+    condition: b{0}&$FF ?== $06
+    label: UNLOCK ROOF LATCH ROOF OPENING
+  - index: 7
+    condition: b{0}&$FF ?== $07
+    label: SHORT DROP BACK WINDOW ROOF OPENING
+  - index: 8
+    condition: b{0}&$FF ?== $08
+    label: OPEN MAIN ROOF ROOF OPENING
+  - index: 9
+    condition: b{0}&$FF ?== $09
+    label: OPEN BACK WINDOW ROOF OPENING
+  - index: 10
+    condition: b{0}&$FF ?== $0A
+    label: CLOSE TONNEAU COVER ROOF OPENING
+  - index: 11
+    condition: b{0}&$FF ?== $0B
+    label: HYDRAULIC POST RUN ROOF OPENING
+  - index: 12
+    condition: b{0}&$FF ?== $0C
+    label: CLOSE BACK WINDOW ROOF OPENING
+  - index: 13
+    condition: b{0}&$FF ?== $0D
+    label: CLOSE SIDE WINDOWS ROOF OPENING
+  - index: 14
+    condition: b{0}&$FF ?== $0E
+    label: LOCK ROOF LATCH ROOF OPENING
+  - index: 15
+    condition: b{0}&$FF ?== $0F
+    label: START ROOF CLOSING
+  - index: 16
+    condition: b{0}&$FF ?== $10
+    label: RESRART ROOF CLOSING
+  - index: 17
+    condition: b{0}&$FF ?== $11
+    label: CHECK VALVES ROOF CLOSING
+  - index: 18
+    condition: b{0}&$FF ?== $12
+    label: OPEN SIDE WINDOWS ROOF CLOSING
+  - index: 19
+    condition: b{0}&$FF ?== $13
+    label: OPEN BACK WINDOW ROOF CLOSING
+  - index: 20
+    condition: b{0}&$FF ?== $14
+    label: UNLOCK ROOF LATCH ROOF CLOSING
+  - index: 21
+    condition: b{0}&$FF ?== $15
+    label: UNLOCK TONNEAU COVER ROOF CLOSING
+  - index: 22
+    condition: b{0}&$FF ?== $16
+    label: OPEN TONNEAU COVER ROOF CLOSING
+  - index: 23
+    condition: b{0}&$FF ?== $17
+    label: CLOSE MAIN ROOF ROOF CLOSING
+  - index: 24
+    condition: b{0}&$FF ?== $18
+    label: LOCK ROOF LATCH ROOF CLOSING
+  - index: 25
+    condition: b{0}&$FF ?== $19
+    label: CLOSE TONNEAU COVER STEP1 ROOF CLOSING
+  - index: 26
+    condition: b{0}&$FF ?== $1A
+    label: CLOSE TONNEAU COVER STEP2 ROOF CLOSING
+  - index: 27
+    condition: b{0}&$FF ?== $1B
+    label: HYDRAULIC POST RUN ROOF CLOSING
+  - index: 28
+    condition: b{0}&$FF ?== $1C
+    label: CLOSE SIDE WINDOWS ROOF CLOSING
+  - index: 29
+    condition: b{0}&$FF ?== $1D
+    label: CLOSE BACK WINDOW ROOF CLOSING
+  - index: 30
+    condition: b{0}&$FF ?== $1E
+    label: PRE HOLD MODE
+  - index: 31
+    condition: b{0}&$FF ?== $1F
+    label: HOLD MODE
+  - index: 32
+    condition: b{0}&$FF ?== $20
+    label: POWER DOWN MODE
+  - index: 33
+    condition: b{0}&$FF ?== $21
+    label: START BACK WINDOW OPENING
+  - index: 34
+    condition: b{0}&$FF ?== $22
+    label: OPEN BACK WINDOW
+  - index: 35
+    condition: b{0}&$FF ?== $23
+    label: START BACK WINDOW OPENING
+  - index: 36
+    condition: b{0}&$FF ?== $24
+    label: CLOSE BACK WINDOW
+  - index: 37
+    condition: b{0}&$FF ?== $FF
+    label: DEFAULT
+- id: 57
+  name: REJECTED FUNCTION 1
+  local_id: $52
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: START ROOF OPENING
+  - index: 1
+    condition: b{0}&$FF ?== $01
+    label: RESTART ROOF OPENING
+  - index: 2
+    condition: b{0}&$FF ?== $02
+    label: CHECK VALVES ROOF OPENING
+  - index: 3
+    condition: b{0}&$FF ?== $03
+    label: OPEN SIDE WINDOWS ROOF OPENING
+  - index: 4
+    condition: b{9}&$FF ?== $04
+    label: UNLOCK TONNEAU COVER ROOF OPENING
+  - index: 5
+    condition: b{0}&$FF ?== $05
+    label: OPEN TONNEAU COVER ROOF OPENING
+  - index: 6
+    condition: b{0}&$FF ?== $06
+    label: UNLOCK ROOF LATCH ROOF OPENING
+  - index: 7
+    condition: b{0}&$FF ?== $07
+    label: SHORT DROP BACK WINDOW ROOF OPENING
+  - index: 8
+    condition: b{0}&$FF ?== $08
+    label: OPEN MAIN ROOF ROOF OPENING
+  - index: 9
+    condition: b{0}&$FF ?== $09
+    label: OPEN BACK WINDOW ROOF OPENING
+  - index: 10
+    condition: b{0}&$FF ?== $0A
+    label: CLOSE TONNEAU COVER ROOF OPENING
+  - index: 11
+    condition: b{0}&$FF ?== $0B
+    label: HYDRAULIC POST RUN ROOF OPENING
+  - index: 12
+    condition: b{0}&$FF ?== $0C
+    label: CLOSE BACK WINDOW ROOF OPENING
+  - index: 13
+    condition: b{0}&$FF ?== $0D
+    label: CLOSE SIDE WINDOWS ROOF OPENING
+  - index: 14
+    condition: b{0}&$FF ?== $0E
+    label: LOCK ROOF LATCH ROOF OPENING
+  - index: 15
+    condition: b{0}&$FF ?== $0F
+    label: START ROOF CLOSING
+  - index: 16
+    condition: b{0}&$FF ?== $10
+    label: RESRART ROOF CLOSING
+  - index: 17
+    condition: b{0}&$FF ?== $11
+    label: CHECK VALVES ROOF CLOSING
+  - index: 18
+    condition: b{0}&$FF ?== $12
+    label: OPEN SIDE WINDOWS ROOF CLOSING
+  - index: 19
+    condition: b{0}&$FF ?== $13
+    label: OPEN BACK WINDOW ROOF CLOSING
+  - index: 20
+    condition: b{0}&$FF ?== $14
+    label: UNLOCK ROOF LATCH ROOF CLOSING
+  - index: 21
+    condition: b{0}&$FF ?== $15
+    label: UNLOCK TONNEAU COVER ROOF CLOSING
+  - index: 22
+    condition: b{0}&$FF ?== $16
+    label: OPEN TONNEAU COVER ROOF CLOSING
+  - index: 23
+    condition: b{0}&$FF ?== $17
+    label: CLOSE MAIN ROOF ROOF CLOSING
+  - index: 24
+    condition: b{0}&$FF ?== $18
+    label: LOCK ROOF LATCH ROOF CLOSING
+  - index: 25
+    condition: b{0}&$FF ?== $19
+    label: CLOSE TONNEAU COVER STEP1 ROOF CLOSING
+  - index: 26
+    condition: b{0}&$FF ?== $1A
+    label: CLOSE TONNEAU COVER STEP2 ROOF CLOSING
+  - index: 27
+    condition: b{0}&$FF ?== $1B
+    label: HYDRAULIC POST RUN ROOF CLOSING
+  - index: 28
+    condition: b{0}&$FF ?== $1C
+    label: CLOSE SIDE WINDOWS ROOF CLOSING
+  - index: 29
+    condition: b{0}&$FF ?== $1D
+    label: CLOSE BACK WINDOW ROOF CLOSING
+  - index: 30
+    condition: b{0}&$FF ?== $1E
+    label: PRE HOLD MODE
+  - index: 31
+    condition: b{0}&$FF ?== $1F
+    label: HOLD MODE
+  - index: 32
+    condition: b{0}&$FF ?== $20
+    label: POWER DOWN MODE
+  - index: 33
+    condition: b{0}&$FF ?== $21
+    label: START BACK WINDOW OPENING
+  - index: 34
+    condition: b{0}&$FF ?== $22
+    label: OPEN BACK WINDOW
+  - index: 35
+    condition: b{0}&$FF ?== $23
+    label: START BACK WINDOW OPENING
+  - index: 36
+    condition: b{0}&$FF ?== $24
+    label: CLOSE BACK WINDOW
+  - index: 37
+    condition: b{0}&$FF ?== $FF
+    label: DEFAULT
+- id: 58
+  name: Physical Layer Channel Configuration - Network ID - Last Channel
+  local_id: $53
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: START ROOF OPENING
+  - index: 1
+    condition: b{0}&$FF ?== $01
+    label: RESTART ROOF OPENING
+  - index: 2
+    condition: b{0}&$FF ?== $02
+    label: CHECK VALVES ROOF OPENING
+  - index: 3
+    condition: b{0}&$FF ?== $03
+    label: OPEN SIDE WINDOWS ROOF OPENING
+  - index: 4
+    condition: b{9}&$FF ?== $04
+    label: UNLOCK TONNEAU COVER ROOF OPENING
+  - index: 5
+    condition: b{0}&$FF ?== $05
+    label: OPEN TONNEAU COVER ROOF OPENING
+  - index: 6
+    condition: b{0}&$FF ?== $06
+    label: UNLOCK ROOF LATCH ROOF OPENING
+  - index: 7
+    condition: b{0}&$FF ?== $07
+    label: SHORT DROP BACK WINDOW ROOF OPENING
+  - index: 8
+    condition: b{0}&$FF ?== $08
+    label: OPEN MAIN ROOF ROOF OPENING
+  - index: 9
+    condition: b{0}&$FF ?== $09
+    label: OPEN BACK WINDOW ROOF OPENING
+  - index: 10
+    condition: b{0}&$FF ?== $0A
+    label: CLOSE TONNEAU COVER ROOF OPENING
+  - index: 11
+    condition: b{0}&$FF ?== $0B
+    label: HYDRAULIC POST RUN ROOF OPENING
+  - index: 12
+    condition: b{0}&$FF ?== $0C
+    label: CLOSE BACK WINDOW ROOF OPENING
+  - index: 13
+    condition: b{0}&$FF ?== $0D
+    label: CLOSE SIDE WINDOWS ROOF OPENING
+  - index: 14
+    condition: b{0}&$FF ?== $0E
+    label: LOCK ROOF LATCH ROOF OPENING
+  - index: 15
+    condition: b{0}&$FF ?== $0F
+    label: START ROOF CLOSING
+  - index: 16
+    condition: b{0}&$FF ?== $10
+    label: RESRART ROOF CLOSING
+  - index: 17
+    condition: b{0}&$FF ?== $11
+    label: CHECK VALVES ROOF CLOSING
+  - index: 18
+    condition: b{0}&$FF ?== $12
+    label: OPEN SIDE WINDOWS ROOF CLOSING
+  - index: 19
+    condition: b{0}&$FF ?== $13
+    label: OPEN BACK WINDOW ROOF CLOSING
+  - index: 20
+    condition: b{0}&$FF ?== $14
+    label: UNLOCK ROOF LATCH ROOF CLOSING
+  - index: 21
+    condition: b{0}&$FF ?== $15
+    label: UNLOCK TONNEAU COVER ROOF CLOSING
+  - index: 22
+    condition: b{0}&$FF ?== $16
+    label: OPEN TONNEAU COVER ROOF CLOSING
+  - index: 23
+    condition: b{0}&$FF ?== $17
+    label: CLOSE MAIN ROOF ROOF CLOSING
+  - index: 24
+    condition: b{0}&$FF ?== $18
+    label: LOCK ROOF LATCH ROOF CLOSING
+  - index: 25
+    condition: b{0}&$FF ?== $19
+    label: CLOSE TONNEAU COVER STEP1 ROOF CLOSING
+  - index: 26
+    condition: b{0}&$FF ?== $1A
+    label: CLOSE TONNEAU COVER STEP2 ROOF CLOSING
+  - index: 27
+    condition: b{0}&$FF ?== $1B
+    label: HYDRAULIC POST RUN ROOF CLOSING
+  - index: 28
+    condition: b{0}&$FF ?== $1C
+    label: CLOSE SIDE WINDOWS ROOF CLOSING
+  - index: 29
+    condition: b{0}&$FF ?== $1D
+    label: CLOSE BACK WINDOW ROOF CLOSING
+  - index: 30
+    condition: b{0}&$FF ?== $1E
+    label: PRE HOLD MODE
+  - index: 31
+    condition: b{0}&$FF ?== $1F
+    label: HOLD MODE
+  - index: 32
+    condition: b{0}&$FF ?== $20
+    label: POWER DOWN MODE
+  - index: 33
+    condition: b{0}&$FF ?== $21
+    label: START BACK WINDOW OPENING
+  - index: 34
+    condition: b{0}&$FF ?== $22
+    label: OPEN BACK WINDOW
+  - index: 35
+    condition: b{0}&$FF ?== $23
+    label: START BACK WINDOW OPENING
+  - index: 36
+    condition: b{0}&$FF ?== $24
+    label: CLOSE BACK WINDOW
+  - index: 37
+    condition: b{0}&$FF ?== $FF
+    label: DEFAULT
+- id: 59
+  name: ROOF NOT LOCKED COUNTER
+  local_id: $60
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 60
+  name: ROOF NOT LOCKED VEHICLE SPEED LAST OCCURRENCE
+  local_id: $60
+  service: kwp_local
+  type: float
+  formula: b{2}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 61
+  name: ROOF NOT LOCKED ODOMETER LAST OCCURRENCE
+  local_id: $60
+  service: kwp_local
+  type: float
+  formula: b{3,4}*20
+  unit: 'Km '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 62
+  name: ROOF NOT LOCKED MAX SPEED
+  local_id: $60
+  service: kwp_local
+  type: float
+  formula: b{5}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 63
+  name: ROOF NOT LOCKED ODOMETER AT MAX SPEED
+  local_id: $60
+  service: kwp_local
+  type: float
+  formula: b{6,7}*20
+  unit: 'Km '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 64
+  name: SINCOM AND FACTORY
+  local_id: $83
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 65
+  name: ECU SERIAL NUMBER
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: INVALID SENSOR COMBINATION
+  local_id: $90 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 1
+  name: SUPPLY VOLTAGE OUT OF RANGE
+  local_id: $90 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 2
+  name: BACK WINDOW TIME OUT
+  local_id: $90 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 3
+  name: HYDRAULIC MOVEMENT TIMEOUT
+  local_id: $90 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 4
+  name: ROOFELATCH TIMEOUT
+  local_id: $90 $04
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 5
+  name: WINDOW TIMEOUT
+  local_id: $90 $05
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 6
+  name: TEMPERATURE OUTPUT STAGE TOO HOT
+  local_id: $90 $10
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 7
+  name: TEMPERATURE HYDRAULIC PUMP TOO HOT
+  local_id: $90 $11
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 8
+  name: TEMPERATURE HYDRAULIC VALVES TOO HOT
+  local_id: $90 $12
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 9
+  name: TEMPERATURE BACK WINDOW MOTOR TOO HOT
+  local_id: $90 $13
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 10
+  name: TEMPERATURE ROOF LATCH MOTOR TOO HOT
+  local_id: $90 $14
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 11
+  name: INTERNAL VOLTAGE 5V
+  local_id: $91 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 12
+  name: TEMPERATURE SENSOR OUTPUT STAGE DEFECT
+  local_id: $92 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 13
+  name: HALL SENSOR HS10 (MAIN ROOF CLOSED/FRONT LATCH READY TO LOCK)
+  local_id: $93 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 14
+  name: HALL SENSOR HS11 (FRONT LATCH CLOSED)
+  local_id: $93 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 15
+  name: MICROSWITCH MS12 (FRONT LATCH/ROOF LATCH UNLOCKED)
+  local_id: $93 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 16
+  name: MICROSWITCH MS13 (FRONT LATCH/ROOF LATCH LOCED)
+  local_id: $93 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 17
+  name: HALL SENSOR HS31 (MAIN ROOF OPEN)
+  local_id: $93 $04
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 18
+  name: HALL SENSOR HS40 (TONNEAU COVER CLOSED LEFT HAND SIDE)
+  local_id: $93 $05
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 19
+  name: HALL SENSOR HS41 (TONNEAU COVER CLOSED RIGHT HAND SIDE)
+  local_id: $93 $06
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 20
+  name: HALL SENSOR HS43 (TONNEAU COVER COMPLETELY OPEN)
+  local_id: $93 $07
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 21
+  name: CONTROL BUTTON ROOF OPEN
+  local_id: $94 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 22
+  name: CONTROL BUTTON ROOF CLOSE
+  local_id: $94 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 23
+  name: CONTROL BUTTON BACK WINDOW OPEN
+  local_id: $94 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 24
+  name: CONTROL BUTTON BACK WINDOW CLOSE
+  local_id: $94 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 25
+  name: HYDRAULIC VALVE S1
+  local_id: $95 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 26
+  name: HYDRAULIC VALVE S2
+  local_id: $95 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 27
+  name: HYDRAULIC VALVE S3
+  local_id: $95 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 28
+  name: HYDRAULIC VALVE S4
+  local_id: $95 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 29
+  name: HYDRAULIC PUMP
+  local_id: $95 $10
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 30
+  name: EDRIVE ROOF LATCH
+  local_id: $95 $20
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 31
+  name: EDRIVE BACK WINDOW
+  local_id: $95 $21
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 32
+  name: BACK INDOW FUNCTION
+  local_id: $95 $22
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 33
+  name: AUDIO AMPLIFIER OUTPT
+  local_id: $95 $30
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 34
+  name: ECU INTERNAL ERROR
+  local_id: $95 $40
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 35
+  name: EEPROM ERROR
+  local_id: $95 $50
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 36
+  name: ERROR NODE NBC
+  local_id: $97 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 37
+  name: ERROR NODE NPG
+  local_id: $97 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 38
+  name: ERROR NODE NPP
+  local_id: $97 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+- id: 39
+  name: BUS CAN OFF
+  local_id: $D6 $02
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+environmental_conditions:
+- id: 0
+  name: ROOF MOVEMENT CYCLES
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{7,8}
+  decimals: 0
+- id: 1
+  name: REJECTED FUNCTION CODE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&$FF ?== $00
+    label: START ROOF OPENING
+  - index: 1
+    condition: b{9}&$FF ?== $01
+    label: RESTART ROOF OPENING
+  - index: 2
+    condition: b{9}&$FF ?== $02
+    label: CHECK VALVES ROOF OPENING
+  - index: 3
+    condition: b{9}&$FF ?== $03
+    label: OPEN SIDE WINDOWS ROOF OPENING
+  - index: 4
+    condition: b{9}&$FF ?== $04
+    label: UNLOCK TONNEAU COVER ROOF OPENING
+  - index: 5
+    condition: b{9}&$FF ?== $05
+    label: OPEN TONNEAU COVER ROOF OPENING
+  - index: 6
+    condition: b{9}&$FF ?== $06
+    label: UNLOCK ROOF LATCH ROOF OPENING
+  - index: 7
+    condition: b{9}&$FF ?== $07
+    label: SHORT DROP BACK WINDOW ROOF OPENING
+  - index: 8
+    condition: b{9}&$FF ?== $08
+    label: OPEN MAIN ROOF ROOF OPENING
+  - index: 9
+    condition: b{9}&$FF ?== $09
+    label: OPEN BACK WINDOW ROOF OPENING
+  - index: 10
+    condition: b{9}&$FF ?== $0A
+    label: CLOSE TONNEAU COVER ROOF OPENING
+  - index: 11
+    condition: b{9}&$FF ?== $0B
+    label: HYDRAULIC POST RUN ROOF OPENING
+  - index: 12
+    condition: b{9}&$FF ?== $0C
+    label: CLOSE BACK WINDOW ROOF OPENING
+  - index: 13
+    condition: b{9}&$FF ?== $0D
+    label: CLOSE SIDE WINDOWS ROOF OPENING
+  - index: 14
+    condition: b{9}&$FF ?== $0E
+    label: LOCK ROOF LATCH ROOF OPENING
+  - index: 15
+    condition: b{9}&$FF ?== $0F
+    label: START ROOF CLOSING
+  - index: 16
+    condition: b{9}&$FF ?== $10
+    label: RESRART ROOF CLOSING
+  - index: 17
+    condition: b{9}&$FF ?== $11
+    label: CHECK VALVES ROOF CLOSING
+  - index: 18
+    condition: b{9}&$FF ?== $12
+    label: OPEN SIDE WINDOWS ROOF CLOSING
+  - index: 19
+    condition: b{9}&$FF ?== $13
+    label: OPEN BACK WINDOW ROOF CLOSING
+  - index: 20
+    condition: b{9}&$FF ?== $14
+    label: UNLOCK ROOF LATCH ROOF CLOSING
+  - index: 21
+    condition: b{9}&$FF ?== $15
+    label: UNLOCK TONNEAU COVER ROOF CLOSING
+  - index: 22
+    condition: b{9}&$FF ?== $16
+    label: OPEN TONNEAU COVER ROOF CLOSING
+  - index: 23
+    condition: b{9}&$FF ?== $17
+    label: CLOSE MAIN ROOF ROOF CLOSING
+  - index: 24
+    condition: b{9}&$FF ?== $18
+    label: LOCK ROOF LATCH ROOF CLOSING
+  - index: 25
+    condition: b{9}&$FF ?== $19
+    label: CLOSE TONNEAU COVER STEP1 ROOF CLOSING
+  - index: 26
+    condition: b{9}&$FF ?== $1A
+    label: CLOSE TONNEAU COVER STEP2 ROOF CLOSING
+  - index: 27
+    condition: b{9}&$FF ?== $1B
+    label: HYDRAULIC POST RUN ROOF CLOSING
+  - index: 28
+    condition: b{9}&$FF ?== $1C
+    label: CLOSE SIDE WINDOWS ROOF CLOSING
+  - index: 29
+    condition: b{9}&$FF ?== $1D
+    label: CLOSE BACK WINDOW ROOF CLOSING
+  - index: 30
+    condition: b{9}&$FF ?== $1E
+    label: PRE HOLD MODE
+  - index: 31
+    condition: b{9}&$FF ?== $1F
+    label: HOLD MODE
+  - index: 32
+    condition: b{9}&$FF ?== $20
+    label: POWER DOWN MODE
+  - index: 33
+    condition: b{9}&$FF ?== $21
+    label: START BACK WINDOW OPENING
+  - index: 34
+    condition: b{9}&$FF ?== $22
+    label: OPEN BACK WINDOW
+  - index: 35
+    condition: b{9}&$FF ?== $23
+    label: START BACK WINDOW OPENING
+  - index: 36
+    condition: b{9}&$FF ?== $24
+    label: CLOSE BACK WINDOW
+  - index: 37
+    condition: b{9}&$FF ?== $FF
+    label: DEFAULT
+- id: 2
+  name: BATTERY VOLTAGE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{10}*0.1
+  unit: V
+  decimals: 1
+- id: 3
+  name: HALL SENSOR HS43 (TONNEAU COVER COMPLETELY OPEN)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$03 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{11}&$03 ?== $01
+    label: ACTIVE
+  - index: 2
+    condition: b{11}&$03 ?!= $01
+    label: ERROR
+- id: 4
+  name: HALL SENSOR HS41 (TONNEAU COVER CLOSED RIGHT HAND SIDE)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$0C ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{11}&$0C ?== $04
+    label: ACTIVE
+  - index: 2
+    condition: b{11}&$0C ?!= $04
+    label: ERROR
+- id: 5
+  name: HALL SENSOR HS40 (TONNEAU COVER CLOSED LEFT HAND SIDE)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$30 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{11}&$30 ?== $10
+    label: ACTIVE
+  - index: 2
+    condition: b{11}&$30 ?!= $10
+    label: ERROR
+- id: 6
+  name: HALL SENSOR HS31 (MAIN ROOF OPEN)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{11}&$C0 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{11}&$C0 ?== $40
+    label: ACTIVE
+  - index: 2
+    condition: b{11}&$C0 ?!= $40
+    label: ERROR
+- id: 7
+  name: HALL SENSOR HS10 (MAIN ROOF CLOSED/FRONT LATCH READY TO LOCK)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$03 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{12}&$03 ?== $01
+    label: ACTIVE
+  - index: 2
+    condition: b{12}&$03 ?!= $01
+    label: ERROR
+- id: 8
+  name: MICROSWITCH MS13 (FRONT LATCH/ROOF LATCH LOCED)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$0C ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{12}&$0C ?== $04
+    label: ACTIVE
+  - index: 2
+    condition: b{12}&$0C ?!= $04
+    label: ERROR
+- id: 9
+  name: MICROSWITCH MS12 (FRONT LATCH/ROOF LATCH UNLOCKED)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$30 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{12}&$30 ?== $10
+    label: ACTIVE
+  - index: 2
+    condition: b{12}&$30 ?!= $10
+    label: ERROR
+- id: 10
+  name: HALL SENSOR HS11 (FRONT LATCH CLOSED)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{12}&$C0 ?== $00
+    label: INACTIVE
+  - index: 1
+    condition: b{12}&$C0 ?== $40
+    label: ACTIVE
+  - index: 2
+    condition: b{12}&$C0 ?!= $40
+    label: ERROR
+- id: 11
+  name: 'VEHICLE SPEED:'
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{13}
+  unit: Km/h
+  decimals: 0
+- id: 12
+  name: ODOMETER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{14,15}*20
+  unit: 'Km '
+  decimals: 0
+- id: 13
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{16}
+  unit: event
+  decimals: 0
+procedures:
+- id: 0
+  name: HYDRAULIC VALVE S1 ACTIVE
+  local_id: $30 $01 $07 $FF
+  init_bytes: $30 $01 $00
+- id: 1
+  name: HYDRAULIC VALVE S1 INACTIVE
+  local_id: $30 $01 $07 $00
+  init_bytes: $30 $01 $00
+- id: 2
+  name: HYDRAULIC VALVE S2 ACTIVE
+  local_id: $30 $02 $07 $FF
+  init_bytes: $30 $02 $00
+- id: 3
+  name: HYDRAULIC VALVE S2 INACTIVE
+  local_id: $30 $02 $07 $00
+  init_bytes: $30 $02 $00
+- id: 4
+  name: HYDRAULIC VALVE S3 ACTIVE
+  local_id: $30 $03 $07 $FF
+  init_bytes: $30 $03 $00
+- id: 5
+  name: HYDRAULIC VALVE S3 INACTIVE
+  local_id: $30 $03 $07 $00
+  init_bytes: $30 $03 $00
+- id: 6
+  name: HYDRAULIC VALVE S4 ACTIVE
+  local_id: $30 $04 $07 $FF
+  init_bytes: $30 $04 $00
+- id: 7
+  name: HYDRAULIC VALVE S4 INACTIVE
+  local_id: $30 $04 $07 $00
+  init_bytes: $30 $04 $00
+- id: 8
+  name: HYDRAULIC PUMP ACTIVE
+  local_id: $30 $05 $07 $FF
+  init_bytes: $30 $05 $00
+- id: 9
+  name: HYDRAULIC PUMP INACTIVE
+  local_id: $30 $05 $07 $00
+  init_bytes: $30 $05 $00
+- id: 10
+  name: BACK WINDOW CLOSE
+  local_id: $30 $06 $07 $01
+  init_bytes: $30 $06 $00
+- id: 11
+  name: BACK WINDOW OPEN
+  local_id: $30 $06 $07 $06
+  init_bytes: $30 $06 $00
+- id: 12
+  name: LATCH STOP
+  local_id: $30 $07 $07 $00
+  init_bytes: $30 $07 $00
+- id: 13
+  name: LATCH MOVE OPEN
+  local_id: $30 $07 $07 $01
+  init_bytes: $30 $07 $00
+- id: 14
+  name: LATCH MOVE CLOSE
+  local_id: $30 $07 $07 $02
+  init_bytes: $30 $07 $00
+- id: 15
+  name: LATCH UNLOCK
+  local_id: $30 $07 $07 $03
+  init_bytes: $30 $07 $00
+- id: 16
+  name: LATCH LOCK
+  local_id: $30 $07 $07 $04
+  init_bytes: $30 $07 $00
+- id: 17
+  name: AUDIO AMPLIFIER ACTIVE
+  local_id: $30 $07 $08 $FF
+  init_bytes: $30 $08 $00
+- id: 18
+  name: AUDIO AMPLIFIER INACTIVE
+  local_id: $30 $07 $08 $00
+  init_bytes: $30 $08 $00

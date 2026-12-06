@@ -1,0 +1,3953 @@
+id: 403
+name: INSTRUMENT PANEL NODE [NQS]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 133
+  tx_id: 1968
+  rx_id: 1987
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 108
+  - 109
+  - 110
+  - 107
+  - 3
+  - 99
+  - 28
+  - 100
+  - 103
+  - 104
+  - 101
+  - 106
+  - 105
+  - 4
+  - 5
+  - 14
+  - 16
+  - 15
+  - 19
+  - 20
+  - 26
+  - 27
+  - 46
+  - 47
+  - 48
+  - 6
+  - 7
+  - 8
+  - 13
+  - 9
+  - 17
+  - 10
+  - 29
+  - 11
+  - 12
+  - 18
+  - 23
+  - 21
+  - 22
+  - 247
+  - 248
+  - 249
+  - 250
+  - 251
+  - 252
+  - 253
+  - 24
+  - 25
+  - 254
+  - 0
+  - 1
+  - 2
+- id: 2
+  name: CCM Service
+  parameter_ids:
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+- id: 3
+  name: DISCS WEAR
+  parameter_ids:
+  - 174
+  - 175
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+  - 130
+  - 131
+  - 132
+  - 133
+  - 134
+  - 135
+  - 136
+  - 137
+  - 138
+  - 139
+  - 140
+  - 141
+  - 142
+  - 143
+  - 144
+  - 145
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 153
+  - 154
+  - 155
+  - 156
+  - 157
+  - 158
+  - 159
+  - 160
+  - 161
+  - 162
+  - 163
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  - 170
+  - 171
+  - 172
+  - 173
+  - 176
+  - 177
+  - 178
+  - 179
+  - 180
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  - 192
+  - 193
+  - 194
+  - 195
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+  - 230
+  - 231
+  - 239
+  - 238
+  - 237
+  - 236
+  - 235
+  - 234
+  - 233
+  - 232
+  - 240
+  - 241
+  - 242
+  - 243
+  - 244
+  - 245
+  - 246
+- id: 4
+  name: SERVICE
+  parameter_ids:
+  - 3
+  - 30
+  - 38
+  - 31
+  - 39
+  - 32
+  - 40
+  - 33
+  - 41
+  - 34
+  - 42
+  - 35
+  - 43
+  - 36
+  - 44
+  - 37
+  - 45
+  - 49
+  - 50
+  - 255
+  - 256
+  - 257
+  - 259
+  - 258
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: 'Current software version:'
+  local_id: $01
+  service: kwp_local
+  type: int
+  formula: 'b{0,1,2,3,4,5,6} '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: ' '
+- id: 1
+  name: 'PROG. DATE:'
+  local_id: $01
+  service: kwp_local
+  type: int
+  formula: b{8,9,10,11,12,13,14,15,16,17,18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: LOADER
+  local_id: $01
+  service: kwp_local
+  type: int
+  formula: b{20,21,22,23,24,25,26}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: ODOMETER
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3} / 50
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: SEAT BELT BUZZER
+  local_id: $24
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?==$01
+    label: ON
+  - index: 1
+    condition: b{1}&$01 ?==$00
+    label: OFF
+- id: 5
+  name: KAVLICO
+  local_id: $24
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?==$02
+    label: PRESENT
+  - index: 1
+    condition: b{1}&$02 ?==$00
+    label: ABSENT
+- id: 6
+  name: DISTANCE MU (KM - MI)
+  local_id: $25
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?==$01
+    label: mi
+  - index: 1
+    condition: b{1}&$01 ?==$00
+    label: Km
+- id: 7
+  name: SPEED MU (KM/H - MI/H)
+  local_id: $25
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?==$02
+    label: mph
+  - index: 1
+    condition: b{1}&$02 ?==$00
+    label: Km/h
+- id: 8
+  name: TEMPERATURE UM (°C - °F)
+  local_id: $25
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?==$04
+    label: °F
+  - index: 1
+    condition: b{1}&$04 ?==$00
+    label: °C
+- id: 9
+  name: PRESSURE MU (BAR - PSI)
+  local_id: $25
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?==$08
+    label: p.s.i
+  - index: 1
+    condition: b{1}&$08 ?==$00
+    label: bar
+- id: 10
+  name: FUEL CONSUMPTION MU (KM/L - L/100KM - MPG)
+  local_id: $25
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$30 ?==$00
+    label: Km/l
+  - index: 1
+    condition: b{1}&$30 ?==$10
+    label: l/100Km
+  - index: 2
+    condition: b{1}&$30 ?==$20
+    label: mpg (UK)
+  - index: 3
+    condition: b{1}&$30 ?!=$20
+    label: NOT DETECTED
+- id: 11
+  name: Ripetizioni Audio
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$01 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{0}&$01 ?==$01
+    label: ENABLED
+- id: 12
+  name: Ripetizioni Telefono
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$02 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{0}&$02 ?==$02
+    label: ENABLED
+- id: 13
+  name: DATE SETTING (DD-MM-YEAR - MM-DD-YEAR)
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$08 ?==$00
+    label: DD-MM-YEAR
+  - index: 1
+    condition: b{0}&$08 ?==$08
+    label: MM-DD-YEAR
+- id: 14
+  name: EQUALIZER BOSE
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$10 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{0}&$10 ?==$10
+    label: ENABLED
+- id: 15
+  name: Sblocco cassetto
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$20 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{0}&$20 ?==$20
+    label: ENABLED
+- id: 16
+  name: Stop and Go
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{0}&$40 ?==$40
+    label: ENABLED
+- id: 17
+  name: TIME SETTING (12H - 24H)
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?==$00
+    label: 24 h
+  - index: 1
+    condition: b{1}&$02 ?==$02
+    label: 12 h
+- id: 18
+  name: Ripetizione Giri Volante
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{1}&$04 ?==$04
+    label: ENABLED
+- id: 19
+  name: DOOR-LOCK
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$08 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{1}&$08 ?==$08
+    label: ENABLED
+- id: 20
+  name: DRIVER DOOR LOCK STATUS (OPEN CIRCUIT)
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$10 ?==$10
+    label: DISABLED
+  - index: 1
+    condition: b{1}&$10 ?==$00
+    label: ENABLED
+- id: 21
+  name: AUTOMATIC LOCK ENABLED / DISABLED CONDITION THROUGH CID
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$20 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{1}&$20 ?==$20
+    label: ENABLED
+- id: 22
+  name: TRIP ODOMETER ENABLED/DISABLED STATUS (B)
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$40 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{1}&$40 ?==$40
+    label: ENABLED
+- id: 23
+  name: TACHOMETER REPEAT ENABLED / DISABLED STATUS
+  local_id: $26
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$80 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{1}&$80 ?==$80
+    label: ENABLED
+- id: 24
+  name: 'ECU S/N:'
+  local_id: $27
+  service: kwp_local
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 25
+  name: PRODUCTION BATCH
+  local_id: $28
+  service: kwp_local
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 26
+  name: DAYLIGHT BACKLIGHTING LEVEL
+  local_id: $29
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 27
+  name: NIGHT BACKLIGHTING LEVEL
+  local_id: $2A
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 28
+  name: SPEED LIMIT
+  local_id: $2B
+  service: kwp_local
+  type: float
+  formula: 'b{0,1} '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 29
+  name: LANGUAGE
+  local_id: $2C
+  service: kwp_local
+  type: lookup
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0F) ?==$00
+    label: ITALIAN
+  - index: 1
+    condition: (b{0} & $0F) ?==$01
+    label: SPANISH
+  - index: 2
+    condition: (b{0} & $0F) ?==$02
+    label: ENGLISH
+  - index: 3
+    condition: (b{0} & $0F) ?==$03
+    label: FRENCH
+  - index: 4
+    condition: (b{0} & $0F) ?==$04
+    label: PORTUGUESE
+  - index: 5
+    condition: (b{0} & $0F) ?==$05
+    label: GERMAN
+  - index: 6
+    condition: (b{0} & $0F) ?==$06
+    label: DUTCH
+- id: 30
+  name: MAINTENANCE SERVICE COUPON 0 - KM
+  local_id: $2D
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3} / 50
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 31
+  name: SERVICE COUPON 1 - KM
+  local_id: $2D
+  service: kwp_local
+  type: float
+  formula: b{8,9,10,11} / 50
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 32
+  name: SERVICE COUPON 2 - KM
+  local_id: $2D
+  service: kwp_local
+  type: float
+  formula: b{16,17,18,19} / 50
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 33
+  name: SERVICE COUPON 3 - KM
+  local_id: $2D
+  service: kwp_local
+  type: float
+  formula: b{24,25,26,27} / 50
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 34
+  name: SERVICE COUPON 4 - KM
+  local_id: $2D
+  service: kwp_local
+  type: float
+  formula: b{32,33,34,35} / 50
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 35
+  name: SERVICE COUPON 5 - KM
+  local_id: $2D
+  service: kwp_local
+  type: float
+  formula: b{40,41,42,43} / 50
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 36
+  name: SERVICE COUPON 6 - KM
+  local_id: $2D
+  service: kwp_local
+  type: float
+  formula: b{48,49,50,51} / 50
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 37
+  name: SERVICE COUPON 7 - KM
+  local_id: $2D
+  service: kwp_local
+  type: float
+  formula: b{56,57,58,59} / 50
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 38
+  name: MAINTENANCE SERVICE COUPON 0 - DATE
+  local_id: '$2D '
+  service: kwp_local
+  type: int
+  formula: b{4,5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 39
+  name: SERVICE COUPON 1 - DATE
+  local_id: '$2D '
+  service: kwp_local
+  type: int
+  formula: b{12,13,14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 40
+  name: SERVICE COUPON 2 - DATE
+  local_id: '$2D '
+  service: kwp_local
+  type: int
+  formula: b{20,21,22,23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 41
+  name: SERVICE COUPON 3 - DATE
+  local_id: '$2D '
+  service: kwp_local
+  type: int
+  formula: b{28,29,30,31}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 42
+  name: SERVICE COUPON 4 - DATE
+  local_id: '$2D '
+  service: kwp_local
+  type: int
+  formula: b{36,37,38,39}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 43
+  name: SERVICE COUPON 5 - DATE
+  local_id: '$2D '
+  service: kwp_local
+  type: int
+  formula: b{44,45,46,47}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 44
+  name: SERVICE COUPON 6 - DATE
+  local_id: $2D
+  service: kwp_local
+  type: int
+  formula: b{52,53,54,55}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 45
+  name: SERVICE COUPON 7 - DATE
+  local_id: '$2D '
+  service: kwp_local
+  type: int
+  formula: b{60,61,62,63}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 46
+  name: EEPROM
+  local_id: $2E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$01 ?==$00
+    label: 256 BYTE
+  - index: 1
+    condition: b{1}&$01 ?==$01
+    label: 2K BYTE
+- id: 47
+  name: SENSORS' POWER SUPPLY
+  local_id: $2E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$02 ?==$00
+    label: ABSENT
+  - index: 1
+    condition: b{1}&$02 ?==$02
+    label: PRESENT
+- id: 48
+  name: '8-VOLT REGULATOR: CHECKOUT'
+  local_id: $2E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{1}&$04 ?==$00
+    label: DISABLED
+  - index: 1
+    condition: b{1}&$04 ?==$04
+    label: ENABLED
+- id: 49
+  name: LAST SERVICE - DATE
+  local_id: $31
+  service: kwp_local
+  type: int
+  formula: b{4,5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 51
+  name: CCM Service 1 - Coupon
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 52
+  name: CCM Service 1 - Distanza
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{1,2,3}
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 53
+  name: CCM Service 1 - Data
+  local_id: $34
+  service: kwp_local
+  type: int
+  formula: b{4,5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 54
+  name: Front CCM wear Percentage 1
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{8}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 55
+  name: Rear CCM wear Percentage 1
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{9}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 56
+  name: Wear Percentage Cleared 1
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{10}&FF ?== $01
+    label: FRONT
+  - index: 1
+    condition: b{10}&FF ?== $02
+    label: REAR
+  - index: 2
+    condition: b{10}&FF ?== $03
+    label: BOTH
+  - index: 3
+    condition: b{10}&FF ?!= $03
+    label: NOT DETECTED
+- id: 57
+  name: CCM Service 2 - Coupon
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 58
+  name: CCM Service 2 - Distanza
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{12,13,14}
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 59
+  name: CCM Service 2 - Data
+  local_id: $34
+  service: kwp_local
+  type: int
+  formula: b{15,16,17,18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 60
+  name: Front CCM wear Percentage 2
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{19}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 61
+  name: Rear CCM wear Percentage 2
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{20}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 62
+  name: Wear Percentage Cleared 2
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{21}&FF ?== $01
+    label: FRONT
+  - index: 1
+    condition: b{21}&FF ?== $02
+    label: REAR
+  - index: 2
+    condition: b{21}&FF ?== $03
+    label: BOTH
+  - index: 3
+    condition: b{21}&FF ?!= $03
+    label: NOT DETECTED
+- id: 63
+  name: CCM Service 3 - Coupon
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{22}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 64
+  name: CCM Service 3 - Distanza
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{23,24,25}
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 65
+  name: CCM Service 3 - Data
+  local_id: $34
+  service: kwp_local
+  type: int
+  formula: b{26,27,28,29}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 66
+  name: Front CCM wear Percentage 3
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{30}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 67
+  name: Rear CCM wear Percentage 3
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{31}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 68
+  name: Wear Percentage Cleared 3
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{32}&FF ?== $01
+    label: FRONT
+  - index: 1
+    condition: b{32}&FF ?== $02
+    label: REAR
+  - index: 2
+    condition: b{32}&FF ?== $03
+    label: BOTH
+  - index: 3
+    condition: b{32}&FF ?!= $03
+    label: NOT DETECTED
+- id: 69
+  name: CCM Service 4 - Coupon
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{33}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 70
+  name: CCM Service 4 - Distanza
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{34,35,36}
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 71
+  name: CCM Service 4 - Data
+  local_id: $34
+  service: kwp_local
+  type: int
+  formula: b{37,38,39,40}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 72
+  name: Front CCM wear Percentage 4
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{41}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 73
+  name: Rear CCM wear Percentage 4
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{42}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 74
+  name: Wear Percentage Cleared 4
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{43}&FF ?== $01
+    label: FRONT
+  - index: 1
+    condition: b{43}&FF ?== $02
+    label: REAR
+  - index: 2
+    condition: b{43}&FF ?== $03
+    label: BOTH
+  - index: 3
+    condition: b{43}&FF ?!= $03
+    label: NOT DETECTED
+- id: 75
+  name: CCM Service 5 - Coupon
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{44}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 76
+  name: CCM Service 5 - Distanza
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{45,46,47}
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 77
+  name: CCM Service 5 - Data
+  local_id: $34
+  service: kwp_local
+  type: int
+  formula: b{48,49,50,51}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 78
+  name: Front CCM wear Percentage 5
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{52}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 79
+  name: Rear CCM wear Percentage 5
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{53}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 80
+  name: Wear Percentage Cleared 5
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{54}&FF ?== $01
+    label: FRONT
+  - index: 1
+    condition: b{54}&FF ?== $02
+    label: REAR
+  - index: 2
+    condition: b{54}&FF ?== $03
+    label: BOTH
+  - index: 3
+    condition: b{54}&FF ?!= $03
+    label: NOT DETECTED
+- id: 81
+  name: CCM Service 6 - Coupon
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{55}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 82
+  name: CCM Service 6 - Distanza
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{56,57,58}
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 83
+  name: CCM Service 6 - Data
+  local_id: $34
+  service: kwp_local
+  type: int
+  formula: b{59,60,61,62}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 84
+  name: Front CCM wear Percentage 6
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{63}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 85
+  name: Rear CCM wear Percentage 6
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{64}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 86
+  name: Wear Percentage Cleared 6
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{65}&FF ?== $01
+    label: FRONT
+  - index: 1
+    condition: b{65}&FF ?== $02
+    label: REAR
+  - index: 2
+    condition: b{65}&FF ?== $03
+    label: BOTH
+  - index: 3
+    condition: b{65}&FF ?!= $03
+    label: NOT DETECTED
+- id: 87
+  name: CCM Service 7 - Coupon
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{66}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 88
+  name: CCM Service 7 - Distanza
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{67,68,69}
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 89
+  name: CCM Service 7 - Data
+  local_id: $34
+  service: kwp_local
+  type: int
+  formula: b{70,71,72,73}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 90
+  name: Front CCM wear Percentage 7
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{74}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 91
+  name: Rear CCM wear Percentage 7
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{75}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 92
+  name: Wear Percentage Cleared 7
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{76}&FF ?== $01
+    label: FRONT
+  - index: 1
+    condition: b{76}&FF ?== $02
+    label: REAR
+  - index: 2
+    condition: b{76}&FF ?== $03
+    label: BOTH
+  - index: 3
+    condition: b{76}&FF ?!= $03
+    label: NOT DETECTED
+- id: 93
+  name: CCM Service Coupon
+  local_id: $35
+  service: kwp_local
+  type: float
+  formula: b{0}
+  unit: event
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 94
+  name: CCM Last Service - Distanza
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: b{0,1,2}
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 95
+  name: CCM Last Service - Data
+  local_id: $38
+  service: kwp_local
+  type: int
+  formula: b{3,4,5,6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 96
+  name: Front CCM wear Percentage Last
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: b{7}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 97
+  name: Rear CCM wear Percentage Last
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: b{8}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 98
+  name: Wear Percentage Cleared Last
+  local_id: $38
+  service: kwp_local
+  type: lookup
+  formula: b{9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{9}&FF ?== $01
+    label: FRONT
+  - index: 1
+    condition: b{9}&FF ?== $02
+    label: REAR
+  - index: 2
+    condition: b{9}&FF ?== $03
+    label: BOTH
+  - index: 3
+    condition: b{9}&FF ?!= $03
+    label: NOT DETECTED
+- id: 99
+  name: CAR SPEED
+  local_id: $40
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: Km/h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 100
+  name: ENGINE REVOLUTION
+  local_id: $41
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 101
+  name: FUEL LEVEL
+  local_id: $42
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 103
+  name: OIL PRESSURE
+  local_id: $44
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: mBar
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 104
+  name: OIL TEMPERATURE
+  local_id: $45
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 105
+  name: GEAR ENGAGED
+  local_id: $46
+  service: kwp_local
+  type: lookup
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0F) ?==$01
+    label: GEAR 1
+  - index: 1
+    condition: (b{0} & $0F) ?==$02
+    label: GEAR 2
+  - index: 2
+    condition: (b{0} & $0F) ?==$03
+    label: GEAR 3
+  - index: 3
+    condition: (b{0} & $0F) ?==$04
+    label: GEAR 4
+  - index: 4
+    condition: (b{0} & $0F) ?==$05
+    label: GEAR 5
+  - index: 5
+    condition: (b{0} & $0F) ?==$06
+    label: GEAR 6
+  - index: 6
+    condition: (b{0} & $0F) ?==$08
+    label: SEGMENTS TURNED ON
+  - index: 7
+    condition: (b{0} & $0F) ?==$0D
+    label: LAUNCH
+  - index: 8
+    condition: (b{0} & $0F) ?==$0E
+    label: REVERSE GEAR
+  - index: 9
+    condition: (b{0} & $0F) ?==$0F
+    label: NEUTRAL
+- id: 106
+  name: OUTSIDE TEMPERATURE
+  local_id: $47
+  service: kwp_local
+  type: float
+  formula: s{0,1}
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 107
+  name: BATTERY VOLTAGE
+  local_id: $48
+  service: kwp_local
+  type: float
+  formula: 'b{0,1} '
+  unit: mV
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 108
+  name: HOURS
+  local_id: $49
+  service: kwp_local
+  type: int
+  formula: b{0,1}
+  unit: h
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 109
+  name: MINUTES
+  local_id: $49
+  service: kwp_local
+  type: int
+  formula: b{2,3}
+  unit: min
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 110
+  name: 'DATE:'
+  local_id: $4A
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 111
+  name: Magic Number M
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 112
+  name: Magic Number L
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 113
+  name: Convezione est. Anteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{2,3}/1000000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 114
+  name: Convezione est. Posteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{4,5}/1000000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 115
+  name: Convezione vent. Anteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{6,7}/1000000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 116
+  name: Convezione vent. Posteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{8,9}/1000000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 117
+  name: Convezione int. Anteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{10,11}/1000000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 118
+  name: Convezione int. Posteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{12,13}/1000000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 119
+  name: Convezione nat. Anteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{14,15}/1000000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 120
+  name: Convezione nat. Posteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{16,17}/1000000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 121
+  name: Massa Rif
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{18,19}
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 122
+  name: Massa Odm
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{20,21}
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 123
+  name: Errore Rif
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{22,23}/10000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 124
+  name: Sup. fascia anteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{24,25,26,27}/100
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 125
+  name: Sup. fascia posteriore
+  local_id: $A0
+  service: kwp_local
+  type: float
+  formula: b{28,29,30,31}/100
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 126
+  name: R_rot_1000_Ant
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{0,1}/1000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 127
+  name: R_rot_1000_Post
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: 'b{2,3}/1000 '
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 128
+  name: m0_100_Ant
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: 'b{4,5}/100 '
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 129
+  name: m0_100_Post
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: 'b{6,7}/100 '
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 130
+  name: CCM_HZ_Rif
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 131
+  name: K_beccheggio
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: 'b{10,11} /10 '
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 132
+  name: CCM_Massa_Benz
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: 'b{12,13} '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 133
+  name: CCM_Md_Norm
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: 'b{14,15} '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 134
+  name: Eta_Mot_100
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{16,17} /100
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 135
+  name: c1_10
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{18,19} /10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 136
+  name: c2_10000
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{20,21}/10000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 137
+  name: c3_10000
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{22,23} /10000
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 138
+  name: Coppia 1/10_ant
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{24,25}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 139
+  name: Coppia 2/10_ant
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{26,27}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 140
+  name: Coppia 3/10_ant
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{28,29}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 141
+  name: Coppia 4/10_ant
+  local_id: $A1
+  service: kwp_local
+  type: float
+  formula: b{30,31}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 142
+  name: Coppia 5/10_ant
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: 'b{0,1}/10 '
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 143
+  name: Coppia 6/10_ant
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{2,3}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 144
+  name: Coppia 7/10_ant
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{4,5}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 145
+  name: Coppia 8/10_ant
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{6,7}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 146
+  name: Coppia 9/10_ant
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{8,9}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 147
+  name: Coppia 10/10_ant
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: 'b{10,11}/10 '
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 148
+  name: Coppia 1/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: 'b{12,13}/10 '
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 149
+  name: Coppia 2/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: 'b{14,15}/10 '
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 150
+  name: Coppia 3/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: 'b{16,17}/10 '
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 151
+  name: Coppia 4/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{18,19}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 152
+  name: Coppia 5/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: 'b{20,21}/10 '
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 153
+  name: Coppia 6/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: 'b{22,23}/10 '
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 154
+  name: Coppia 7/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{24,25}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 155
+  name: Coppia 8/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{26,27}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 156
+  name: Coppia 9/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{28,29}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 157
+  name: Coppia 10/10_post
+  local_id: $A2
+  service: kwp_local
+  type: float
+  formula: b{30,31}/10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 158
+  name: K meccanica fissa legge usura CCM anteriore
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 159
+  name: K meccanica fissa legge usura CCM posteriore
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 160
+  name: K meccanica in funzione di T legge usura CCM
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 161
+  name: Costante 1 legge usura termica CCM
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 162
+  name: Costante 2 legge usura termica CCM
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 163
+  name: K spessore termico indebolito legge usura termica CCM
+  local_id: $A3
+  service: kwp_local
+  type: float
+  formula: b{10,11,12,13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 164
+  name: m_disco_Front
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 165
+  name: m_disco_Rear
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{4,5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 166
+  name: m_disco_F10PowN6_Front
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{8,9,10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 167
+  name: m_disco_F10PowN6_Rear
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{12,13,14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 168
+  name: sp_uM_Front
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: 'b{16,17,18,19}   '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 169
+  name: sp_uM_Rear
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{20,21,22,23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 170
+  name: sp_uT_Front
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{24,25,26,27}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 171
+  name: sp_uT_Rear
+  local_id: $A4
+  service: kwp_local
+  type: float
+  formula: b{28,29,30,31}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 172
+  name: sp_usuraFront
+  local_id: $A5
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 173
+  name: sp_usuraRear
+  local_id: $A5
+  service: kwp_local
+  type: float
+  formula: b{4,5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 174
+  name: Wear Front Axle
+  local_id: $A5
+  service: kwp_local
+  type: float
+  formula: b{8,9}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 175
+  name: Wear Rear Axle
+  local_id: $A5
+  service: kwp_local
+  type: float
+  formula: b{10,11}
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 176
+  name: Capacità termica pneumatico (interno)
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{0,1}*0.1
+  unit: J/°C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 177
+  name: Capacità termica pneumatico (battistrada)
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{2,3}*0.1
+  unit: J/°C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 178
+  name: Coef. 1 slip laterale ruota anteriore esterna
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{4,5}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 179
+  name: Coef. 1 slip laterale ruota anteriore interna
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{6,7}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 180
+  name: Coef. 1 slip laterale ruota posteriore esterna
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{8,9}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 181
+  name: Coef. 1 slip laterale ruota posteriore interiore
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{10,11}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 182
+  name: Coef. 2 slip laterale ruota anteriore esterna
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{12,13}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 183
+  name: Coef. 2 slip laterale ruota anteriore interna
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{14,15}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 184
+  name: Coef. 2 slip laterale ruota posteriore esterna
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{16,17}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 185
+  name: Coef. 2 slip laterale ruota posteriore interiore
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{18,19}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 186
+  name: Coef. Convezione naturale
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{20,21}
+  unit: W/°C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 187
+  name: Coef. Convezione forzata
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{22,23}
+  unit: s/mNconv
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 188
+  name: Coef. Correzione resistenza rotolamento (isteresi)
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{24,25}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 189
+  name: Coef. Distribuzione resistenza rotolamento (ruota anteriore)
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: b{26,27}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 190
+  name: Coef. Distribuzione resistenza rotolamento (ruota posteriore)
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: 'b{28,29} '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 191
+  name: Coef. Attrito di rotolamento (look-up table) anteriore [0]
+  local_id: $B2
+  service: kwp_local
+  type: float
+  formula: 'b{30,31} '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 192
+  name: Coef. Attrito di rotolamento (look-up table) anteriore [1]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 193
+  name: Coef. Attrito di rotolamento (look-up table) anteriore [2]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 194
+  name: Coef. Attrito di rotolamento (look-up table) anteriore [3]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 195
+  name: Coef. Attrito di rotolamento (look-up table) anteriore [4]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 196
+  name: Coef. Attrito di rotolamento (look-up table) anteriore [5]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 197
+  name: Coef. Attrito di rotolamento (look-up table) anteriore [6]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 198
+  name: Coef. Attrito di rotolamento (look-up table)posteriore [0]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{12,13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 199
+  name: Coef. Attrito di rotolamento (look-up table)posteriore [1]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 200
+  name: Coef. Attrito di rotolamento (look-up table)posteriore [2]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{16,17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 201
+  name: Coef. Attrito di rotolamento (look-up table)posteriore [3]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 202
+  name: Coef. Attrito di rotolamento (look-up table)posteriore [4]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{20,21}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 203
+  name: Coef. Attrito di rotolamento (look-up table)posteriore [5]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{22,23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 204
+  name: Coef. Attrito di rotolamento (look-up table)posteriore [6]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{24,25}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 205
+  name: Valori discreti di velocità del veicolo (look-up table) [0]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: b{26,27}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 206
+  name: Valori discreti di velocità del veicolo (look-up table) [1]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: 'b{28,29} '
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 207
+  name: Valori discreti di velocità del veicolo (look-up table) [2]
+  local_id: $B3
+  service: kwp_local
+  type: float
+  formula: 'b{30,31} '
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 208
+  name: Valori discreti di velocità del veicolo (look-up table) [3]
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 209
+  name: Valori discreti di velocità del veicolo (look-up table) [4]
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{2,3}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 210
+  name: Valori discreti di velocità del veicolo (look-up table) [5]
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{4,5}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 211
+  name: Valori discreti di velocità del veicolo (look-up table) [6]
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{6,7}
+  unit: m/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 212
+  name: Conduttanza interna ruota
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{8,9}
+  unit: W/°C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 213
+  name: Coef. Slip longitudinale
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 214
+  name: Coeff. di distribuzione dello slip longitudinale in accelerazione su ruota ant
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{12,13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 215
+  name: Coeff. di distribuzione dello slip longitudinale in accelerazione su ruota post
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 216
+  name: Coefficiente di distribuzione dello slip longitudinale in frenata su ruota ant
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{16,17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 217
+  name: Coefficiente di distribuzione dello slip longitudinale in frenata su ruota post
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 218
+  name: Massa veicolo
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{20,21}
+  unit: kg
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 219
+  name: Esponente velocità (convezione forzata)
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{22,23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 220
+  name: Accelerazione in g o in m/s3
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{24,25}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 221
+  name: Reciproco della costante di tempo per pneumatici anteriori
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: b{26,27}
+  unit: 1/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 222
+  name: Reciproco della costante di tempo per pneumatici posteriori
+  local_id: $B4
+  service: kwp_local
+  type: float
+  formula: 'b{28,29} '
+  unit: 1/s
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 223
+  name: Soglie Temperatura Acqua Mot
+  local_id: $B8
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 224
+  name: Soglie Temperatura Olio Mot
+  local_id: $B8
+  service: kwp_local
+  type: int
+  formula: b{4,5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 225
+  name: Soglie Temperatura Disco Anteriore
+  local_id: $B8
+  service: kwp_local
+  type: int
+  formula: b{8,9,10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 226
+  name: Soglie Temperatura Disco Posteriore
+  local_id: $B8
+  service: kwp_local
+  type: int
+  formula: b{12,13,14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 227
+  name: Soglie Temperatura Gomma Anteriore
+  local_id: $B8
+  service: kwp_local
+  type: int
+  formula: b{16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 228
+  name: Soglie Temperatura Gomma Posteriore
+  local_id: $B8
+  service: kwp_local
+  type: int
+  formula: b{20,21,22,23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 229
+  name: Frequenza di centralina
+  local_id: $B8
+  service: kwp_local
+  type: float
+  formula: b{24}
+  unit: Hz
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 230
+  name: Frequenza filtraggio accelerazioni
+  local_id: $B8
+  service: kwp_local
+  type: float
+  formula: b{25}
+  unit: Hz
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 231
+  name: Frequenza filtraggio indice finale
+  local_id: $B8
+  service: kwp_local
+  type: float
+  formula: b{26}
+  unit: Hz
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 232
+  name: Normalizzazione accelerazione (funzione della marcia) [7]
+  local_id: $B8
+  service: kwp_local
+  type: float
+  formula: b{27}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 233
+  name: Normalizzazione accelerazione (funzione della marcia) [6]
+  local_id: $B8
+  service: kwp_local
+  type: float
+  formula: b{28}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 234
+  name: Normalizzazione accelerazione (funzione della marcia) [5]
+  local_id: $B8
+  service: kwp_local
+  type: float
+  formula: b{29}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 235
+  name: Normalizzazione accelerazione (funzione della marcia) [4]
+  local_id: $B8
+  service: kwp_local
+  type: float
+  formula: b{30}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 236
+  name: Normalizzazione accelerazione (funzione della marcia) [3]
+  local_id: $B8
+  service: kwp_local
+  type: float
+  formula: b{31}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 237
+  name: Normalizzazione accelerazione (funzione della marcia) [2]
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 238
+  name: Normalizzazione accelerazione (funzione della marcia) [1]
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 239
+  name: Normalizzazione accelerazione (funzione della marcia) [0]
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 240
+  name: Gain per l'indice di instabilità
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 241
+  name: Normalizzazione di decelerazione
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 242
+  name: Normalizzazione accelerazione laterale
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 243
+  name: Tempo validazione per T pneumatici e motore
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{6}
+  unit: 's '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 244
+  name: Tempo validazione per T freni
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{7}
+  unit: 's '
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 245
+  name: TyresTempFilter
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 246
+  name: CCMTempFilter
+  local_id: $B9
+  service: kwp_local
+  type: float
+  formula: b{9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 247
+  name: FERRARI PART NUMBER
+  local_id: $91
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 248
+  name: 'VIN: (VEHICLE IDENTIF.IDENTIF. NUMBER)'
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 249
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 250
+  name: 'ECU HW. NR.:'
+  local_id: $92
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 251
+  name: 'ECU HW. VER.:'
+  local_id: $93
+  service: kwp_local
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 252
+  name: 'ECU SW. NR.:'
+  local_id: $94
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 253
+  name: 'ECU SW. VER.:'
+  local_id: $95
+  service: kwp_local
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 254
+  name: 'HOMOLOG.:'
+  local_id: $96
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 255
+  name: KM  LAST VEHICLE CHECK
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 256
+  name: NUMBER LAST VEHICLE CHECK
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 257
+  name: KM NEXT VEHICLE CHECK
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1}
+- id: 258
+  name: NUMBER NEXT VEHICLE CHECK
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{4}
+  unit: Km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4}
+- id: 259
+  name: DAYS BEFORE NEXT SERVICE DUE DATE
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2,3}
+faults:
+- id: 0
+  name: CAN LINE ERROR (BUS-OFF)
+  local_id: $D6 $01
+  environmental_conditions:
+  - 0
+- id: 1
+  name: POWER STEERING FAILURE INPUT
+  local_id: $90 $09
+  environmental_conditions:
+  - 0
+- id: 2
+  name: WARNING LIGHTS' MALFUNCTION
+  local_id: $90 $07
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+- id: 3
+  name: OIL TEMPERATURE SENSOR
+  local_id: $90 $02
+  environmental_conditions:
+  - 0
+- id: 4
+  name: OIL PRESSURE SENSOR
+  local_id: $90 $01
+  environmental_conditions:
+  - 0
+- id: 5
+  name: EOBD INPUT FAILURE
+  local_id: $90 $03
+  environmental_conditions:
+  - 0
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+environmental_conditions:
+- id: 1
+  name: PARKING LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $01 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{6} & $01 ?== $01
+    label: ON
+- id: 2
+  name: LH DIRECTION INDICATORS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $02 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{6} & $02 ?== $02
+    label: ON
+- id: 3
+  name: RH DIRECTION INDICATORS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $04 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{6} & $04 ?== $04
+    label: ON
+- id: 4
+  name: FOG LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $08 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{6} & $08 ?== $08
+    label: ON
+- id: 5
+  name: PARKING LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $10 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{6} & $10 ?== $10
+    label: ON
+- id: 6
+  name: HIGH BEAMS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $20 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{6} & $20 ?== $20
+    label: ON
+- id: 7
+  name: VEHICLE PROTECTION WARNING LIGHT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $01 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{7} & $01 ?== $01
+    label: ON
+- id: 8
+  name: TPMS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $02 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{7} & $02 ?== $02
+    label: ON
+- id: 9
+  name: EPB FAILURE WARNING LIGHT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $04 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{7} & $04 ?== $04
+    label: ON
+- id: 10
+  name: ABS WARNING LIGHT IN FAULT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $08 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{7} & $08 ?== $08
+    label: ON
+- id: 11
+  name: ASR/VDC WARNING LIGHT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $10 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{7} & $10 ?== $10
+    label: ON
+- id: 12
+  name: REAR FOG LIGHTS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $20 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{7} & $20 ?== $20
+    label: ON
+- id: 13
+  name: LOW OIL PRESSURE WARNING LIGHT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{8} & $01 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{8} & $01 ?== $01
+    label: ON
+- id: 14
+  name: TPMS STATE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{8} & $02 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{8} & $02 ?== $02
+    label: ON
+- id: 15
+  name: PASSENGER AIRBAG WARNING LIGHT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{8} & $04 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{8} & $04 ?== $04
+    label: ON
+- id: 16
+  name: SEAT BELTS WARNING LIGHT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{8} & $08 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{8} & $08 ?== $08
+    label: ON
+- id: 17
+  name: FUEL RESERVE WARN.LIGHT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{8} & $10 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{8} & $10 ?== $10
+    label: ON
+- id: 18
+  name: EOBD WARNING LIGHT SWITCHING ON (MIL)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{8} & $40 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{8} & $40 ?== $40
+    label: ON
+- id: 19
+  name: BRAKES PADS WEAR WARNING LIGHT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $01 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{9} & $01 ?== $01
+    label: ON
+- id: 20
+  name: HAND BRAKE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $02 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{9} & $02 ?== $02
+    label: ON
+- id: 21
+  name: BRAKE DEFECT WARNING LIGHT (fluid/EBD)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $04 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{9} & $04 ?== $04
+    label: ON
+- id: 22
+  name: GEARBOX FAILURE WARNING LIGHT
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $08 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{9} & $08 ?== $08
+    label: ON
+- id: 23
+  name: WARNING LIGHT FOR TOO HIGH OIL TEMPERATURE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $10 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{9} & $10 ?== $10
+    label: ON
+- id: 24
+  name: WARNING LIGHT FOR TOO HIGH WATER TEMPERATURE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $20 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{9} & $20 ?== $20
+    label: ON
+- id: 25
+  name: ALTERNATOR FAILURE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $40 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{9} & $40 ?== $40
+    label: ON
+- id: 26
+  name: NAG NODE DRIVER
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $01 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{6} & $01 ?== $01
+    label: PRESENT
+- id: 27
+  name: NSP PARKING SENSORS NODE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{6} & $02 ?== $02
+    label: PRESENT
+- id: 28
+  name: NAP NODE PASSENGER
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{6} & $08 ?== $08
+    label: PRESENT
+- id: 29
+  name: NCS NODE SUSPENSIONS CHECK
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{6} & $20 ?== $20
+    label: PRESENT
+- id: 30
+  name: NAB Node AIRBAG
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{6} & $80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{6} & $80 ?== $80
+    label: PRESENT
+- id: 31
+  name: NVB Luggage compartment Node
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{7} & $08 ?== $08
+    label: PRESENT
+- id: 32
+  name: CAN NODE (NPB) PARKING BRAKE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $10 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{7} & $10 ?== $10
+    label: PRESENT
+- id: 33
+  name: NIM NODE IMPERIAL
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{7} & $20 ?== $20
+    label: PRESENT
+- id: 34
+  name: NPP NODE PASSENGERS DOOR
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{7} & $80 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{7} & $80 ?== $80
+    label: PRESENT
+- id: 35
+  name: NTP TYRE PRESSURE NODE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{8} & $02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{8} & $02 ?== $02
+    label: PRESENT
+- id: 36
+  name: NVO STEERING WHEEL NODE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{8} & $04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{8} & $04 ?== $04
+    label: PRESENT
+- id: 37
+  name: NBC Node Body Computer
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{8} & $08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{8} & $08 ?== $08
+    label: PRESENT
+- id: 38
+  name: 'Msg: EXTERNAL LIGHTS'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $01 ?== $00
+    label: OFF
+  - index: 1
+    condition: b{9} & $01 ?== $01
+    label: ON
+- id: 39
+  name: NCM LH NODE  ENGINE CONTROL
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $02 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{9} & $02 ?== $02
+    label: PRESENT
+- id: 40
+  name: NODE BRAKES (NFR)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $04 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{9} & $04 ?== $04
+    label: PRESENT
+- id: 41
+  name: NCR Node Selespeed gearbox
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $08 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{9} & $08 ?== $08
+    label: PRESENT
+- id: 42
+  name: Node Body Computer (NBC)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $20 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{9} & $20 ?== $20
+    label: PRESENT
+- id: 43
+  name: NODE DRIVER DOOR (NPG)
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{9} & $40 ?== $00
+    label: ABSENT
+  - index: 1
+    condition: b{9} & $40 ?== $40
+    label: PRESENT
+procedures:
+- id: 0
+  name: WARNING LIGHT FOR INSUFFICIENT OIL PRESSURE SWITCHING ON
+  local_id: $30 $01 $07 $FF
+  init_bytes: $30 $01 $07 $00
+- id: 1
+  name: WARNING LIGHT FOR EXCESSIVE OIL TEMPERATURE SWITCHING ON
+  local_id: $30 $02 $07 $FF
+  init_bytes: $30 $02 $07 $00
+- id: 2
+  name: WARNING LIGHT FOR EXCESSIVE WATER TEMPERATURE COMING ON
+  local_id: $30 $03 $07 $FF
+  init_bytes: $30 $03 $07 $00
+- id: 3
+  name: LOW FUEL WARNING LIGHT SWITCHING ON
+  local_id: $30 $04 $07 $FF
+  init_bytes: $30 $04 $07 $00
+- id: 4
+  name: F1 GEARBOX FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $05 $07 $FF
+  init_bytes: $30 $05 $07 $00
+- id: 5
+  name: EOBD WARNING LIGHT SWITCHING ON (MIL)
+  local_id: $30 $06 $07 $FF
+  init_bytes: $30 $06 $07 $00
+- id: 6
+  name: POSITION LIGHTS INDICATOR LAMP SWITCHING ON
+  local_id: $30 $07 $07 $FF
+  init_bytes: $30 $07 $07 $00
+- id: 7
+  name: PARKING LIGHTS INDICATOR LAMP SWITCHING ON
+  local_id: $30 $08 $07 $FF
+  init_bytes: $30 $08 $07 $00
+- id: 8
+  name: HIGH BEAMS WARNING LIGHT SWITCHING ON
+  local_id: $30 $09 $07 $FF
+  init_bytes: $30 $09 $07 $00
+- id: 9
+  name: REAR FOG LIGHTS INDICATOR LAMP SWITCHING ON
+  local_id: $30 $0A $07 $FF
+  init_bytes: $30 $0A $07 $00
+- id: 10
+  name: LH DIRECTION INDICATOR WARNING LIGHT SWITCHING ON
+  local_id: $30 $0B $07 $FF
+  init_bytes: $30 $0B $07 $00
+- id: 11
+  name: RH DIRECTION INDICATOR WARNING LIGHT SWITCHING ON
+  local_id: $30 $0C $07 $FF
+  init_bytes: $30 $0C $07 $00
+- id: 12
+  name: ALTERNATOR FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $0D $07 $FF
+  init_bytes: $30 $0D $07 $00
+- id: 13
+  name: SPORT MODE WARNING LIGHT SWITCHING ON
+  local_id: $30 $0E $07 $FF
+  init_bytes: $30 $0E $07 $00
+- id: 14
+  name: BRAKE DEFECT  WARNING LIGHT SWITCHING ON
+  local_id: $30 $0F $07 $FF
+  init_bytes: $30 $0F $07 $00
+- id: 15
+  name: BRAKE PAD WORN WARNING LIGHT SWITCHING ON
+  local_id: $30 $10 $07 $FF
+  init_bytes: $30 $10 $07 $00
+- id: 16
+  name: ABS FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $11 $07 $FF
+  init_bytes: $30 $11 $07 $00
+- id: 17
+  name: ASR/VDC WARNING LIGHT SWITCHING ON
+  local_id: $30 $12 $07 $FF
+  init_bytes: $30 $12 $07 $00
+- id: 18
+  name: HAND BRAKE OPERATED WARNING LIGHT SWITCHING ON
+  local_id: $30 $13 $07 $FF
+  init_bytes: $30 $13 $07 $00
+- id: 19
+  name: AIRBAG FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $14 $07 $FF
+  init_bytes: $30 $14 $07 $00
+- id: 20
+  name: PASSENGER AIRBAG WARNING LIGHT SWITCHING ON
+  local_id: $30 $15 $07 $FF
+  init_bytes: $30 $15 $07 $00
+- id: 21
+  name: IMMOBILIZER WARNING LIGHT SWITCHING ON
+  local_id: $30 $16 $07 $FF
+  init_bytes: $30 $16 $07 $00
+- id: 22
+  name: EPB FAILURE WARNING LIGHT SWITCHING ON
+  local_id: $30 $17 $07 $FF
+  init_bytes: $30 $17 $07 $00
+- id: 23
+  name: SEAT BELT UNFASTENED WARNING LIGHT SWITCHING ON
+  local_id: $30 $18 $07 $FF
+  init_bytes: $30 $18 $07 $00
+- id: 24
+  name: FOG LIGHTS INDICATOR LAMP SWITCHING ON
+  local_id: $30 $19 $07 $FF
+  init_bytes: $30 $19 $07 $00
+- id: 25
+  name: BACKGROUND LIGHTS ACTIVATION (ON/OFF)
+  local_id: $30 $1A $07 $FF
+  init_bytes: $30 $1A $07 $00
+- id: 26
+  name: GEAR 1 INDICATOR SWITCHING ON
+  local_id: $30 $30 $07 $01 $00
+- id: 27
+  name: GEAR 2 INDICATOR SWITCHING ON
+  local_id: $30 $30 $07 $02 $00
+- id: 28
+  name: GEAR 3 INDICATOR SWITCHING ON
+  local_id: $30 $30 $07 $03 $00
+- id: 29
+  name: GEAR 4 INDICATOR SWITCHING ON
+  local_id: $30 $30 $07 $04 $00
+- id: 30
+  name: GEAR 5 INDICATOR SWITCHING ON
+  local_id: $30 $30 $07 $05 $00
+- id: 31
+  name: GEAR 6 INDICATOR SWITCHING ON
+  local_id: $30 $30 $07 $06 $00
+- id: 32
+  name: SWITCHING ON OF ALL DISPLAY SEGMENTS
+  local_id: $30 $30 $07 $08 $00
+- id: 33
+  name: SWITCHING OFF OF ALL DISPLAY SEGMENTS
+  local_id: $30 $30 $07 $00 $00
+- id: 34
+  name: LAUNCH GEAR INDICATOR SWITCHING ON
+  local_id: $30 $30 $07 $0D $00
+- id: 35
+  name: REVERSE GEAR INDICATOR SWITCHING ON
+  local_id: $30 $30 $07 $0E $00
+- id: 36
+  name: NEUTRAL GEAR INDICATOR SWITCHING ON
+  local_id: $30 $30 $07 $0F $00
+- id: 37
+  name: RED TFT DISPLAY SWITCHING ON
+  local_id: $30 $31 $07 $00
+  init_bytes: $30 $31 $07 $00
+- id: 38
+  name: GREEN TFT SWITCHING ON
+  local_id: $30 $31 $07 $01
+  init_bytes: $30 $31 $07 $00
+- id: 39
+  name: BLUE TFT SWITCHING ON
+  local_id: $30 $31 $07 $02
+  init_bytes: $30 $31 $07 $00
+- id: 40
+  name: WHITE TFT SWITCHING ON
+  local_id: $30 $31 $07 $03
+  init_bytes: $30 $31 $07 $00
+- id: 41
+  name: BLACK TFT SWITCHING ON
+  local_id: $30 $31 $07 $04
+  init_bytes: $30 $31 $07 $00
+- id: 42
+  name: YELLOW TFT SWITCHING ON
+  local_id: $30 $31 $07 $05
+  init_bytes: $30 $31 $07 $00
+- id: 43
+  name: LIGHT BLUE TFT SWITCHING ON
+  local_id: $30 $31 $07 $06
+  init_bytes: $30 $31 $07 $00
+- id: 44
+  name: MAGENTA TFT SWITCHING ON
+  local_id: $30 $31 $07 $07
+  init_bytes: $30 $31 $07 $00
+- id: 45
+  name: BUZZER ACTIVATION (SOUND)
+  local_id: $30 $32 $07 $04
+  init_bytes: $30 $32 $07 $00
+- id: 46
+  name: REAR DAY LIGHTS' ACTIVATION SET TO MIN.
+  local_id: $30 $33 $07 $01
+  init_bytes: $30 $33 $07 $00
+- id: 47
+  name: REAR DAY LIGHTS' ACTIVATION SET TO MAX.
+  local_id: $30 $33 $07 $08
+  init_bytes: $30 $33 $07 $00
+- id: 48
+  name: REAR NIGHT LIGHTS' ACTIVATION SET TO MIN.
+  local_id: $30 $34 $07 $01
+  init_bytes: $30 $34 $07 $00
+- id: 49
+  name: REAR NIGHT LIGHTS' ACTIVATION SET TO MAX.
+  local_id: $30 $34 $07 $08
+  init_bytes: $30 $34 $07 $00
+- id: 50
+  name: TACHOMETER POINTER MOVEMENT
+  local_id: $30 $20 $07 $0F $A0
+- id: 51
+  name: REVOLUTION COUNTER POINTER MOVEMENT
+  local_id: $30 $21 $07 $27 $10
+- id: 52
+  name: FUEL LEVEL POINTER MOVEMENT
+  local_id: $30 $22 $07 $FF
+  init_bytes: $30 $22 $07 $00
+- id: 53
+  name: POINTER MOVEMENT ON WATER TEMPERATURE GAUGE TFT
+  local_id: $30 $23 $07 $FF
+  init_bytes: $30 $23 $07 $00
+- id: 54
+  name: POINTER MOVEMENT ON OIL PRESSURE GAUGE TFT
+  local_id: $30 $24 $07 $FF
+  init_bytes: $30 $24 $07 $00
+- id: 55
+  name: POINTER MOVEMENT ON OIL TEMPERATURE GAUGE TFT
+  local_id: $30 $25 $07 $FF
+  init_bytes: $30 $25 $07 $00
+- id: 56
+  name: TEMPERATURE INDICATOR ON TFT DISPLAY
+  local_id: $30 $26 $07 $FF
+  init_bytes: $30 $26 $07 $00
+- id: 57
+  name: KEY INPUT
+  local_id: $30 $40 $07 $FF
+  init_bytes: $30 $40 $07 $00
+- id: 58
+  name: EOBD INPUT
+  local_id: $30 $41 $07 $FF
+  init_bytes: $30 $41 $07 $00
+- id: 59
+  name: WINDSCREEN WASHER LEVEL INPUT
+  local_id: $30 $42 $07 $FF
+  init_bytes: $30 $42 $07 $00
+- id: 60
+  name: BATTERY CHARGER INPUT
+  local_id: $30 $43 $07 $FF
+  init_bytes: $30 $43 $07 $00
+- id: 61
+  name: CAF FAILURE CONTROL INPUT
+  local_id: $30 $44 $07 $FF
+  init_bytes: $30 $44 $07 $00
+- id: 62
+  name: POWER STEERING INPUT
+  local_id: $30 $45 $07 $FF
+  init_bytes: $30 $45 $07 $00
+- id: 63
+  name: ABS FAILURE CONTROL INPUT
+  local_id: $30 $46 $07 $FF
+  init_bytes: $30 $46 $07 $00
+- id: 64
+  name: EQUALIZER BOSE
+  local_id: $30$4C$07$FF
+  init_bytes: $30$4C$07$00
+- id: 65
+  name: DISPLAY BUTTON INPUT
+  local_id: $30$51$07$FF
+  init_bytes: $30$51$07$00
+- id: 66
+  name: MODE BUTTON INPUT
+  local_id: $30$54$07$FF
+  init_bytes: $30$54$07$00
+- id: 67
+  name: RESET SERVICE
+  local_id: $31 $07
+  init_bytes: $31 $07
+- id: 68
+  name: ODOMETER RESET
+  local_id: $31 $06
+  init_bytes: $31 $06
+- id: 69
+  name: RESET CCM SERVICE INFORMATION FRONT DISK
+  local_id: $31 $0B $01
+  init_bytes: $31 $0B $01
+- id: 70
+  name: RESET CCM SERVICE INFORMATION REAR DISK
+  local_id: $31 $0B $02
+  init_bytes: $31 $0B $02
+- id: 71
+  name: RESET CCM SERVICE INFORMATION FRONT + REAR  DISK
+  local_id: $31 $0B $03
+  init_bytes: $31 $0B $03

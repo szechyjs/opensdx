@@ -1,0 +1,19 @@
+id: 44
+name: FERRARI F430 CHP
+code: F131ECHP
+make: ferrari
+cable: F430 CHP ()
+key_ecu_id: 0
+dashboard_ecu_id: 0
+vin:
+  ecu_id: 413
+  rli_id: 107
+ecus:
+- ecu_id: 206
+  eol_order: 0
+- ecu_id: 213
+  eol_order: 0
+- ecu_id: 209
+  eol_order: 0
+- ecu_id: 204
+  eol_order: 0

@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/opensdx/opensdx/vehicle.schema.json",
+  "title": "Vehicle Definition",
+  "description": "Defines a vehicle model and its associated ECUs.",
+  "type": "object",
+  "required": ["id", "name", "code", "make", "cable", "ecus"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "Unique numeric ID matching the original SDX vehicle ID."
+    },
+    "name": {
+      "type": "string",
+      "description": "Full vehicle name e.g. 'Ferrari F430'."
+    },
+    "code": {
+      "type": "string",
+      "description": "Short internal code e.g. 'F131E'."
+    },
+    "make": {
+      "type": "string",
+      "enum": ["ferrari", "maserati"],
+      "description": "Vehicle manufacturer."
+    },
+    "cable": {
+      "type": "string",
+      "description": "OBD cable adapter required e.g. 'L0 (HW10DIAG-L0)'."
+    },
+    "key_ecu_id": {
+      "type": "integer",
+      "description": "ID of the ECU that handles key programming."
+    },
+    "dashboard_ecu_id": {
+      "type": "integer",
+      "description": "ID of the dashboard/instrument cluster ECU."
+    },
+    "vin": {
+      "type": "object",
+      "description": "Which ECU and RLI holds the VIN for this vehicle.",
+      "additionalProperties": false,
+      "required": ["ecu_id", "rli_id"],
+      "properties": {
+        "ecu_id": { "type": "integer" },
+        "rli_id": { "type": "integer" }
+      }
+    },
+    "ecus": {
+      "type": "array",
+      "description": "ECUs present in this vehicle, ordered for display. List order is the display order.",
+      "items": {
+        "type": "object",
+        "required": ["ecu_id"],
+        "additionalProperties": false,
+        "properties": {
+          "ecu_id": {
+            "type": "integer",
+            "description": "References the ECU's id field in its ecus/ YAML file."
+          },
+          "eol_order": {
+            "type": "integer",
+            "description": "Position in the PROXI/EOL sequence. -1 = not part of EOL.",
+            "default": -1
+          }
+        }
+      }
+    }
+  }
+}

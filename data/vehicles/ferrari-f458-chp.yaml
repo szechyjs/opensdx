@@ -1,0 +1,27 @@
+id: 43
+name: FERRARI F458 CHP
+code: F142CHP
+make: ferrari
+cable: F548 CHP ()
+key_ecu_id: 0
+dashboard_ecu_id: 0
+vin:
+  ecu_id: 297
+  rli_id: 390
+ecus:
+- ecu_id: 297
+  eol_order: 0
+- ecu_id: 445
+  eol_order: 1
+- ecu_id: 433
+  eol_order: 1
+- ecu_id: 452
+  eol_order: 0
+- ecu_id: 430
+  eol_order: 6
+- ecu_id: 434
+  eol_order: 11
+- ecu_id: 451
+  eol_order: 1
+- ecu_id: 450
+  eol_order: -1

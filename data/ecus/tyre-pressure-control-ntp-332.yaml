@@ -1,0 +1,44 @@
+id: 332
+name: TYRE PRESSURE CONTROL [NTP]
+protocol: kwp2000
+bus: k_line_iso2
+baud: 10400
+tester_address: 0
+kline:
+  ecu_address: -1
+  keyword: 0
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL 1
+- id: 2
+  name: GENERAL 2
+- id: 3
+  name: GENERAL 3

@@ -1,0 +1,1268 @@
+id: 218
+name: WEIGHT SENSOR [AWS]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 44
+  tx_id: 1968
+  rx_id: 1252
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: DRIVER LIN CONFIGURATION
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $10) ?==0
+    label: LOW
+  - index: 1
+    condition: (b{1} & $10) ?!=0
+    label: NORMAL
+- id: 1
+  name: PLATFORM
+  local_id: $20
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80) ?==0
+    label: MASERATI
+  - index: 1
+    condition: (b{0} & $80) ?!=0
+    label: FERRARI
+- id: 2
+  name: FRONT, LEFT-SENSOR 0 HANDSERIAL NUMBER
+  local_id: $21
+  service: kwp_local
+  type: ascii
+  formula: (b{0,1,2,3,4,5,6,7,8,9})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: FRONT, LEFT-HAND SENSOR 0 MLFB
+  local_id: $21
+  service: kwp_local
+  type: int
+  formula: (b{10,11,12})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: FRONT, RIGHT-HAND SENSOR 1 SERIAL NUMBER
+  local_id: $21
+  service: kwp_local
+  type: ascii
+  formula: (b{13,14,15,16,17,18,19,20,21,22})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 5
+  name: FRONT, RIGHT-HAND SENSOR 1 MLFB
+  local_id: $21
+  service: kwp_local
+  type: int
+  formula: (b{23,24,25})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 6
+  name: REAR, LEFT-HAND SENSOR 2 SERIAL NUMBER
+  local_id: $21
+  service: kwp_local
+  type: ascii
+  formula: (b{26,27,28,29,30,31,32,33,34,35})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 7
+  name: REAR, LEFT-HAND SENSOR 2 MLFB
+  local_id: $21
+  service: kwp_local
+  type: int
+  formula: (b{36,37,38})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 8
+  name: REAR, RIGHT-HAND SENSOR 3 SERIAL NUMBER
+  local_id: $21
+  service: kwp_local
+  type: ascii
+  formula: (b{39,40,41,42,43,44,45,46,47,48})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: MLBF REAR RH. 3 SENSOR
+  local_id: $21
+  service: kwp_local
+  type: int
+  formula: (b{49,50,51})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: BATTERY VOLTAGE
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $03 )?==0
+    label: OK
+  - index: 1
+    condition: (b{0} & $03 )?==1
+    label: TOO HIGH
+  - index: 2
+    condition: (b{0} & $03 )?==2
+    label: TOO LOW
+  - index: 3
+    condition: (b{0} & $03 )?==3
+    label: DEDICATED
+- id: 11
+  name: TRANSCEIVER 1 LIN (AIRBAG)
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40)?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $40)?!=0
+    label: ON
+- id: 12
+  name: TRANSCEIVER 2 LIN (SENSORS)
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80)?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $80)?!=0
+    label: ON
+- id: 13
+  name: SENSOR 0 (FRONT LEFT-HAND)
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $01)?==0
+    label: OFF
+  - index: 1
+    condition: (b{1} & $01)?!=0
+    label: ON
+- id: 14
+  name: SENSOR 1 (FRONT RIGHT-HAND)
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $02)?==0
+    label: OFF
+  - index: 1
+    condition: (b{1} & $02)?!=0
+    label: ON
+- id: 15
+  name: SENSOR 2 (REAR LEFT-HAND)
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $04)?==0
+    label: OFF
+  - index: 1
+    condition: (b{1} & $04)?!=0
+    label: ON
+- id: 16
+  name: SENSOR 3 (REAR RIGHT-HAND)
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $08)?==0
+    label: OFF
+  - index: 1
+    condition: (b{1} & $08)?!=0
+    label: ON
+- id: 17
+  name: VIN
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 18
+  name: PRODUCTION ID
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: (b{0,1,2,3,4,5})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 19
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_local
+  type: int
+  formula: (b{0,1,2,3,4})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 20
+  name: OCCUPANT CLASS
+  local_id: $31
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0F) ?==$00
+    label: EMPTY OR BABY
+  - index: 1
+    condition: (b{0} & $0F) ?==$01
+    label: 50% FEMALE OR HEAVIER
+  - index: 2
+    condition: (b{0} & $0F) ?==$0F
+    label: NOT DEFINED
+- id: 21
+  name: TOTAL WEIGHT
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: (b{1,2} *0.1 )
+  unit: Kg
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 22
+  name: FRONT LH WEIGHT SENSOR
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: (b{3,4} *0.048 )
+  unit: Kg
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 23
+  name: FRONT RH WEIGHT SENSOR
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: (b{5,6} *0.048 )
+  unit: Kg
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 24
+  name: REAR LH WEIGHT SENSOR
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: (b{7,8} *0.048 )
+  unit: Kg
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 25
+  name: REAR RH WEIGHT SENSOR
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: (b{9,10} *0.048 )
+  unit: Kg
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: LIN-SENSOR 0 COMMUNICATION ERROR
+  local_id: $90 $01
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 1
+  name: SENSOR 0 HARDWARE ERROR
+  local_id: $90 $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 2
+  name: LIN-SENSOR 1 COMMUNICATION ERROR
+  local_id: $90 $03
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 3
+  name: SENSOR 1 HARDWARE  ERROR
+  local_id: $90 $04
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 4
+  name: LIN-SENSOR 2 COMMUNICATION ERROR
+  local_id: $90 $05
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 5
+  name: SENSOR 2 HARDWARE ERROR
+  local_id: $90 $06
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 6
+  name: LIN-SENSOR 3 COMMUNICATION ERROR
+  local_id: $90 $07
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 7
+  name: SENSOR 3 HARDWARE ERROR
+  local_id: $90 $08
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 8
+  name: BATTERY VOLTAGE
+  local_id: $90 $10
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 9
+  name: SELF-LEARNING SENSOR ECU AND RESET REQUESTED
+  local_id: $90 $11
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 10
+  name: ECU HARDWARE/SOFTWARE ERROR
+  local_id: $90 $12
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 11
+  name: NO LIN-SENSOR CONNECTION
+  local_id: $90 $13
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 12
+  name: NO LIN-AIRBAG CONNECTION
+  local_id: $90 $15
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 13
+  name: NO LIN-ECU AIRBAG COMMUNICATION
+  local_id: $90 $16
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 14
+  name: DATA OFFSET ECU ERROR
+  local_id: $90 $17
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 15
+  name: BUS CAN OFF
+  local_id: $D6 $00
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $10) ?==0
+      label: THE TEST WAS COMPLETED SUCCESSFULLY
+    - index: 1
+      condition: (b{0} & $10) ?!=0
+      label: THE TEST WAS COMPLETED NEGATIVE
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $60) ?==0
+      label: NO ERROR
+    - index: 1
+      condition: (b{0} & $60) ?==$20
+      label: ERROR ON MEMORY
+    - index: 2
+      condition: (b{0} & $60) ?==$40
+      label: INTERMITTENT ERROR
+    - index: 3
+      condition: (b{0} & $60) ?==$60
+      label: ERROR PRESENT
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+procedures:
+- id: 0
+  name: ACQUIRE SENSORS
+  steps:
+  - seq: 1
+    title: REQUEST START SENSORS ACQUIRING…
+    instruction: REQUEST START SENSORS ACQUIRING…
+    reference: REQUEST START SENSORS ACQUIRING…
+    request_type: 8
+    local_id: $31 $05
+    wait_time_ms: 1500
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: b{14,15}?==$7105
+      target_seq: 2
+      status: 1
+    - index: 2
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: SENSORS ACQUIRING IN PROGRESS…
+    instruction: SENSORS ACQUIRING IN PROGRESS…
+    reference: SENSORS ACQUIRING IN PROGRESS…
+    request_type: 8
+    local_id: $33 $05
+    wait_time_ms: 7500
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: b{14,15,16}?==$730501
+      target_seq: 2
+      status: 1
+    - index: 2
+      condition: b{14,15,16}?==$730502
+      target_seq: 3
+      status: 1
+    - index: 3
+      condition: 1?==1
+      target_seq: 3
+      status: 0
+  - seq: 3
+    title: PROCEDURE TERMINATED SUCCESSFUL
+    instruction: PROCEDURE TERMINATED SUCCESSFUL
+    reference: PROCEDURE TERMINATED SUCCESSFUL
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 4
+      status: 1
+  - seq: 10
+    title: PROCEDURE TERMINATED NOT SUCCESSFUL
+    instruction: PROCEDURE TERMINATED NOT SUCCESSFUL
+    reference: PROCEDURE TERMINATED NOT SUCCESSFUL
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 11
+      status: 0
+- id: 1
+  name: OFFSET CALIBRATION OF SENSORS
+  steps:
+  - seq: 1
+    title: REQUEST START SENSORS OFFSET CALIBRATION…
+    instruction: REQUEST START SENSORS OFFSET CALIBRATION…
+    reference: REQUEST START SENSORS OFFSET CALIBRATION…
+    request_type: 8
+    local_id: $31 $04
+    wait_time_ms: 1500
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: b{14,15}?==$7104
+      target_seq: 2
+      status: 1
+    - index: 2
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: SENSORS OFFSET CALIBRATION IN PROGRESS…
+    instruction: SENSORS OFFSET CALIBRATION IN PROGRESS…
+    reference: SENSORS OFFSET CALIBRATION IN PROGRESS…
+    request_type: 8
+    local_id: $33 $04
+    wait_time_ms: 7500
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: b{14,15,16}?==$730401
+      target_seq: 2
+      status: 1
+    - index: 2
+      condition: b{14,15,16}?==$730402
+      target_seq: 3
+      status: 1
+    - index: 3
+      condition: 1?==1
+      target_seq: 3
+      status: 0
+  - seq: 3
+    title: PROCEDURE TERMINATED SUCCESSFUL
+    instruction: PROCEDURE TERMINATED SUCCESSFUL
+    reference: PROCEDURE TERMINATED SUCCESSFUL
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 4
+      status: 1
+  - seq: 10
+    title: PROCEDURE TERMINATED NOT SUCCESSFUL
+    instruction: PROCEDURE TERMINATED NOT SUCCESSFUL
+    reference: PROCEDURE TERMINATED NOT SUCCESSFUL
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 11
+      status: 0

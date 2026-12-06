@@ -1,0 +1,1310 @@
+id: 317
+name: AIR CONDITIONG SYSTEM [NCL]
+protocol: bridge_sd3
+bus: k_line_iso1
+baud: 10400
+module_function: 1
+tester_address: 6
+kline:
+  ecu_address: 8
+  keyword: 0
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+infos:
+- id: 1
+  name: 'HW VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(2)'
+  type: int
+- id: 2
+  name: 'SW VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(3)'
+  type: int
+parameters:
+- id: 0
+  name: REQUESTED TEMP. CONTR.
+  local_id: $0C
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{9}) ?>=247
+    label: OFF
+  - index: 1
+    condition: (b{9}) ?>=202
+    label: LOW
+  - index: 2
+    condition: (b{9}) ?>=175
+    label: 19 °C
+  - index: 3
+    condition: (b{9}) ?>=150
+    label: 20 °C
+  - index: 4
+    condition: (b{9}) ?>=124
+    label: 21 °C
+  - index: 5
+    condition: (b{9}) ?>=99
+    label: 22 °C
+  - index: 6
+    condition: (b{9}) ?>=73
+    label: 23 °C
+  - index: 7
+    condition: (b{9}) ?>=48
+    label: 24 °C
+  - index: 8
+    condition: (b{9}) ?>=22
+    label: 25 °C
+  - index: 9
+    condition: (b{9}) ?>=0
+    label: HIGH
+- id: 1
+  name: DISTRIBUTION CONTR.
+  local_id: $0D
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{10}) ?>=249
+    label: OFF
+  - index: 1
+    condition: (b{10}) ?>=242
+    label: AUTO
+  - index: 2
+    condition: (b{10}) ?>=221
+    label: FLOOR
+  - index: 3
+    condition: (b{10}) ?>=154
+    label: BI-LEV
+  - index: 4
+    condition: (b{10}) ?>=108
+    label: VENT
+  - index: 5
+    condition: (b{10}) ?>=49
+    label: HEAT
+  - index: 6
+    condition: (b{10}) ?>=0
+    label: AUTO DEF
+- id: 2
+  name: VENTILATION CONTR.
+  local_id: $0E
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{11}) ?>=249
+    label: OFF
+  - index: 1
+    condition: (b{11}) ?>=241
+    label: AUTOM.
+  - index: 2
+    condition: (b{11}) ?>=221
+    label: STOP
+  - index: 3
+    condition: (b{11}) ?>=155
+    label: 1° SPEED
+  - index: 4
+    condition: (b{11}) ?>=108
+    label: 2° SPEED
+  - index: 5
+    condition: (b{11}) ?>=49
+    label: 3° SPEED
+  - index: 6
+    condition: (b{11}) ?>=0
+    label: 4° SPEED
+- id: 3
+  name: RECIRCULATION CONTR.
+  local_id: $0F
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{12}) ?>=208
+    label: OFF
+  - index: 1
+    condition: (b{12}) ?>=0
+    label: ON
+- id: 4
+  name: RECIRCULATION
+  local_id: $14
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{17} & $02) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{17} & $02) ?!=0
+    label: ON
+- id: 5
+  name: ON/OFF CONTR.
+  local_id: $10
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{13}) ?>=0
+    label: ON
+  - index: 1
+    condition: (b{13}) ?>=208
+    label: OFF
+- id: 6
+  name: FAN STATUS
+  local_id: $14
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{17} & $38) ?==$00
+    label: '0'
+  - index: 1
+    condition: (b{17} & $38) ?==$08
+    label: '1'
+  - index: 2
+    condition: (b{17} & $38) ?==$10
+    label: '2'
+  - index: 3
+    condition: (b{17} & $38) ?==$18
+    label: '3'
+  - index: 4
+    condition: (b{17} & $38) ?==$20
+    label: '4'
+  - index: 5
+    condition: (b{17} & $38) ?==$28
+    label: '5'
+  - index: 6
+    condition: (b{17} & $38) ?==$30
+    label: '6'
+  - index: 7
+    condition: (b{17} & $38) ?==$38
+    label: MAX
+- id: 7
+  name: DISTRIBUTION ACTUATION
+  local_id: $15
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{18} & $07) ?==$00
+    label: DEF
+  - index: 1
+    condition: (b{18} & $07) ?==$01
+    label: VENT
+  - index: 2
+    condition: (b{18} & $07) ?==$02
+    label: FLOOR
+  - index: 3
+    condition: (b{18} & $07) ?==$03
+    label: BI-LEV
+  - index: 4
+    condition: (b{18} & $07) ?==$04
+    label: HEAT
+- id: 8
+  name: FAN ADJUSTER TEMP.
+  local_id: $0B
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8}) ?>=176
+    label: OVER
+  - index: 1
+    condition: (b{8}) ?>=0
+    label: UNDER
+- id: 9
+  name: PASSENG.COMPARTM.TEMP.
+  local_id: $03
+  service: kwp_local
+  type: float
+  formula: (b{0} - 40) / 2
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{0} - 40) / 2
+- id: 10
+  name: OUTSIDE TEMP.
+  local_id: $04
+  service: kwp_local
+  type: float
+  formula: (b{1} - 40) / 2
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{1} - 40) / 2
+- id: 11
+  name: FLOOR TREATED TEMP.
+  local_id: $07
+  service: kwp_local
+  type: float
+  formula: (b{4} - 40) / 2
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{4} - 40) / 2
+- id: 12
+  name: SOLAR SENSOR SIGNAL
+  local_id: $08
+  service: kwp_local
+  type: float
+  formula: (b{5})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{5})
+- id: 13
+  name: MIX POTENTIOM. SIGNAL
+  local_id: $0A
+  service: kwp_local
+  type: float
+  formula: (b{7})
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{7})
+- id: 14
+  name: BATTERY VOLTAGE
+  local_id: $09
+  service: kwp_local
+  type: float
+  formula: (b{6} / 10)
+  unit: Volt
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{6} / 10)
+- id: 15
+  name: MOTRONIC
+  local_id: $14
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{17} & $04) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{17} & $04) ?!=0
+    label: ON
+- id: 16
+  name: COMPRESSOR
+  local_id: $14
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{17} & $01) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{17} & $01) ?!=0
+    label: ON
+- id: 17
+  name: VENT TREATED TEMP.
+  local_id: $06
+  service: kwp_local
+  type: float
+  formula: (b{3} - 40) / 2
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{3} - 40) / 2
+- id: 18
+  name: CAR TYPE
+  local_id: $11
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{14}) ?==$F5
+    label: F131E
+  - index: 1
+    condition: (b{14}) ?!=$F5
+    label: '----'
+- id: 19
+  name: HARDWARE CODE
+  local_id: $12
+  service: kwp_local
+  type: float
+  formula: (b{15} - 18) / 10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{15} - 18) / 10
+- id: 20
+  name: SOFTWARE CODE
+  local_id: $13
+  service: kwp_local
+  type: float
+  formula: (b{16} - 12) / 10
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: (b{16} - 12) / 10
+faults:
+- id: 0
+  name: FLOOR TREATED AIR SENSOR
+  local_id: $80
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: O.C.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: FAULT PRESENT AFTER CRASH
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: INTERMITTENT FAULT PRESENT AFTER CRASH
+- id: 1
+  name: SPEED ADJUSTER
+  local_id: $40
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: O.C.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: FAULT PRESENT AFTER CRASH
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: INTERMITTENT FAULT PRESENT AFTER CRASH
+- id: 2
+  name: OUTSIDE TEMPERATURE
+  local_id: $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: O.C.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: FAULT PRESENT AFTER CRASH
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: INTERMITTENT FAULT PRESENT AFTER CRASH
+- id: 3
+  name: AMBIENT AIR TEMPERATURE
+  local_id: $01
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: O.C.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: FAULT PRESENT AFTER CRASH
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: INTERMITTENT FAULT PRESENT AFTER CRASH
+- id: 4
+  name: VENT TREATED AIR SENSOR
+  local_id: $04
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: O.C.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: FAULT PRESENT AFTER CRASH
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: INTERMITTENT FAULT PRESENT AFTER CRASH
+procedures:
+- id: 0
+  name: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+  local_id: '0'
+  steps:
+  - seq: 1
+    title: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+    instruction: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+    reference: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $41 $44
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+    instruction: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+    reference: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $42 $43
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+    instruction: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+    reference: MIX MOTOR - CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 1
+  name: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+  local_id: '1'
+  steps:
+  - seq: 1
+    title: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+    instruction: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+    reference: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $4C $4D $4E $4F $47
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+    instruction: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+    reference: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $48 $51 $52 $53 $4B
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+    instruction: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+    reference: FLOOR DISTRIBUTION MOTOR -CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 2
+  name: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+  local_id: '2'
+  steps:
+  - seq: 1
+    title: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    instruction: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    reference: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $48 $51 $4E $4F $47
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    instruction: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    reference: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $4C $4D $52 $53 $4B
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    instruction: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    reference: DEF DISTRIBUTION  MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 3
+  name: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+  local_id: '3'
+  steps:
+  - seq: 1
+    title: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    instruction: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    reference: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $48 $4D $52 $4F $47
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    instruction: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    reference: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $4C $51 $4E $53 $4B
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    instruction: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    reference: VENT DISTRIBUTION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 4
+  name: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+  local_id: '4'
+  steps:
+  - seq: 1
+    title: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    instruction: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    reference: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $48 $4D $4E $53 $47
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    instruction: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    reference: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $4C $51 $52 $4F $4B
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    instruction: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    reference: BYPASS MOTOR- CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 5
+  name: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+  local_id: '5'
+  steps:
+  - seq: 1
+    title: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    instruction: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    reference: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $54 $46
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    instruction: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    reference: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $50 $4A
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    instruction: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    reference: RECIRCULATION MOTOR CLOCKWISE AND ANTICLOCKWISE
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 6
+  name: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+  local_id: '6'
+  steps:
+  - seq: 1
+    title: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+    instruction: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+    reference: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+    request_type: 1
+    local_id: $01 $31 $58
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+    instruction: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+    reference: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+    request_type: 1
+    local_id: $01 $31 $57
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+    instruction: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+    reference: IDLING PUMP RELAY ACTIVATION AND DEACTIVATION
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 7
+  name: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+  local_id: '7'
+  steps:
+  - seq: 1
+    title: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+    instruction: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+    reference: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+    request_type: 1
+    local_id: $01 $31 $55
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+    instruction: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+    reference: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+    request_type: 1
+    local_id: $01 $31 $56
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+    instruction: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+    reference: COMPRESSOR RELAY ACTIVATION AND DEACTIVATION
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 8
+  name: FAN SPEED ADJUSTER
+  local_id: '8'
+  steps:
+  - seq: 1
+    title: FAN SPEED ADJUSTER - 25%
+    instruction: FAN SPEED ADJUSTER - 25%
+    reference: FAN SPEED ADJUSTER - 25%
+    request_type: 1
+    local_id: $01 $31 $31
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: FAN SPEED ADJUSTER - 50%
+    instruction: FAN SPEED ADJUSTER - 50%
+    reference: FAN SPEED ADJUSTER - 50%
+    request_type: 1
+    local_id: $01 $31 $32
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: FAN SPEED ADJUSTER - 75%
+    instruction: FAN SPEED ADJUSTER - 75%
+    reference: FAN SPEED ADJUSTER - 75%
+    request_type: 1
+    local_id: $01 $31 $33
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: FAN SPEED ADJUSTER - 100%
+    instruction: FAN SPEED ADJUSTER - 100%
+    reference: FAN SPEED ADJUSTER - 100%
+    request_type: 1
+    local_id: $01 $31 $34
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 5
+    title: FAN SPEED ADJUSTER - 0%
+    instruction: FAN SPEED ADJUSTER - 0%
+    reference: FAN SPEED ADJUSTER - 0%
+    request_type: 1
+    local_id: $01 $31 $30
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 6
+    title: ERROR REQUEST
+    instruction: ERROR REQUEST
+    reference: ERROR REQUEST
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 9
+  name: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+  local_id: '9'
+  steps:
+  - seq: 1
+    title: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+    instruction: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+    reference: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+    request_type: 1
+    local_id: $01 $31 $59
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+    instruction: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+    reference: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+    request_type: 1
+    local_id: $01 $31 $5A
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 3
+    title: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+    instruction: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+    reference: MOTRONIC ECU SIGNAL ACTIVATION AND DEACTIVATION
+    request_type: 1
+    local_id: $01 $31 $66
+    wait_time_ms: 5000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 101
+  name: CYCLE ENVIRONMENT

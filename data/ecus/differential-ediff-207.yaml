@@ -1,0 +1,9354 @@
+id: 207
+name: DIFFERENTIAL [EDIFF]
+protocol: bridge_sd3
+bus: k_line_iso2
+baud: 9600
+module_function: 12
+tester_address: 241
+kline:
+  ecu_address: 173
+  keyword: 0
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+security_access:
+  seed_request: 1
+  key_send: 2
+  seed_bytes: 4
+  access_parameter: 0
+  access_allowed: 34
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(2-12)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(13-23)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(24)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(25-35)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(36-37)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(38-43)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(44-48)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(49-58)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(59-62)'
+  type: int
+- id: 10
+  name: 'ECU S/N:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(63-71)'
+  type: int
+- id: 11
+  name: 'VIN:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(72-88)'
+  type: int
+parameters:
+- id: 0
+  name: ENGINE REVOLUTION
+  local_id: $4A
+  service: kwp_local
+  type: float
+  formula: b{0,1}/4
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1}/4
+- id: 1
+  name: WHEEL SPEED
+  local_id: $4B
+  service: kwp_local
+  type: float
+  formula: b{0,1}*0.0625
+  unit: Km/h
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1}*0.0625
+- id: 2
+  name: CLUTCH TEMPERATURE CALCULATED (%)
+  local_id: $46
+  service: kwp_local
+  type: float
+  formula: b{0}*0.5
+  unit: '%'
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.5
+- id: 3
+  name: PRESSURE
+  local_id: $44
+  service: kwp_local
+  type: float
+  formula: b{0}*0.32
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.32
+- id: 4
+  name: MAGNETIC VALVE CURRENT
+  local_id: $43
+  service: kwp_local
+  type: float
+  formula: b{0}*0.015625 - 1
+  unit: A
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.015625 - 1
+- id: 5
+  name: LOCK PRESSURE
+  local_id: $42
+  service: kwp_local
+  type: float
+  formula: b{0}*0.32
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.32
+- id: 6
+  name: CLUTCH REQUESTED MOMENT
+  local_id: $40
+  service: kwp_local
+  type: float
+  formula: b{0,1}*0.125
+  unit: Nm
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1}*0.125
+- id: 7
+  name: CLUTCH MOMENT COMPARED TO MAXIMUM
+  local_id: $41
+  service: kwp_local
+  type: float
+  formula: b{0}*0.5
+  unit: '%'
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*0.5
+- id: 8
+  name: CLUTCH MAXIMUM MOMENT
+  local_id: $3F
+  service: kwp_local
+  type: float
+  formula: b{0}*20
+  unit: Nm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}*20
+- id: 9
+  name: EDIFF ECU STATUS
+  local_id: $30
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0F) ?==0
+    label: STANDARD MODE
+  - index: 1
+    condition: (b{0} & $0F) ?==1
+    label: AFTER-RUN (CALIBRATION )
+  - index: 2
+    condition: (b{0} & $0F) ?==2
+    label: TEST BENCH
+- id: 10
+  name: EDIFF ERROR STATUS CODE
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1}
+- id: 11
+  name: ECU POWER SUPPLY VOLTAGE
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0} *0.125
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0} *0.125
+- id: 12
+  name: KEY
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $01) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{1} & $01) ?==1
+    label: ON
+- id: 13
+  name: INTEGRATOR
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1}
+- id: 14
+  name: GEARBOX - GEARBOX ARCHITECTURE
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+faults:
+- id: 0
+  name: BATTERY VOLTAGE < 5V
+  local_id: $60 $01
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 1
+  name: MAGNETIC VALVE CONNECTION
+  local_id: $60 $15
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 2
+  name: BUS CAN OFF
+  local_id: $60 $24
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 3
+  name: BATTERY VOLTAGE <10
+  local_id: $60 $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 4
+  name: BATTERY VOLTAGE>16V
+  local_id: $60 $03
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 5
+  name: KL15 PLAUSIBILITY
+  local_id: $60 $04
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 6
+  name: RESET DUE TO SUDDEN POWER SUPPLY SHORTAGE
+  local_id: $60 $05
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 7
+  name: PRESSURE SENSOR
+  local_id: $60 $06
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 8
+  name: PUMP RELAY CONNECTION
+  local_id: $60 $07
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 9
+  name: SYSTEM RECHARGE
+  local_id: $60 $08
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 10
+  name: LOW SYSTEM PRESSURE
+  local_id: $60 $09
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 11
+  name: HIGH SYSTEM PRESSURE
+  local_id: $60 $10
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 12
+  name: EXTERNAL ACCUMULATOR SYSTEM
+  local_id: $60 $11
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 13
+  name: PRESSURE LOCK SENSOR
+  local_id: $60 $12
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 14
+  name: THE VOLTAGE OF THE ZERO LOCK SENSOR IS OUT OF RANGE
+  local_id: $60 $13
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 15
+  name: OVERHEATING MAGNETIC VALVE'S DRIVER DEACTIVATION
+  local_id: $60 $14
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 16
+  name: PLAUSIBILITY OF MAGNETIC VALVE CURRENT AND LOCK PRESSURE
+  local_id: $60 $16
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 17
+  name: 'CHECK: PRESSURE DEVIATION TOO HIGH'
+  local_id: $60 $17
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 18
+  name: CLUTCH SYSTEM MODERATE OVERHEAT
+  local_id: $60 $18
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 19
+  name: CLUTCH SYSTEM HIGH OVERHEAT
+  local_id: $60 $19
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 20
+  name: ECU SUDDEN RESET
+  local_id: $60 $20
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 21
+  name: ECU ERROR
+  local_id: $60 $21
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 22
+  name: EEPROM ERROR
+  local_id: $60 $22
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 23
+  name: 'ERROR: ECU TEMPERATURE MEASUREMENT'
+  local_id: $60 $23
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 24
+  name: N_MOT E TABSNM
+  local_id: $60 $25
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 25
+  name: VRD_LH_ASR E VRD_RH_ASR
+  local_id: $60 $26
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 26
+  name: KUP2
+  local_id: $60 $27
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 27
+  name: LOW PRIORITY CAN SIGNALS MISSING
+  local_id: $60 $28
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 28
+  name: HIGH PRIORITY CAN SIGNALS MISSING
+  local_id: $60 $29
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 29
+  name: CAN SIGNALS MISSING
+  local_id: $60 $30
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+- id: 30
+  name: INCOMPLETE VEHICLE CODING
+  local_id: $60 $31
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3}
+    type: float
+  - id: 4
+    name: DECREMENTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{4}
+    type: float
+  - id: 5
+    name: BATTERY VOLTAGE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{5}*0.125
+    type: float
+    unit: V
+  - id: 6
+    name: REQUESTED TORQUE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{7}*16
+    type: float
+    unit: Nm
+  - id: 7
+    name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{8}*0.5
+    type: float
+    unit: '%'
+  - id: 8
+    name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}*0.015625 - 1
+    type: float
+    unit: A
+  - id: 9
+    name: PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{10}*0.32
+    type: lookup
+    unit: bar
+  - id: 10
+    name: LOCK PRESSURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{11}*0.32
+    type: float
+    unit: bar
+  - id: 11
+    name: ECU TEMPERATURE, FIRST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{12} * 2
+    type: float
+    unit: °C
+  - id: 12
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $01) ?==$00
+      label: KL15_CAN FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $01) ?!=$00
+      label: KL15_CAN FIRST ENTRY ON
+  - id: 13
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 14
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 15
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $08) ?==$00
+      label: ENGINE FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $08) ?!=$00
+      label: ENGINE FIRST ENTRY ON
+  - id: 16
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{6} & $10) ?==$00
+      label: NMOT_ST FIRST ENTRY OFF
+    - index: 1
+      condition: (b{6} & $10) ?!=$00
+      label: NMOT_ST FIRST ENTRY ON
+  - id: 17
+    name: BATTERY VOLTAGE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{13}*0.125
+    type: lookup
+    unit: V
+  - id: 18
+    name: REQUESTED TORQUE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{15}*16
+    type: lookup
+    unit: Nm
+  - id: 19
+    name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{16}*0.5
+    type: lookup
+    unit: '%'
+  - id: 20
+    name: MAGNETIC VALVE CURRENT, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{17}*0.015625 - 1
+    type: lookup
+    unit: A
+  - id: 21
+    name: PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{18}*0.32
+    type: lookup
+    unit: bar
+  - id: 22
+    name: LOCK PRESSURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{19}*0.32
+    type: lookup
+    unit: bar
+  - id: 23
+    name: ECU TEMPERATURE, LAST ENTRY
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{20} * 2
+    type: lookup
+    unit: °C
+  - id: 24
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $01) ?==$00
+      label: KL15_CAN LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $01) ?!=$00
+      label: KL15_CAN LAST ENTRY ON
+  - id: 25
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $02) ?==$00
+      label: KL15_CAN_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $02) ?!=$00
+      label: KL15_CAN_ST LAST ENTRY ON
+  - id: 26
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $04) ?==$00
+      label: KL15 HW SIGNAL LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $04) ?!=$00
+      label: KL15 HW SIGNAL LAST ENTRY ON
+  - id: 27
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $08) ?==$00
+      label: ENGINE LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $08) ?!=$00
+      label: ENGINE LAST ENTRY ON
+  - id: 28
+    name: Unknown
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{14} & $10) ?==$00
+      label: NMOT_ST LAST ENTRY OFF
+    - index: 1
+      condition: (b{14} & $10) ?!=$00
+      label: NMOT_ST LAST ENTRY ON
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+environmental_conditions:
+- id: 1
+  name: BATTERY VOLTAGE, FIRST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{8}*0.125
+  unit: V
+  decimals: 2
+- id: 2
+  name: '1'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: b{9}&$01 ?==0
+    label: KL15_CAN FIRST ENTRY OFF
+  - index: 2
+    condition: b{9}&$01 ?!=0
+    label: KL15_CAN FIRST ENTRY ON
+- id: 3
+  name: '2'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: b{9}&$02 ?==0
+    label: KL15_CAN_ST FIRST ENTRY OFF
+  - index: 2
+    condition: b{9}&$02 ?!=0
+    label: KL15_CAN_ST FIRST ENTRY ON
+- id: 4
+  name: '3'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: b{9}&$04 ?==0
+    label: KL15 HW SIGNAL FIRST ENTRY OFF
+  - index: 2
+    condition: b{9}&$04 ?!=0
+    label: KL15 HW SIGNAL FIRST ENTRY ON
+- id: 5
+  name: '4'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: b{9}&$10 ?==0
+    label: NMOT_ST FIRST ENTRY OFF
+  - index: 2
+    condition: b{9}&$10 ?!=0
+    label: NMOT_ST FIRST ENTRY ON
+- id: 6
+  name: '5'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: b{9}&$E0 ?==$E0
+    label: Correct power down of last cycle
+  - index: 2
+    condition: b{9}&$E0 ?!=$E0
+    label: Invalid power down
+- id: 7
+  name: ENGINE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: b{9}&$08 ?==0
+    label: ENGINE FIRST ENTRY OFF
+  - index: 2
+    condition: b{9}&$08 ?!=0
+    label: ENGINE FIRST ENTRY ON
+- id: 8
+  name: REQUESTED TORQUE, FIRST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{10}*16
+  unit: Nm
+  decimals: 0
+- id: 9
+  name: CALCULATED CLUTCH TEMPERATURE, FIRST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{11}*0.5
+  unit: '%'
+  decimals: 2
+- id: 10
+  name: MAGNETIC VALVE CURRENT, FIRST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{12}
+  unit: A
+  decimals: 2
+- id: 11
+  name: PRESSURE, FIRST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{13}*0.32
+  unit: bar
+  decimals: 2
+- id: 12
+  name: LOCK PRESSURE, FIRST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{14}*0.32
+  unit: bar
+  decimals: 2
+- id: 13
+  name: VC_STATUS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: b{15}&$01 ?!=1
+    label: VC_STATUS OK
+  - index: 2
+    condition: b{15}&$01 ?==1
+    label: VC_STATUS KO
+- id: 14
+  name: ECU TEMPERATURE, FIRST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: s{15}
+  unit: C
+  decimals: 0
+- id: 17
+  name: BATTERY VOLTAGE, LAST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{16}*0.125
+  unit: V
+  decimals: 2
+- id: 18
+  name: '1'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: b{17}&$01 ?==0
+    label: KL15_CAN LAST ENTRY OFF
+  - index: 2
+    condition: b{17}&$01 ?!=0
+    label: KL15_CAN LAST ENTRY ON
+- id: 19
+  name: '2'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 3
+    condition: b{17}&$02 ?==0
+    label: KL15_CAN_ST LAST ENTRY OFF
+  - index: 4
+    condition: b{17}&$02 ?!=0
+    label: KL15_CAN_ST LAST ENTRY ON
+- id: 20
+  name: '3'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 5
+    condition: b{17}&$04 ?==0
+    label: KL15 HW SIGNAL LAST ENTRY OFF
+  - index: 6
+    condition: b{17}&$04 ?!=0
+    label: KL15 HW SIGNAL LAST ENTRY ON
+- id: 21
+  name: '4'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 9
+    condition: b{17}&$10 ?==0
+    label: NMOT_ST LAST ENTRY OFF
+  - index: 10
+    condition: b{17}&$10 ?!=0
+    label: NMOT_ST LAST ENTRY ON
+- id: 22
+  name: '5'
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 11
+    condition: b{17}&$E0 ?==$E0
+    label: Correct power down of last cycle
+  - index: 12
+    condition: b{17}&$E0 ?!=$E0
+    label: Invalid power down
+- id: 23
+  name: ENGINE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 7
+    condition: b{17}&$08 ?==0
+    label: ENGINE LAST ENTRY OFF
+  - index: 8
+    condition: b{17}&$08 ?!=0
+    label: ENGINE LAST ENTRY ON
+- id: 24
+  name: REQUESTED TORQUE, LAST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{18}*16
+  unit: Nm
+  decimals: 0
+- id: 25
+  name: CALCULATED CLUTCH TEMPERATURE, LAST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{19}*0.5
+  unit: '%'
+  decimals: 2
+- id: 26
+  name: MAGNETIC VALVE CURRENT, LAST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{20}
+  unit: A
+  decimals: 2
+- id: 27
+  name: PRESSURE, LAST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{21}*0.32
+  unit: bar
+  decimals: 2
+- id: 28
+  name: LOCK PRESSURE, LAST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{22}*0.32
+  unit: bar
+  decimals: 2
+- id: 29
+  name: VC_STATUS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: b{23}&$01 ?!=1
+    label: VC_STATUS OK
+  - index: 2
+    condition: b{23}&$01 ?==1
+    label: VC_STATUS KO
+- id: 30
+  name: ECU TEMPERATURE, LAST ENTRY
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: s{23}
+  unit: C
+  decimals: 0
+- id: 31
+  name: DECREMENTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{7}
+  unit: event
+  decimals: 0
+- id: 32
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{6}
+  unit: event
+  decimals: 0
+procedures:
+- id: 0
+  name: DRAINING EDIFF ON
+  steps:
+  - seq: 1
+    title: 'ENGINE STATUS: OFF'
+    instruction: 'ENGINE STATUS: OFF'
+    reference: 'ENGINE STATUS: OFF'
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 2
+      status: 1
+  - seq: 2
+    title: ENGINE REVOLUTION
+    instruction: ENGINE REVOLUTION
+    reference: ENGINE REVOLUTION
+    request_type: 5
+    wait_time_ms: -3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: (b{1,0}/4) ?== 0
+      target_seq: 3
+      status: 1
+    - index: 2
+      condition: 1?==1
+      target_seq: 10
+      status: 1
+  - seq: 3
+    title: DRAINING EDIFF ON
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $3B $70 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 4
+      status: 1
+  - seq: 4
+    title: DRAINING EDIFF ON
+    instruction: DRAINING EDIFF ON
+    reference: DRAINING EDIFF ON
+    request_type: 2
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: 1?==1
+      target_seq: 5
+      status: 1
+  - seq: 5
+    title: THE TEST WAS COMPLETED SUCCESSFULLY
+    instruction: THE TEST WAS COMPLETED SUCCESSFULLY
+    reference: THE TEST WAS COMPLETED SUCCESSFULLY
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+  - seq: 10
+    title: THE TEST WAS COMPLETED NEGATIVE
+    instruction: THE TEST WAS COMPLETED NEGATIVE
+    reference: THE TEST WAS COMPLETED NEGATIVE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+- id: 1
+  name: DRAINING EDIFF OFF
+  steps:
+  - seq: 1
+    title: 'ENGINE STATUS: OFF'
+    instruction: 'ENGINE STATUS: OFF'
+    reference: 'ENGINE STATUS: OFF'
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: ENGINE REVOLUTION
+    instruction: ENGINE REVOLUTION
+    reference: ENGINE REVOLUTION
+    request_type: 5
+    wait_time_ms: -3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: (b{1,0}/4) ?== 0
+      target_seq: 3
+      status: 1
+    - index: 2
+      condition: 1?==1
+      target_seq: 10
+      status: 1
+  - seq: 3
+    title: DRAINING EDIFF OFF
+    instruction: DRAINING EDIFF OFF
+    reference: DRAINING EDIFF OFF
+    request_type: 1
+    local_id: $3B $70 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: DRAINING EDIFF OFF
+    instruction: DRAINING EDIFF OFF
+    reference: DRAINING EDIFF OFF
+    request_type: 2
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 5
+    title: THE TEST WAS COMPLETED SUCCESSFULLY
+    instruction: THE TEST WAS COMPLETED SUCCESSFULLY
+    reference: THE TEST WAS COMPLETED SUCCESSFULLY
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+  - seq: 10
+    title: THE TEST WAS COMPLETED NEGATIVE
+    instruction: THE TEST WAS COMPLETED NEGATIVE
+    reference: THE TEST WAS COMPLETED NEGATIVE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+- id: 2
+  name: PRESSURE RELIEF SYSTEM ACTIVATED
+  steps:
+  - seq: 1
+    title: 'ENGINE STATUS: OFF'
+    instruction: 'ENGINE STATUS: OFF'
+    reference: 'ENGINE STATUS: OFF'
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: ENGINE REVOLUTION
+    instruction: ENGINE REVOLUTION
+    reference: ENGINE REVOLUTION
+    request_type: 5
+    wait_time_ms: -3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: (b{1,0}/4) ?== 0
+      target_seq: 3
+      status: 1
+    - index: 2
+      condition: 1?==1
+      target_seq: 10
+      status: 1
+  - seq: 3
+    title: PRESSURE RELIEF SYSTEM ACTIVATED
+    instruction: PRESSURE RELIEF SYSTEM ACTIVATED
+    reference: PRESSURE RELIEF SYSTEM ACTIVATED
+    request_type: 1
+    local_id: $3B $71 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: PRESSURE RELIEF SYSTEM ACTIVATED
+    instruction: PRESSURE RELIEF SYSTEM ACTIVATED
+    reference: PRESSURE RELIEF SYSTEM ACTIVATED
+    request_type: 2
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 5
+    title: THE TEST WAS COMPLETED SUCCESSFULLY
+    instruction: THE TEST WAS COMPLETED SUCCESSFULLY
+    reference: THE TEST WAS COMPLETED SUCCESSFULLY
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+  - seq: 10
+    title: THE TEST WAS COMPLETED NEGATIVE
+    instruction: THE TEST WAS COMPLETED NEGATIVE
+    reference: THE TEST WAS COMPLETED NEGATIVE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+- id: 3
+  name: PRESSURE RELIEF SYSTEM DEACTIVATED
+  steps:
+  - seq: 1
+    title: 'ENGINE STATUS: OFF'
+    instruction: 'ENGINE STATUS: OFF'
+    reference: 'ENGINE STATUS: OFF'
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: ENGINE REVOLUTION
+    instruction: ENGINE REVOLUTION
+    reference: ENGINE REVOLUTION
+    request_type: 5
+    wait_time_ms: -3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: (b{1,0}/4) ?== 0
+      target_seq: 3
+      status: 1
+    - index: 2
+      condition: 1?==1
+      target_seq: 10
+      status: 1
+  - seq: 3
+    title: PRESSURE RELIEF SYSTEM DEACTIVATED
+    instruction: PRESSURE RELIEF SYSTEM DEACTIVATED
+    reference: PRESSURE RELIEF SYSTEM DEACTIVATED
+    request_type: 1
+    local_id: $3B $71 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: PRESSURE RELIEF SYSTEM DEACTIVATED
+    instruction: PRESSURE RELIEF SYSTEM DEACTIVATED
+    reference: PRESSURE RELIEF SYSTEM DEACTIVATED
+    request_type: 2
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 5
+    title: THE TEST WAS COMPLETED SUCCESSFULLY
+    instruction: THE TEST WAS COMPLETED SUCCESSFULLY
+    reference: THE TEST WAS COMPLETED SUCCESSFULLY
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+  - seq: 10
+    title: THE TEST WAS COMPLETED NEGATIVE
+    instruction: THE TEST WAS COMPLETED NEGATIVE
+    reference: THE TEST WAS COMPLETED NEGATIVE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+- id: 4
+  name: PUMP ON
+  steps:
+  - seq: 1
+    title: 'ENGINE STATUS: OFF'
+    instruction: 'ENGINE STATUS: OFF'
+    reference: 'ENGINE STATUS: OFF'
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: ENGINE REVOLUTION
+    instruction: ENGINE REVOLUTION
+    reference: ENGINE REVOLUTION
+    request_type: 5
+    wait_time_ms: -3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: (b{1,0}/4) ?== 0
+      target_seq: 3
+      status: 1
+    - index: 2
+      condition: 1?==1
+      target_seq: 10
+      status: 1
+  - seq: 3
+    title: PUMP ON
+    instruction: PUMP ON
+    reference: PUMP ON
+    request_type: 1
+    local_id: $3B $60 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: PUMP ON
+    instruction: DRAINING EDIFF ON
+    reference: DRAINING EDIFF ON
+    request_type: 2
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 5
+    title: THE TEST WAS COMPLETED SUCCESSFULLY
+    instruction: THE TEST WAS COMPLETED SUCCESSFULLY
+    reference: THE TEST WAS COMPLETED SUCCESSFULLY
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+  - seq: 10
+    title: THE TEST WAS COMPLETED NEGATIVE
+    instruction: THE TEST WAS COMPLETED NEGATIVE
+    reference: THE TEST WAS COMPLETED NEGATIVE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+- id: 5
+  name: PUMP  OFF
+  steps:
+  - seq: 1
+    title: 'ENGINE STATUS: OFF'
+    instruction: 'ENGINE STATUS: OFF'
+    reference: 'ENGINE STATUS: OFF'
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: ENGINE REVOLUTION
+    instruction: ENGINE REVOLUTION
+    reference: ENGINE REVOLUTION
+    request_type: 5
+    wait_time_ms: -3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+    branches:
+    - index: 1
+      condition: (b{1,0}/4) ?== 0
+      target_seq: 3
+      status: 1
+    - index: 2
+      condition: 1?==1
+      target_seq: 10
+      status: 1
+  - seq: 3
+    title: PUMP  OFF
+    instruction: PUMP  OFF
+    reference: PUMP  OFF
+    request_type: 1
+    local_id: $3B $60 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 4
+    title: PUMP  OFF
+    instruction: DRAINING EDIFF ON
+    reference: DRAINING EDIFF ON
+    request_type: 2
+    wait_time_ms: 3000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 5
+    title: THE TEST WAS COMPLETED SUCCESSFULLY
+    instruction: THE TEST WAS COMPLETED SUCCESSFULLY
+    reference: THE TEST WAS COMPLETED SUCCESSFULLY
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0
+  - seq: 10
+    title: THE TEST WAS COMPLETED NEGATIVE
+    instruction: THE TEST WAS COMPLETED NEGATIVE
+    reference: THE TEST WAS COMPLETED NEGATIVE
+    request_type: 2
+    wait_time_ms: -1
+    min_value: 0.0
+    max_value: 0.0
+    ends_cycle: true
+    phase: 0

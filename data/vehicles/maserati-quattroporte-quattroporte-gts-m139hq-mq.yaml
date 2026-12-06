@@ -1,0 +1,59 @@
+id: 7
+name: MASERATI QuattroPorte, QuattroPorte GTS - M139HQ-MQ
+code: M139HQ-MQ
+make: maserati
+cable: L3 (HW10DIAG-L3)
+key_ecu_id: 297
+dashboard_ecu_id: 306
+vin:
+  ecu_id: 297
+  rli_id: 390
+ecus:
+- ecu_id: 410
+  eol_order: 0
+- ecu_id: 421
+  eol_order: 1
+- ecu_id: 431
+  eol_order: 1
+- ecu_id: 171
+  eol_order: 2
+- ecu_id: 427
+  eol_order: 3
+- ecu_id: 430
+  eol_order: 6
+- ecu_id: 424
+  eol_order: 7
+- ecu_id: 304
+  eol_order: 8
+- ecu_id: 305
+  eol_order: 17
+- ecu_id: 187
+  eol_order: 9
+- ecu_id: 409
+  eol_order: 10
+- ecu_id: 425
+  eol_order: 13
+- ecu_id: 173
+  eol_order: 18
+- ecu_id: 401
+  eol_order: 24
+- ecu_id: 400
+  eol_order: 26
+- ecu_id: 179
+  eol_order: 27
+- ecu_id: 308
+  eol_order: 28
+- ecu_id: 422
+  eol_order: 29
+- ecu_id: 423
+  eol_order: -1
+- ecu_id: 292
+  eol_order: -1
+- ecu_id: 420
+  eol_order: 14
+- ecu_id: 426
+  eol_order: 11
+- ecu_id: 428
+  eol_order: 28
+- ecu_id: 303
+  eol_order: 7

@@ -1,0 +1,48 @@
+[package]
+name = "opensdx"
+version = "0.1.0"
+description = "Open-source Ferrari/Maserati diagnostic tool"
+authors = ["Jared Szechy <jared.szechy@gmail.com>"]
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/szechyjs/opensdx"
+edition = "2021"
+rust-version = "1.88"
+
+# Uncomment for faster data rebuilds (~11s -> ~5s per data/ edit), at the cost of
+# ~30s on a clean build.
+# [profile.dev.build-override]
+# opt-level = 3
+
+[lib]
+name = "opensdx_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.6", features = [] }
+anyhow = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+walkdir = "2"
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.10.3", features = [] }
+tauri-plugin-log = "2"
+sea-orm = { version = "1.1", features = [
+  "sqlx-sqlite",
+  "runtime-tokio-native-tls",
+  "macros",
+  "with-bigdecimal",
+] }
+tokio = { version = "1", features = ["rt-multi-thread"] }
+anyhow = "1"
+serialport = "4"
+hex = "0.4"
+automotive_diag = { version = "0.1", default-features = false, features = [
+  "kwp2000",
+  "std",
+] }
+thiserror = "1.0"

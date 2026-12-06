@@ -1,0 +1,10 @@
+id: 51
+name: ERA_GLONASS
+code: ERA_GLONASS
+make: ferrari
+cable: ERA GLONASS ()
+key_ecu_id: 0
+dashboard_ecu_id: 0
+ecus:
+- ecu_id: 432
+  eol_order: 45

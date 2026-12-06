@@ -1,0 +1,126 @@
+id: 465
+name: PARKING SENSORS NODE [NSP]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 134
+  tx_id: 1968
+  rx_id: 2008
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+faults:
+- id: 0
+  name: ECU
+  local_id: $50 $00
+- id: 1
+  name: FRONT LEFT SENSOR
+  local_id: $50 $01
+- id: 2
+  name: FRONT CENTRAL LEFT SENSOR
+  local_id: $50 $02
+- id: 3
+  name: FRONT CENTRAL RIGHT SENSOR
+  local_id: $50 $03
+- id: 4
+  name: FRONT RIGHT SENSOR
+  local_id: $50 $04
+- id: 5
+  name: REAR RIGHT SENSOR
+  local_id: $50 $05
+- id: 6
+  name: REAR CENTRAL RIGHT SENSOR
+  local_id: $50 $06
+- id: 7
+  name: REAR CENTRAL LEFT SENSOR
+  local_id: $50 $07
+- id: 8
+  name: REAR LEFT SENSOR
+  local_id: $50 $08
+- id: 9
+  name: FRONT LOUDSPEAKER
+  local_id: $50 $09
+- id: 10
+  name: REAR LOUDSPEAKER
+  local_id: $50 $0A
+- id: 11
+  name: YELLOW LED
+  local_id: $50 $0B
+- id: 12
+  name: GREEN LED
+  local_id: $50 $0C
+- id: 13
+  name: SPEED TELEGRAM NOT RECEIVED
+  local_id: $50 $0D
+- id: 14
+  name: 380 TELEGRAM NOT RECEIVED
+  local_id: $50 $0E
+- id: 15
+  name: TEMPERATURE TELEGRAM NOT RECEIVED
+  local_id: $50 $0F
+- id: 16
+  name: NM TELEGRAM NOT RECEIVED
+  local_id: $50 $10
+- id: 17
+  name: CAN-BUS-OFF
+  local_id: $D6 $02

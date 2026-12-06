@@ -1,0 +1,23 @@
+id: 345
+name: STEERING WHEEL NODE [NVO]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 143
+  tx_id: 1968
+  rx_id: 1988
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+- id: 2
+  name: VEHICLE IDENTIFICATION

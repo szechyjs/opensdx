@@ -1,0 +1,34 @@
+- id: 0
+  name: '#'
+- id: 1
+  name: comando
+- id: 2
+  name: messaggio
+- id: 3
+  name: valore da leggere
+- id: 4
+  name: valore da scrivere
+- id: 5
+  name: valore da leggere per verifica
+- id: 6
+  name: valore da leggere e memorizzare
+- id: 7
+  name: verifica array memorizzato
+- id: 8
+  name: comando e verifica
+- id: 9
+  name: minimo
+- id: 10
+  name: massimo
+- id: 11
+  name: min e max
+- id: 12
+  name: messaggio 2 stati
+- id: 13
+  name: messaggio 3 stati
+- id: 14
+  name: valore da scrivere da un insieme
+- id: 15
+  name: stop diagnosi - messaggio key-off
+- id: 16
+  name: restart diagnosi

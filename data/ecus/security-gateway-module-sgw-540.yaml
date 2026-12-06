@@ -1,0 +1,192 @@
+id: 540
+name: Security Gateway Module (SGW)
+protocol: uds
+bus: can_c
+baud: 500000
+tester_address: 241
+can:
+  ecu_address: 1
+  tx_id: 1150
+  rx_id: 1151
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+infos:
+- id: 1
+  name: ECU Serial Number
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $8C)'
+  type: int
+- id: 2
+  name: Hardware Version
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $50)'
+  type: int
+- id: 3
+  name: Software Version
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $51)'
+  type: int
+- id: 4
+  name: VIN Original
+  local_id: ''
+  service: kwp_local
+  formula: '@v($22 $F1 $90)'
+  type: int
+- id: 5
+  name: VIN Current
+  local_id: ''
+  service: kwp_local
+  formula: '@v($22 $F1 $A0)'
+  type: int
+faults:
+- id: 1
+  name: ECU Not Programmed/Flash Required-
+  local_id: $62 $1C $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 2
+  name: Battery Voltage-Circuit Short to Ground or Open
+  local_id: $A1 $99 $14
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 3
+  name: Battery Voltage-Circuit Voltage Below Threshold
+  local_id: $A1 $99 $16
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 4
+  name: Battery Voltage-Circuit Voltage Above Threshold
+  local_id: $A1 $99 $17
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 5
+  name: ECU Internal Performance-Internal Electronic Failure
+  local_id: $A2 $A9 $49
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 6
+  name: ECU In-Plant Mode-
+  local_id: $A3 $5A $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 7
+  name: CAN C Bus-
+  local_id: $C0 $01 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 8
+  name: CAN C Bus Off Performance-
+  local_id: $C0 $02 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 9
+  name: CAN Interior Bus Off Performance-
+  local_id: $C0 $11 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 10
+  name: CAN B Bus-
+  local_id: $C0 $19 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 11
+  name: CAN B Bus Off Performance-
+  local_id: $C0 $20 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 12
+  name: CAN CH Bus-
+  local_id: $C0 $55 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+- id: 13
+  name: CAN CH Bus Off Performance-
+  local_id: $C0 $56 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+environmental_conditions:
+- id: 1
+  name: ECU Not Programmed/Flash Required-
+  local_id: ''
+  service: kwp_local
+  type: int
+  formula: b{7,8}
+  decimals: 0
+- id: 2
+  name: ECU Not Programmed/Flash Required-
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: ((b{9})?>=$00) && ((b{9})?<=$28)
+    label: Event counter for clear DTC memory
+- id: 3
+  name: ECU Not Programmed/Flash Required-
+  local_id: ''
+  service: kwp_local
+  type: int
+  formula: b{10,11}
+  decimals: 0
+- id: 4
+  name: ECU Not Programmed/Flash Required-
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: ((b{12})?>=$00) && ((b{12})?<=$03)
+    label: 3 = error present (3 cycle consecutive for switch MIL OFF) 0 = error Not present  1..2 = number cycle consecutive for switch MIL OFF

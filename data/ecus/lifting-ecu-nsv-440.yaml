@@ -1,0 +1,700 @@
+id: 440
+name: LIFTING ECU [NSV]
+protocol: kwp2000
+bus: k_line_iso2
+baud: 10400
+tester_address: 241
+kline:
+  ecu_address: 2
+  keyword: 0
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: ECU POWER SUPPLY VOLTAGE
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{0,1}*0.001
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: KEY STATUS FROM CAN
+  local_id: $32
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0F ?==$00
+    label: NO SIGNAL
+  - index: 1
+    condition: b{0}&$0F ?==$01
+    label: STOP
+  - index: 2
+    condition: b{0}&$0F ?==$02
+    label: PARK
+  - index: 3
+    condition: b{0}&$0F ?==$04
+    label: ON
+  - index: 4
+    condition: b{0}&$0F ?==$0C
+    label: CRANK ON
+  - index: 5
+    condition: b{0}&$0F ?!=$0C
+    label: ERROR
+- id: 2
+  name: SUPERLIFT FAIL STATUS
+  local_id: $33
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $00
+    label: FAIL NOT PRESENT
+  - index: 1
+    condition: b{0}&$03 ?== $01
+    label: MINOR ERROR
+  - index: 2
+    condition: b{0}&$03 ?== $02
+    label: CRITICAL ERROR
+- id: 3
+  name: SUPERLIFT STATUS
+  local_id: $34
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$07 ?== $00
+    label: DOWN
+  - index: 1
+    condition: b{0}&$07 ?== $01
+    label: MOVING UP
+  - index: 2
+    condition: b{0}&$07 ?== $02
+    label: MOVING DOWN
+  - index: 3
+    condition: b{0}&$07 ?== $03
+    label: UP
+  - index: 4
+    condition: b{0}&$07 ?== $04
+    label: ERROR
+  - index: 5
+    condition: b{0}&$07 ?== $05
+    label: NOT USED
+  - index: 6
+    condition: b{0}&$07 ?== $06
+    label: NOT USED
+  - index: 7
+    condition: b{0}&$07 ?== $07
+    label: UNKNOWN
+- id: 4
+  name: RELAY COMMAND STATUS
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: OPEN
+  - index: 1
+    condition: b{0}&$FF ?== $FF
+    label: CLOSED
+  - index: 2
+    condition: b{0}&$FF ?!= $FF
+    label: ERROR
+- id: 5
+  name: RELIEF VALVE COMMAND
+  local_id: $36
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$FF ?== $00
+    label: OPEN
+  - index: 1
+    condition: b{0}&$FF ?== $FF
+    label: CLOSED
+  - index: 2
+    condition: b{0}&$FF ?!= $FF
+    label: ERROR
+- id: 6
+  name: FRONT LEFT POSITION SENSOR
+  local_id: $37
+  service: kwp_local
+  type: float
+  formula: b{0}*2
+  unit: mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 7
+  name: FRONT RIGHT POSITION SENSOR
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: b{0}*2
+  unit: mm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 8
+  name: PUSH BUTTON INPUT VOLTAGE
+  local_id: $41
+  service: kwp_local
+  type: float
+  formula: b{0}*0.0196078
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: START PUMP ON
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $00
+    label: NO ACTIVATION
+  - index: 1
+    condition: b{0}&$03 ?== $01
+    label: FORCE PUMP ACTIVATION
+  - index: 2
+    condition: b{0}&$03 ?== $02
+    label: ACTUATION COMMAND ACCEPTED
+  - index: 3
+    condition: b{0}&$03 ?== $03
+    label: ERROR
+- id: 10
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: ECU POWER SUPPLY VOLTAGE
+  local_id: $90 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 1
+  name: ECU
+  local_id: $90 $03
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 2
+  name: SUPERLIFT SYSTEM
+  local_id: $90 $04
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 3
+  name: OUTPUT RELAY ELECTRONIC SYSTEM
+  local_id: $90 $05
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 4
+  name: OUTPUT RELAY VALVE ELECTRONIC CIRCUIT
+  local_id: $90 $06
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 5
+  name: PUSH BUTTON FAILURE
+  local_id: $90 $07
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 6
+  name: FL_POSITION NOT VALID FROM NCS CAN NODE
+  local_id: $90 $08
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 7
+  name: FR_POSITION NOT VALID FROM NCS CAN NODE
+  local_id: $90 $09
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 8
+  name: SUPERLIFT SYSTEM NOT CALIBRATED
+  local_id: $90 $0C
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 9
+  name: BUS CAN
+  local_id: $D6 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 10
+  name: NBC CAN NODE
+  local_id: $D7 $00
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 11
+  name: NCM CAN NODE
+  local_id: $D7 $01
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 12
+  name: NFR CAN NODE
+  local_id: $D7 $06
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 13
+  name: NYL CAN NODE
+  local_id: $D7 $15
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+- id: 14
+  name: NCS CAN NODE
+  local_id: $D7 $27
+  environmental_conditions:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+environmental_conditions:
+- id: 0
+  name: PUMP ACTIVATION COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{7}*120
+  decimals: 0
+- id: 1
+  name: EXTERNAL TEMPERATURE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: (b{8}*0.5)-40
+  unit: °C
+  decimals: 1
+- id: 2
+  name: ECU POWER SUPPLY VOLTAGE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{9}*0.094258
+  unit: V
+  decimals: 2
+- id: 3
+  name: TOTAL NUMBER OF ECU KM (THOUSANDS OF)
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{10}*1000
+  unit: Km
+  decimals: 0
+- id: 4
+  name: FRONT LEFT POSITION HEIGHT STATE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$03 ?== $00
+    label: DOWN
+  - index: 1
+    condition: b{0}&$03 ?== $01
+    label: MEANWHILE
+  - index: 2
+    condition: b{0}&$03 ?== $02
+    label: UP
+  - index: 3
+    condition: b{0}&$03 ?== $03
+    label: DEDICATED
+- id: 5
+  name: FRONT RIGHT POSITION HEIGHT STATE
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$0C ?== $00
+    label: DOWN
+  - index: 1
+    condition: b{0}&$0C ?== $04
+    label: MEANWHILE
+  - index: 2
+    condition: b{0}&$0C ?== $08
+    label: UP
+  - index: 3
+    condition: b{0}&$0C ?== $0C
+    label: DEDICATED
+- id: 6
+  name: SUPERLIFT STATUS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$07 ?== $00
+    label: DOWN
+  - index: 1
+    condition: b{0}&$07 ?== $01
+    label: MOVING UP
+  - index: 2
+    condition: b{0}&$07 ?== $02
+    label: MOVING DOWN
+  - index: 3
+    condition: b{0}&$07 ?== $03
+    label: UP
+  - index: 4
+    condition: b{0}&$07 ?== $04
+    label: ERROR
+  - index: 5
+    condition: b{0}&$07 ?== $05
+    label: NOT USED
+  - index: 6
+    condition: b{0}&$07 ?== $06
+    label: NOT USED
+  - index: 7
+    condition: b{0}&$07 ?== $07
+    label: UNKNOWN
+- id: 7
+  name: PUMP STATUS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$38 ?== $00
+    label: NOT AVAILABLE
+  - index: 1
+    condition: b{0}&$38 ?== $08
+    label: AVAILABLE
+  - index: 2
+    condition: b{0}&$38 ?!= $08
+    label: DEDICATED
+- id: 8
+  name: ENGINE STATUS
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$40 ?== $00
+    label: NOT OK
+  - index: 1
+    condition: b{0}&$40 ?== $40
+    label: OK
+- id: 9
+  name: VEHICLE SPEED
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 0
+    condition: b{0}&$80 ?== $00
+    label: UNDER THRESHOLD (OK)
+  - index: 1
+    condition: b{0}&$80 ?== $80
+    label: OVER THRESHOLD (NOT OK)
+- id: 10
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{13}
+  unit: event
+  decimals: 0
+procedures:
+- id: 0
+  name: ACTIVATION RELAY COMMAND
+  local_id: $30 $01 $07 $FF
+  init_bytes: $30 $01 $07 $00
+- id: 1
+  name: ACTIVATION OF RELIEV VALVE COMMAND
+  local_id: $30 $02 $07 $FF
+  init_bytes: $30 $02 $07 400
+- id: 2
+  name: LIFTER PURGE
+  local_id: '$31 $04 '
+  init_bytes: '$31 $04 '
+- id: 3
+  name: LIFTER UP
+  local_id: $31 $08
+  init_bytes: $31 $08
+- id: 4
+  name: LIFTER SENSOR CALIBRATION
+  local_id: $31 $09
+  init_bytes: $31 $09

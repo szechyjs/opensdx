@@ -1,0 +1,811 @@
+id: 199
+name: WINDOW CONTROL MODULE [SDC]
+protocol: bridge_sd3
+bus: k_line_iso2
+baud: 4800
+module_function: 2
+tester_address: 6
+kline:
+  ecu_address: 11
+  keyword: 0
+  session_byte: 129
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+infos:
+- id: 1
+  name: 'FIAT PART NUMBERS:  @c (2-4)'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(2-4)'
+  type: int
+- id: 2
+  name: 'HW VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(6)'
+  type: int
+- id: 3
+  name: 'SW VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(7)'
+  type: int
+- id: 4
+  name: 'DAY:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(8)'
+  type: int
+- id: 5
+  name: 'MONTH:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(9)'
+  type: int
+- id: 6
+  name: 'YEAR:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(10)'
+  type: int
+parameters:
+- id: 0
+  name: DRIVER DOOR EXT. HANDLE
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==0
+    label: RELEASED
+  - index: 1
+    condition: (b{0} & $10) ?==$10
+    label: PULLED
+- id: 1
+  name: DRIVER DOOR INT. HANDLE
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20) ?==0
+    label: RELEASED
+  - index: 1
+    condition: (b{0} & $20) ?==$20
+    label: PULLED
+- id: 2
+  name: COM. DRIVER'S DOOR LOCK
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80) ?==$80
+    label: UNLOCKED
+  - index: 1
+    condition: (b{0} & $40) ?==$40
+    label: LOCKED
+  - index: 2
+    condition: (b{0} & $C0) ?==$C0
+    label: DEACTIVATED
+  - index: 3
+    condition: (b{0} & $C0) ?==$00
+    label: DEACTIVATED
+- id: 3
+  name: DRIVER DOOR-LOCK MOTOR
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $04) ?==4
+    label: UNLOCKED
+  - index: 1
+    condition: (b{1} & $02) ?==2
+    label: LOCKED
+  - index: 2
+    condition: (b{1} & $06) ?==0
+    label: ERROR
+  - index: 3
+    condition: (b{1} & $06) ?==$06
+    label: ERROR
+- id: 4
+  name: DRIVER DOOR STATUS
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $01) ?==0
+    label: CLOSED
+  - index: 1
+    condition: (b{1} & $01) ?==$01
+    label: OPEN
+- id: 5
+  name: COM. DRIVER'S WINDOW
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?==2
+    label: DOWN
+  - index: 1
+    condition: (b{0} & $01) ?==1
+    label: UP
+  - index: 2
+    condition: (b{0} & $03) ?==3
+    label: STILL
+  - index: 3
+    condition: (b{0} & $03) ?==0
+    label: STILL
+- id: 6
+  name: DRIVER WINDOW THRESHOLD
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $08) ?==0
+    label: TOP
+  - index: 1
+    condition: (b{1} & $08) ?==$08
+    label: BOTTOM
+- id: 7
+  name: IMMOBILIZER DOOR STATUS
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $02) ?==2
+    label: LOCKED
+  - index: 1
+    condition: (b{4} & $01) ?==1
+    label: UNLOCKED
+  - index: 2
+    condition: (b{4} & $03) ?==0
+    label: DEACTIVATED
+- id: 8
+  name: TACHOMETER SENSOR INPUT
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $04) ?==0
+    label: < 130 kmh
+  - index: 1
+    condition: (b{4} & $04) ?==$04
+    label: '> 130 kmh'
+- id: 9
+  name: PASSENG. DOOR EXT. HANDLE
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $10) ?==0
+    label: RELEASED
+  - index: 1
+    condition: (b{2} & $10) ?==$10
+    label: PULLED
+- id: 10
+  name: PASSENG. DOOR INT. HANDLE
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $20) ?==0
+    label: RELEASED
+  - index: 1
+    condition: (b{2} & $20) ?==$20
+    label: PULLED
+- id: 11
+  name: PASSENG. DOOR-LOCK CONTR.
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $80) ?==$80
+    label: UNLOCKED
+  - index: 1
+    condition: (b{2} & $40) ?==$40
+    label: LOCKED
+  - index: 2
+    condition: (b{2} & $C0) ?==$C0
+    label: DEACTIVATED
+  - index: 3
+    condition: (b{2} & $C0) ?==$00
+    label: DEACTIVATED
+- id: 12
+  name: PASSENGER DOOR-LOCK MOTOR
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $04) ?==4
+    label: UNLOCKED
+  - index: 1
+    condition: (b{3} & $02) ?==2
+    label: LOCKED
+  - index: 2
+    condition: (b{3} & $06) ?==0
+    label: ERROR
+  - index: 3
+    condition: (b{3} & $06) ?==$06
+    label: ERROR
+- id: 13
+  name: PASSENGER DOOR STATUS
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $01) ?==0
+    label: CLOSED
+  - index: 1
+    condition: (b{3} & $01) ?==$01
+    label: OPEN
+- id: 14
+  name: PASS. WINDOW CONTR.
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $08) ?==$08
+    label: DOWN
+  - index: 1
+    condition: (b{2} & $04) ?==$04
+    label: UP
+  - index: 2
+    condition: (b{2} & $0C) ?==$0C
+    label: STILL
+  - index: 3
+    condition: (b{2} & $0C) ?==$00
+    label: STILL
+- id: 15
+  name: PASSENG. WINDOW THRESHOLD
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $08) ?==0
+    label: TOP
+  - index: 1
+    condition: (b{3} & $08) ?==$08
+    label: BOTTOM
+- id: 16
+  name: BATTERY VOLTAGE
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $10) ?==0
+    label: '> 9.5 Volt'
+  - index: 1
+    condition: (b{4} & $10) ?==$10
+    label: < 8.5 Volt
+faults:
+- id: 0
+  name: DRIVER DOOR LOCK STATUS (SHORT CIRCUIT)
+  local_id: $04 $06 $06
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: C.A.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: Fault present after crash
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: Intermittent fault present after crash
+- id: 1
+  name: DRIVER DOOR LOCK STATUS (OPEN CIRCUIT)
+  local_id: $04 $06 $00
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: C.A.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: Fault present after crash
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: Intermittent fault present after crash
+- id: 2
+  name: PASS. DOOR LOCK STATUS (SHORT CIRCUIT)
+  local_id: $06 $06 $06
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: C.A.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: Fault present after crash
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: Intermittent fault present after crash
+- id: 3
+  name: PASS. DOOR LOCK STATUS (OPEN CIRCUIT)
+  local_id: $06 $06 $00
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F) ?==$00
+      label: NOT USED
+    - index: 1
+      condition: (b{0} & $1F) ?==$01
+      label: C.A.
+    - index: 2
+      condition: (b{0} & $1F) ?==$02
+      label: S.C. GND
+    - index: 3
+      condition: (b{0} & $1F) ?==$03
+      label: S.C. VBAT
+    - index: 4
+      condition: (b{0} & $1F) ?==$04
+      label: O.C./ S.C. GND
+    - index: 5
+      condition: (b{0} & $1F) ?==$05
+      label: O.C./ S.C. VBAT
+    - index: 6
+      condition: (b{0} & $1F) ?==$06
+      label: BELOW MIN. THRESHOLD
+    - index: 7
+      condition: (b{0} & $1F) ?==$07
+      label: OVER MAXIMUM THRESHOLD
+    - index: 8
+      condition: (b{0} & $1F) ?==$08
+      label: CONSTANT VALUE
+    - index: 9
+      condition: (b{0} & $1F) ?==$09
+      label: PLAUSIBILITY
+    - index: 10
+      condition: (b{0} & $1F) ?==$0A
+      label: SHORT CIRCUIT
+    - index: 11
+      condition: (b{0} & $1F) ?==$0B
+      label: DEFECTIVE SIGNAL
+    - index: 12
+      condition: (b{0} & $1F) ?==$0C
+      label: AIRBAG AND PRETENSIONER CRASH DATA
+    - index: 13
+      condition: (b{0} & $1F) ?==$0D
+      label: PRETENSIONERS CRASH DATA
+    - index: 14
+      condition: (b{0} & $1F) ?==$0E
+      label: RH SIDEBAG CRASH DATA
+    - index: 15
+      condition: (b{0} & $1F) ?==$0F
+      label: INTERNAL ERRORS
+    - index: 16
+      condition: (b{0} & $1F) ?==$10
+      label: LH SIDEBAG CRASH DATA
+    - index: 17
+      condition: (b{0} & $1F) ?==$11
+      label: S.C./ S.C. to GND
+    - index: 18
+      condition: (b{0} & $1F) ?==$12
+      label: NO POWER SUPPLY
+    - index: 19
+      condition: (b{0} & $1F) ?==$13
+      label: NO EARTH
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $E0) ?==$20
+      label: FAILURE PRESENT
+    - index: 1
+      condition: (b{0} & $E0) ?==$40
+      label: INTERMITTENT FAILURE ABSENT
+    - index: 2
+      condition: (b{0} & $E0) ?==$60
+      label: INTERMITTENT FAILURE PRESENT
+    - index: 3
+      condition: (b{0} & $E0) ?==$80
+      label: CRASH OCCURRED
+    - index: 4
+      condition: (b{0} & $E0) ?==$A0
+      label: Fault present after crash
+    - index: 5
+      condition: (b{0} & $E0) ?==$C0
+      label: INTERMITTENT FAILURE ABSENT AFTER CRASH
+    - index: 6
+      condition: (b{0} & $E0) ?==$E0
+      label: Intermittent fault present after crash
+procedures:
+- id: 0
+  name: DRIVER WINDOW CLOSING
+  local_id: $05 $20 $00 $01 $00 $26
+- id: 1
+  name: PASSENGER WINDOW CLOSING
+  local_id: $05 $20 $01 $01 $00 $27
+- id: 2
+  name: DRIVER WINDOW OPENING
+  local_id: $05 $20 $02 $01 $00 $28
+- id: 3
+  name: PASSENG. WINDOW CLOSING
+  local_id: $05 $20 $03 $01 $00 $29
+- id: 4
+  name: DOOR LOCK
+  local_id: $05 $20 $04 $01 $00 $2A
+- id: 5
+  name: DOOR LOCK RELEASE
+  local_id: $05 $20 $05 $01 $00 $2B
+- id: 6
+  name: DRIVER WINDOW CLOSING, AUTOMATIC MODE
+  local_id: $05 $20 $08 $01 $00 $2E
+- id: 7
+  name: DRIVER WINDOW OPENING, AUTOMATIC CONTR.
+  local_id: $05 $20 $09 $01 $00 $2F
+- id: 8
+  name: DRIVER DOOR HANDLE PULLING SIMULATION
+  local_id: $05 $20 $0A $01 $00 $30
+- id: 9
+  name: PASSENGER DOOR HANDLE PULLING SIMULATION
+  local_id: $05 $20 $0B $01 $00 $31

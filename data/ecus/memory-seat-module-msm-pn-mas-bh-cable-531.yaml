@@ -1,0 +1,6544 @@
+id: 531
+name: Memory Seat Module (MSM_PN) - [MAS_BH_CABLE]
+protocol: uds
+bus: can_c
+baud: 125000
+tester_address: 241
+can:
+  ecu_address: 1
+  tx_id: 1930
+  rx_id: 1290
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+  - 130
+  - 131
+  - 132
+  - 133
+  - 134
+  - 135
+  - 136
+  - 137
+  - 138
+  - 139
+  - 140
+  - 141
+  - 142
+  - 143
+  - 144
+  - 145
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 153
+  - 154
+  - 155
+  - 156
+  - 157
+  - 158
+  - 159
+  - 160
+  - 161
+  - 162
+  - 163
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  - 170
+  - 171
+  - 172
+  - 173
+  - 174
+  - 175
+  - 176
+  - 177
+  - 178
+  - 179
+  - 180
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  - 192
+  - 193
+  - 194
+  - 195
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+  - 230
+  - 231
+  - 232
+  - 233
+  - 234
+  - 235
+  - 236
+  - 237
+  - 238
+  - 239
+  - 240
+  - 241
+  - 242
+  - 243
+infos:
+- id: 1
+  name: ECU Serial Number
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $8C)'
+  type: int
+- id: 2
+  name: Hardware Version
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $50)'
+  type: int
+- id: 3
+  name: Software Version
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $51)'
+  type: int
+- id: 4
+  name: VIN Original
+  local_id: ''
+  service: kwp_local
+  formula: '@v($22 $F1 $90)'
+  type: int
+- id: 5
+  name: VIN Current
+  local_id: ''
+  service: kwp_local
+  formula: '@v($22 $F1 $A0)'
+  type: int
+parameters:
+- id: 1
+  name: 'Reprogramming Attempt Counter - Number of Reprogramming Attempts - Counter #0'
+  local_id: $01 $00
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: 'Reprogramming Attempt Counter - Max. Number of Reprogramming Attempts - Counter #0'
+  local_id: $01 $00
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: Historical Interrogation Record - DTC Read Counter
+  local_id: $01 $01
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: Historical Interrogation Record - Odometer
+  local_id: $01 $01
+  service: uds_by_id
+  type: float
+  formula: (b{1,2}*16)
+  unit: km
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: km
+- id: 5
+  name: VIN Odometer Counter
+  local_id: $01 $03
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 6
+  name: VIN Odometer Counter Limit
+  local_id: $01 $04
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 7
+  name: Response on Event - light activation state
+  local_id: $01 $07
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: deactivated
+  - index: 2
+    condition: (b{0})?==$01
+    label: activated
+- id: 8
+  name: Re-Programming Error Status - Boot Loader Version
+  local_id: $01 $0E
+  service: uds_by_id
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: Re-Programming Error Status - Boot Loader bug fix version
+  local_id: $01 $0E
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: Re-Programming Error Status - Error Status
+  local_id: $01 $0E
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3,4})?==$00 $00
+    label: No Error
+  - index: 2
+    condition: (b{3,4})?==$00 $10
+    label: Flash Erase Error
+  - index: 3
+    condition: (b{3,4})?==$00 $11
+    label: Flash programming error
+  - index: 4
+    condition: (b{3,4})?==$00 $12
+    label: Flash programming conditions
+  - index: 5
+    condition: (b{3,4})?==$00 $20
+    label: Application overlapping
+  - index: 6
+    condition: (b{3,4})?==$00 $21
+    label: Application not aligned
+  - index: 7
+    condition: (b{3,4})?==$00 $22
+    label: Too many segments in module
+  - index: 8
+    condition: (b{3,4})?==$00 $23
+    label: No memory region found
+  - index: 9
+    condition: (b{3,4})?==$00 $24
+    label: Seed generation failed
+  - index: 10
+    condition: (b{3,4})?==$00 $25
+    label: Gap fill
+  - index: 11
+    condition: (b{3,4})?==$00 $26
+    label: Verification
+  - index: 12
+    condition: (b{3,4})?==$00 $30
+    label: Flash code initialization failure
+  - index: 13
+    condition: (b{3,4})?==$00 $31
+    label: Flash code exceeds memory
+  - index: 14
+    condition: (b{3,4})?==$00 $32
+    label: Flash code not accepted
+  - index: 15
+    condition: (b{3,4})?==$00 $40
+    label: Logical Block missing / Invalid format
+  - index: 16
+    condition: (b{3,4})?==$00 $41
+    label: Logical Block address mismatch
+  - index: 17
+    condition: (b{3,4})?==$00 $42
+    label: Logical Block index exceeded
+  - index: 18
+    condition: (b{3,4})?==$00 $43
+    label: Logical Block not reprogrammable
+  - index: 19
+    condition: (b{3,4})?==$00 $44
+    label: Logical Block index illegal
+- id: 11
+  name: Re-Programming Error Status - Reserved
+  local_id: $01 $0E
+  service: uds_by_id
+  type: int
+  formula: b{5,6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: Re-Programming Error Status - Last received Service Identifier
+  local_id: $01 $0E
+  service: uds_by_id
+  type: int
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: Re-Programming Error Status - Logical block number
+  local_id: $01 $0E
+  service: uds_by_id
+  type: int
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: Re-Programming Error Status - Logical block address
+  local_id: $01 $0E
+  service: uds_by_id
+  type: int
+  formula: b{9,10,11,12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: Re-Programming Error Status - Software Interlock version
+  local_id: $01 $0E
+  service: uds_by_id
+  type: int
+  formula: b{13,14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 16
+  name: Re-Programming Error Status - Software Interlock Error Status
+  local_id: $01 $0E
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{16,17})?==$00 $00
+    label: Function call successful
+  - index: 2
+    condition: (b{16,17})?==$00 $01
+    label: Function call failed
+  - index: 3
+    condition: (b{16,17})?==$00 $02
+    label: Verify error
+  - index: 4
+    condition: (b{16,17})?==$00 $03
+    label: Invalid parameter
+  - index: 5
+    condition: (b{16,17})?==$00 $04
+    label: Invalid flash address
+  - index: 6
+    condition: (b{16,17})?==$00 $05
+    label: Invalid flash size
+  - index: 7
+    condition: (b{16,17})?==$00 $06
+    label: Missing/wrong clock supply
+  - index: 8
+    condition: (b{16,17})?==$00 $07
+    label: Protection error
+  - index: 9
+    condition: (b{16,17})?==$00 $08
+    label: Access error
+  - index: 10
+    condition: (b{16,17})?==$00 $09
+    label: Command buffer not empty
+  - index: 11
+    condition: (b{16,17})?==$00 $0A
+    label: Invalid Flash type
+  - index: 12
+    condition: (b{16,17})?==$00 $0B
+    label: Incorrect driver version
+  - index: 13
+    condition: (b{16,17})?==$00 $0C
+    label: Flash device is secured
+  - index: 14
+    condition: ((b{16,17})?>=$00 $0D) && ((b{16,17})?<=$00 $FF)
+    label: Reserved
+- id: 17
+  name: Vehicle Config-Easy Exit Customer Settings - Easy exit seat customer settings menu; Present = [1]
+  local_id: $01 $46
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Set
+- id: 18
+  name: Vehicle Config-Easy Exit Customer Settings - Reserved(7 bit)
+  local_id: $01 $46
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $FE)?==$00
+    label: Reserved
+- id: 19
+  name: Vehicle Config-Link Memory to Customer Settings - Configuration message CS02 Status
+  local_id: $01 $47
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $03)?==$00
+    label: Not allowed / NA
+  - index: 2
+    condition: (b{0} & $03)?==$01
+    label: Programmed / PROGAMMED
+  - index: 3
+    condition: (b{0} & $03)?==$02
+    label: Request For Data / REQUEST_DATA
+  - index: 4
+    condition: (b{0} & $03)?==$03
+    label: Signal not available / SNA
+- id: 20
+  name: Vehicle Config-Link Memory to Customer Settings - RKE linked to memory customer settings menu; Present = [1]
+  local_id: $01 $47
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: Set
+- id: 21
+  name: Vehicle Config-Link Memory to Customer Settings - Reserved
+  local_id: $01 $47
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $F8)?==$00
+    label: Reserved
+- id: 22
+  name: Seat Position - Position Horizontal Adjustment
+  local_id: $D1 $01
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 23
+  name: Seat Position - Position Vertical Rear
+  local_id: $D1 $01
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 24
+  name: Seat Position - Position Recliner
+  local_id: $D1 $01
+  service: uds_by_id
+  type: float
+  formula: (b{4,5}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 25
+  name: Seat Position - Position Vertical Front
+  local_id: $D1 $01
+  service: uds_by_id
+  type: float
+  formula: (b{6,7}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 26
+  name: Seat Position - Pedal Position
+  local_id: $D1 $01
+  service: uds_by_id
+  type: float
+  formula: (b{8,9}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 27
+  name: Steering Column Position - Position Steering Column Forward/Reverse
+  local_id: $D1 $02
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 28
+  name: Steering Column Position - Position Steering Column Up/Down
+  local_id: $D1 $02
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 29
+  name: Switch Position - Pedal Reverse
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Pressed
+- id: 30
+  name: Switch Position - Pedal Forward
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: Pressed
+- id: 31
+  name: Switch Position - Reserved
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $FC)?==$00
+    label: Undefined
+- id: 32
+  name: Switch Position - Horizontal Adjustment Seat Forward
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $01)?==$01
+    label: Pressed
+- id: 33
+  name: Switch Position - Horizontal Adjustment Seat Reverse
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $02)?==$01
+    label: Pressed
+- id: 34
+  name: Switch Position - Vertical Rear Up
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $04)?==$01
+    label: Pressed
+- id: 35
+  name: Switch Position - Vertical Rear Down
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $08)?==$01
+    label: Pressed
+- id: 36
+  name: Switch Position - Vertical Front Up
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $10)?==$01
+    label: Pressed
+- id: 37
+  name: Switch Position - Vertical Front Down
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $20)?==$01
+    label: Pressed
+- id: 38
+  name: Switch Position - Recliner Forward
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $40)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $40)?==$01
+    label: Pressed
+- id: 39
+  name: Switch Position - Recliner Reverse
+  local_id: $D1 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $80)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $80)?==$01
+    label: Pressed
+- id: 40
+  name: Measured Voltage
+  local_id: $D1 $04
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*0.01807)
+  unit: Volts
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Volts
+- id: 41
+  name: Switch Test Information - Pedal Reverse
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Pressed
+- id: 42
+  name: Switch Test Information - Pedal Forward
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: Pressed
+- id: 43
+  name: Switch Test Information - Reserved
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $FC)?==$00
+    label: Undefined
+- id: 44
+  name: Switch Test Information - Horizontal Adjustment Seat Forward
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $01)?==$01
+    label: Pressed
+- id: 45
+  name: Switch Test Information - Horizontal Adjustment Seat Reverse
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $02)?==$01
+    label: Pressed
+- id: 46
+  name: Switch Test Information - Vertical Rear Up
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $04)?==$01
+    label: Pressed
+- id: 47
+  name: Switch Test Information - Vertical Rear Down
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $08)?==$01
+    label: Pressed
+- id: 48
+  name: Switch Test Information - Vertical Front Up
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $10)?==$01
+    label: Pressed
+- id: 49
+  name: Switch Test Information - Vertical Front Down
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $20)?==$01
+    label: Pressed
+- id: 50
+  name: Switch Test Information - Recliner Forward
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $40)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $40)?==$01
+    label: Pressed
+- id: 51
+  name: Switch Test Information - Recliner Reverse
+  local_id: $D1 $05
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $80)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $80)?==$01
+    label: Pressed
+- id: 52
+  name: Rear Vertical Adjustment - Rear Vertical Up Stop
+  local_id: $D1 $06
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 53
+  name: Rear Vertical Adjustment - Rear Vertical Down Stop
+  local_id: $D1 $06
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 54
+  name: Horizontal Adjustment - Horizontal Front Stop
+  local_id: $D1 $07
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 55
+  name: Horizontal Adjustment - Horizontal Rear Stop
+  local_id: $D1 $07
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 56
+  name: Front Vertical Adjustment - Front Vertical Up Stop
+  local_id: $D1 $08
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 57
+  name: Front Vertical Adjustment - Front Vertical Down Stop
+  local_id: $D1 $08
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 58
+  name: Recliner Adjustment - Recliner Front Stop
+  local_id: $D1 $09
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 59
+  name: Recliner Adjustment - Recliner Rear Stop
+  local_id: $D1 $09
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 60
+  name: Pedal Adjustment - Pedal Front Stop
+  local_id: $D1 $0A
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 61
+  name: Pedal Adjustment - Pedal Rear Stop
+  local_id: $D1 $0A
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 62
+  name: Steering Column Forward/Reverse Adjustment - Steering Column Front Stop
+  local_id: $D1 $0B
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 63
+  name: Steering Column Forward/Reverse Adjustment - Steering Column Rear Stop
+  local_id: $D1 $0B
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 64
+  name: Steering Column Up/Down Adjustment - Steering Colum Up Stop
+  local_id: $D1 $0C
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 65
+  name: Steering Column Up/Down Adjustment - Steering Column Down Stop
+  local_id: $D1 $0C
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 66
+  name: Target Position for Positioning Routine - Position Horizontal Adjustment
+  local_id: $D1 $0D
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 67
+  name: Target Position for Positioning Routine - Position Vertical Rear
+  local_id: $D1 $0D
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 68
+  name: Target Position for Positioning Routine - Position Recliner
+  local_id: $D1 $0D
+  service: uds_by_id
+  type: float
+  formula: (b{4,5}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 69
+  name: Target Position for Positioning Routine - Position Vertical Front
+  local_id: $D1 $0D
+  service: uds_by_id
+  type: float
+  formula: (b{6,7}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 70
+  name: Target Position for Positioning Routine - Pedal Position
+  local_id: $D1 $0D
+  service: uds_by_id
+  type: float
+  formula: (b{8,9}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 71
+  name: Target Position for Positioning Routine - Position Steering Column Forward/Reverse
+  local_id: $D1 $0D
+  service: uds_by_id
+  type: float
+  formula: (b{10,11}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 72
+  name: Target Position for Positioning Routine - Position Steering Column Up/Down
+  local_id: $D1 $0D
+  service: uds_by_id
+  type: float
+  formula: (b{12,13}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 73
+  name: Safety Zones for Entry/Exit Support - Reserved
+  local_id: $D1 $0E
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 74
+  name: Safety Zones for Entry/Exit Support - Rear Restricted Zone
+  local_id: $D1 $0E
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 75
+  name: Moving Distance Entry/Exit Support - Standard Moving Distance
+  local_id: $D1 $10
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 76
+  name: Moving Distance Entry/Exit Support - Minimum Moving Distance
+  local_id: $D1 $10
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 77
+  name: Easy Entry/Exit Status - Current Position
+  local_id: $D1 $11
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Idle
+  - index: 2
+    condition: (b{0})?==$01
+    label: To Easy Entry/Exit position
+  - index: 3
+    condition: (b{0})?==$02
+    label: In Easy Entry/Exit position
+  - index: 4
+    condition: (b{0})?==$03
+    label: To Driver position
+  - index: 5
+    condition: (b{0})?==$04
+    label: In Driver position
+  - index: 6
+    condition: (b{0})?==$05
+    label: Invalid position / Error
+- id: 78
+  name: Easy Entry/Exit Status - Disable conditions
+  local_id: $D1 $11
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: Seat not standardized
+  - index: 2
+    condition: (b{1})?==$01
+    label: Feature disabled
+  - index: 3
+    condition: (b{1})?==$02
+    label: Seat in restricted zone
+  - index: 4
+    condition: (b{1})?==$03
+    label: Inhibit condition
+  - index: 5
+    condition: (b{1})?==$04
+    label: Abort condition
+  - index: 6
+    condition: (b{1})?==$FF
+    label: No Reason available
+- id: 79
+  name: Platform Defaults - Current platform series
+  local_id: $D1 $12
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Not Programmed
+  - index: 2
+    condition: (b{0})?==$01
+    label: D Series
+  - index: 3
+    condition: (b{0})?==$02
+    label: R Series
+  - index: 4
+    condition: (b{0})?==$03
+    label: K Series
+  - index: 5
+    condition: (b{0})?==$04
+    label: W Series
+  - index: 6
+    condition: (b{0})?==$05
+    label: L1 Series(L-family till 2014 MY)
+  - index: 7
+    condition: (b{0})?==$06
+    label: L2 Series (L-family 205 MY and beyond)
+  - index: 8
+    condition: (b{0})?==$07
+    label: M156
+  - index: 9
+    condition: (b{0})?==$08
+    label: M157
+- id: 80
+  name: Platform Defaults - Default Seat travel length
+  local_id: $D1 $12
+  service: uds_by_id
+  type: float
+  formula: (b{1,2}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 81
+  name: Platform Defaults - Rear restricted zone
+  local_id: $D1 $12
+  service: uds_by_id
+  type: float
+  formula: (b{3,4}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 82
+  name: Standardization Parameters - Front Hard Stop
+  local_id: $D1 $13
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 83
+  name: Standardization Parameters - Rear Hard Stop
+  local_id: $D1 $13
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 84
+  name: Standardization Parameters - Learned Seat Travel
+  local_id: $D1 $13
+  service: uds_by_id
+  type: float
+  formula: (b{4,5}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 85
+  name: Standardization Parameters - Destandardization Reasons
+  local_id: $D1 $13
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{6})?==$00
+    label: Data Lost
+  - index: 2
+    condition: (b{6})?==$01
+    label: Motor performance
+  - index: 3
+    condition: (b{6})?==$02
+    label: Position beyond range
+  - index: 4
+    condition: (b{6})?==$03
+    label: Implausible hard stop
+  - index: 5
+    condition: (b{6})?==$04
+    label: Diagnostics
+  - index: 6
+    condition: (b{6})?==$05
+    label: Vehicle line learned
+  - index: 7
+    condition: (b{6})?==$06
+    label: Actual position lost
+  - index: 8
+    condition: (b{6})?==$07
+    label: Module Flash Repogrammed
+  - index: 9
+    condition: ((b{6})?>=$10) && ((b{6})?<=$FF)
+    label: Reserved
+  - index: 10
+    condition: (b{6})?==$08
+    label: New VIN Learned
+  - index: 11
+    condition: ((b{6})?>=$09) && ((b{6})?<=$0E)
+    label: Reserved
+  - index: 12
+    condition: (b{6})?==$0F
+    label: Shipping default
+- id: 86
+  name: ECU Internal - RAM Failure
+  local_id: $D1 $14
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Set
+- id: 87
+  name: ECU Internal - ROM Failure
+  local_id: $D1 $14
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: Set
+- id: 88
+  name: ECU Internal - FRAM Failure
+  local_id: $D1 $14
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: Set
+- id: 89
+  name: ECU Internal - DFlash Check Sum Failure
+  local_id: $D1 $14
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $08)?==$01
+    label: Set
+- id: 90
+  name: ECU Internal - DFlash CRC Failure
+  local_id: $D1 $14
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $10)?==$01
+    label: Set
+- id: 91
+  name: ECU Internal - Reserved
+  local_id: $D1 $14
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $E0)?==$00
+    label: Undefined
+- id: 92
+  name: Variant Support - Reserved
+  local_id: $D1 $15
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Undefined
+- id: 93
+  name: Variant Support - Entry/Exit Support Active
+  local_id: $D1 $15
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: Set
+- id: 94
+  name: Variant Support - Remotes Linked to Memory
+  local_id: $D1 $15
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: Set
+- id: 95
+  name: Variant Support - Tilt Mirrors in Reverse
+  local_id: $D1 $15
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $08)?==$01
+    label: Set
+- id: 96
+  name: Variant Support - Reserved
+  local_id: $D1 $15
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $F0)?==$00
+    label: Undefined
+- id: 97
+  name: Bussed Inputs - RKE FOB Number Requesting Event
+  local_id: $D1 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$FF
+    label: SNA / Not Programmed
+  - index: 2
+    condition: (b{0})?==$00
+    label: No Fob
+  - index: 3
+    condition: (b{0})?==$01
+    label: Key Fob 1
+  - index: 4
+    condition: (b{0})?==$02
+    label: Key Fob 2
+  - index: 5
+    condition: (b{0})?==$03
+    label: Key Fob 3
+  - index: 6
+    condition: (b{0})?==$04
+    label: Key Fob 4
+  - index: 7
+    condition: (b{0})?==$05
+    label: Key Fob 5
+  - index: 8
+    condition: (b{0})?==$06
+    label: Key Fob 6
+  - index: 9
+    condition: (b{0})?==$07
+    label: Key Fob 7
+  - index: 10
+    condition: (b{0})?==$08
+    label: Key Fob 8
+- id: 98
+  name: Bussed Inputs - Reserved
+  local_id: $D1 $20
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 99
+  name: Bussed Inputs - RKE Basic Function Request
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$FF
+    label: SNA / Not Programmed
+  - index: 2
+    condition: (b{0})?==$00
+    label: No Basic RKE Request
+  - index: 3
+    condition: (b{0})?==$01
+    label: Lock
+  - index: 4
+    condition: (b{0})?==$02
+    label: Relock
+  - index: 5
+    condition: (b{0})?==$03
+    label: Unlock Driver
+  - index: 6
+    condition: (b{0})?==$04
+    label: Unlock All
+  - index: 7
+    condition: (b{0})?==$05
+    label: Trunk-Liftgate Toggle
+  - index: 8
+    condition: (b{0})?==$06
+    label: Toggle Left Slider
+  - index: 9
+    condition: (b{0})?==$07
+    label: Toggle Right Slider
+- id: 100
+  name: Bussed Inputs - Steering wheel up
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $01)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{1} & $01)?==$01
+    label: Set
+- id: 101
+  name: Bussed Inputs - Steering wheel down
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $02)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{1} & $02)?==$01
+    label: Set
+- id: 102
+  name: Bussed Inputs - Steering wheel forward
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $04)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{1} & $04)?==$01
+    label: Set
+- id: 103
+  name: Bussed Inputs - Steering Wheel Rearward
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $08)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{1} & $08)?==$01
+    label: Set
+- id: 104
+  name: Bussed Inputs - Cruise System is Controlling Speed
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $10)?==$00
+    label: No
+  - index: 2
+    condition: (b{1} & $10)?==$01
+    label: Yes
+- id: 105
+  name: Bussed Inputs - Transmission Type
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $20)?==$00
+    label: Manual
+  - index: 2
+    condition: (b{1} & $20)?==$01
+    label: Automatic
+- id: 106
+  name: Bussed Inputs - Panic Mode
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $40)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{1} & $40)?==$01
+    label: 'True'
+- id: 107
+  name: Bussed Inputs - Adaptive Cruise Control (DTR_ENGD)
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $80)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{1} & $80)?==$01
+    label: Set
+- id: 108
+  name: Bussed Inputs - Reserved
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $01)?==$00
+    label: Undefined
+- id: 109
+  name: Bussed Inputs - Reverse Gear (Manual Trans)
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $02)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{2} & $02)?==$01
+    label: Set
+- id: 110
+  name: Bussed Inputs - Key in Ignition (KL_15C)
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $04)?==$00
+    label: No
+  - index: 2
+    condition: (b{2} & $04)?==$01
+    label: Yes
+- id: 111
+  name: Bussed Inputs - Memory Recall#1 is Pressed
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $08)?==$00
+    label: No
+  - index: 2
+    condition: (b{2} & $08)?==$01
+    label: Yes
+- id: 112
+  name: Bussed Inputs - Memory Recall#2 is Pressed
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $10)?==$00
+    label: No
+  - index: 2
+    condition: (b{2} & $10)?==$01
+    label: Yes
+- id: 113
+  name: Bussed Inputs - Memory Recall#3 is Pressed
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $20)?==$00
+    label: No
+  - index: 2
+    condition: (b{2} & $20)?==$01
+    label: Yes
+- id: 114
+  name: Bussed Inputs - Memory Recall#4 is Pressed
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $40)?==$00
+    label: No
+  - index: 2
+    condition: (b{2} & $40)?==$01
+    label: Yes
+- id: 115
+  name: Bussed Inputs - Memory Recall S-Button is Pressed
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $80)?==$00
+    label: No
+  - index: 2
+    condition: (b{2} & $80)?==$01
+    label: Yes
+- id: 116
+  name: Bussed Inputs - System Voltage
+  local_id: $D1 $21
+  service: uds_by_id
+  type: float
+  formula: (b{3}*0.1)
+  unit: Volts
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Volts
+- id: 117
+  name: Bussed Inputs - Reserved
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{4} & $01)?==$00
+    label: Undefined
+- id: 118
+  name: Bussed Inputs - CCN Driver Seatbelt Status
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{4} & $02)?==$00
+    label: Fastened
+  - index: 2
+    condition: (b{4} & $02)?==$01
+    label: Not Fastened
+- id: 119
+  name: Bussed Inputs - Reserved
+  local_id: $D1 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{4} & $FC)?==$00
+    label: Undefined
+- id: 120
+  name: Bussed Inputs - Configurable Feature
+  local_id: $D1 $22
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Default
+  - index: 2
+    condition: (b{0})?==$01
+    label: Auto Lock
+  - index: 3
+    condition: (b{0})?==$02
+    label: Auto Unlock
+  - index: 4
+    condition: (b{0})?==$03
+    label: Delayed Door Locks
+  - index: 5
+    condition: (b{0})?==$04
+    label: Unlock Driver on 1st Press
+  - index: 6
+    condition: (b{0})?==$05
+    label: Sound Horn on Lock
+  - index: 7
+    condition: (b{0})?==$06
+    label: Horn Duration
+  - index: 8
+    condition: (b{0})?==$07
+    label: Flash Lamps with Lock
+  - index: 9
+    condition: (b{0})?==$09
+    label: Park Assist Warning
+  - index: 10
+    condition: (b{0})?==$0A
+    label: Language
+  - index: 11
+    condition: (b{0})?==$0B
+    label: US or Metric
+  - index: 12
+    condition: (b{0})?==$0C
+    label: Service Interval
+  - index: 13
+    condition: (b{0})?==$0D
+    label: Auto Wipers
+  - index: 14
+    condition: (b{0})?==$0E
+    label: Headlamp Delay Time
+  - index: 15
+    condition: (b{0})?==$0F
+    label: Headlamps On With Wipers
+  - index: 16
+    condition: (b{0})?==$10
+    label: Power Accessory Delay
+  - index: 17
+    condition: (b{0})?==$12
+    label: Remote Linked to Memory
+  - index: 18
+    condition: (b{0})?==$13
+    label: Easy Exit Seat
+  - index: 19
+    condition: (b{0})?==$14
+    label: Lower Vehicle When Parked
+  - index: 20
+    condition: (b{0})?==$15
+    label: Tilt Mirrors in Reverse
+  - index: 21
+    condition: (b{0})?==$16
+    label: Illuminated Approach
+  - index: 22
+    condition: (b{0})?==$17
+    label: Illuminated Entry
+  - index: 23
+    condition: (b{0})?==$18
+    label: Global Close Windows
+  - index: 24
+    condition: (b{0})?==$19
+    label: Global Open Windows
+  - index: 25
+    condition: (b{0})?==$1A
+    label: DRL On
+  - index: 26
+    condition: (b{0})?==$1B
+    label: Auto High Beams
+  - index: 27
+    condition: (b{0})?==$1C
+    label: Restore Factory Defaults
+  - index: 28
+    condition: (b{0})?==$1D
+    label: Calibrate Compass
+  - index: 29
+    condition: (b{0})?==$1E
+    label: Compass Variance
+  - index: 30
+    condition: (b{0})?==$1F
+    label: Voice Confirmation
+  - index: 31
+    condition: (b{0})?==$20
+    label: Nav Turn-by-Turn
+  - index: 32
+    condition: (b{0})?==$08
+    label: Driver Alert
+- id: 121
+  name: Bussed Inputs - Configurable Feature Status Rq
+  local_id: $D1 $22
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: Default
+  - index: 2
+    condition: (b{1})?==$01
+    label: Disable
+  - index: 3
+    condition: (b{1})?==$02
+    label: Enable
+  - index: 4
+    condition: (b{1})?==$03
+    label: Enable Specific Setting
+- id: 122
+  name: Bussed Inputs - Reserved
+  local_id: $D1 $22
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 123
+  name: Bussed Inputs - Vehicle Configuration 1 Status
+  local_id: $D1 $22
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3})?==$FF
+    label: SNA / Not Programmed
+  - index: 2
+    condition: (b{3})?==$00
+    label: Not Programmed
+  - index: 3
+    condition: (b{3})?==$01
+    label: Programmed
+  - index: 4
+    condition: (b{3})?==$02
+    label: Request Data
+- id: 124
+  name: Bussed Inputs - Reserved
+  local_id: $D1 $22
+  service: uds_by_id
+  type: int
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 125
+  name: Bussed Inputs - Reserved
+  local_id: $D1 $23
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 126
+  name: Bussed Inputs - PRNDL Display Request
+  local_id: $D1 $23
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: Park
+  - index: 2
+    condition: (b{1})?==$01
+    label: Reverse
+  - index: 3
+    condition: (b{1})?==$02
+    label: Neutral
+  - index: 4
+    condition: (b{1})?==$04
+    label: Drive
+- id: 127
+  name: Bussed Inputs - Ignition Switch Status
+  local_id: $D1 $23
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2})?==$02
+    label: ACC Position
+  - index: 2
+    condition: (b{2})?==$00
+    label: LOCK Position
+  - index: 3
+    condition: (b{2})?==$01
+    label: OFF Position
+  - index: 4
+    condition: (b{2})?==$03
+    label: OFF/ACC Position
+  - index: 5
+    condition: (b{2})?==$04
+    label: RUN Position
+  - index: 6
+    condition: (b{2})?==$FF
+    label: SNA / Not Programmed
+  - index: 7
+    condition: (b{2})?==$05
+    label: START Position
+  - index: 8
+    condition: (b{2})?==$07
+    label: SNA
+- id: 128
+  name: Bussed Inputs - Drivers Seatbelt Status
+  local_id: $D1 $23
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3})?==$00
+    label: Seatbelt Fastened
+  - index: 2
+    condition: (b{3})?==$01
+    label: Seatbelt Not Fastened
+- id: 129
+  name: Bussed Inputs - Odometer
+  local_id: $D1 $24
+  service: uds_by_id
+  type: float
+  formula: (b{0,1,2}*0.1)
+  unit: km
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: km
+- id: 130
+  name: Bussed Inputs - Vehicle Speed
+  local_id: $D1 $24
+  service: uds_by_id
+  type: float
+  formula: (b{3,4}*0.0078125)
+  unit: km/hr
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: km/hr
+- id: 131
+  name: Bussed Outputs - Reserved
+  local_id: $D1 $30
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 132
+  name: Bussed Outputs - Reserved
+  local_id: $D1 $30
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 133
+  name: Bussed Outputs - Memory Recall Status
+  local_id: $D1 $30
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2})?==$FF
+    label: SNA / Not Programmed
+  - index: 2
+    condition: (b{2})?==$00
+    label: Memory Enabled
+  - index: 3
+    condition: (b{2})?==$01
+    label: Seatbelt Buckled
+  - index: 4
+    condition: (b{2})?==$02
+    label: Vehicle not in Park
+- id: 134
+  name: Bussed Outputs - Adjustable Pedal Lockout
+  local_id: $D1 $30
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3})?==$FF
+    label: SNA / Not Programmed
+  - index: 2
+    condition: (b{3})?==$00
+    label: None
+  - index: 3
+    condition: (b{3})?==$01
+    label: Cruise Control Engaged
+  - index: 4
+    condition: (b{3})?==$02
+    label: Transmission in Reverse
+  - index: 5
+    condition: (b{3})?==$03
+    label: Adjustable Pedal Disabled
+- id: 135
+  name: Bussed Outputs - Easy Exit Seat
+  local_id: $D1 $30
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{4} & $01)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{4} & $01)?==$01
+    label: Set
+- id: 136
+  name: Bussed Outputs - Remote Linked to Memory
+  local_id: $D1 $30
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{4} & $02)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{4} & $02)?==$01
+    label: Set
+- id: 137
+  name: Bussed Outputs - Tilt in Reverse
+  local_id: $D1 $30
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{4} & $04)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{4} & $04)?==$01
+    label: Set
+- id: 138
+  name: Bussed Outputs - Mirrors go to Tilt in Reverse Position
+  local_id: $D1 $30
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{4} & $08)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{4} & $08)?==$01
+    label: 'True'
+- id: 139
+  name: Quantity of Key Fobs Linked to Memory
+  local_id: $D1 $FA
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$01
+    label: 1 Key Fob Linked to Memory
+  - index: 2
+    condition: (b{0})?==$00
+    label: No Key Fobs Linked to Memory
+  - index: 3
+    condition: (b{0})?==$02
+    label: 2 Key Fobs Linked to Memory
+- id: 140
+  name: Key Fob Memory Profile Assignment
+  local_id: $D1 $FB
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$01
+    label: Key Fob Linked to Memory Profile 1
+  - index: 2
+    condition: (b{0})?==$02
+    label: Key Fob Linked to Memory Profile 2
+  - index: 3
+    condition: (b{0})?==$03
+    label: Key Fobs Linked to Memory Profiles 1 and 2
+  - index: 4
+    condition: (b{0})?==$00
+    label: No Fobs Linked to a Memory Profile
+- id: 141
+  name: Memory Set Status
+  local_id: $D1 $FC
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: No Memory Profiles Set
+  - index: 2
+    condition: (b{0})?==$01
+    label: Memory Profile 1 Set
+  - index: 3
+    condition: (b{0})?==$02
+    label: Memory Profile 2 Set
+  - index: 4
+    condition: (b{0})?==$03
+    label: Memory Profiles 1 and 2 Set
+- id: 142
+  name: Sensor Values Associated With Memory Profile 1 - Position Horizontal Adjustment
+  local_id: $D1 $FD
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 143
+  name: Sensor Values Associated With Memory Profile 1 - Position Vertical Rear
+  local_id: $D1 $FD
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 144
+  name: Sensor Values Associated With Memory Profile 1 - Position Recliner
+  local_id: $D1 $FD
+  service: uds_by_id
+  type: float
+  formula: (b{4,5}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 145
+  name: Sensor Values Associated With Memory Profile 1 - Position Vertical Front
+  local_id: $D1 $FD
+  service: uds_by_id
+  type: float
+  formula: (b{6,7}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 146
+  name: Sensor Values Associated With Memory Profile 1 - Pedal Position
+  local_id: $D1 $FD
+  service: uds_by_id
+  type: float
+  formula: (b{8,9}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 147
+  name: Sensor Values Associated With Memory Profile 1 - Position Steering Column Forward/Reverse
+  local_id: $D1 $FD
+  service: uds_by_id
+  type: float
+  formula: (b{10,11}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 148
+  name: Sensor Values Associated With Memory Profile 1 - Position Steering Column Up/Down
+  local_id: $D1 $FD
+  service: uds_by_id
+  type: float
+  formula: (b{12,13}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 149
+  name: Sensor Values Associated With Memory Profile 2 - Position Horizontal Adjustment
+  local_id: $D1 $FE
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 150
+  name: Sensor Values Associated With Memory Profile 2 - Position Vertical Rear
+  local_id: $D1 $FE
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 151
+  name: Sensor Values Associated With Memory Profile 2 - Position Recliner
+  local_id: $D1 $FE
+  service: uds_by_id
+  type: float
+  formula: (b{4,5}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 152
+  name: Sensor Values Associated With Memory Profile 2 - Position Vertical Front
+  local_id: $D1 $FE
+  service: uds_by_id
+  type: float
+  formula: (b{6,7}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 153
+  name: Sensor Values Associated With Memory Profile 2 - Pedal Position
+  local_id: $D1 $FE
+  service: uds_by_id
+  type: float
+  formula: (b{8,9}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 154
+  name: Sensor Values Associated With Memory Profile 2 - Position Steering Column Forward/Reverse
+  local_id: $D1 $FE
+  service: uds_by_id
+  type: float
+  formula: (b{10,11}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 155
+  name: Sensor Values Associated With Memory Profile 2 - Position Steering Column Up/Down
+  local_id: $D1 $FE
+  service: uds_by_id
+  type: float
+  formula: (b{12,13}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 156
+  name: Active Diagnostic Information - ECU Software Mode
+  local_id: $F1 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Running in Application
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Running in Boot
+- id: 157
+  name: Active Diagnostic Information - Gateway
+  local_id: $F1 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: 'True'
+- id: 158
+  name: Active Diagnostic Information - Reserved
+  local_id: $F1 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $FC)?==$00
+    label: Reserved
+- id: 159
+  name: Active Diagnostic Information - Active Diagnostic Variant
+  local_id: $F1 $00
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 160
+  name: Active Diagnostic Information - Active Diagnostic Version
+  local_id: $F1 $00
+  service: uds_by_id
+  type: float
+  formula: (b{2}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 161
+  name: Active Diagnostic Information - Active Diagnostic Session
+  local_id: $F1 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3} & $7F)?==$01
+    label: Default
+  - index: 2
+    condition: (b{3} & $7F)?==$02
+    label: Programming
+  - index: 3
+    condition: (b{3} & $7F)?==$03
+    label: Extended
+  - index: 4
+    condition: (b{3} & $7F)?==$04
+    label: Safety System Diagnostic Session
+  - index: 5
+    condition: (b{3} & $7F)?==$49
+    label: StandBy
+- id: 162
+  name: Active Diagnostic Information - Reserved
+  local_id: $F1 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3} & $80)?==$00
+    label: Reserved
+- id: 163
+  name: ECU Origin
+  local_id: $F1 $0A
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: DCS
+  - index: 2
+    condition: (b{0})?==$01
+    label: DCA
+  - index: 3
+    condition: (b{0})?==$02
+    label: Reserved
+  - index: 4
+    condition: (b{0})?==$03
+    label: MCC Smart
+  - index: 5
+    condition: (b{0})?==$04
+    label: Mercedes-Benz Truck
+  - index: 6
+    condition: (b{0})?==$05
+    label: Freightliner
+  - index: 7
+    condition: (b{0})?==$06
+    label: MFTBC
+  - index: 8
+    condition: (b{0})?==$07
+    label: Reserved
+  - index: 9
+    condition: (b{0})?==$08
+    label: DC Busses
+  - index: 10
+    condition: (b{0})?==$09
+    label: DCX
+  - index: 11
+    condition: (b{0})?==$0A
+    label: Truck group
+  - index: 12
+    condition: ((b{0})?>=$0B) && ((b{0})?<=$FE)
+    label: reserved
+  - index: 13
+    condition: (b{0})?==$FF
+    label: Signal Not Available
+- id: 164
+  name: ECU Qualification - Adjustable Pedals
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: 'True'
+- id: 165
+  name: ECU Qualification - Telescope/Tilt
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: 'True'
+- id: 166
+  name: ECU Qualification - Memory Seats
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: 'True'
+- id: 167
+  name: ECU Qualification - Reserved
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: Undefined
+- id: 168
+  name: ECU Qualification - Reserved
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10)?==$00
+    label: Undefined
+- id: 169
+  name: ECU Qualification - Reserved
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20)?==$00
+    label: Undefined
+- id: 170
+  name: ECU Qualification - Reserved
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $40)?==$00
+    label: Undefined
+- id: 171
+  name: ECU Qualification - Reserved
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: Undefined
+- id: 172
+  name: Diagnostic Specification Information - DCX Unified Diagnostic Services - Diagnostic Protocol Version DC-10747
+  local_id: $F1 $0D
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Reserved
+  - index: 2
+    condition: (b{0})?==$01
+    label: DC-10747
+  - index: 3
+    condition: (b{0})?==$02
+    label: DC-10747 Rev. A
+  - index: 4
+    condition: (b{0})?==$03
+    label: DC-10747 Rev. B
+  - index: 5
+    condition: (b{0})?==$04
+    label: DC-10747 Rev. C
+  - index: 6
+    condition: (b{0})?==$05
+    label: DC-10747 Rev. D
+  - index: 7
+    condition: (b{0})?==$06
+    label: DC-10747 Rev. E
+  - index: 8
+    condition: ((b{0})?>=$07) && ((b{0})?<=$60)
+    label: Reserved
+  - index: 9
+    condition: (b{0})?==$61
+    label: DC-10761
+  - index: 10
+    condition: (b{0})?==$62
+    label: DC-10761 Rev. A
+  - index: 11
+    condition: (b{0})?==$63
+    label: DC-10761 Rev. B
+  - index: 12
+    condition: (b{0})?==$64
+    label: DC-10761 Rev. C
+  - index: 13
+    condition: (b{0})?==$65
+    label: DC-10761 Rev. D
+  - index: 14
+    condition: (b{0})?==$66
+    label: DC-10761 Rev. E
+  - index: 15
+    condition: ((b{0})?>=$67) && ((b{0})?<=$B0)
+    label: Reserved
+  - index: 16
+    condition: (b{0})?==$B1
+    label: DC-10746
+  - index: 17
+    condition: (b{0})?==$B2
+    label: DC-10746 Rev. A
+  - index: 18
+    condition: (b{0})?==$B3
+    label: DC-10746 Rev. B
+  - index: 19
+    condition: (b{0})?==$B4
+    label: DC-10746 Rev. C
+  - index: 20
+    condition: (b{0})?==$B5
+    label: DC-10746 Rev. D
+  - index: 21
+    condition: (b{0})?==$B6
+    label: DC-10746 Rev. E
+  - index: 22
+    condition: (b{0})?==$B7
+    label: DC-10746 Rev. F
+  - index: 23
+    condition: ((b{0})?>=$B8) && ((b{0})?<=$FE)
+    label: Reserved
+  - index: 24
+    condition: (b{0})?==$FF
+    label: Not Supported
+- id: 173
+  name: Diagnostic Specification Information - DCX ECU Flash Reprogramming Requirements Definition Version DC-10761
+  local_id: $F1 $0D
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: Reserved
+  - index: 2
+    condition: (b{1})?==$01
+    label: DC-10747
+  - index: 3
+    condition: (b{1})?==$02
+    label: DC-10747 Rev. A
+  - index: 4
+    condition: (b{1})?==$03
+    label: DC-10747 Rev. B
+  - index: 5
+    condition: (b{1})?==$04
+    label: DC-10747 Rev. C
+  - index: 6
+    condition: (b{1})?==$05
+    label: DC-10747 Rev. D
+  - index: 7
+    condition: (b{1})?==$06
+    label: DC-10747 Rev. E
+  - index: 8
+    condition: ((b{1})?>=$07) && ((b{1})?<=$60)
+    label: Reserved
+  - index: 9
+    condition: (b{1})?==$61
+    label: DC-10761
+  - index: 10
+    condition: (b{1})?==$62
+    label: DC-10761 Rev. A
+  - index: 11
+    condition: (b{1})?==$63
+    label: DC-10761 Rev. B
+  - index: 12
+    condition: (b{1})?==$64
+    label: DC-10761 Rev. C
+  - index: 13
+    condition: (b{1})?==$65
+    label: DC-10761 Rev. D
+  - index: 14
+    condition: (b{1})?==$66
+    label: DC-10761 Rev. E
+  - index: 15
+    condition: ((b{1})?>=$67) && ((b{1})?<=$B0)
+    label: Reserved
+  - index: 16
+    condition: (b{1})?==$B1
+    label: DC-10746
+  - index: 17
+    condition: (b{1})?==$B2
+    label: DC-10746 Rev. A
+  - index: 18
+    condition: (b{1})?==$B3
+    label: DC-10746 Rev. B
+  - index: 19
+    condition: (b{1})?==$B4
+    label: DC-10746 Rev. C
+  - index: 20
+    condition: (b{1})?==$B5
+    label: DC-10746 Rev. D
+  - index: 21
+    condition: (b{1})?==$B6
+    label: DC-10746 Rev. E
+  - index: 22
+    condition: (b{1})?==$B7
+    label: DC-10746 Rev. F
+  - index: 23
+    condition: ((b{1})?>=$B8) && ((b{1})?<=$FE)
+    label: Reserved
+  - index: 24
+    condition: (b{1})?==$FF
+    label: Not Supported
+- id: 174
+  name: Diagnostic Specification Information - DCX Diagnostic Performance Requirements Standard DC-10746
+  local_id: $F1 $0D
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2})?==$00
+    label: Reserved
+  - index: 2
+    condition: (b{2})?==$01
+    label: DC-10747
+  - index: 3
+    condition: (b{2})?==$02
+    label: DC-10747 Rev. A
+  - index: 4
+    condition: (b{2})?==$03
+    label: DC-10747 Rev. B
+  - index: 5
+    condition: (b{2})?==$04
+    label: DC-10747 Rev. C
+  - index: 6
+    condition: (b{2})?==$05
+    label: DC-10747 Rev. D
+  - index: 7
+    condition: (b{2})?==$06
+    label: DC-10747 Rev. E
+  - index: 8
+    condition: ((b{2})?>=$07) && ((b{2})?<=$60)
+    label: Reserved
+  - index: 9
+    condition: (b{2})?==$61
+    label: DC-10761
+  - index: 10
+    condition: (b{2})?==$62
+    label: DC-10761 Rev. A
+  - index: 11
+    condition: (b{2})?==$63
+    label: DC-10761 Rev. B
+  - index: 12
+    condition: (b{2})?==$64
+    label: DC-10761 Rev. C
+  - index: 13
+    condition: (b{2})?==$65
+    label: DC-10761 Rev. D
+  - index: 14
+    condition: (b{2})?==$66
+    label: DC-10761 Rev. E
+  - index: 15
+    condition: ((b{2})?>=$67) && ((b{2})?<=$B0)
+    label: Reserved
+  - index: 16
+    condition: (b{2})?==$B1
+    label: DC-10746
+  - index: 17
+    condition: (b{2})?==$B2
+    label: DC-10746 Rev. A
+  - index: 18
+    condition: (b{2})?==$B3
+    label: DC-10746 Rev. B
+  - index: 19
+    condition: (b{2})?==$B4
+    label: DC-10746 Rev. C
+  - index: 20
+    condition: (b{2})?==$B5
+    label: DC-10746 Rev. D
+  - index: 21
+    condition: (b{2})?==$B6
+    label: DC-10746 Rev. E
+  - index: 22
+    condition: (b{2})?==$B7
+    label: DC-10746 Rev. F
+  - index: 23
+    condition: ((b{2})?>=$B8) && ((b{2})?<=$FE)
+    label: Reserved
+  - index: 24
+    condition: (b{2})?==$FF
+    label: Not Supported
+- id: 175
+  name: Hardware Part Number
+  local_id: $F1 $12
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 176
+  name: 'Software Logical Block #0 Part Number'
+  local_id: $F1 $22
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 177
+  name: ECU Part Number
+  local_id: $F1 $32
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 178
+  name: Hardware Version Information - HW - Year
+  local_id: $F1 $50
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 179
+  name: Hardware Version Information - HW - Week
+  local_id: $F1 $50
+  service: uds_by_id
+  type: float
+  formula: (b{1}*1)
+  unit: No Unit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: No Unit
+- id: 180
+  name: Hardware Version Information - HW - Patch Level
+  local_id: $F1 $50
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 181
+  name: Software Version Information - SW - Year
+  local_id: $F1 $51
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 182
+  name: Software Version Information - SW - Week
+  local_id: $F1 $51
+  service: uds_by_id
+  type: float
+  formula: (b{1}*1)
+  unit: No Unit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: No Unit
+- id: 183
+  name: Software Version Information - SW - Patch Level
+  local_id: $F1 $51
+  service: uds_by_id
+  type: float
+  formula: (b{2}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 184
+  name: Boot Software Version Information - Boot SW - year
+  local_id: $F1 $53
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 185
+  name: Boot Software Version Information - Boot SW - week
+  local_id: $F1 $53
+  service: uds_by_id
+  type: float
+  formula: (b{1}*1)
+  unit: No Unit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: No Unit
+- id: 186
+  name: Boot Software Version Information - Boot SW - patch level
+  local_id: $F1 $53
+  service: uds_by_id
+  type: float
+  formula: (b{2}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 187
+  name: Hardware Supplier Identification
+  local_id: $F1 $54
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0,1})?==$00 $01
+    label: Becker
+  - index: 2
+    condition: (b{0,1})?==$00 $02
+    label: Blaupunkt
+  - index: 3
+    condition: (b{0,1})?==$00 $03
+    label: Bosch
+  - index: 4
+    condition: (b{0,1})?==$00 $04
+    label: MB / DCS
+  - index: 5
+    condition: (b{0,1})?==$00 $05
+    label: HuF
+  - index: 6
+    condition: (b{0,1})?==$00 $06
+    label: Kammerer
+  - index: 7
+    condition: (b{0,1})?==$00 $07
+    label: Kostal
+  - index: 8
+    condition: (b{0,1})?==$00 $08
+    label: Siemens
+  - index: 9
+    condition: (b{0,1})?==$00 $09
+    label: Stribel
+  - index: 10
+    condition: (b{0,1})?==$00 $0A
+    label: MicroHeat
+  - index: 11
+    condition: (b{0,1})?==$00 $0B
+    label: JATCO
+  - index: 12
+    condition: (b{0,1})?==$00 $0C
+    label: Cummins
+  - index: 13
+    condition: (b{0,1})?==$00 $10
+    label: SWF
+  - index: 14
+    condition: (b{0,1})?==$00 $11
+    label: VDO
+  - index: 15
+    condition: (b{0,1})?==$00 $12
+    label: Webasto
+  - index: 16
+    condition: (b{0,1})?==$00 $13
+    label: Dornier
+  - index: 17
+    condition: (b{0,1})?==$00 $14
+    label: TEG
+  - index: 18
+    condition: (b{0,1})?==$00 $15
+    label: Hella
+  - index: 19
+    condition: (b{0,1})?==$00 $16
+    label: Lucas
+  - index: 20
+    condition: (b{0,1})?==$00 $17
+    label: GKR
+  - index: 21
+    condition: (b{0,1})?==$00 $18
+    label: MBB
+  - index: 22
+    condition: (b{0,1})?==$00 $19
+    label: Motometer
+  - index: 23
+    condition: (b{0,1})?==$00 $20
+    label: Borg
+  - index: 24
+    condition: (b{0,1})?==$00 $21
+    label: Temic
+  - index: 25
+    condition: (b{0,1})?==$00 $22
+    label: Teves
+  - index: 26
+    condition: (b{0,1})?==$00 $23
+    label: BorgWarner
+  - index: 27
+    condition: (b{0,1})?==$00 $24
+    label: MED S.P.A
+  - index: 28
+    condition: (b{0,1})?==$00 $25
+    label: DENSO
+  - index: 29
+    condition: (b{0,1})?==$00 $26
+    label: ZF
+  - index: 30
+    condition: (b{0,1})?==$00 $27
+    label: TRW
+  - index: 31
+    condition: (b{0,1})?==$00 $28
+    label: Dunlop
+  - index: 32
+    condition: (b{0,1})?==$00 $29
+    label: LUK
+  - index: 33
+    condition: (b{0,1})?==$00 $2B
+    label: Freightliner
+  - index: 34
+    condition: (b{0,1})?==$00 $2C
+    label: TAKATA-PETRI
+  - index: 35
+    condition: (b{0,1})?==$00 $2D
+    label: Haldex
+  - index: 36
+    condition: (b{0,1})?==$00 $2E
+    label: Hirschmann
+  - index: 37
+    condition: (b{0,1})?==$00 $30
+    label: Magneti Marelli
+  - index: 38
+    condition: (b{0,1})?==$00 $31
+    label: DODUCO
+  - index: 39
+    condition: (b{0,1})?==$00 $32
+    label: Alpine
+  - index: 40
+    condition: (b{0,1})?==$00 $33
+    label: AMC (AEG Mobile Com.)
+  - index: 41
+    condition: (b{0,1})?==$00 $34
+    label: Bose
+  - index: 42
+    condition: (b{0,1})?==$00 $35
+    label: Dasa
+  - index: 43
+    condition: (b{0,1})?==$00 $36
+    label: Motorola
+  - index: 44
+    condition: (b{0,1})?==$00 $37
+    label: Nokia
+  - index: 45
+    condition: (b{0,1})?==$00 $38
+    label: Panasonic
+  - index: 46
+    condition: (b{0,1})?==$00 $39
+    label: APAG
+  - index: 47
+    condition: (b{0,1})?==$00 $3A
+    label: Rialtosoft
+  - index: 48
+    condition: (b{0,1})?==$00 $3B
+    label: Applicom
+  - index: 49
+    condition: (b{0,1})?==$00 $3C
+    label: Conti Temic
+  - index: 50
+    condition: (b{0,1})?==$00 $3D
+    label: Cherry
+  - index: 51
+    condition: (b{0,1})?==$00 $3E
+    label: TI Automotive
+  - index: 52
+    condition: (b{0,1})?==$00 $3F
+    label: Kongsberg Automotive
+  - index: 53
+    condition: (b{0,1})?==$00 $40
+    label: Delphi
+  - index: 54
+    condition: (b{0,1})?==$00 $41
+    label: Alfmeier
+  - index: 55
+    condition: (b{0,1})?==$00 $42
+    label: Sidler
+  - index: 56
+    condition: (b{0,1})?==$00 $43
+    label: Marquardt
+  - index: 57
+    condition: (b{0,1})?==$00 $44
+    label: Wehrle
+  - index: 58
+    condition: (b{0,1})?==$00 $45
+    label: megamos
+  - index: 59
+    condition: (b{0,1})?==$00 $46
+    label: ADC
+  - index: 60
+    condition: (b{0,1})?==$00 $47
+    label: BERU
+  - index: 61
+    condition: (b{0,1})?==$00 $48
+    label: Valeo
+  - index: 62
+    condition: (b{0,1})?==$00 $49
+    label: Magna
+  - index: 63
+    condition: (b{0,1})?==$00 $4A
+    label: Allison
+  - index: 64
+    condition: (b{0,1})?==$00 $4B
+    label: Isringhausen
+  - index: 65
+    condition: (b{0,1})?==$00 $4C
+    label: Grammer
+  - index: 66
+    condition: (b{0,1})?==$00 $4D
+    label: Funkwerk Dabendorf
+  - index: 67
+    condition: (b{0,1})?==$00 $4E
+    label: Hella-Behr
+  - index: 68
+    condition: (b{0,1})?==$00 $4F
+    label: Pollak
+  - index: 69
+    condition: (b{0,1})?==$00 $50
+    label: AKG
+  - index: 70
+    condition: (b{0,1})?==$00 $51
+    label: Automotive Lighting
+  - index: 71
+    condition: (b{0,1})?==$00 $52
+    label: TAG
+  - index: 72
+    condition: (b{0,1})?==$00 $53
+    label: UNITED PARTS
+  - index: 73
+    condition: (b{0,1})?==$00 $54
+    label: catem
+  - index: 74
+    condition: (b{0,1})?==$00 $55
+    label: Alge
+  - index: 75
+    condition: (b{0,1})?==$00 $56
+    label: Pierburg
+  - index: 76
+    condition: (b{0,1})?==$00 $57
+    label: Brusa
+  - index: 77
+    condition: (b{0,1})?==$00 $58
+    label: Ecostar
+  - index: 78
+    condition: (b{0,1})?==$00 $59
+    label: Xcellsis
+  - index: 79
+    condition: (b{0,1})?==$00 $5A
+    label: Wabco Automotive
+  - index: 80
+    condition: (b{0,1})?==$00 $5B
+    label: Voith
+  - index: 81
+    condition: (b{0,1})?==$00 $5C
+    label: Knorr
+  - index: 82
+    condition: (b{0,1})?==$00 $5D
+    label: TVI
+  - index: 83
+    condition: (b{0,1})?==$00 $5E
+    label: Stoneridge
+  - index: 84
+    condition: (b{0,1})?==$00 $5F
+    label: Telma
+  - index: 85
+    condition: (b{0,1})?==$00 $60
+    label: STW
+  - index: 86
+    condition: (b{0,1})?==$00 $61
+    label: Koyo
+  - index: 87
+    condition: (b{0,1})?==$00 $62
+    label: Eberspächer
+  - index: 88
+    condition: (b{0,1})?==$00 $63
+    label: ADVICS
+  - index: 89
+    condition: (b{0,1})?==$00 $64
+    label: OMRON
+  - index: 90
+    condition: (b{0,1})?==$00 $65
+    label: Mitsubishi Heavy Industry
+  - index: 91
+    condition: (b{0,1})?==$00 $66
+    label: Methode
+  - index: 92
+    condition: (b{0,1})?==$00 $67
+    label: UNISIAJECS
+  - index: 93
+    condition: (b{0,1})?==$00 $68
+    label: UNISIA JKC Steering Systems
+  - index: 94
+    condition: (b{0,1})?==$00 $69
+    label: AISIN
+  - index: 95
+    condition: (b{0,1})?==$00 $6A
+    label: Zexel Valeo
+  - index: 96
+    condition: (b{0,1})?==$00 $6B
+    label: Schrader
+  - index: 97
+    condition: (b{0,1})?==$00 $6C
+    label: Ballard
+  - index: 98
+    condition: (b{0,1})?==$00 $6D
+    label: Alcoa Fujikura
+  - index: 99
+    condition: (b{0,1})?==$00 $6E
+    label: Transtron
+  - index: 100
+    condition: (b{0,1})?==$00 $6F
+    label: Iteris
+  - index: 101
+    condition: (b{0,1})?==$00 $70
+    label: SFT
+  - index: 102
+    condition: (b{0,1})?==$00 $71
+    label: Kieckert AG
+  - index: 103
+    condition: (b{0,1})?==$00 $72
+    label: Behr
+  - index: 104
+    condition: (b{0,1})?==$00 $73
+    label: MB Lenkungen
+  - index: 105
+    condition: (b{0,1})?==$00 $75
+    label: Peiker
+  - index: 106
+    condition: (b{0,1})?==$00 $76
+    label: Petri
+  - index: 107
+    condition: (b{0,1})?==$00 $77
+    label: Autoliv
+  - index: 108
+    condition: (b{0,1})?==$00 $78
+    label: Thien Electronic
+  - index: 109
+    condition: (b{0,1})?==$00 $79
+    label: Siemens VDO
+  - index: 110
+    condition: (b{0,1})?==$00 $7A
+    label: Dornier Consulting GmbH
+  - index: 111
+    condition: (b{0,1})?==$00 $7B
+    label: Alps
+  - index: 112
+    condition: (b{0,1})?==$00 $7C
+    label: PREH
+  - index: 113
+    condition: (b{0,1})?==$00 $7D
+    label: Hitachi Unisia
+  - index: 114
+    condition: (b{0,1})?==$00 $7E
+    label: Hitachi
+  - index: 115
+    condition: (b{0,1})?==$00 $80
+    label: Huntsville
+  - index: 116
+    condition: (b{0,1})?==$00 $81
+    label: Yazaki
+  - index: 117
+    condition: (b{0,1})?==$00 $82
+    label: Lear
+  - index: 118
+    condition: (b{0,1})?==$00 $83
+    label: Johnson Controls
+  - index: 119
+    condition: (b{0,1})?==$00 $84
+    label: Harman / Becker
+  - index: 120
+    condition: (b{0,1})?==$00 $85
+    label: Mitsubishi Electric
+  - index: 121
+    condition: (b{0,1})?==$00 $86
+    label: Tokico USA Inc.
+  - index: 122
+    condition: (b{0,1})?==$00 $87
+    label: Nippon Seiki (NS Intl)
+  - index: 123
+    condition: (b{0,1})?==$00 $88
+    label: Inalfa
+  - index: 124
+    condition: (b{0,1})?==$00 $89
+    label: Nippon Seiki ( UK )
+  - index: 125
+    condition: (b{0,1})?==$00 $8A
+    label: GHSP
+  - index: 126
+    condition: (b{0,1})?==$00 $8B
+    label: Vector
+  - index: 127
+    condition: (b{0,1})?==$00 $8C
+    label: Gentex
+  - index: 128
+    condition: (b{0,1})?==$00 $8D
+    label: Visteon
+  - index: 129
+    condition: (b{0,1})?==$00 $8E
+    label: Tochigi Fuji
+  - index: 130
+    condition: (b{0,1})?==$00 $8F
+    label: DCA
+  - index: 131
+    condition: (b{0,1})?==$00 $90
+    label: May and Scofield
+  - index: 132
+    condition: (b{0,1})?==$00 $91
+    label: DaimlerChrysler Hamburg Plant
+  - index: 133
+    condition: (b{0,1})?==$00 $92
+    label: AISIN AW
+  - index: 134
+    condition: (b{0,1})?==$00 $93
+    label: TOYODA MACHINE WORKS
+  - index: 135
+    condition: (b{0,1})?==$00 $94
+    label: Solectron-Invotronics
+  - index: 136
+    condition: (b{0,1})?==$00 $95
+    label: Kicker
+  - index: 137
+    condition: (b{0,1})?==$00 $96
+    label: American Axle Company
+  - index: 138
+    condition: (b{0,1})?==$00 $97
+    label: GETRAG
+  - index: 139
+    condition: (b{0,1})?==$00 $98
+    label: Promate
+  - index: 140
+    condition: (b{0,1})?==$00 $99
+    label: ArvinMeritor
+  - index: 141
+    condition: (b{0,1})?==$00 $9A
+    label: Autometer
+  - index: 142
+    condition: (b{0,1})?==$00 $9B
+    label: Valeo Sylvania
+  - index: 143
+    condition: (b{0,1})?==$00 $9C
+    label: Cobasys
+  - index: 144
+    condition: (b{0,1})?==$00 $B0
+    label: M/A-COM
+  - index: 145
+    condition: (b{0,1})?==$00 $B1
+    label: TBK (Tokai Bussan Corp)
+  - index: 146
+    condition: (b{0,1})?==$00 $B2
+    label: DDC
+  - index: 147
+    condition: (b{0,1})?==$00 $B3
+    label: 3SOFT
+  - index: 148
+    condition: (b{0,1})?==$00 $B4
+    label: MB-Tech
+  - index: 149
+    condition: (b{0,1})?==$00 $B5
+    label: E-T-A
+  - index: 150
+    condition: (b{0,1})?==$00 $B6
+    label: Ssangyong
+  - index: 151
+    condition: (b{0,1})?==$00 $B7
+    label: Chrysler - IBOX
+  - index: 152
+    condition: (b{0,1})?==$00 $B8
+    label: Chrysler - Production Line
+  - index: 153
+    condition: (b{0,1})?==$00 $B9
+    label: Chrysler - EDT2
+  - index: 154
+    condition: (b{0,1})?==$00 $BA
+    label: Chrysler - Unknown
+  - index: 155
+    condition: (b{0,1})?==$00 $BB
+    label: Chrysler - StarSCAN
+  - index: 156
+    condition: (b{0,1})?==$00 $BC
+    label: Chrysler - StarMOBILE
+  - index: 157
+    condition: (b{0,1})?==$00 $BD
+    label: Chrysler - Vector HW
+  - index: 158
+    condition: (b{0,1})?==$00 $BE
+    label: Chrysler - MPVCI
+  - index: 159
+    condition: (b{0,1})?==$00 $BF
+    label: Chrysler - J2534 Blue Streak
+  - index: 160
+    condition: (b{0,1})?==$00 $C0
+    label: Chrysler - J2534 Actia
+  - index: 161
+    condition: (b{0,1})?==$00 $C1
+    label: Chrysler - J2534 DrewTech
+  - index: 162
+    condition: (b{0,1})?==$00 $C2
+    label: Chrysler - J2534 Other
+  - index: 163
+    condition: (b{0,1})?==$00 $C3
+    label: BHTC
+  - index: 164
+    condition: (b{0,1})?==$00 $C4
+    label: HUGHES
+  - index: 165
+    condition: (b{0,1})?==$00 $C6
+    label: Continental
+- id: 188
+  name: Software Logical Block Supplier Identification
+  local_id: $F1 $55
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0,1})?==$00 $01
+    label: Becker
+  - index: 2
+    condition: (b{0,1})?==$00 $02
+    label: Blaupunkt
+  - index: 3
+    condition: (b{0,1})?==$00 $03
+    label: Bosch
+  - index: 4
+    condition: (b{0,1})?==$00 $04
+    label: MB / DCS
+  - index: 5
+    condition: (b{0,1})?==$00 $05
+    label: HuF
+  - index: 6
+    condition: (b{0,1})?==$00 $06
+    label: Kammerer
+  - index: 7
+    condition: (b{0,1})?==$00 $07
+    label: Kostal
+  - index: 8
+    condition: (b{0,1})?==$00 $08
+    label: Siemens
+  - index: 9
+    condition: (b{0,1})?==$00 $09
+    label: Stribel
+  - index: 10
+    condition: (b{0,1})?==$00 $0A
+    label: MicroHeat
+  - index: 11
+    condition: (b{0,1})?==$00 $0B
+    label: JATCO
+  - index: 12
+    condition: (b{0,1})?==$00 $0C
+    label: Cummins
+  - index: 13
+    condition: (b{0,1})?==$00 $10
+    label: SWF
+  - index: 14
+    condition: (b{0,1})?==$00 $11
+    label: VDO
+  - index: 15
+    condition: (b{0,1})?==$00 $12
+    label: Webasto
+  - index: 16
+    condition: (b{0,1})?==$00 $13
+    label: Dornier
+  - index: 17
+    condition: (b{0,1})?==$00 $14
+    label: TEG
+  - index: 18
+    condition: (b{0,1})?==$00 $15
+    label: Hella
+  - index: 19
+    condition: (b{0,1})?==$00 $16
+    label: Lucas
+  - index: 20
+    condition: (b{0,1})?==$00 $17
+    label: GKR
+  - index: 21
+    condition: (b{0,1})?==$00 $18
+    label: MBB
+  - index: 22
+    condition: (b{0,1})?==$00 $19
+    label: Motometer
+  - index: 23
+    condition: (b{0,1})?==$00 $20
+    label: Borg
+  - index: 24
+    condition: (b{0,1})?==$00 $21
+    label: Temic
+  - index: 25
+    condition: (b{0,1})?==$00 $22
+    label: Teves
+  - index: 26
+    condition: (b{0,1})?==$00 $23
+    label: BorgWarner
+  - index: 27
+    condition: (b{0,1})?==$00 $24
+    label: MED S.P.A
+  - index: 28
+    condition: (b{0,1})?==$00 $25
+    label: DENSO
+  - index: 29
+    condition: (b{0,1})?==$00 $26
+    label: ZF
+  - index: 30
+    condition: (b{0,1})?==$00 $27
+    label: TRW
+  - index: 31
+    condition: (b{0,1})?==$00 $28
+    label: Dunlop
+  - index: 32
+    condition: (b{0,1})?==$00 $29
+    label: LUK
+  - index: 33
+    condition: (b{0,1})?==$00 $2B
+    label: Freightliner
+  - index: 34
+    condition: (b{0,1})?==$00 $2C
+    label: TAKATA-PETRI
+  - index: 35
+    condition: (b{0,1})?==$00 $2D
+    label: Haldex
+  - index: 36
+    condition: (b{0,1})?==$00 $2E
+    label: Hirschmann
+  - index: 37
+    condition: (b{0,1})?==$00 $30
+    label: Magneti Marelli
+  - index: 38
+    condition: (b{0,1})?==$00 $31
+    label: DODUCO
+  - index: 39
+    condition: (b{0,1})?==$00 $32
+    label: Alpine
+  - index: 40
+    condition: (b{0,1})?==$00 $33
+    label: AMC (AEG Mobile Com.)
+  - index: 41
+    condition: (b{0,1})?==$00 $34
+    label: Bose
+  - index: 42
+    condition: (b{0,1})?==$00 $35
+    label: Dasa
+  - index: 43
+    condition: (b{0,1})?==$00 $36
+    label: Motorola
+  - index: 44
+    condition: (b{0,1})?==$00 $37
+    label: Nokia
+  - index: 45
+    condition: (b{0,1})?==$00 $38
+    label: Panasonic
+  - index: 46
+    condition: (b{0,1})?==$00 $39
+    label: APAG
+  - index: 47
+    condition: (b{0,1})?==$00 $3A
+    label: Rialtosoft
+  - index: 48
+    condition: (b{0,1})?==$00 $3B
+    label: Applicom
+  - index: 49
+    condition: (b{0,1})?==$00 $3C
+    label: Conti Temic
+  - index: 50
+    condition: (b{0,1})?==$00 $3D
+    label: Cherry
+  - index: 51
+    condition: (b{0,1})?==$00 $3E
+    label: TI Automotive
+  - index: 52
+    condition: (b{0,1})?==$00 $3F
+    label: Kongsberg Automotive
+  - index: 53
+    condition: (b{0,1})?==$00 $40
+    label: Delphi
+  - index: 54
+    condition: (b{0,1})?==$00 $41
+    label: Alfmeier
+  - index: 55
+    condition: (b{0,1})?==$00 $42
+    label: Sidler
+  - index: 56
+    condition: (b{0,1})?==$00 $43
+    label: Marquardt
+  - index: 57
+    condition: (b{0,1})?==$00 $44
+    label: Wehrle
+  - index: 58
+    condition: (b{0,1})?==$00 $45
+    label: megamos
+  - index: 59
+    condition: (b{0,1})?==$00 $46
+    label: ADC
+  - index: 60
+    condition: (b{0,1})?==$00 $47
+    label: BERU
+  - index: 61
+    condition: (b{0,1})?==$00 $48
+    label: Valeo
+  - index: 62
+    condition: (b{0,1})?==$00 $49
+    label: Magna
+  - index: 63
+    condition: (b{0,1})?==$00 $4A
+    label: Allison
+  - index: 64
+    condition: (b{0,1})?==$00 $4B
+    label: Isringhausen
+  - index: 65
+    condition: (b{0,1})?==$00 $4C
+    label: Grammer
+  - index: 66
+    condition: (b{0,1})?==$00 $4D
+    label: Funkwerk Dabendorf
+  - index: 67
+    condition: (b{0,1})?==$00 $4E
+    label: Hella-Behr
+  - index: 68
+    condition: (b{0,1})?==$00 $4F
+    label: Pollak
+  - index: 69
+    condition: (b{0,1})?==$00 $50
+    label: AKG
+  - index: 70
+    condition: (b{0,1})?==$00 $51
+    label: Automotive Lighting
+  - index: 71
+    condition: (b{0,1})?==$00 $52
+    label: TAG
+  - index: 72
+    condition: (b{0,1})?==$00 $53
+    label: UNITED PARTS
+  - index: 73
+    condition: (b{0,1})?==$00 $54
+    label: catem
+  - index: 74
+    condition: (b{0,1})?==$00 $55
+    label: Alge
+  - index: 75
+    condition: (b{0,1})?==$00 $56
+    label: Pierburg
+  - index: 76
+    condition: (b{0,1})?==$00 $57
+    label: Brusa
+  - index: 77
+    condition: (b{0,1})?==$00 $58
+    label: Ecostar
+  - index: 78
+    condition: (b{0,1})?==$00 $59
+    label: Xcellsis
+  - index: 79
+    condition: (b{0,1})?==$00 $5A
+    label: Wabco Automotive
+  - index: 80
+    condition: (b{0,1})?==$00 $5B
+    label: Voith
+  - index: 81
+    condition: (b{0,1})?==$00 $5C
+    label: Knorr
+  - index: 82
+    condition: (b{0,1})?==$00 $5D
+    label: TVI
+  - index: 83
+    condition: (b{0,1})?==$00 $5E
+    label: Stoneridge
+  - index: 84
+    condition: (b{0,1})?==$00 $5F
+    label: Telma
+  - index: 85
+    condition: (b{0,1})?==$00 $60
+    label: STW
+  - index: 86
+    condition: (b{0,1})?==$00 $61
+    label: Koyo
+  - index: 87
+    condition: (b{0,1})?==$00 $62
+    label: Eberspächer
+  - index: 88
+    condition: (b{0,1})?==$00 $63
+    label: ADVICS
+  - index: 89
+    condition: (b{0,1})?==$00 $64
+    label: OMRON
+  - index: 90
+    condition: (b{0,1})?==$00 $65
+    label: Mitsubishi Heavy Industry
+  - index: 91
+    condition: (b{0,1})?==$00 $66
+    label: Methode
+  - index: 92
+    condition: (b{0,1})?==$00 $67
+    label: UNISIAJECS
+  - index: 93
+    condition: (b{0,1})?==$00 $68
+    label: UNISIA JKC Steering Systems
+  - index: 94
+    condition: (b{0,1})?==$00 $69
+    label: AISIN
+  - index: 95
+    condition: (b{0,1})?==$00 $6A
+    label: Zexel Valeo
+  - index: 96
+    condition: (b{0,1})?==$00 $6B
+    label: Schrader
+  - index: 97
+    condition: (b{0,1})?==$00 $6C
+    label: Ballard
+  - index: 98
+    condition: (b{0,1})?==$00 $6D
+    label: Alcoa Fujikura
+  - index: 99
+    condition: (b{0,1})?==$00 $6E
+    label: Transtron
+  - index: 100
+    condition: (b{0,1})?==$00 $6F
+    label: Iteris
+  - index: 101
+    condition: (b{0,1})?==$00 $70
+    label: SFT
+  - index: 102
+    condition: (b{0,1})?==$00 $71
+    label: Kieckert AG
+  - index: 103
+    condition: (b{0,1})?==$00 $72
+    label: Behr
+  - index: 104
+    condition: (b{0,1})?==$00 $73
+    label: MB Lenkungen
+  - index: 105
+    condition: (b{0,1})?==$00 $75
+    label: Peiker
+  - index: 106
+    condition: (b{0,1})?==$00 $76
+    label: Petri
+  - index: 107
+    condition: (b{0,1})?==$00 $77
+    label: Autoliv
+  - index: 108
+    condition: (b{0,1})?==$00 $78
+    label: Thien Electronic
+  - index: 109
+    condition: (b{0,1})?==$00 $79
+    label: Siemens VDO
+  - index: 110
+    condition: (b{0,1})?==$00 $7A
+    label: Dornier Consulting GmbH
+  - index: 111
+    condition: (b{0,1})?==$00 $7B
+    label: Alps
+  - index: 112
+    condition: (b{0,1})?==$00 $7C
+    label: PREH
+  - index: 113
+    condition: (b{0,1})?==$00 $7D
+    label: Hitachi Unisia
+  - index: 114
+    condition: (b{0,1})?==$00 $7E
+    label: Hitachi
+  - index: 115
+    condition: (b{0,1})?==$00 $80
+    label: Huntsville
+  - index: 116
+    condition: (b{0,1})?==$00 $81
+    label: Yazaki
+  - index: 117
+    condition: (b{0,1})?==$00 $82
+    label: Lear
+  - index: 118
+    condition: (b{0,1})?==$00 $83
+    label: Johnson Controls
+  - index: 119
+    condition: (b{0,1})?==$00 $84
+    label: Harman / Becker
+  - index: 120
+    condition: (b{0,1})?==$00 $85
+    label: Mitsubishi Electric
+  - index: 121
+    condition: (b{0,1})?==$00 $86
+    label: Tokico USA Inc.
+  - index: 122
+    condition: (b{0,1})?==$00 $87
+    label: Nippon Seiki (NS Intl)
+  - index: 123
+    condition: (b{0,1})?==$00 $88
+    label: Inalfa
+  - index: 124
+    condition: (b{0,1})?==$00 $89
+    label: Nippon Seiki ( UK )
+  - index: 125
+    condition: (b{0,1})?==$00 $8A
+    label: GHSP
+  - index: 126
+    condition: (b{0,1})?==$00 $8B
+    label: Vector
+  - index: 127
+    condition: (b{0,1})?==$00 $8C
+    label: Gentex
+  - index: 128
+    condition: (b{0,1})?==$00 $8D
+    label: Visteon
+  - index: 129
+    condition: (b{0,1})?==$00 $8E
+    label: Tochigi Fuji
+  - index: 130
+    condition: (b{0,1})?==$00 $8F
+    label: DCA
+  - index: 131
+    condition: (b{0,1})?==$00 $90
+    label: May and Scofield
+  - index: 132
+    condition: (b{0,1})?==$00 $91
+    label: DaimlerChrysler Hamburg Plant
+  - index: 133
+    condition: (b{0,1})?==$00 $92
+    label: AISIN AW
+  - index: 134
+    condition: (b{0,1})?==$00 $93
+    label: TOYODA MACHINE WORKS
+  - index: 135
+    condition: (b{0,1})?==$00 $94
+    label: Solectron-Invotronics
+  - index: 136
+    condition: (b{0,1})?==$00 $95
+    label: Kicker
+  - index: 137
+    condition: (b{0,1})?==$00 $96
+    label: American Axle Company
+  - index: 138
+    condition: (b{0,1})?==$00 $97
+    label: GETRAG
+  - index: 139
+    condition: (b{0,1})?==$00 $98
+    label: Promate
+  - index: 140
+    condition: (b{0,1})?==$00 $99
+    label: ArvinMeritor
+  - index: 141
+    condition: (b{0,1})?==$00 $9A
+    label: Autometer
+  - index: 142
+    condition: (b{0,1})?==$00 $9B
+    label: Valeo Sylvania
+  - index: 143
+    condition: (b{0,1})?==$00 $9C
+    label: Cobasys
+  - index: 144
+    condition: (b{0,1})?==$00 $B0
+    label: M/A-COM
+  - index: 145
+    condition: (b{0,1})?==$00 $B1
+    label: TBK (Tokai Bussan Corp)
+  - index: 146
+    condition: (b{0,1})?==$00 $B2
+    label: DDC
+  - index: 147
+    condition: (b{0,1})?==$00 $B3
+    label: 3SOFT
+  - index: 148
+    condition: (b{0,1})?==$00 $B4
+    label: MB-Tech
+  - index: 149
+    condition: (b{0,1})?==$00 $B5
+    label: E-T-A
+  - index: 150
+    condition: (b{0,1})?==$00 $B6
+    label: Ssangyong
+  - index: 151
+    condition: (b{0,1})?==$00 $B7
+    label: Chrysler - IBOX
+  - index: 152
+    condition: (b{0,1})?==$00 $B8
+    label: Chrysler - Production Line
+  - index: 153
+    condition: (b{0,1})?==$00 $B9
+    label: Chrysler - EDT2
+  - index: 154
+    condition: (b{0,1})?==$00 $BA
+    label: Chrysler - Unknown
+  - index: 155
+    condition: (b{0,1})?==$00 $BB
+    label: Chrysler - StarSCAN
+  - index: 156
+    condition: (b{0,1})?==$00 $BC
+    label: Chrysler - StarMOBILE
+  - index: 157
+    condition: (b{0,1})?==$00 $BD
+    label: Chrysler - Vector HW
+  - index: 158
+    condition: (b{0,1})?==$00 $BE
+    label: Chrysler - MPVCI
+  - index: 159
+    condition: (b{0,1})?==$00 $BF
+    label: Chrysler - J2534 Blue Streak
+  - index: 160
+    condition: (b{0,1})?==$00 $C0
+    label: Chrysler - J2534 Actia
+  - index: 161
+    condition: (b{0,1})?==$00 $C1
+    label: Chrysler - J2534 DrewTech
+  - index: 162
+    condition: (b{0,1})?==$00 $C2
+    label: Chrysler - J2534 Other
+  - index: 163
+    condition: (b{0,1})?==$00 $C3
+    label: BHTC
+  - index: 164
+    condition: (b{0,1})?==$00 $C4
+    label: HUGHES
+  - index: 165
+    condition: (b{0,1})?==$00 $C6
+    label: Continental
+- id: 189
+  name: Vehicle Information - Model Year
+  local_id: $F1 $58
+  service: uds_by_id
+  type: float
+  formula: ((b{0}*1)+2000)
+  unit: No Unit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: No Unit
+- id: 190
+  name: Vehicle Information - Vehicle Line
+  local_id: $F1 $58
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1,2})?==$00 $00
+    label: Not Initialized
+  - index: 2
+    condition: (b{1,2})?==$00 $01
+    label: WK
+  - index: 3
+    condition: (b{1,2})?==$00 $02
+    label: LX
+  - index: 4
+    condition: (b{1,2})?==$00 $16
+    label: JC
+  - index: 5
+    condition: (b{1,2})?==$00 $1D
+    label: DS
+  - index: 6
+    condition: (b{1,2})?==$00 $1F
+    label: D2
+  - index: 7
+    condition: (b{1,2})?==$00 $20
+    label: DD
+  - index: 8
+    condition: (b{1,2})?==$00 $21
+    label: DP
+  - index: 9
+    condition: (b{1,2})?==$00 $22
+    label: DJ
+  - index: 10
+    condition: (b{1,2})?==$00 $23
+    label: WD
+  - index: 11
+    condition: (b{1,2})?==$00 $27
+    label: DX
+  - index: 12
+    condition: (b{1,2})?==$00 $29
+    label: LD
+  - index: 13
+    condition: (b{1,2})?==$00 $2A
+    label: M156
+  - index: 14
+    condition: (b{1,2})?==$00 $2B
+    label: ZD
+  - index: 15
+    condition: (b{1,2})?==$00 $2C
+    label: LA
+  - index: 16
+    condition: (b{1,2})?==$00 $2D
+    label: RU
+  - index: 17
+    condition: (b{1,2})?==$00 $2E
+    label: M161
+  - index: 18
+    condition: (b{1,2})?==$00 $2F
+    label: WS
+  - index: 19
+    condition: (b{1,2})?==$00 $32
+    label: M157
+  - index: 20
+    condition: (b{1,2})?==$00 $50
+    label: PF
+  - index: 21
+    condition: (b{1,2})?==$00 $51
+    label: KL
+  - index: 22
+    condition: (b{1,2})?==$00 $52
+    label: UF
+  - index: 23
+    condition: (b{1,2})?==$00 $53
+    label: UT
+  - index: 24
+    condition: ((b{1,2})?>=$00 $03) && ((b{1,2})?<=$00 $15)
+    label: Reserved
+  - index: 25
+    condition: (b{1,2})?==$00 $17
+    label: Reserved
+  - index: 26
+    condition: (b{1,2})?==$FF $FE
+    label: Reserved
+  - index: 27
+    condition: (b{1,2})?==$FF $FF
+    label: Not Programmed
+  - index: 28
+    condition: (b{1,2})?==$00 $30
+    label: DF
+- id: 191
+  name: Vehicle Information - Body Style
+  local_id: $F1 $58
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3,4})?==$00 $00
+    label: Not Initialized
+  - index: 2
+    condition: (b{3,4})?==$00 $01
+    label: 4-Door Sedan
+  - index: 3
+    condition: (b{3,4})?==$00 $02
+    label: 2-Door sedan
+  - index: 4
+    condition: (b{3,4})?==$00 $03
+    label: Convertible
+  - index: 5
+    condition: (b{3,4})?==$00 $04
+    label: Station Wagon
+  - index: 6
+    condition: (b{3,4})?==$00 $05
+    label: 4-Door-Hatchback
+  - index: 7
+    condition: (b{3,4})?==$00 $06
+    label: 2-Door Pickup
+  - index: 8
+    condition: (b{3,4})?==$00 $07
+    label: 4-Door Pickup
+  - index: 9
+    condition: (b{3,4})?==$00 $08
+    label: 4-Door Mega Pickup
+  - index: 10
+    condition: ((b{3,4})?>=$00 $09) && ((b{3,4})?<=$00 $0E)
+    label: Reserved
+  - index: 11
+    condition: (b{3,4})?==$FF $FE
+    label: SNA
+  - index: 12
+    condition: (b{3,4})?==$FF $FF
+    label: Not Programmed
+- id: 192
+  name: Vehicle Information - Country Code
+  local_id: $F1 $58
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{5,6})?==$00 $00
+    label: Rest of World
+  - index: 2
+    condition: (b{5,6})?==$00 $02
+    label: USA
+  - index: 3
+    condition: (b{5,6})?==$00 $03
+    label: Europe
+  - index: 4
+    condition: (b{5,6})?==$00 $04
+    label: Canada
+  - index: 5
+    condition: (b{5,6})?==$00 $05
+    label: England
+  - index: 6
+    condition: (b{5,6})?==$00 $06
+    label: Japan
+  - index: 7
+    condition: (b{5,6})?==$00 $07
+    label: Germany
+  - index: 8
+    condition: (b{5,6})?==$00 $08
+    label: Switzerland
+  - index: 9
+    condition: (b{5,6})?==$00 $09
+    label: Malaysia
+  - index: 10
+    condition: (b{5,6})?==$00 $0A
+    label: Australia
+  - index: 11
+    condition: (b{5,6})?==$00 $0B
+    label: Indonesia
+  - index: 12
+    condition: (b{5,6})?==$00 $0C
+    label: Gulf coast Countries
+  - index: 13
+    condition: (b{5,6})?==$00 $0D
+    label: Venezuela
+  - index: 14
+    condition: (b{5,6})?==$00 $0E
+    label: Mexico
+  - index: 15
+    condition: (b{5,6})?==$00 $0F
+    label: Brazil
+  - index: 16
+    condition: (b{5,6})?==$00 $10
+    label: China
+  - index: 17
+    condition: ((b{5,6})?>=$00 $11) && ((b{5,6})?<=$FF $FD)
+    label: Reserved
+  - index: 18
+    condition: (b{5,6})?==$FF $FE
+    label: SNA
+  - index: 19
+    condition: (b{5,6})?==$FF $FF
+    label: Not Programmed
+- id: 193
+  name: Read Software Fingerprint(s) - Software Programmed and Valid
+  local_id: $F1 $5B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: software invalid
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: software valid
+- id: 194
+  name: Read Software Fingerprint(s) - Software - Software Mismatch
+  local_id: $F1 $5B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: no mismatch
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: mismatch occurred
+- id: 195
+  name: Read Software Fingerprint(s) - Software - Hardware Mismatch
+  local_id: $F1 $5B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: no mismatch
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: mismatch occurred
+- id: 196
+  name: Read Software Fingerprint(s) - Reserved
+  local_id: $F1 $5B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $F8)?==$00
+    label: Reserved
+- id: 197
+  name: Read Software Fingerprint(s) - Supplier Identification
+  local_id: $F1 $5B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1,2})?==$00 $01
+    label: Becker
+  - index: 2
+    condition: (b{1,2})?==$00 $02
+    label: Blaupunkt
+  - index: 3
+    condition: (b{1,2})?==$00 $03
+    label: Bosch
+  - index: 4
+    condition: (b{1,2})?==$00 $04
+    label: MB / DCS
+  - index: 5
+    condition: (b{1,2})?==$00 $05
+    label: HuF
+  - index: 6
+    condition: (b{1,2})?==$00 $06
+    label: Kammerer
+  - index: 7
+    condition: (b{1,2})?==$00 $07
+    label: Kostal
+  - index: 8
+    condition: (b{1,2})?==$00 $08
+    label: Siemens
+  - index: 9
+    condition: (b{1,2})?==$00 $09
+    label: Stribel
+  - index: 10
+    condition: (b{1,2})?==$00 $0A
+    label: MicroHeat
+  - index: 11
+    condition: (b{1,2})?==$00 $0B
+    label: JATCO
+  - index: 12
+    condition: (b{1,2})?==$00 $0C
+    label: Cummins
+  - index: 13
+    condition: (b{1,2})?==$00 $10
+    label: SWF
+  - index: 14
+    condition: (b{1,2})?==$00 $11
+    label: VDO
+  - index: 15
+    condition: (b{1,2})?==$00 $12
+    label: Webasto
+  - index: 16
+    condition: (b{1,2})?==$00 $13
+    label: Dornier
+  - index: 17
+    condition: (b{1,2})?==$00 $14
+    label: TEG
+  - index: 18
+    condition: (b{1,2})?==$00 $15
+    label: Hella
+  - index: 19
+    condition: (b{1,2})?==$00 $16
+    label: Lucas
+  - index: 20
+    condition: (b{1,2})?==$00 $17
+    label: GKR
+  - index: 21
+    condition: (b{1,2})?==$00 $18
+    label: MBB
+  - index: 22
+    condition: (b{1,2})?==$00 $19
+    label: Motometer
+  - index: 23
+    condition: (b{1,2})?==$00 $20
+    label: Borg
+  - index: 24
+    condition: (b{1,2})?==$00 $21
+    label: Temic
+  - index: 25
+    condition: (b{1,2})?==$00 $22
+    label: Teves
+  - index: 26
+    condition: (b{1,2})?==$00 $23
+    label: BorgWarner
+  - index: 27
+    condition: (b{1,2})?==$00 $24
+    label: MED S.P.A
+  - index: 28
+    condition: (b{1,2})?==$00 $25
+    label: DENSO
+  - index: 29
+    condition: (b{1,2})?==$00 $26
+    label: ZF
+  - index: 30
+    condition: (b{1,2})?==$00 $27
+    label: TRW
+  - index: 31
+    condition: (b{1,2})?==$00 $28
+    label: Dunlop
+  - index: 32
+    condition: (b{1,2})?==$00 $29
+    label: LUK
+  - index: 33
+    condition: (b{1,2})?==$00 $2B
+    label: Freightliner
+  - index: 34
+    condition: (b{1,2})?==$00 $2C
+    label: TAKATA-PETRI
+  - index: 35
+    condition: (b{1,2})?==$00 $2D
+    label: Haldex
+  - index: 36
+    condition: (b{1,2})?==$00 $2E
+    label: Hirschmann
+  - index: 37
+    condition: (b{1,2})?==$00 $30
+    label: Magneti Marelli
+  - index: 38
+    condition: (b{1,2})?==$00 $31
+    label: DODUCO
+  - index: 39
+    condition: (b{1,2})?==$00 $32
+    label: Alpine
+  - index: 40
+    condition: (b{1,2})?==$00 $33
+    label: AMC (AEG Mobile Com.)
+  - index: 41
+    condition: (b{1,2})?==$00 $34
+    label: Bose
+  - index: 42
+    condition: (b{1,2})?==$00 $35
+    label: Dasa
+  - index: 43
+    condition: (b{1,2})?==$00 $36
+    label: Motorola
+  - index: 44
+    condition: (b{1,2})?==$00 $37
+    label: Nokia
+  - index: 45
+    condition: (b{1,2})?==$00 $38
+    label: Panasonic
+  - index: 46
+    condition: (b{1,2})?==$00 $39
+    label: APAG
+  - index: 47
+    condition: (b{1,2})?==$00 $3A
+    label: Rialtosoft
+  - index: 48
+    condition: (b{1,2})?==$00 $3B
+    label: Applicom
+  - index: 49
+    condition: (b{1,2})?==$00 $3C
+    label: Conti Temic
+  - index: 50
+    condition: (b{1,2})?==$00 $3D
+    label: Cherry
+  - index: 51
+    condition: (b{1,2})?==$00 $3E
+    label: TI Automotive
+  - index: 52
+    condition: (b{1,2})?==$00 $3F
+    label: Kongsberg Automotive
+  - index: 53
+    condition: (b{1,2})?==$00 $40
+    label: Delphi
+  - index: 54
+    condition: (b{1,2})?==$00 $41
+    label: Alfmeier
+  - index: 55
+    condition: (b{1,2})?==$00 $42
+    label: Sidler
+  - index: 56
+    condition: (b{1,2})?==$00 $43
+    label: Marquardt
+  - index: 57
+    condition: (b{1,2})?==$00 $44
+    label: Wehrle
+  - index: 58
+    condition: (b{1,2})?==$00 $45
+    label: megamos
+  - index: 59
+    condition: (b{1,2})?==$00 $46
+    label: ADC
+  - index: 60
+    condition: (b{1,2})?==$00 $47
+    label: BERU
+  - index: 61
+    condition: (b{1,2})?==$00 $48
+    label: Valeo
+  - index: 62
+    condition: (b{1,2})?==$00 $49
+    label: Magna
+  - index: 63
+    condition: (b{1,2})?==$00 $4A
+    label: Allison
+  - index: 64
+    condition: (b{1,2})?==$00 $4B
+    label: Isringhausen
+  - index: 65
+    condition: (b{1,2})?==$00 $4C
+    label: Grammer
+  - index: 66
+    condition: (b{1,2})?==$00 $4D
+    label: Funkwerk Dabendorf
+  - index: 67
+    condition: (b{1,2})?==$00 $4E
+    label: Hella-Behr
+  - index: 68
+    condition: (b{1,2})?==$00 $4F
+    label: Pollak
+  - index: 69
+    condition: (b{1,2})?==$00 $50
+    label: AKG
+  - index: 70
+    condition: (b{1,2})?==$00 $51
+    label: Automotive Lighting
+  - index: 71
+    condition: (b{1,2})?==$00 $52
+    label: TAG
+  - index: 72
+    condition: (b{1,2})?==$00 $53
+    label: UNITED PARTS
+  - index: 73
+    condition: (b{1,2})?==$00 $54
+    label: catem
+  - index: 74
+    condition: (b{1,2})?==$00 $55
+    label: Alge
+  - index: 75
+    condition: (b{1,2})?==$00 $56
+    label: Pierburg
+  - index: 76
+    condition: (b{1,2})?==$00 $57
+    label: Brusa
+  - index: 77
+    condition: (b{1,2})?==$00 $58
+    label: Ecostar
+  - index: 78
+    condition: (b{1,2})?==$00 $59
+    label: Xcellsis
+  - index: 79
+    condition: (b{1,2})?==$00 $5A
+    label: Wabco Automotive
+  - index: 80
+    condition: (b{1,2})?==$00 $5B
+    label: Voith
+  - index: 81
+    condition: (b{1,2})?==$00 $5C
+    label: Knorr
+  - index: 82
+    condition: (b{1,2})?==$00 $5D
+    label: TVI
+  - index: 83
+    condition: (b{1,2})?==$00 $5E
+    label: Stoneridge
+  - index: 84
+    condition: (b{1,2})?==$00 $5F
+    label: Telma
+  - index: 85
+    condition: (b{1,2})?==$00 $60
+    label: STW
+  - index: 86
+    condition: (b{1,2})?==$00 $61
+    label: Koyo
+  - index: 87
+    condition: (b{1,2})?==$00 $62
+    label: Eberspächer
+  - index: 88
+    condition: (b{1,2})?==$00 $63
+    label: ADVICS
+  - index: 89
+    condition: (b{1,2})?==$00 $64
+    label: OMRON
+  - index: 90
+    condition: (b{1,2})?==$00 $65
+    label: Mitsubishi Heavy Industry
+  - index: 91
+    condition: (b{1,2})?==$00 $66
+    label: Methode
+  - index: 92
+    condition: (b{1,2})?==$00 $67
+    label: UNISIAJECS
+  - index: 93
+    condition: (b{1,2})?==$00 $68
+    label: UNISIA JKC Steering Systems
+  - index: 94
+    condition: (b{1,2})?==$00 $69
+    label: AISIN
+  - index: 95
+    condition: (b{1,2})?==$00 $6A
+    label: Zexel Valeo
+  - index: 96
+    condition: (b{1,2})?==$00 $6B
+    label: Schrader
+  - index: 97
+    condition: (b{1,2})?==$00 $6C
+    label: Ballard
+  - index: 98
+    condition: (b{1,2})?==$00 $6D
+    label: Alcoa Fujikura
+  - index: 99
+    condition: (b{1,2})?==$00 $6E
+    label: Transtron
+  - index: 100
+    condition: (b{1,2})?==$00 $6F
+    label: Iteris
+  - index: 101
+    condition: (b{1,2})?==$00 $70
+    label: SFT
+  - index: 102
+    condition: (b{1,2})?==$00 $71
+    label: Kieckert AG
+  - index: 103
+    condition: (b{1,2})?==$00 $72
+    label: Behr
+  - index: 104
+    condition: (b{1,2})?==$00 $73
+    label: MB Lenkungen
+  - index: 105
+    condition: (b{1,2})?==$00 $75
+    label: Peiker
+  - index: 106
+    condition: (b{1,2})?==$00 $76
+    label: Petri
+  - index: 107
+    condition: (b{1,2})?==$00 $77
+    label: Autoliv
+  - index: 108
+    condition: (b{1,2})?==$00 $78
+    label: Thien Electronic
+  - index: 109
+    condition: (b{1,2})?==$00 $79
+    label: Siemens VDO
+  - index: 110
+    condition: (b{1,2})?==$00 $7A
+    label: Dornier Consulting GmbH
+  - index: 111
+    condition: (b{1,2})?==$00 $7B
+    label: Alps
+  - index: 112
+    condition: (b{1,2})?==$00 $7C
+    label: PREH
+  - index: 113
+    condition: (b{1,2})?==$00 $7D
+    label: Hitachi Unisia
+  - index: 114
+    condition: (b{1,2})?==$00 $7E
+    label: Hitachi
+  - index: 115
+    condition: (b{1,2})?==$00 $80
+    label: Huntsville
+  - index: 116
+    condition: (b{1,2})?==$00 $81
+    label: Yazaki
+  - index: 117
+    condition: (b{1,2})?==$00 $82
+    label: Lear
+  - index: 118
+    condition: (b{1,2})?==$00 $83
+    label: Johnson Controls
+  - index: 119
+    condition: (b{1,2})?==$00 $84
+    label: Harman / Becker
+  - index: 120
+    condition: (b{1,2})?==$00 $85
+    label: Mitsubishi Electric
+  - index: 121
+    condition: (b{1,2})?==$00 $86
+    label: Tokico USA Inc.
+  - index: 122
+    condition: (b{1,2})?==$00 $87
+    label: Nippon Seiki (NS Intl)
+  - index: 123
+    condition: (b{1,2})?==$00 $88
+    label: Inalfa
+  - index: 124
+    condition: (b{1,2})?==$00 $89
+    label: Nippon Seiki ( UK )
+  - index: 125
+    condition: (b{1,2})?==$00 $8A
+    label: GHSP
+  - index: 126
+    condition: (b{1,2})?==$00 $8B
+    label: Vector
+  - index: 127
+    condition: (b{1,2})?==$00 $8C
+    label: Gentex
+  - index: 128
+    condition: (b{1,2})?==$00 $8D
+    label: Visteon
+  - index: 129
+    condition: (b{1,2})?==$00 $8E
+    label: Tochigi Fuji
+  - index: 130
+    condition: (b{1,2})?==$00 $8F
+    label: DCA
+  - index: 131
+    condition: (b{1,2})?==$00 $90
+    label: May and Scofield
+  - index: 132
+    condition: (b{1,2})?==$00 $91
+    label: DaimlerChrysler Hamburg Plant
+  - index: 133
+    condition: (b{1,2})?==$00 $92
+    label: AISIN AW
+  - index: 134
+    condition: (b{1,2})?==$00 $93
+    label: TOYODA MACHINE WORKS
+  - index: 135
+    condition: (b{1,2})?==$00 $94
+    label: Solectron-Invotronics
+  - index: 136
+    condition: (b{1,2})?==$00 $95
+    label: Kicker
+  - index: 137
+    condition: (b{1,2})?==$00 $96
+    label: American Axle Company
+  - index: 138
+    condition: (b{1,2})?==$00 $97
+    label: GETRAG
+  - index: 139
+    condition: (b{1,2})?==$00 $98
+    label: Promate
+  - index: 140
+    condition: (b{1,2})?==$00 $99
+    label: ArvinMeritor
+  - index: 141
+    condition: (b{1,2})?==$00 $9A
+    label: Autometer
+  - index: 142
+    condition: (b{1,2})?==$00 $9B
+    label: Valeo Sylvania
+  - index: 143
+    condition: (b{1,2})?==$00 $9C
+    label: Cobasys
+  - index: 144
+    condition: (b{1,2})?==$00 $B0
+    label: M/A-COM
+  - index: 145
+    condition: (b{1,2})?==$00 $B1
+    label: TBK (Tokai Bussan Corp)
+  - index: 146
+    condition: (b{1,2})?==$00 $B2
+    label: DDC
+  - index: 147
+    condition: (b{1,2})?==$00 $B3
+    label: 3SOFT
+  - index: 148
+    condition: (b{1,2})?==$00 $B4
+    label: MB-Tech
+  - index: 149
+    condition: (b{1,2})?==$00 $B5
+    label: E-T-A
+  - index: 150
+    condition: (b{1,2})?==$00 $B6
+    label: Ssangyong
+  - index: 151
+    condition: (b{1,2})?==$00 $B7
+    label: Chrysler - IBOX
+  - index: 152
+    condition: (b{1,2})?==$00 $B8
+    label: Chrysler - Production Line
+  - index: 153
+    condition: (b{1,2})?==$00 $B9
+    label: Chrysler - EDT2
+  - index: 154
+    condition: (b{1,2})?==$00 $BA
+    label: Chrysler - Unknown
+  - index: 155
+    condition: (b{1,2})?==$00 $BB
+    label: Chrysler - StarSCAN
+  - index: 156
+    condition: (b{1,2})?==$00 $BC
+    label: Chrysler - StarMOBILE
+  - index: 157
+    condition: (b{1,2})?==$00 $BD
+    label: Chrysler - Vector HW
+  - index: 158
+    condition: (b{1,2})?==$00 $BE
+    label: Chrysler - MPVCI
+  - index: 159
+    condition: (b{1,2})?==$00 $BF
+    label: Chrysler - J2534 Blue Streak
+  - index: 160
+    condition: (b{1,2})?==$00 $C0
+    label: Chrysler - J2534 Actia
+  - index: 161
+    condition: (b{1,2})?==$00 $C1
+    label: Chrysler - J2534 DrewTech
+  - index: 162
+    condition: (b{1,2})?==$00 $C2
+    label: Chrysler - J2534 Other
+  - index: 163
+    condition: (b{1,2})?==$00 $C3
+    label: BHTC
+  - index: 164
+    condition: (b{1,2})?==$00 $C4
+    label: HUGHES
+  - index: 165
+    condition: (b{1,2})?==$00 $C6
+    label: Continental
+- id: 198
+  name: Read Software Fingerprint(s) - SW Programming - year
+  local_id: $F1 $5B
+  service: uds_by_id
+  type: float
+  formula: (b{3}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 199
+  name: Read Software Fingerprint(s) - SW Programming - month
+  local_id: $F1 $5B
+  service: uds_by_id
+  type: float
+  formula: (b{4}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 200
+  name: Read Software Fingerprint(s) - SW Programming - day
+  local_id: $F1 $5B
+  service: uds_by_id
+  type: float
+  formula: (b{5}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 201
+  name: Read Software Fingerprint(s) - Diagnostic Tool Serial Number
+  local_id: $F1 $5B
+  service: uds_by_id
+  type: int
+  formula: b{6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 202
+  name: Read Configuration Fingerprint(s) - Active Configuration Block
+  local_id: $F1 $5D
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 203
+  name: Read Configuration Fingerprint(s) - Supplier Identification
+  local_id: $F1 $5D
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1,2})?==$00 $01
+    label: Becker
+  - index: 2
+    condition: (b{1,2})?==$00 $02
+    label: Blaupunkt
+  - index: 3
+    condition: (b{1,2})?==$00 $03
+    label: Bosch
+  - index: 4
+    condition: (b{1,2})?==$00 $04
+    label: MB / DCS
+  - index: 5
+    condition: (b{1,2})?==$00 $05
+    label: HuF
+  - index: 6
+    condition: (b{1,2})?==$00 $06
+    label: Kammerer
+  - index: 7
+    condition: (b{1,2})?==$00 $07
+    label: Kostal
+  - index: 8
+    condition: (b{1,2})?==$00 $08
+    label: Siemens
+  - index: 9
+    condition: (b{1,2})?==$00 $09
+    label: Stribel
+  - index: 10
+    condition: (b{1,2})?==$00 $0A
+    label: MicroHeat
+  - index: 11
+    condition: (b{1,2})?==$00 $0B
+    label: JATCO
+  - index: 12
+    condition: (b{1,2})?==$00 $0C
+    label: Cummins
+  - index: 13
+    condition: (b{1,2})?==$00 $10
+    label: SWF
+  - index: 14
+    condition: (b{1,2})?==$00 $11
+    label: VDO
+  - index: 15
+    condition: (b{1,2})?==$00 $12
+    label: Webasto
+  - index: 16
+    condition: (b{1,2})?==$00 $13
+    label: Dornier
+  - index: 17
+    condition: (b{1,2})?==$00 $14
+    label: TEG
+  - index: 18
+    condition: (b{1,2})?==$00 $15
+    label: Hella
+  - index: 19
+    condition: (b{1,2})?==$00 $16
+    label: Lucas
+  - index: 20
+    condition: (b{1,2})?==$00 $17
+    label: GKR
+  - index: 21
+    condition: (b{1,2})?==$00 $18
+    label: MBB
+  - index: 22
+    condition: (b{1,2})?==$00 $19
+    label: Motometer
+  - index: 23
+    condition: (b{1,2})?==$00 $20
+    label: Borg
+  - index: 24
+    condition: (b{1,2})?==$00 $21
+    label: Temic
+  - index: 25
+    condition: (b{1,2})?==$00 $22
+    label: Teves
+  - index: 26
+    condition: (b{1,2})?==$00 $23
+    label: BorgWarner
+  - index: 27
+    condition: (b{1,2})?==$00 $24
+    label: MED S.P.A
+  - index: 28
+    condition: (b{1,2})?==$00 $25
+    label: DENSO
+  - index: 29
+    condition: (b{1,2})?==$00 $26
+    label: ZF
+  - index: 30
+    condition: (b{1,2})?==$00 $27
+    label: TRW
+  - index: 31
+    condition: (b{1,2})?==$00 $28
+    label: Dunlop
+  - index: 32
+    condition: (b{1,2})?==$00 $29
+    label: LUK
+  - index: 33
+    condition: (b{1,2})?==$00 $2B
+    label: Freightliner
+  - index: 34
+    condition: (b{1,2})?==$00 $2C
+    label: TAKATA-PETRI
+  - index: 35
+    condition: (b{1,2})?==$00 $2D
+    label: Haldex
+  - index: 36
+    condition: (b{1,2})?==$00 $2E
+    label: Hirschmann
+  - index: 37
+    condition: (b{1,2})?==$00 $30
+    label: Magneti Marelli
+  - index: 38
+    condition: (b{1,2})?==$00 $31
+    label: DODUCO
+  - index: 39
+    condition: (b{1,2})?==$00 $32
+    label: Alpine
+  - index: 40
+    condition: (b{1,2})?==$00 $33
+    label: AMC (AEG Mobile Com.)
+  - index: 41
+    condition: (b{1,2})?==$00 $34
+    label: Bose
+  - index: 42
+    condition: (b{1,2})?==$00 $35
+    label: Dasa
+  - index: 43
+    condition: (b{1,2})?==$00 $36
+    label: Motorola
+  - index: 44
+    condition: (b{1,2})?==$00 $37
+    label: Nokia
+  - index: 45
+    condition: (b{1,2})?==$00 $38
+    label: Panasonic
+  - index: 46
+    condition: (b{1,2})?==$00 $39
+    label: APAG
+  - index: 47
+    condition: (b{1,2})?==$00 $3A
+    label: Rialtosoft
+  - index: 48
+    condition: (b{1,2})?==$00 $3B
+    label: Applicom
+  - index: 49
+    condition: (b{1,2})?==$00 $3C
+    label: Conti Temic
+  - index: 50
+    condition: (b{1,2})?==$00 $3D
+    label: Cherry
+  - index: 51
+    condition: (b{1,2})?==$00 $3E
+    label: TI Automotive
+  - index: 52
+    condition: (b{1,2})?==$00 $3F
+    label: Kongsberg Automotive
+  - index: 53
+    condition: (b{1,2})?==$00 $40
+    label: Delphi
+  - index: 54
+    condition: (b{1,2})?==$00 $41
+    label: Alfmeier
+  - index: 55
+    condition: (b{1,2})?==$00 $42
+    label: Sidler
+  - index: 56
+    condition: (b{1,2})?==$00 $43
+    label: Marquardt
+  - index: 57
+    condition: (b{1,2})?==$00 $44
+    label: Wehrle
+  - index: 58
+    condition: (b{1,2})?==$00 $45
+    label: megamos
+  - index: 59
+    condition: (b{1,2})?==$00 $46
+    label: ADC
+  - index: 60
+    condition: (b{1,2})?==$00 $47
+    label: BERU
+  - index: 61
+    condition: (b{1,2})?==$00 $48
+    label: Valeo
+  - index: 62
+    condition: (b{1,2})?==$00 $49
+    label: Magna
+  - index: 63
+    condition: (b{1,2})?==$00 $4A
+    label: Allison
+  - index: 64
+    condition: (b{1,2})?==$00 $4B
+    label: Isringhausen
+  - index: 65
+    condition: (b{1,2})?==$00 $4C
+    label: Grammer
+  - index: 66
+    condition: (b{1,2})?==$00 $4D
+    label: Funkwerk Dabendorf
+  - index: 67
+    condition: (b{1,2})?==$00 $4E
+    label: Hella-Behr
+  - index: 68
+    condition: (b{1,2})?==$00 $4F
+    label: Pollak
+  - index: 69
+    condition: (b{1,2})?==$00 $50
+    label: AKG
+  - index: 70
+    condition: (b{1,2})?==$00 $51
+    label: Automotive Lighting
+  - index: 71
+    condition: (b{1,2})?==$00 $52
+    label: TAG
+  - index: 72
+    condition: (b{1,2})?==$00 $53
+    label: UNITED PARTS
+  - index: 73
+    condition: (b{1,2})?==$00 $54
+    label: catem
+  - index: 74
+    condition: (b{1,2})?==$00 $55
+    label: Alge
+  - index: 75
+    condition: (b{1,2})?==$00 $56
+    label: Pierburg
+  - index: 76
+    condition: (b{1,2})?==$00 $57
+    label: Brusa
+  - index: 77
+    condition: (b{1,2})?==$00 $58
+    label: Ecostar
+  - index: 78
+    condition: (b{1,2})?==$00 $59
+    label: Xcellsis
+  - index: 79
+    condition: (b{1,2})?==$00 $5A
+    label: Wabco Automotive
+  - index: 80
+    condition: (b{1,2})?==$00 $5B
+    label: Voith
+  - index: 81
+    condition: (b{1,2})?==$00 $5C
+    label: Knorr
+  - index: 82
+    condition: (b{1,2})?==$00 $5D
+    label: TVI
+  - index: 83
+    condition: (b{1,2})?==$00 $5E
+    label: Stoneridge
+  - index: 84
+    condition: (b{1,2})?==$00 $5F
+    label: Telma
+  - index: 85
+    condition: (b{1,2})?==$00 $60
+    label: STW
+  - index: 86
+    condition: (b{1,2})?==$00 $61
+    label: Koyo
+  - index: 87
+    condition: (b{1,2})?==$00 $62
+    label: Eberspächer
+  - index: 88
+    condition: (b{1,2})?==$00 $63
+    label: ADVICS
+  - index: 89
+    condition: (b{1,2})?==$00 $64
+    label: OMRON
+  - index: 90
+    condition: (b{1,2})?==$00 $65
+    label: Mitsubishi Heavy Industry
+  - index: 91
+    condition: (b{1,2})?==$00 $66
+    label: Methode
+  - index: 92
+    condition: (b{1,2})?==$00 $67
+    label: UNISIAJECS
+  - index: 93
+    condition: (b{1,2})?==$00 $68
+    label: UNISIA JKC Steering Systems
+  - index: 94
+    condition: (b{1,2})?==$00 $69
+    label: AISIN
+  - index: 95
+    condition: (b{1,2})?==$00 $6A
+    label: Zexel Valeo
+  - index: 96
+    condition: (b{1,2})?==$00 $6B
+    label: Schrader
+  - index: 97
+    condition: (b{1,2})?==$00 $6C
+    label: Ballard
+  - index: 98
+    condition: (b{1,2})?==$00 $6D
+    label: Alcoa Fujikura
+  - index: 99
+    condition: (b{1,2})?==$00 $6E
+    label: Transtron
+  - index: 100
+    condition: (b{1,2})?==$00 $6F
+    label: Iteris
+  - index: 101
+    condition: (b{1,2})?==$00 $70
+    label: SFT
+  - index: 102
+    condition: (b{1,2})?==$00 $71
+    label: Kieckert AG
+  - index: 103
+    condition: (b{1,2})?==$00 $72
+    label: Behr
+  - index: 104
+    condition: (b{1,2})?==$00 $73
+    label: MB Lenkungen
+  - index: 105
+    condition: (b{1,2})?==$00 $75
+    label: Peiker
+  - index: 106
+    condition: (b{1,2})?==$00 $76
+    label: Petri
+  - index: 107
+    condition: (b{1,2})?==$00 $77
+    label: Autoliv
+  - index: 108
+    condition: (b{1,2})?==$00 $78
+    label: Thien Electronic
+  - index: 109
+    condition: (b{1,2})?==$00 $79
+    label: Siemens VDO
+  - index: 110
+    condition: (b{1,2})?==$00 $7A
+    label: Dornier Consulting GmbH
+  - index: 111
+    condition: (b{1,2})?==$00 $7B
+    label: Alps
+  - index: 112
+    condition: (b{1,2})?==$00 $7C
+    label: PREH
+  - index: 113
+    condition: (b{1,2})?==$00 $7D
+    label: Hitachi Unisia
+  - index: 114
+    condition: (b{1,2})?==$00 $7E
+    label: Hitachi
+  - index: 115
+    condition: (b{1,2})?==$00 $80
+    label: Huntsville
+  - index: 116
+    condition: (b{1,2})?==$00 $81
+    label: Yazaki
+  - index: 117
+    condition: (b{1,2})?==$00 $82
+    label: Lear
+  - index: 118
+    condition: (b{1,2})?==$00 $83
+    label: Johnson Controls
+  - index: 119
+    condition: (b{1,2})?==$00 $84
+    label: Harman / Becker
+  - index: 120
+    condition: (b{1,2})?==$00 $85
+    label: Mitsubishi Electric
+  - index: 121
+    condition: (b{1,2})?==$00 $86
+    label: Tokico USA Inc.
+  - index: 122
+    condition: (b{1,2})?==$00 $87
+    label: Nippon Seiki (NS Intl)
+  - index: 123
+    condition: (b{1,2})?==$00 $88
+    label: Inalfa
+  - index: 124
+    condition: (b{1,2})?==$00 $89
+    label: Nippon Seiki ( UK )
+  - index: 125
+    condition: (b{1,2})?==$00 $8A
+    label: GHSP
+  - index: 126
+    condition: (b{1,2})?==$00 $8B
+    label: Vector
+  - index: 127
+    condition: (b{1,2})?==$00 $8C
+    label: Gentex
+  - index: 128
+    condition: (b{1,2})?==$00 $8D
+    label: Visteon
+  - index: 129
+    condition: (b{1,2})?==$00 $8E
+    label: Tochigi Fuji
+  - index: 130
+    condition: (b{1,2})?==$00 $8F
+    label: DCA
+  - index: 131
+    condition: (b{1,2})?==$00 $90
+    label: May and Scofield
+  - index: 132
+    condition: (b{1,2})?==$00 $91
+    label: DaimlerChrysler Hamburg Plant
+  - index: 133
+    condition: (b{1,2})?==$00 $92
+    label: AISIN AW
+  - index: 134
+    condition: (b{1,2})?==$00 $93
+    label: TOYODA MACHINE WORKS
+  - index: 135
+    condition: (b{1,2})?==$00 $94
+    label: Solectron-Invotronics
+  - index: 136
+    condition: (b{1,2})?==$00 $95
+    label: Kicker
+  - index: 137
+    condition: (b{1,2})?==$00 $96
+    label: American Axle Company
+  - index: 138
+    condition: (b{1,2})?==$00 $97
+    label: GETRAG
+  - index: 139
+    condition: (b{1,2})?==$00 $98
+    label: Promate
+  - index: 140
+    condition: (b{1,2})?==$00 $99
+    label: ArvinMeritor
+  - index: 141
+    condition: (b{1,2})?==$00 $9A
+    label: Autometer
+  - index: 142
+    condition: (b{1,2})?==$00 $9B
+    label: Valeo Sylvania
+  - index: 143
+    condition: (b{1,2})?==$00 $9C
+    label: Cobasys
+  - index: 144
+    condition: (b{1,2})?==$00 $B0
+    label: M/A-COM
+  - index: 145
+    condition: (b{1,2})?==$00 $B1
+    label: TBK (Tokai Bussan Corp)
+  - index: 146
+    condition: (b{1,2})?==$00 $B2
+    label: DDC
+  - index: 147
+    condition: (b{1,2})?==$00 $B3
+    label: 3SOFT
+  - index: 148
+    condition: (b{1,2})?==$00 $B4
+    label: MB-Tech
+  - index: 149
+    condition: (b{1,2})?==$00 $B5
+    label: E-T-A
+  - index: 150
+    condition: (b{1,2})?==$00 $B6
+    label: Ssangyong
+  - index: 151
+    condition: (b{1,2})?==$00 $B7
+    label: Chrysler - IBOX
+  - index: 152
+    condition: (b{1,2})?==$00 $B8
+    label: Chrysler - Production Line
+  - index: 153
+    condition: (b{1,2})?==$00 $B9
+    label: Chrysler - EDT2
+  - index: 154
+    condition: (b{1,2})?==$00 $BA
+    label: Chrysler - Unknown
+  - index: 155
+    condition: (b{1,2})?==$00 $BB
+    label: Chrysler - StarSCAN
+  - index: 156
+    condition: (b{1,2})?==$00 $BC
+    label: Chrysler - StarMOBILE
+  - index: 157
+    condition: (b{1,2})?==$00 $BD
+    label: Chrysler - Vector HW
+  - index: 158
+    condition: (b{1,2})?==$00 $BE
+    label: Chrysler - MPVCI
+  - index: 159
+    condition: (b{1,2})?==$00 $BF
+    label: Chrysler - J2534 Blue Streak
+  - index: 160
+    condition: (b{1,2})?==$00 $C0
+    label: Chrysler - J2534 Actia
+  - index: 161
+    condition: (b{1,2})?==$00 $C1
+    label: Chrysler - J2534 DrewTech
+  - index: 162
+    condition: (b{1,2})?==$00 $C2
+    label: Chrysler - J2534 Other
+  - index: 163
+    condition: (b{1,2})?==$00 $C3
+    label: BHTC
+  - index: 164
+    condition: (b{1,2})?==$00 $C4
+    label: HUGHES
+  - index: 165
+    condition: (b{1,2})?==$00 $C6
+    label: Continental
+- id: 204
+  name: Read Configuration Fingerprint(s) - Programming Date - year
+  local_id: $F1 $5D
+  service: uds_by_id
+  type: float
+  formula: (b{3}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 205
+  name: Read Configuration Fingerprint(s) - Programming Date - month
+  local_id: $F1 $5D
+  service: uds_by_id
+  type: float
+  formula: (b{4}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 206
+  name: Read Configuration Fingerprint(s) - Programming Date - day
+  local_id: $F1 $5D
+  service: uds_by_id
+  type: float
+  formula: (b{5}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 207
+  name: Read Configuration Fingerprint(s) - Diagnostic Tool Serial Number
+  local_id: $F1 $5D
+  service: uds_by_id
+  type: int
+  formula: b{6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 208
+  name: Software Module Information - Number of Channels
+  local_id: $F1 $60
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 209
+  name: Software Module Information - HIS Supplier Identification Last Channel (Vector = 30)
+  local_id: $F1 $60
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 210
+  name: Software Module Information - Software Integration Package Version Last Channel MSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 211
+  name: Software Module Information - Software Integration Package Version Last Channel LSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 212
+  name: Software Module Information - Software Integration Package Patch Version Last Channel
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 213
+  name: Software Module Information - Communication Matrix Last Channel MSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 214
+  name: Software Module Information - Communication Matrix Last Channel LSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 215
+  name: Software Module Information - Communication Matrix Patch Version Last Channel
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 216
+  name: Software Module Information - Physical Layer Driver Version Last Channel MSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 217
+  name: Software Module Information - Physical Layer Driver Version Last Channel LSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 218
+  name: Software Module Information - Physical Layer Driver Bug Fix Version Last Channel
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 219
+  name: Software Module Information - NM Version Last Channel MSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 220
+  name: Software Module Information - NM Version Last Channel LSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 221
+  name: Software Module Information - NM Bug fix Version Last Channel
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 222
+  name: Software Module Information - UDS Module Version Last Channel MSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{14}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 223
+  name: Software Module Information - UDS Module Version Last Channel LSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 224
+  name: Software Module Information - UDS Bug fix Version Last Channel
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 225
+  name: Software Module Information - Transport Layer Version Last Channel MSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 226
+  name: Software Module Information - Transport Layer Version Last Channel LSB
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 227
+  name: Software Module Information - Transport Layer Bug Fix Version Last Channel
+  local_id: $F1 $60
+  service: uds_by_id
+  type: binary
+  formula: b{19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 228
+  name: Physical Layer Channel Configuration - Number of Channels
+  local_id: $F1 $70
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Undefined
+  - index: 2
+    condition: (b{0})?==$01
+    label: 1 CAN Channel
+  - index: 3
+    condition: (b{0})?==$02
+    label: 2 CAN Channels
+  - index: 4
+    condition: (b{0})?==$03
+    label: 3 CAN Channels
+  - index: 5
+    condition: (b{0})?==$04
+    label: 4 CAN Channels
+  - index: 6
+    condition: (b{0})?==$05
+    label: 5 CAN Channels
+  - index: 7
+    condition: ((b{0})?>=$06) && ((b{0})?<=$FF)
+    label: undefined
+- id: 229
+  name: Physical Layer Channel Configuration - Transceiver Type - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: Unknown
+  - index: 2
+    condition: (b{1})?==$01
+    label: Philips TJA 1040
+  - index: 3
+    condition: (b{1})?==$02
+    label: Philips TJA 1041
+  - index: 4
+    condition: (b{1})?==$03
+    label: Freescale MC 33742
+  - index: 5
+    condition: (b{1})?==$04
+    label: Philips TJA 1054
+  - index: 6
+    condition: (b{1})?==$05
+    label: Infineon TLE 6251G
+  - index: 7
+    condition: (b{1})?==$06
+    label: Infineon TLE 6251DS
+  - index: 8
+    condition: (b{1})?==$07
+    label: Reserved
+  - index: 9
+    condition: (b{1})?==$08
+    label: Reserved
+  - index: 10
+    condition: (b{1})?==$09
+    label: Reserved
+  - index: 11
+    condition: (b{1})?==$0A
+    label: Reserved
+  - index: 12
+    condition: (b{1})?==$0B
+    label: Reserved
+- id: 230
+  name: Physical Layer Channel Configuration - Common Mode Choke Type - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2})?==$00
+    label: Unknown
+  - index: 2
+    condition: (b{2})?==$01
+    label: Epcos B82790-S0513-N201
+  - index: 3
+    condition: (b{2})?==$02
+    label: Epcos B82793-S0513-N201
+  - index: 4
+    condition: (b{2})?==$03
+    label: Epcos B82799-S0333-N1
+  - index: 5
+    condition: (b{2})?==$04
+    label: Epcos B82789-S0223-N1
+  - index: 6
+    condition: (b{2})?==$05
+    label: Epcos B82789-S0223-N2
+  - index: 7
+    condition: (b{2})?==$06
+    label: Vogt DK2x50µH/0,5A
+  - index: 8
+    condition: (b{2})?==$07
+    label: Valor ST2001
+  - index: 9
+    condition: (b{2})?==$08
+    label: Bourns DR332-513
+  - index: 10
+    condition: (b{2})?==$09
+    label: TDK ZJYS81 R5-2PL51 T-G
+  - index: 11
+    condition: (b{2})?==$0A
+    label: TDK ACT4532-102-2PT
+  - index: 12
+    condition: (b{2})?==$0B
+    label: Magnetron TF0513S
+  - index: 13
+    condition: (b{2})?==$0C
+    label: Pulse TX8111T
+  - index: 14
+    condition: (b{2})?==$0D
+    label: Pulse M3001
+  - index: 15
+    condition: ((b{2})?>=$0E) && ((b{2})?<=$FF)
+    label: undefined
+- id: 231
+  name: Physical Layer Channel Configuration - Terminating Resistor Value - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: float
+  formula: (b{3,4}*0.001)
+  unit: kOhm
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: kOhm
+- id: 232
+  name: Physical Layer Channel Configuration - Baud Rate Register 0 - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: int
+  formula: b{5,6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 233
+  name: Physical Layer Channel Configuration - Baud Rate Register 1 - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: int
+  formula: b{7,8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 234
+  name: Physical Layer Channel Configuration - Channel Oscillator Frequency - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: float
+  formula: (b{9,10}*0.001)
+  unit: MHz
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: MHz
+- id: 235
+  name: Physical Layer Channel Configuration - Channel Oscillator Type - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{11})?==$00
+    label: Unknown
+  - index: 2
+    condition: (b{11})?==$01
+    label: Crystal
+  - index: 3
+    condition: ((b{11})?>=$02) && ((b{11})?<=$FF)
+    label: undefined
+- id: 236
+  name: Physical Layer Channel Configuration - Channel Type - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{12})?==$00
+    label: Undefined
+  - index: 2
+    condition: (b{12})?==$01
+    label: CAN
+  - index: 3
+    condition: (b{12})?==$02
+    label: LIN
+  - index: 4
+    condition: ((b{12})?>=$03) && ((b{12})?<=$FF)
+    label: undefined
+- id: 237
+  name: Physical Layer Channel Configuration - Micro Controller Family Type - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: int
+  formula: b{13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 238
+  name: Physical Layer Channel Configuration - Physical Layer Controller Type - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: int
+  formula: b{14}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 239
+  name: Physical Layer Channel Configuration - Network ID - Last Channel
+  local_id: $F1 $70
+  service: uds_by_id
+  type: float
+  formula: (b{15}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 240
+  name: Physical Layer Channel Configuration - Reserved
+  local_id: $F1 $70
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{16,17,18,19})?==$00 $00 $00 $00
+    label: Reserved
+- id: 241
+  name: ECU Serial Number
+  local_id: $F1 $8C
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 242
+  name: VIN Original
+  local_id: $F1 $90
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 243
+  name: VIN Current
+  local_id: $F1 $A0
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 1
+  name: Adjustable Pedal Switch Circuit Performance-
+  local_id: $9D $5B $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 2
+  name: Adjustable Pedal Switch Circuit Stuck Forward-Signal Stuck Low
+  local_id: $9D $5C $23
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 3
+  name: Adjustable Pedal Switch Circuit Stuck Rearward-Signal Stuck Low
+  local_id: $9D $5D $23
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 4
+  name: Power Seat Switch-Circuit Open
+  local_id: $9D $5E $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 5
+  name: Power Seat Switch Stuck-Stuck
+  local_id: $9D $62 $2A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 6
+  name: Adjustable Pedal Control Circuit Performance-
+  local_id: $9D $67 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 7
+  name: Seat Horizontal Position Sensor-Circuit Short to Ground
+  local_id: $9D $6B $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 8
+  name: Seat Horizontal Position Sensor-Circuit Short to Battery
+  local_id: $9D $6B $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 9
+  name: Seat Front Vertical Position Sensor-Circuit Short to Ground
+  local_id: $9D $6F $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 10
+  name: Seat Front Vertical Position Sensor-Circuit Short to Battery
+  local_id: $9D $6F $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 11
+  name: Seat Rear Vertical Position Sensor-Circuit Short to Ground
+  local_id: $9D $73 $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 12
+  name: Seat Rear Vertical Position Sensor-Circuit Short to Battery
+  local_id: $9D $73 $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 13
+  name: Seat Recliner Position Sensor-Circuit Short to Ground
+  local_id: $9D $77 $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 14
+  name: Seat Recliner Position Sensor-Circuit Short to Battery
+  local_id: $9D $77 $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 15
+  name: Seat Horizontal Motor Control Circuit Performance-
+  local_id: $9D $7B $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 16
+  name: Seat Front Vertical Motor Control Circuit Performance-
+  local_id: $9D $7F $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 17
+  name: Seat Rear Vertical Motor Control Circuit Performance-
+  local_id: $9D $83 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 18
+  name: Seat Backrest Motor Control Circuit Performance-
+  local_id: $9D $87 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 19
+  name: Steering Column Telescope Position Sensor-Circuit Short to Ground
+  local_id: $9D $8B $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 20
+  name: Steering Column Telescope Position Sensor-Circuit Short to Battery
+  local_id: $9D $8B $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 21
+  name: Steering Column Tilt Position Sensor-Circuit Short to Ground
+  local_id: $9D $8F $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 22
+  name: Steering Column Tilt Position Sensor-Circuit Short to Battery
+  local_id: $9D $8F $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 23
+  name: Steering Column Telescope Motor Control Circuit Performance-
+  local_id: $9D $93 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 24
+  name: Steering Column Tilt Motor Control Circuit Performance-
+  local_id: $9D $97 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 25
+  name: Seat Horizontal Front Stop Not Learned-Missing Calibration
+  local_id: $9D $9B $54
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 26
+  name: Adjustable Pedal Sensor-Circuit Short to Ground
+  local_id: $9E $D1 $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 27
+  name: Adjustable Pedal Sensor-Circuit Short to Battery
+  local_id: $9E $D1 $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 28
+  name: System Voltage Low-Signal Below Allowable Range
+  local_id: $A1 $0A $84
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 29
+  name: System Voltage High-Signal Above Allowable Range
+  local_id: $A1 $0B $85
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 30
+  name: Battery Voltage Low-Signal Amplitude < Minimum
+  local_id: $A1 $0D $21
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 31
+  name: Battery Voltage High-Signal Amplitude > Maximum
+  local_id: $A1 $0E $22
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 32
+  name: (MSM) Memory Seat Module Internal-General Memory Failure
+  local_id: $A2 $1C $42
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 33
+  name: ECU Unable To Configure/Configuration Not Learned-
+  local_id: $A2 $2D $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 34
+  name: CAN Interior Bus Off Performance-
+  local_id: $C0 $11 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 35
+  name: CAN Interior Bus (+) Circuit Low-
+  local_id: $C0 $13 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 36
+  name: CAN Interior Bus (+) Circuit High-
+  local_id: $C0 $14 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 37
+  name: CAN Interior Bus (-) Circuit Low-
+  local_id: $C0 $16 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 38
+  name: CAN Interior Bus (-) Circuit High-
+  local_id: $C0 $17 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 39
+  name: Lost Communication With Body Control Module-
+  local_id: $C1 $40 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 40
+  name: Lost Communication With Telematics Gateway-
+  local_id: $C1 $47 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+- id: 41
+  name: Lost Communication With Driver Door Module-
+  local_id: $C1 $99 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+environmental_conditions:
+- id: 1
+  name: Adjustable Pedal Switch Circuit Performance-
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: (b{7} & $01)?==$00
+    label: Error
+  - index: 2
+    condition: (b{7} & $01)?==$01
+    label: Occurrence
+- id: 2
+  name: Reserved
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: (b{7} & $FE)?==$00
+    label: Reserved
+- id: 3
+  name: Adjustable Pedal Switch Circuit Performance-
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: (b{8,9}*16)
+  unit: km
+  decimals: 0
+- id: 4
+  name: Adjustable Pedal Switch Circuit Performance-
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: (b{10,11}*16)
+  unit: km
+  decimals: 0
+- id: 5
+  name: Adjustable Pedal Switch Circuit Performance-
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: (b{12}*1)
+  decimals: 0
+- id: 6
+  name: Adjustable Pedal Switch Circuit Performance-
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: (b{13}*1)
+  decimals: 0
+procedures:
+- id: 1
+  name: Seat/Steering Column/and Pedal Adjustment - Off
+  local_id: $2F $D0 $10 $03 $00
+  init_bytes: $2F $D0 $10 $00
+- id: 2
+  name: Seat/Steering Column/and Pedal Adjustment - On
+  local_id: $2F $D0 $10 $03 $FF
+  init_bytes: $2F $D0 $10 $00
+- id: 3
+  name: Seat Position Recall - Goto Entry/Exit Position of Seat
+  local_id: $2F $D0 $11 $03 $10
+  init_bytes: $2F $D0 $11 $00
+- id: 4
+  name: Seat Position Recall - Goto Memory Position 1
+  local_id: $2F $D0 $11 $03 $40
+  init_bytes: $2F $D0 $11 $00
+- id: 5
+  name: Seat Position Recall - Goto Memory Position 2
+  local_id: $2F $D0 $11 $03 $80
+  init_bytes: $2F $D0 $11 $00

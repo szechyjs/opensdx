@@ -1,0 +1,1620 @@
+id: 359
+name: TYRE PRESSURE CONTROL MY09 [NTP]
+protocol: kwp2000
+bus: can_c
+baud: 500000
+tester_address: 241
+can:
+  ecu_address: 162
+  tx_id: 1968
+  rx_id: 2012
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: WHEEL PRESSURE STATUS READING
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+- id: 2
+  name: FIRST LEVEL
+  parameter_ids:
+  - 12
+  - 13
+  - 14
+  - 16
+  - 17
+  - 22
+  - 24
+  - 25
+  - 30
+  - 32
+  - 33
+  - 38
+  - 40
+  - 41
+  - 48
+  - 49
+  - 50
+  - 51
+  - 54
+  - 55
+  - 56
+  - 57
+  - 64
+  - 65
+  - 66
+- id: 3
+  name: SECOND LEVEL
+  parameter_ids:
+  - 15
+  - 18
+  - 19
+  - 20
+  - 21
+  - 23
+  - 26
+  - 27
+  - 28
+  - 29
+  - 31
+  - 34
+  - 35
+  - 36
+  - 37
+  - 39
+  - 42
+  - 43
+  - 44
+  - 45
+  - 60
+  - 61
+  - 62
+  - 63
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(2-12)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(13-23)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(24-24)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(25-35)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(36-37)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(38-43)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b(44-48)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(49-58)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c(59-62)'
+  type: int
+parameters:
+- id: 0
+  name: FRONT LH REFERENCE PRESSURE AT 20°
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{0} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0} * 0.025
+- id: 1
+  name: FRONT LH PRESSURE AT 20°
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{1} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1} * 0.025
+- id: 2
+  name: FRONT LH TEMPERATURE
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{2} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2} - 40
+- id: 3
+  name: FRONT RH REFERENCE PRESSURE AT 20°
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{3} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{3} * 0.025
+- id: 4
+  name: FRONT RH PRESSURE AT  20°
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{4} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4} * 0.025
+- id: 5
+  name: FRONT RH TEMPERATURE
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{5} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{5} - 40
+- id: 6
+  name: REAR LH REFERENCE PRESSURE AT 20°
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{6} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{6} * 0.025
+- id: 7
+  name: REAR LH PRESSURE AT 20°
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{7} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{7} * 0.025
+- id: 8
+  name: REAR LH TEMPERATURE
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{8} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8} - 40
+- id: 9
+  name: REAR RH REFERENCE PRESSURE AT 20°
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{9} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{9} * 0.025
+- id: 10
+  name: REAR RH PRESSURE AT 20°
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{10} * 0.025
+  unit: bar
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{10} * 0.025
+- id: 11
+  name: REAR RH TEMPERATURE
+  local_id: $30
+  service: kwp_group
+  type: float
+  formula: b{11} - 40
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{11} - 40
+- id: 12
+  name: ECU LEARNING STATUS
+  local_id: $30
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{12} & $0F) ?==$01
+    label: UNKNOWN
+  - index: 1
+    condition: (b{12} & $0F) ?==$02
+    label: LEARNING
+  - index: 2
+    condition: (b{12} & $0F) ?==$04
+    label: CONTROL
+  - index: 3
+    condition: (b{12} & $0F) ?==$08
+    label: LEARNED
+- id: 13
+  name: TYRE TYPE
+  local_id: $30
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{12} & $F0) ?==$10
+    label: BRIDGESTONE
+  - index: 1
+    condition: (b{12} & $F0) ?==$20
+    label: GOODYEAR
+  - index: 2
+    condition: (b{12} & $F0) ?==$40
+    label: MICHELIN
+  - index: 3
+    condition: (b{12} & $F0) ?==$80
+    label: PIRELLI
+- id: 14
+  name: REMAINING BATTERY CHARGE FRONT LEFT
+  local_id: $31
+  service: kwp_group
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 15
+  name: OPERATING CONDITIONS SENSOR FRONT LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $03) ?==$00
+    label: SLEEPING
+  - index: 1
+    condition: (b{1} & $03) ?==$01
+    label: NORMAL
+  - index: 2
+    condition: (b{1} & $03) ?==$02
+    label: RAPID (IN CASE OF FLAT TYRE)
+  - index: 3
+    condition: (b{1} & $03) ?==$03
+    label: RAPID (IN CASE OF EXCESSIVE TEMP.)
+- id: 16
+  name: HW PROBLEM SENSOR FRONT LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $04) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{1} & $04) ?!=$00
+    label: PRESENT
+- id: 17
+  name: PROBLEM INT. CALIBRATION SENSOR FRONT LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $08) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{1} & $08) ?!=$00
+    label: PRESENT
+- id: 18
+  name: AUTO DATA PACKET FRONT LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $10) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{1} & $10) ?!=$00
+    label: TRANSMITTED
+- id: 19
+  name: DATA IN MOVEMENT FRONT LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $20) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{1} & $20) ?!=$00
+    label: TRANSMITTED
+- id: 20
+  name: SENS. FRONT LEFT AFTER TRIGGER
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $40) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{1} & $40) ?!=$00
+    label: TRANSMITTED
+- id: 21
+  name: POWER MANAGEMENT FRONT LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $80) ?==$00
+    label: DISABLED
+  - index: 1
+    condition: (b{1} & $80) ?!=$00
+    label: ENABLED
+- id: 22
+  name: REMAINING BATTERY CHARGE FRONT RIGHT
+  local_id: $31
+  service: kwp_group
+  type: float
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 23
+  name: OPERATING CONDITIONS SENSOR FRONT RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $03) ?==$00
+    label: STORAGE MODE
+  - index: 1
+    condition: (b{3} & $03) ?==$01
+    label: NORMAL
+  - index: 2
+    condition: (b{3} & $03) ?==$02
+    label: RAPID (IN CASE OF FLAT TYRE)
+  - index: 3
+    condition: (b{3} & $03) ?==$03
+    label: RAPID (IN CASE OF EXCESSIVE TEMP.)
+- id: 24
+  name: HW PROBLEM SENSOR FRONT RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $04) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{3} & $04) ?!=$00
+    label: PRESENT
+- id: 25
+  name: PROBLEM INT. CALIBRATION SENSOR FRONT RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $08) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{3} & $08) ?!=$00
+    label: PRESENT
+- id: 26
+  name: AUTO DATA PACKET FRONT RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $10) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{3} & $10) ?!=$00
+    label: TRANSMITTED
+- id: 27
+  name: DATA IN MOVEMENT FRONT RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $20) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{3} & $20) ?!=$00
+    label: TRANSMITTED
+- id: 28
+  name: SENS. FRONT RIGHT AFTER TRIGGER
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $40) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{3} & $40) ?!=$00
+    label: TRANSMITTED
+- id: 29
+  name: POWER MANAGEMENT FRONT RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $80) ?==$00
+    label: DISABLED
+  - index: 1
+    condition: (b{3} & $80) ?!=$00
+    label: ENABLED
+- id: 30
+  name: REMAINING BATTERY CHARGE REAR LEFT
+  local_id: $31
+  service: kwp_group
+  type: float
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4}
+- id: 31
+  name: OPERATING CONDITIONS SENSOR REAR LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $03) ?==$00
+    label: STORAGE MODE
+  - index: 1
+    condition: (b{5} & $03) ?==$01
+    label: NORMAL
+  - index: 2
+    condition: (b{5} & $03) ?==$02
+    label: RAPID (IN CASE OF FLAT TYRE)
+  - index: 3
+    condition: (b{5} & $03) ?==$03
+    label: RAPID (IN CASE OF EXCESSIVE TEMP.)
+- id: 32
+  name: HW PROBLEM SENSOR REAR LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $04) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{5} & $04) ?!=$00
+    label: PRESENT
+- id: 33
+  name: PROBLEM  INT. CALIBRATION SENSOR REAR LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $08) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{5} & $08) ?!=$00
+    label: PRESENT
+- id: 34
+  name: AUTO DATA PACKET REAR LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $10) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{5} & $10) ?!=$00
+    label: TRANSMITTED
+- id: 35
+  name: DATA IN MOVEMENT REAR LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $20) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{5} & $20) ?!=$00
+    label: TRANSMITTED
+- id: 36
+  name: SENS. REAR LEFT AFER TRIGGER
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $40) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{5} & $40) ?!=$00
+    label: TRANSMITTED
+- id: 37
+  name: POWER MANAGEMENT REAR LEFT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{5} & $80) ?==$00
+    label: DISABLED
+  - index: 1
+    condition: (b{5} & $80) ?!=$00
+    label: ENABLED
+- id: 38
+  name: REMAINING BATTERY CHARGE REAR RIGHT
+  local_id: $31
+  service: kwp_group
+  type: float
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{6}
+- id: 39
+  name: OPERATING CONDITIONS SENSOR REAR RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $03) ?==$00
+    label: STORAGE MODE
+  - index: 1
+    condition: (b{7} & $03) ?==$01
+    label: NORMAL
+  - index: 2
+    condition: (b{7} & $03) ?==$02
+    label: RAPID (IN CASE OF FLAT TYRE)
+  - index: 3
+    condition: (b{7} & $03) ?==$03
+    label: RAPID (IN CASE OF EXCESSIVE TEMP.)
+- id: 40
+  name: HW PROBLEM SENSOR REAR RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $04) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{7} & $04) ?!=$00
+    label: PRESENT
+- id: 41
+  name: PROBLEM INT. CALIBRATION SENSOR REAR RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $08) ?==$00
+    label: ABSENT
+  - index: 1
+    condition: (b{7} & $08) ?!=$00
+    label: PRESENT
+- id: 42
+  name: AUTO DATA PACKET REAR RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $10) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{7} & $10) ?!=$00
+    label: TRANSMITTED
+- id: 43
+  name: DATA IN MOVEMENT REAR RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $20) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{7} & $20) ?!=$00
+    label: TRANSMITTED
+- id: 44
+  name: SENS. REAR RIGHT AFTER TRIGGER
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $40) ?==$00
+    label: NOT TRANSMITTED
+  - index: 1
+    condition: (b{7} & $40) ?!=$00
+    label: TRANSMITTED
+- id: 45
+  name: POWER MANAGEMENT REAR RIGHT
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{7} & $80) ?==$00
+    label: DISABLED
+  - index: 1
+    condition: (b{7} & $80) ?!=$00
+    label: ENABLED
+- id: 46
+  name: ECU LEARNING STATUS
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8} & $0F) ?==$01
+    label: UNKNOWN
+  - index: 1
+    condition: (b{8} & $0F) ?==$02
+    label: LEARNING
+  - index: 2
+    condition: (b{8} & $0F) ?==$04
+    label: CONTROL
+  - index: 3
+    condition: (b{8} & $0F) ?==$08
+    label: LEARNED
+- id: 47
+  name: TYRE TYPE
+  local_id: $31
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8} & $F0) ?==$10
+    label: BRIDGESTONE
+  - index: 1
+    condition: (b{8} & $F0) ?==$20
+    label: GOODYEAR
+  - index: 2
+    condition: (b{8} & $F0) ?==$40
+    label: MICHELIN
+  - index: 3
+    condition: (b{8} & $F0) ?==$80
+    label: PIRELLI
+- id: 48
+  name: MESSAGES RECEIVED FROM FRONT LH WHEEL
+  local_id: $32
+  service: kwp_group
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1}
+- id: 49
+  name: MESSAGES RECEIVED FROM FRONT RH WHEEL
+  local_id: $32
+  service: kwp_group
+  type: float
+  formula: b{2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2,3}
+- id: 50
+  name: MESSAGES RECEIVED FROM REAR LH WHEEL
+  local_id: $32
+  service: kwp_group
+  type: float
+  formula: b{4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4,5}
+- id: 51
+  name: MESSAGES RECEIVED FROM REAR RH WHEEL
+  local_id: $32
+  service: kwp_group
+  type: float
+  formula: b{6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{6,7}
+- id: 52
+  name: ECU LEARNING STATUS
+  local_id: $32
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8} & $0F) ?==$01
+    label: UNKNOWN
+  - index: 1
+    condition: (b{8} & $0F) ?==$02
+    label: LEARNING
+  - index: 2
+    condition: (b{8} & $0F) ?==$04
+    label: CONTROL
+  - index: 3
+    condition: (b{8} & $0F) ?==$08
+    label: LEARNED
+- id: 53
+  name: TYRE TYPE
+  local_id: $32
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{8} & $F0) ?==$10
+    label: BRIDGESTONE
+  - index: 1
+    condition: (b{8} & $F0) ?==$20
+    label: GOODYEAR
+  - index: 2
+    condition: (b{8} & $F0) ?==$40
+    label: MICHELIN
+  - index: 3
+    condition: (b{8} & $F0) ?==$80
+    label: PIRELLI
+- id: 54
+  name: IDENTIFCATION WHEEL FRONT LEFT
+  local_id: $33
+  service: kwp_group
+  type: float
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0,1,2,3}
+- id: 55
+  name: IDENTIFCATION WHEEL FRONT RIGHT
+  local_id: $33
+  service: kwp_group
+  type: float
+  formula: b{4,5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{4,5,6,7}
+- id: 56
+  name: IDENTIFCATION WHEEL REAR LEFT
+  local_id: $33
+  service: kwp_group
+  type: float
+  formula: b{8,9,10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{8,9,10,11}
+- id: 57
+  name: IDENTIFCATION WHEEL REAR RIGHT
+  local_id: $33
+  service: kwp_group
+  type: float
+  formula: b{12,13,14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{12,13,14,15}
+- id: 58
+  name: ECU LEARNING STATUS
+  local_id: $33
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{16} & $0F) ?==$01
+    label: UNKNOWN
+  - index: 1
+    condition: (b{16} & $0F) ?==$02
+    label: LEARNING
+  - index: 2
+    condition: (b{16} & $0F) ?==$04
+    label: CONTROL
+  - index: 3
+    condition: (b{16} & $0F) ?==$08
+    label: LEARNED
+- id: 59
+  name: TYRE TYPE
+  local_id: $33
+  service: kwp_group
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{16} & $F0) ?==$10
+    label: BRIDGESTONE
+  - index: 1
+    condition: (b{16} & $F0) ?==$20
+    label: GOODYEAR
+  - index: 2
+    condition: (b{16} & $F0) ?==$40
+    label: MICHELIN
+  - index: 3
+    condition: (b{16} & $F0) ?==$80
+    label: PIRELLI
+- id: 60
+  name: EVENT CODE BYTE 0
+  local_id: $34
+  service: kwp_group
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+- id: 61
+  name: EVENT CODE BYTE 1
+  local_id: $34
+  service: kwp_group
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{1}
+- id: 62
+  name: EVENT CODE BYTE 2
+  local_id: $34
+  service: kwp_group
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{2}
+- id: 63
+  name: EVENT CODE BYTE 3
+  local_id: $34
+  service: kwp_group
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{3}
+- id: 64
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_group
+  type: float
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 65
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_group
+  type: int
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 66
+  name: VIN
+  local_id: $90
+  service: kwp_group
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: ECU ERROR
+  local_id: $50 $01
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 1
+  name: ELECTRICAL SYSTEM IN PROTECTION
+  local_id: $50 $02
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 2
+  name: 'CAN BUS ERROR:'
+  local_id: $50 $03
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 3
+  name: BATTERY SENSOR LEFT FRONT WHEEL LOW
+  local_id: $50 $10
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 4
+  name: ERROR SENSOR LEFT FRONT WHEEL (MEASUREMENT)
+  local_id: $50 $11
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 5
+  name: ERROR SENSOR LEFT FRONT WHEEL (HARDWARE)
+  local_id: $50 $12
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 6
+  name: ERROR RADIO COMMUNICATION  LEFT FRONT WHEEL
+  local_id: $50 $13
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 7
+  name: BATTERY SENSOR RIGHT FRONT WHEEL LOW
+  local_id: $50 $20
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 8
+  name: ERROR SENSOR RIGHT FRONT WHEEL (MEASUREMENT)
+  local_id: $50 $21
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 9
+  name: ERROR SENSOR RIGHT FRONT WHEEL (HARDWARE)
+  local_id: $50 $22
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 10
+  name: ERROR RADIO COMMUNICATION RIGHT FRONT WHEEL
+  local_id: $50 $23
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 11
+  name: BATTERY SENSOR LEFT REAR WHEEL LOW
+  local_id: $50 $30
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 12
+  name: ERROR SENSOR LEFT REAR WHEEL (MEASUREMENT)
+  local_id: $50 $31
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 13
+  name: ERROR SENSOR LEFT REAR WHEEL (HARDWARE)
+  local_id: $50 $32
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 14
+  name: ERROR RADIO COMMUNICATION LEFT REAR WHEEL
+  local_id: $50 $33
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 15
+  name: BATTERY SENSOR RIGHT REAR WHEEL LOW
+  local_id: $50 $40
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 16
+  name: ERROR SENSOR RIGHT REAR WHEEL (MEASUREMENT)
+  local_id: $50 $41
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 17
+  name: ERROR SENSOR RIGHT REAR WHEEL (HARDWARE)
+  local_id: $50 $42
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 18
+  name: ERROR RADIO COMMUNICATION RIGHT REAR WHEEL
+  local_id: $50 $43
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 19
+  name: ERROR FRONT ANTENNA (NO COMMUNICATION)
+  local_id: $50 $50
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 20
+  name: ERROR FRONT ANTENNA (WRONG FREQUENCY)
+  local_id: $50 $51
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 21
+  name: ERROR FRONT ANTENNA (BUS LIN)
+  local_id: $50 $52
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 22
+  name: ERROR REAR ANTENNA (NO COMMUNICATION)
+  local_id: $50 $60
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 23
+  name: ERROR REAR ANTENNA (WRONG FREQUENCY)
+  local_id: $50 $61
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 24
+  name: ERROR REAR ANTENNA (BUS LIN)
+  local_id: $50 $62
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 25
+  name: ERROR LEFT FRONT TRIGGER (NO COMMUNICATION)
+  local_id: $50 $70
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 26
+  name: ERROR LEFT FRONT TRIGGER (WRONG COMPONENT)
+  local_id: $50 $71
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 27
+  name: ERROR LEFT FRONT TRIGGER (LIN BUS)
+  local_id: $50 $72
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 28
+  name: ERROR RIGHT FRONT TRIGGER (NO COMMUNICATION)
+  local_id: $50 $80
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 29
+  name: ERROR RIGHT FRONT TRIGGER (WRONG COMPONENT)
+  local_id: $50 $81
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 30
+  name: ERROR RIGHT FRONT TRIGGER (LIN BUS)
+  local_id: $50 $82
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 31
+  name: ERROR LEFT REAR TRIGGER (NO COMMUNICATION )
+  local_id: $50 $90
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 32
+  name: ERROR LEFT REAR TRIGGER (WRONG COMPONENT)
+  local_id: $50 $91
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 33
+  name: ERROR LEFT REAR TRIGGER (LIN BUS)
+  local_id: $50 $92
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 34
+  name: ERROR RIGHT REAR TRIGGER (NO COMMUNICATION)
+  local_id: $50 $A0
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 35
+  name: ERROR RIGHT REAR TRIGGER (WRONG COMPONENT)
+  local_id: $50 $A1
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+- id: 36
+  name: ERROR RIGHT REAR TRIGGER (LIN BUS)
+  local_id: $50 $A2
+  details:
+  - id: 0
+    name: 'WARNING LAMP:'
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+procedures:
+- id: 0
+  name: ELECTRONIC TEST WHEELS
+  local_id: $31$03$04
+  init_bytes: $32$03
+- id: 1
+  name: SELF-LEARNING WHEELS
+  local_id: $31$04$80
+  init_bytes: $32$04
+- id: 2
+  name: CLEARING EVENT MEMORY
+  local_id: $31$06$99
+  init_bytes: $32$06
+- id: 3
+  name: 'SETTING TYRE TYPE: BRIDGESTONE'
+  local_id: $3B$20$01
+- id: 4
+  name: 'SETTING TYRE TYPE: GOODYEAR'
+  local_id: $3B$20$02
+- id: 5
+  name: 'SETTING TYRE TYPE: MICHELIN'
+  local_id: $3B$20$03
+- id: 6
+  name: 'SETTING TYRE TYPE: PIRELLI'
+  local_id: $3B$20$04

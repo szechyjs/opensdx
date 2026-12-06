@@ -1,0 +1,29 @@
+id: 342
+name: INSTRUMENT PANEL NODE [NQS]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 133
+  tx_id: 1968
+  rx_id: 1987
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: EEPROM DATA
+- id: 2
+  name: RAM DATA
+- id: 3
+  name: CONFIGURATION
+- id: 4
+  name: MAX. VALUES STATISTICS
+- id: 5
+  name: SPECIFIC PAR. STATISTICS

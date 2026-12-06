@@ -1,0 +1,2740 @@
+id: 187
+name: LUGGAGE COMPARTMENT NODE [NVB]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 138
+  tx_id: 1968
+  rx_id: 1993
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 19
+  - 27
+  - 30
+  - 31
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: BATTERY VOLTAGE
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.0946
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0} * 0.0946
+- id: 1
+  name: REAR LH POWER WINDOW MOTOR'S CURRENT
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.13
+  unit: A
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0} * 0.13
+- id: 2
+  name: REAR RH POWER WINDOW MOTOR'S CURRENT
+  local_id: $35
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.13
+  unit: A
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0} * 0.13
+- id: 3
+  name: REAR LH FINGER TRAP PREVENTION SENSOR
+  local_id: $36
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0}) ?<<$73
+    label: SHEATH PRESSED
+  - index: 1
+    condition: (b{0}) ?>>$B1
+    label: SHEATH FAULTY
+  - index: 2
+    condition: (b{0}) ?>=$00
+    label: SHEATH IN REST CONDITION
+- id: 4
+  name: REAR RH FINGER TRAP PREVENTION SENSOR
+  local_id: $37
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0}) ?<<$73
+    label: SHEATH PRESSED
+  - index: 1
+    condition: (b{0}) ?>>$B1
+    label: SHEATH FAULTY
+  - index: 2
+    condition: (b{0}) ?>=$00
+    label: SHEATH IN REST CONDITION
+- id: 5
+  name: CURRENT FOR HEATED REAR WINDOW SHADE'S MOTOR
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.0242
+  unit: A
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0} * 0.0242
+- id: 6
+  name: SHADE LOWERING REQUESTED FROM TUNNEL CONTROL
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $20) ?==$00
+    label: OFF
+- id: 7
+  name: SHADE RAISING REQUESTED FROM TUNNEL CONTROL
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $10) ?==$00
+    label: OFF
+- id: 8
+  name: REQUEST FOR REAR LH WINDOW LOWERING
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $08) ?==$00
+    label: OFF
+- id: 9
+  name: REQUEST FOR REAR LH WINDOW RAISING
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $04) ?==$00
+    label: OFF
+- id: 10
+  name: REQUEST FOR REAR RH WINDOW LOWERING
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $02) ?==$00
+    label: OFF
+- id: 11
+  name: REQUEST FOR REAR RH WINDOW RAISING
+  local_id: $40
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $01) ?==$00
+    label: OFF
+- id: 12
+  name: REAR LH DOOR UNLOCK
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $80) ?==$00
+    label: OFF
+- id: 13
+  name: REAR LH DOOR LOCK
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $40) ?==$00
+    label: OFF
+- id: 14
+  name: REAR RH DOOR UNLOCK
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $20) ?==$00
+    label: OFF
+- id: 15
+  name: REAR RH DOOR LOCK
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $10) ?==$00
+    label: OFF
+- id: 16
+  name: REAR LH EXTERNAL DOOR OPENING SWITCH
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $08) ?==$00
+    label: OFF
+- id: 17
+  name: REAR RH EXTERNAL DOOR OPENING SWITCH
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $04) ?==$00
+    label: OFF
+- id: 18
+  name: REAR CENTRE HEADREST TILT REQUEST
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $02) ?==$00
+    label: OFF
+- id: 19
+  name: INERTIA SWITCH
+  local_id: $41
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $01) ?==$00
+    label: OFF
+- id: 20
+  name: REAR DOOR UNLOCK REQUEST FROM DASHBOARD
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $80) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $80) ?==$00
+    label: OFF
+- id: 21
+  name: REAR DOOR LOCKING REQUEST FROM DASHBOARD
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $40) ?==$00
+    label: OFF
+- id: 22
+  name: LH REAR SEAT HEATER OUTPUT
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $08) ?==$00
+    label: OFF
+- id: 23
+  name: RH REAR SEAT HEATER OUTPUT
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $04) ?==$00
+    label: OFF
+- id: 24
+  name: FRONT SEAT HEATER, PASSENGER SIDE
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $02) ?==$00
+    label: OFF
+- id: 25
+  name: FRONT DRIVER SEAT HEATER
+  local_id: $42
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $01) ?==$00
+    label: OFF
+- id: 26
+  name: EXTERNAL SWITCH FOR LUGGAGE COMPARTMENT OPENING
+  local_id: $43
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $40) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $40) ?==$00
+    label: OFF
+- id: 27
+  name: LUGGAGE COMPARTMENT CLOSING SWITCH INSIDE LOCK
+  local_id: $43
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $20) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $20) ?==$00
+    label: OFF
+- id: 28
+  name: SHADE LOWERING REQUESTED FROM ARMREST CONTROL
+  local_id: $43
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $08) ?==$00
+    label: OFF
+- id: 29
+  name: SHADE RAISING REQUESTED FROM ARMREST CONTROL
+  local_id: $43
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $04) ?==$00
+    label: OFF
+- id: 30
+  name: LUGGAGE COMPARTMENT LOCK RELEASE
+  local_id: $43
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $02) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $02) ?==$00
+    label: OFF
+- id: 31
+  name: LUGGAGE COMPARTMENT LOCK ACTIVATION
+  local_id: $43
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $01) ?!=$00
+    label: ON
+  - index: 1
+    condition: (b{0} & $01) ?==$00
+    label: OFF
+faults:
+- id: 0
+  name: STEP LIGHTS
+  local_id: $90 $01
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 1
+  name: LUGGAGE COMPARTMENT OPENING MOTOR
+  local_id: $90 $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 2
+  name: REAR LH WINDOW RAISING MOTOR
+  local_id: $90 $03
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 3
+  name: REAR RH WINDOW RAISING MOTOR
+  local_id: $90 $04
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 4
+  name: FINGER TRAP PREVENTION SENSOR, REAR LH WINDOW
+  local_id: $90 $05
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 5
+  name: FINGER TRAP PREVENTION SENSOR, REAR RH WINDOW
+  local_id: $90 $06
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 6
+  name: RH/LH POWER GROUND DISCONNECTION
+  local_id: $90 $07
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 7
+  name: ECU
+  local_id: $90 $10
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 8
+  name: LUGGAGE COMPARTMENT CLOSING MOTOR
+  local_id: $90 $12
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 9
+  name: REAR LH WINDOW LOWERING MOTOR
+  local_id: $90 $15
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 10
+  name: REAR RH WINDOW LOWERING MOTOR
+  local_id: $90 $16
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 11
+  name: D.S. ACTUATORS' MOVEMENT RELAY
+  local_id: $90 $19
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 12
+  name: REAR HEADRESTS TILTING
+  local_id: $90 $20
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 13
+  name: REAR RH DOOR OPENING MOTOR
+  local_id: $90 $21
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 14
+  name: MOTOR FOR REAR RH DOOR SAFETY LOCK OPERATION
+  local_id: $90 $23
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 15
+  name: MOTOR FOR REAR RH DOOR LOCK RELEASE
+  local_id: $90 $24
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 16
+  name: LUGGAGE COMPARTMENT LIGHT
+  local_id: $90 $25
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 17
+  name: MOTOR FOR REAR WINDOW SHADE LOWERING
+  local_id: $90 $26
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 18
+  name: REAR LH DOOR OPENING MOTOR
+  local_id: $90 $31
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 19
+  name: MOTOR FOR REAR LH DOOR SAFETY LOCK OPERATION
+  local_id: $90 $33
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 20
+  name: MOTOR FOR REAR LH DOOR LOCK RELEASE
+  local_id: $90 $34
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 21
+  name: MOTOR FOR HEATED REAR WINDOW SHADE RAISING
+  local_id: $90 $36
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+- id: 22
+  name: CAN LINE ERROR (BUS-OFF)
+  local_id: $D6 $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 1
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 2
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: float
+  - id: 3
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $0F) ?==$02
+      label: S.C. GND/O.C.
+    - index: 1
+      condition: (b{0} & $0F) ?==$01
+      label: S.C. VBAT
+    - index: 2
+      condition: (b{0} & $0F) ?==$08
+      label: INVALID SIGNAL
+    - index: 3
+      condition: (b{0} & $0F) ?==$00
+      label: NO INFORMATION AVAILABLE
+  - id: 4
+    name: BATTERY VOLTAGE
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{3} * 0.0946
+    type: lookup
+    unit: V
+  - id: 5
+    name: 'REAR RH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: float
+  - id: 6
+    name: 'REAR LH FINGER TRAP PREVENTION SENSOR:'
+    local_id: $03 $17
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{5}) ?<<$73
+      label: SHEATH PRESSED
+    - index: 1
+      condition: (b{5}) ?>>$B1
+      label: SHEATH FAULTY
+    - index: 2
+      condition: (b{5}) ?>=$00
+      label: SHEATH IN REST CONDITION
+  - id: 7
+    name: COUNTER
+    local_id: $03 $17
+    service: kwp_local
+    formula: b{9}
+    type: lookup
+procedures:
+- id: 0
+  name: STEP LIGHTS ACTIVATION
+  local_id: $30 $01 $07 $FF
+  init_bytes: $30 $01 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $01 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $01 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 1
+  name: LUGGAGE COMPARTMENT LOCK OPENING
+  local_id: $30 $02 $07 $FF
+  init_bytes: $30 $02 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $02 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $02 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 2
+  name: LUGGAGE COMPARTMENT LOCK CLOSING
+  local_id: $30 $02 $07 $00
+  init_bytes: $30 $02 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $02 $07 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $02 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 3
+  name: REAR LH WINDOW RAISING
+  local_id: $30 $07 $07 $01
+  init_bytes: $30 $07 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $07 $07 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $07 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 4
+  name: REAR LH WINDOW LOWERING
+  local_id: $30 $07 $07 $02
+  init_bytes: $30 $07 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $07 $07 $02
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $07 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 5
+  name: REAR RH WINDOW RAISING
+  local_id: $30 $08 $07 $01
+  init_bytes: $30 $08 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $08 $07 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $08 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 6
+  name: REAR RH WINDOW LOWERING
+  local_id: $30 $08 $07 $02
+  init_bytes: $30 $08 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $08 $07 $02
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $08 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 7
+  name: REAR HANDLES' INTERNAL LIGHTING
+  local_id: $30 $11 $07 $FF
+  init_bytes: $30 $11 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $11 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $11 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 8
+  name: IDEOGRAM ACTIVATION LED
+  local_id: $30 $12 $07 $FF
+  init_bytes: $30 $12 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $12 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $12 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 9
+  name: REAR POWER WINDOW CONTROLS' LIGHTING
+  local_id: $30 $13 $07 $FF
+  init_bytes: $30 $13 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $13 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $13 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 10
+  name: REAR RH DOOR'S ELECTRIC LOCK ACTIVATION
+  local_id: $30 $14 $07 $FF
+  init_bytes: $30 $14 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $14 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $14 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 11
+  name: REAR RH DOOR'S ELECTRIC UNLOCK ACTIVATION
+  local_id: $30 $14 $07 $00
+  init_bytes: $30 $14 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $14 $07 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $14 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 12
+  name: REAR RH DOOR'S MECHANICAL LOCK ACTIVATION
+  local_id: $30 $15 $07 $00
+  init_bytes: $30 $15 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $15 $07 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $15 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 13
+  name: REAR RH DOOR'S MECHANICAL UNLOCK ACTIVATION
+  local_id: $30 $15 $07 $FF
+  init_bytes: $30 $15 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $15 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $15 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 14
+  name: REAR LH DOOR'S ELECTRIC LOCK ACTIVATION
+  local_id: $30 $16 $07 $FF
+  init_bytes: $30 $16 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $16 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $16 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 15
+  name: REAR LH DOOR'S ELECTRIC UNLOCK ACTIVATION
+  local_id: $30 $16 $07 $00
+  init_bytes: $30 $16 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $16 $07 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $16 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 16
+  name: REAR LH DOOR'S MECHANICAL LOCK ACTIVATION
+  local_id: $30 $17 $07 $00
+  init_bytes: $30 $17 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $17 $07 $00
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $17 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 17
+  name: REAR LH DOOR'S MECHANICAL UNLOCK ACTIVATION
+  local_id: $30 $17 $07 $FF
+  init_bytes: $30 $17 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $17 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $17 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 18
+  name: REAR HEADRESTS TILTING
+  local_id: $30 $18 $07 $FF
+  init_bytes: $30 $18 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $18 $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $18 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 19
+  name: REAR SHADE RAISING
+  local_id: $30 $19 $07 $01
+  init_bytes: $30 $19 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $19 $07 $01
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $19 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 20
+  name: REAR SHADE LOWERING
+  local_id: $30 $19 $07 $02
+  init_bytes: $30 $19 $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $19 $07 $02
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $19 $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 21
+  name: LUGGAGE COMPARTMENT LIGHTS
+  local_id: $30 $0A $07 $FF
+  init_bytes: $30 $0A $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $0A $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $0A $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 22
+  name: NAG LOADS POWER SUPPLY
+  local_id: $30 $1C $07 $FF
+  init_bytes: $30 $1C $07 $00
+  steps:
+  - seq: 1
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $1C $07 $FF
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+  - seq: 2
+    title: '-------------------------------------------------------------------------------------'
+    instruction: '-------------------------------------------------------------------------------------'
+    reference: '-------------------------------------------------------------------------------------'
+    request_type: 1
+    local_id: $30 $1C $07 $00
+    wait_time_ms: 10000
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0

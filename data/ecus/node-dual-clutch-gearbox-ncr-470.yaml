@@ -1,0 +1,3145 @@
+id: 470
+name: NODE DUAL-CLUTCH GEARBOX [NCR]
+protocol: kwp2000
+bus: can_c
+baud: 500000
+tester_address: 241
+can:
+  ecu_address: 24
+  tx_id: 1968
+  rx_id: 1995
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: DYNAMIC PARAMETERS
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 40
+  - 41
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: ODD (1) CLUTCH PRESSURE
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001953
+  unit: bar
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: EVEN (2) CLUTCH PRESSURE
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001953
+  unit: bar
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: ODD (1) CLUTCH TEMPERATURE
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: °C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: COOLER TEMPERATURE
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: °C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: EVEN (2) CLUTCH TEMPERATURE
+  local_id: $35
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: °C
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 5
+  name: HYDRAULIC SYSTEM PRESSURE
+  local_id: $37
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001953
+  unit: bar
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 6
+  name: POSITION SHIFT ACTUATOR 1 (GEARS 1-3)
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: um
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 7
+  name: POSITION SHIFT ACTUATOR 2 (GEARS 5-7)
+  local_id: $39
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: um
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 8
+  name: POSITION SHIFT ACTUATOR 3 (GEARS R-4)
+  local_id: $3A
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: um
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: POSITION SHIFT ACTUATOR 4 (GEARS 2-6)
+  local_id: $3B
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: um
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: ENGINE REVOLUTION
+  local_id: $3D
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: EVEN (2) SHAFT SPEED
+  local_id: $3F
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: OUTPUT SPEED
+  local_id: $40
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: 'SUPPLY VOLTAGE 1 (SENSORS: SHIFT ACT. 3/4 - HYDRAULIC SELECTOR)'
+  local_id: $42
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: ODD (1) SHAFT SPEED
+  local_id: $3E
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: rpm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: SELECTOR ODD/EVEN HYDRAULIC CIRCUIT - POSITION
+  local_id: $3C
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 16
+  name: 'SUPPLY VOLTAGE 2 (SENSORS: EVEN CLUTCH - HYDRAULIC SYSTEM - EDIFF)'
+  local_id: $43
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 17
+  name: 'SUPPLY VOLTAGE 3 (SENSORS: ODD CLUTCH - SHIFT ACT. 1/2 - PARKLOCK)'
+  local_id: $44
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 18
+  name: GROUND LOOP 1 (HYDRAULIC CIRCUIT - CLUTCHES ACTUATION)
+  local_id: $46
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 19
+  name: GROUND LOOP 2 (GEARS SHIFTING - PARKING LOCK HYDR. ACTUATION)
+  local_id: $47
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 20
+  name: GROUND LOOP 3 (ELECTRIC PARKING LOCK SAFETY PIN)
+  local_id: $48
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 21
+  name: KEY SWITCH VOLTAGE (+15)
+  local_id: $49
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 22
+  name: TCU INTERNAL REFERENCE VOLTAGE (6.25 V)
+  local_id: $4A
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 23
+  name: MASTER RELE` POWER SUPPLY FEEDBACK
+  local_id: $4C
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 24
+  name: BATTERY VOLTAGE (+30)
+  local_id: $4D
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 25
+  name: 'PADDLE DOWN: PADDLE DOWN STATUS'
+  local_id: $50
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001
+  unit: mV
+  decimals: 4
+  min_value: 0.0
+  max_value: 0.0
+- id: 26
+  name: 'PADDLE UP: PADDLE UP STATUS'
+  local_id: $51
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001
+  unit: mV
+  decimals: 4
+  min_value: 0.0
+  max_value: 0.0
+- id: 27
+  name: PADDLE UP/DOWN STATUS
+  local_id: $52
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001
+  unit: mV
+  decimals: 4
+  min_value: 0.0
+  max_value: 0.0
+- id: 28
+  name: 'BRAKE SWITCH: STATUS'
+  local_id: $54
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $FF) ?==0
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{1} & $FF) ?!=0
+    label: PRESSED
+- id: 29
+  name: 'LAUNCH BUTTON: STATUS'
+  local_id: $55
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001
+  unit: mV
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 30
+  name: 'AUTO BUTTON: STATUS'
+  local_id: $56
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001
+  unit: mV
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 31
+  name: 'REVERSE BUTTON: STATUS'
+  local_id: $57
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001
+  unit: mV
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 32
+  name: PARK LOCK - POSITION
+  local_id: $59
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: um
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 33
+  name: SINCOM
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 34
+  name: ECU SERIAL NUMBER
+  local_id: $83
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 35
+  name: REFERENCE VOLTAGE P5V
+  local_id: $45
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: mV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 36
+  name: TCU TEMPERATURE
+  local_id: $4E
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 1
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 37
+  name: DISPLAYED GEAR
+  local_id: $5A
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $FF) ?==1
+    label: FIRST
+  - index: 1
+    condition: (b{0} & $FF) ?==2
+    label: SECOND
+  - index: 2
+    condition: (b{0} & $FF) ?==3
+    label: THIRD
+  - index: 3
+    condition: (b{0} & $FF) ?==4
+    label: FOURTH
+  - index: 4
+    condition: (b{0} & $FF) ?==5
+    label: FIFTH
+  - index: 5
+    condition: (b{0} & $FF) ?==6
+    label: SIXTH
+  - index: 6
+    condition: (b{0} & $FF) ?==7
+    label: SEVENTH
+  - index: 7
+    condition: (b{0} & $FF) ?==11
+    label: PARK
+  - index: 8
+    condition: (b{0} & $FF) ?==12
+    label: DRIVE
+  - index: 9
+    condition: (b{0} & $FF) ?==13
+    label: LOW
+  - index: 10
+    condition: (b{0} & $FF) ?==14
+    label: REVERSE
+  - index: 11
+    condition: (b{0} & $FF) ?==15
+    label: NEUTRAL
+- id: 38
+  name: FAULT LAMP STATUS
+  local_id: $5B
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{1} & $FF) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{1} & $FF) ?!=0
+    label: ON
+- id: 39
+  name: TCU LIFE TIMER
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{0,1,2,3} * 0.02
+  unit: '[s]'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 40
+  name: FIAT CALIBRATION IDENTIFIER
+  local_id: $22
+  service: kwp_local
+  type: ascii
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 41
+  name: EDIFF PRESSURE
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: s{0,1} * 0.001953
+  unit: bar
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 42
+  name: PRODUCTION DATE
+  local_id: $99
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 43
+  name: TESTER CODE
+  local_id: $98
+  service: kwp_local
+  type: float
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 44
+  name: 'FERRARI NR.:'
+  local_id: $80
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 45
+  name: 'PADDLE DOWN: PADDLE DOWN STATUS'
+  local_id: $50
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $FF) ?==0
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{3} & $FF) ?!=0
+    label: PRESSED
+- id: 46
+  name: 'PADDLE UP: PADDLE UP STATUS'
+  local_id: $51
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $FF) ?==0
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{3} & $FF) ?!=0
+    label: PRESSED
+- id: 47
+  name: PADDLE UP/DOWN STATUS
+  local_id: $52
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $FF) ?==0
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{3} & $FF) ?!=0
+    label: PRESSED
+- id: 48
+  name: PADDLE UP/DOWN STATUS
+  local_id: $52
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{4} & $FF) ?==0
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{4} & $FF) ?!=0
+    label: PRESSED
+- id: 49
+  name: 'BRAKE SWITCH: STATUS'
+  local_id: $54
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{2} & $FF) ?==0
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{2} & $FF) ?!=0
+    label: PRESSED
+- id: 50
+  name: 'LAUNCH BUTTON: STATUS'
+  local_id: $55
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $FF) ?==0
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{3} & $FF) ?!=0
+    label: PRESSED
+- id: 51
+  name: 'AUTO BUTTON: STATUS'
+  local_id: $56
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $FF) ?==0
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{3} & $FF) ?!=0
+    label: PRESSED
+- id: 52
+  name: 'REVERSE BUTTON: STATUS'
+  local_id: $57
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{3} & $FF) ?==0
+    label: NOT PRESSED
+  - index: 1
+    condition: (b{3} & $FF) ?!=0
+    label: PRESSED
+faults:
+- id: 1
+  name: IN_CLUTCH_PRESSURE_ODD TOO HIGH
+  local_id: $08 $43
+- id: 2
+  name: IN_CLUTCH_PRESSURE_ODD TOO LOW
+  local_id: $08 $42
+- id: 3
+  name: IN_CLUTCH_PRESSURE_ODD NO SIGNAL
+  local_id: $08 $41
+- id: 4
+  name: IN_CLUTCH_PRESSURE_ODD INVALID SIGNAL
+  local_id: $84 $6D
+- id: 5
+  name: IN_CLUTCH_PRESSURE_EVEN TOO HIGH
+  local_id: $08 $48
+- id: 6
+  name: IN_CLUTCH_PRESSURE_EVEN TOO LOW
+  local_id: $08 $47
+- id: 7
+  name: IN_CLUTCH_PRESSURE_EVEN NO SIGNAL
+  local_id: $08 $46
+- id: 8
+  name: IN_CLUTCH_PRESSURE_EVEN INVALID SIGNAL
+  local_id: $84 $5D
+- id: 9
+  name: IN_ENGINE_SPEED TOO HIGH
+  local_id: $07 $26
+- id: 10
+  name: IN_ENGINE_SPEED TOO LOW
+  local_id: $07 $27
+- id: 11
+  name: IN_ENGINE_SPEED NO SIGNAL
+  local_id: $07 $28
+- id: 12
+  name: IN_ENGINE_SPEED INVALID SIGNAL (F150 ONLY - DG23I)
+  local_id: $07 $29
+- id: 13
+  name: IN_TRANSOUT_SPEED TOO HIGH
+  local_id: $05 $01
+- id: 14
+  name: IN_TRANSOUT_SPEED TOO LOW
+  local_id: $05 $02
+- id: 15
+  name: IN_TRANSOUT_SPEED NO SIGNAL
+  local_id: $05 $03
+- id: 16
+  name: IN_TRANSOUT_SPEED INVALID SIGNAL
+  local_id: $87 $2D
+- id: 17
+  name: IN_CLUTCH_SPEED_ODD TOO HIGH
+  local_id: $27 $45
+- id: 18
+  name: IN_CLUTCH_SPEED_ODD TOO LOW
+  local_id: $27 $47
+- id: 19
+  name: IN_CLUTCH_SPEED_ODD NO SIGNAL
+  local_id: $27 $48
+- id: 20
+  name: IN_CLUTCH_SPEED_ODD INVALID SIGNAL
+  local_id: $27 $46
+- id: 21
+  name: IN_CLUTCH_SPEED_EVEN TOO HIGH
+  local_id: $07 $91
+- id: 22
+  name: IN_CLUTCH_SPEED_EVEN TOO LOW
+  local_id: $07 $93
+- id: 23
+  name: IN_CLUTCH_SPEED_EVEN NO SIGNAL
+  local_id: $07 $94
+- id: 24
+  name: IN_CLUTCH_SPEED_EVEN INVALID SIGNAL
+  local_id: $07 $92
+- id: 25
+  name: OUT_PUMPSELECT TOO HIGH
+  local_id: $18 $42
+- id: 26
+  name: OUT_PUMPSELECT TOO LOW
+  local_id: $18 $41
+- id: 27
+  name: OUT_PUMPSELECT NO SIGNAL
+  local_id: $18 $40
+- id: 28
+  name: OUT_PUMPSELECT INVALID SIGNAL
+  local_id: $90 $3D
+- id: 29
+  name: POWER_VREF1 TOO HIGH (SENSOR SUPPLY VOLTAGE “A” CIRCUIT HIGH)
+  local_id: $19 $01
+- id: 30
+  name: POWER_VREF1 TOO LOW (SENSOR SUPPLY VOLTAGE “A” CIRCUIT LOW)
+  local_id: $19 $00
+- id: 31
+  name: POWER_VREF1 NO SIGNAL
+  local_id: $91 $8C
+- id: 32
+  name: POWER_VREF1 INVALID SIGNAL
+  local_id: $91 $8D
+- id: 33
+  name: POWER_VREF2 TOO HIGH (SENSOR SUPPLY VOLTAGE “B” CIRCUIT HIGH)
+  local_id: $19 $3D
+- id: 34
+  name: POWER_VREF2 TOO LOW (SENSOR SUPPLY VOLTAGE “B” CIRCUIT LOW)
+  local_id: $19 $3E
+- id: 35
+  name: POWER_VREF2 NO SIGNAL
+  local_id: $91 $9C
+- id: 36
+  name: POWER_VREF2 INVALID SIGNAL
+  local_id: $91 $9D
+- id: 37
+  name: POWER_VREF3 TOO LOW
+  local_id: $92 $0A
+- id: 38
+  name: POWER_VREF3 TOO HIGH
+  local_id: $92 $0B
+- id: 39
+  name: POWER_VREF3 NO SIGNAL
+  local_id: $92 $0C
+- id: 40
+  name: POWER_VREF3 INVALID SIGNAL
+  local_id: $92 $0D
+- id: 41
+  name: IN_PADDLE_UP TOO HIGH
+  local_id: $27 $77
+- id: 42
+  name: IN_PADDLE_UP TOO LOW
+  local_id: $27 $76
+- id: 43
+  name: IN_PADDLE_UP NO SIGNAL
+  local_id: $27 $78
+- id: 44
+  name: IN_PADDLE_UP INVALID SIGNAL
+  local_id: $27 $75
+- id: 45
+  name: IN_ROD_POS_1 TOO HIGH
+  local_id: $09 $74
+- id: 46
+  name: IN_ROD_POS_1 TOO LOW
+  local_id: $09 $73
+- id: 47
+  name: IN_ROD_POS_1 NO SIGNAL
+  local_id: $09 $72
+- id: 48
+  name: IN_ROD_POS_1 INVALID SIGNAL
+  local_id: $86 $1D
+- id: 49
+  name: IN_ROD_POS_2 TOO HIGH
+  local_id: $09 $77
+- id: 50
+  name: IN_ROD_POS_2 TOO LOW
+  local_id: $09 $76
+- id: 51
+  name: IN_ROD_POS_2 NO SIGNAL
+  local_id: $09 $75
+- id: 52
+  name: IN_ROD_POS_2 INVALID SIGNAL
+  local_id: $86 $3D
+- id: 53
+  name: IN_ROD_POS_3 TOO HIGH
+  local_id: $09 $83
+- id: 54
+  name: IN_ROD_POS_3 TOO LOW
+  local_id: $09 $82
+- id: 55
+  name: IN_ROD_POS_3 NO SIGNAL
+  local_id: $09 $81
+- id: 56
+  name: IN_ROD_POS_3 INVALID SIGNAL
+  local_id: $86 $5D
+- id: 57
+  name: IN_ROD_POS_4 TOO HIGH
+  local_id: $09 $80
+- id: 58
+  name: IN_ROD_POS_4 TOO LOW
+  local_id: $09 $79
+- id: 59
+  name: IN_ROD_POS_4 NO SIGNAL
+  local_id: $09 $78
+- id: 60
+  name: IN_ROD_POS_4 INVALID SIGNAL
+  local_id: $86 $7D
+- id: 61
+  name: IN_PADDLE_DOWN TOO HIGH
+  local_id: $27 $81
+- id: 62
+  name: IN_PADDLE_DOWN TOO LOW
+  local_id: $27 $80
+- id: 63
+  name: IN_PADDLE_DOWN NO SIGNAL
+  local_id: $27 $82
+- id: 64
+  name: IN_PADDLE_DOWN INVALID SIGNAL
+  local_id: $27 $79
+- id: 65
+  name: OUT_RODCURRENT_A TOO HIGH
+  local_id: $07 $52
+- id: 66
+  name: OUT_RODCURRENT_A TOO LOW
+  local_id: $07 $51
+- id: 67
+  name: OUT_RODCURRENT_A NO SIGNAL
+  local_id: $07 $53
+- id: 68
+  name: OUT_RODCURRENT_A HIGH TEMP
+  local_id: $07 $54
+- id: 69
+  name: OUT_RODCURRENT_B TOO HIGH
+  local_id: $07 $57
+- id: 70
+  name: OUT_RODCURRENT_B TOO LOW
+  local_id: $07 $56
+- id: 71
+  name: OUT_RODCURRENT_B NO SIGNAL
+  local_id: $07 $58
+- id: 72
+  name: OUT_RODCURRENT_B HIGH TEMP
+  local_id: $07 $59
+- id: 73
+  name: OUT_RODCURRENT_C TOO HIGH
+  local_id: $07 $62
+- id: 74
+  name: OUT_RODCURRENT_C TOO LOW
+  local_id: $07 $61
+- id: 75
+  name: OUT_RODCURRENT_C NO SIGNAL
+  local_id: $07 $63
+- id: 76
+  name: OUT_RODCURRENT_C HIGH TEMP
+  local_id: $07 $64
+- id: 77
+  name: OUT_RODCURRENT_D TOO HIGH
+  local_id: $07 $67
+- id: 78
+  name: OUT_RODCURRENT_D TOO LOW
+  local_id: $07 $66
+- id: 79
+  name: OUT_RODCURRENT_D NO SIGNAL
+  local_id: $07 $68
+- id: 80
+  name: OUT_RODCURRENT_D HIGH TEMP
+  local_id: $07 $69
+- id: 81
+  name: POWER_GND_LOC_3 TOO HIGH (POWER GROUND LEVEL "C" TOO HIGH)
+  local_id: $19 $63
+- id: 82
+  name: POWER_GND_LOC_3 TOO LOW (POWER GROUND LEVEL "C" TOO LOW)
+  local_id: $19 $62
+- id: 83
+  name: POWER_GND_LOC_3
+  local_id: $91 $4C
+- id: 84
+  name: POWER_GND_LOC_3
+  local_id: $91 $4D
+- id: 85
+  name: OUT_CLUTCH_PRESSURE_ODD TOO HIGH
+  local_id: $07 $47
+- id: 86
+  name: OUT_CLUTCH_PRESSURE_ODD TOO LOW
+  local_id: $07 $46
+- id: 87
+  name: OUT_CLUTCH_PRESSURE_ODD NO SIGNAL
+  local_id: $07 $48
+- id: 88
+  name: OUT_CLUTCH_PRESSURE_ODD HIGH TEMP
+  local_id: $07 $49
+- id: 89
+  name: OUT_CLUTCH_PRESSURE_EVEN TOO HIGH
+  local_id: $07 $77
+- id: 90
+  name: OUT_CLUTCH_PRESSURE_EVEN TOO LOW
+  local_id: $07 $76
+- id: 91
+  name: OUT_CLUTCH_PRESSURE_EVEN NO SIGNAL
+  local_id: $07 $78
+- id: 92
+  name: OUT_CLUTCH_PRESSURE_EVEN HIGH TEMP
+  local_id: $07 $79
+- id: 93
+  name: TOO_MANY_HOT_RESETS TOO HIGH
+  local_id: $82 $3A
+- id: 94
+  name: TOO_MANY_HOT_RESETS TOO LOW
+  local_id: $82 $3B
+- id: 95
+  name: TOO_MANY_HOT_RESETS NO SIGNAL
+  local_id: $82 $3C
+- id: 96
+  name: TOO_MANY_HOT_RESETS INVALID SIGNAL (TOO MANY HOT SOFTWARE RESETS)
+  local_id: $19 $73
+- id: 97
+  name: IN_PARKLOCK_POSITION_REDUNDANT TOO HIGH
+  local_id: $17 $90
+- id: 98
+  name: IN_PARKLOCK_POSITION_REDUNDANT TOO LOW
+  local_id: $17 $91
+- id: 99
+  name: IN_PARKLOCK_POSITION_REDUNDANT
+  local_id: $85 $9D
+- id: 100
+  name: IN_PARKLOCK_POSITION_REDUNDANT INVALID SIGNAL (OUT OF BAND)
+  local_id: $17 $92
+- id: 101
+  name: OUT_CLUTCH_LUBE_ODD TOO HIGH
+  local_id: $07 $97
+- id: 102
+  name: OUT_CLUTCH_LUBE_ODD TOO LOW
+  local_id: $07 $96
+- id: 103
+  name: OUT_CLUTCH_LUBE_ODD NO SIGNAL
+  local_id: $07 $98
+- id: 104
+  name: OUT_CLUTCH_LUBE_ODD HIGH TEMP
+  local_id: $07 $99
+- id: 105
+  name: OUT_CLUTCH_LUBE_EVEN TOO HIGH
+  local_id: $27 $15
+- id: 106
+  name: OUT_CLUTCH_LUBE_EVEN TOO LOW
+  local_id: $27 $14
+- id: 107
+  name: OUT_CLUTCH_LUBE_EVEN NO SIGNAL
+  local_id: $27 $16
+- id: 108
+  name: OUT_CLUTCH_LUBE_EVEN HIGH TEMP
+  local_id: $27 $21
+- id: 109
+  name: IN_CLUTCH_TEMPERATURE_ODD TOO HIGH
+  local_id: $27 $41
+- id: 110
+  name: IN_CLUTCH_TEMPERATURE_ODD TOO LOW
+  local_id: $27 $40
+- id: 111
+  name: IN_CLUTCH_TEMPERATURE_ODD NO SIGNAL
+  local_id: $85 $0C
+- id: 112
+  name: IN_CLUTCH_TEMPERATURE_ODD INVALID SIGNAL
+  local_id: $85 $0D
+- id: 113
+  name: IN_COOLER_TEMPERATURE TOO HIGH
+  local_id: $09 $40
+- id: 114
+  name: IN_COOLER_TEMPERATURE TOO LOW
+  local_id: $09 $39
+- id: 115
+  name: IN_COOLER_TEMPERATURE NO SIGNAL
+  local_id: $09 $38
+- id: 116
+  name: IN_COOLER_TEMPERATURE INVALID SIGNAL
+  local_id: $85 $1D
+- id: 117
+  name: IN_CLUTCH_TEMPERATURE_EVEN TOO HIGH
+  local_id: $07 $11
+- id: 118
+  name: IN_CLUTCH_TEMPERATURE_EVEN TOO LOW
+  local_id: $07 $10
+- id: 119
+  name: IN_CLUTCH_TEMPERATURE_EVEN NO SIGNAL
+  local_id: $84 $9C
+- id: 120
+  name: IN_CLUTCH_TEMPERATURE_EVEN INVALID SIGNAL
+  local_id: $84 $9D
+- id: 121
+  name: DUMMY030 TOO HIGH
+  local_id: $83 $0A
+- id: 122
+  name: DUMMY030 TOO LOW
+  local_id: $83 $0B
+- id: 123
+  name: DUMMY030 NO SIGNAL
+  local_id: $83 $0C
+- id: 124
+  name: DUMMY030 INVALID SIGNAL
+  local_id: $83 $0D
+- id: 125
+  name: OUT_REVERSE_DRIVE_RELAY TOO HIGH
+  local_id: $08 $13
+- id: 126
+  name: OUT_REVERSE_DRIVE_RELAY TOO LOW
+  local_id: $08 $12
+- id: 127
+  name: OUT_REVERSE_DRIVE_RELAY NO SIGNAL
+  local_id: $08 $01
+- id: 128
+  name: OUT_REVERSE_DRIVE_RELAY
+  local_id: $90 $4D
+- id: 129
+  name: POWER_GND_LOC_1 TOO HIGH (POWER GROUND LEVEL "A" TOO HIGH)
+  local_id: $19 $51
+- id: 130
+  name: POWER_GND_LOC_1 TOO LOW (POWER GROUND LEVEL "A" TOO LOW)
+  local_id: $19 $50
+- id: 131
+  name: POWER_GND_LOC_1
+  local_id: $91 $2C
+- id: 132
+  name: POWER_GND_LOC_1
+  local_id: $91 $2D
+- id: 133
+  name: POWER_GND_LOC_2 TOO HIGH (POWER GROUND LEVEL "B" TOO HIGH)
+  local_id: $19 $61
+- id: 134
+  name: POWER_GND_LOC_2 TOO LOW (POWER GROUND LEVEL "B" TOO LOW)
+  local_id: $19 $60
+- id: 135
+  name: POWER_GND_LOC_2
+  local_id: $91 $3C
+- id: 136
+  name: POWER_GND_LOC_2
+  local_id: $91 $3D
+- id: 137
+  name: DUMMY034 TOO HIGH
+  local_id: $83 $4A
+- id: 138
+  name: DUMMY034 TOO LOW
+  local_id: $83 $4B
+- id: 139
+  name: DUMMY034 NO SIGNAL
+  local_id: $83 $4C
+- id: 140
+  name: DUMMY034 INVALID SIGNAL
+  local_id: $83 $4D
+- id: 141
+  name: IN_REVERSE_BUTTON TOO HIGH
+  local_id: $08 $55
+- id: 142
+  name: IN_REVERSE_BUTTON TOO LOW
+  local_id: $08 $54
+- id: 143
+  name: IN_REVERSE_BUTTON NO SIGNAL
+  local_id: $18 $52
+- id: 144
+  name: IN_REVERSE_BUTTON INVALID SIGNAL
+  local_id: $08 $53
+- id: 145
+  name: DUMMY036 TOO HIGH
+  local_id: $83 $6A
+- id: 146
+  name: DUMMY036 TOO LOW
+  local_id: $83 $6B
+- id: 147
+  name: DUMMY036 NO SIGNAL
+  local_id: $83 $6C
+- id: 148
+  name: DUMMY036 INVALID SIGNAL
+  local_id: $83 $6D
+- id: 149
+  name: DUMMY037 TOO HIGH
+  local_id: $83 $7A
+- id: 150
+  name: DUMMY037 TOO LOW
+  local_id: $83 $7B
+- id: 151
+  name: DUMMY037 NO SIGNAL
+  local_id: $83 $7C
+- id: 152
+  name: DUMMY037 INVALID SIGNAL
+  local_id: $83 $7D
+- id: 153
+  name: DUMMY038 TOO HIGH
+  local_id: $83 $8A
+- id: 154
+  name: DUMMY038 TOO LOW
+  local_id: $83 $8B
+- id: 155
+  name: DUMMY038 NO SIGNAL
+  local_id: $83 $8C
+- id: 156
+  name: DUMMY038 INVALID SIGNAL
+  local_id: $83 $8D
+- id: 157
+  name: DUMMY039 TOO HIGH
+  local_id: $83 $9A
+- id: 158
+  name: DUMMY039 TOO LOW
+  local_id: $83 $9B
+- id: 159
+  name: DUMMY039 NO SIGNAL
+  local_id: $83 $9C
+- id: 160
+  name: DUMMY039 INVALID SIGNAL
+  local_id: $83 $9D
+- id: 161
+  name: APP_TEMPERATURE_ODD TOO HIGH
+  local_id: $82 $7C
+- id: 162
+  name: APP_TEMPERATURE_ODD TOO LOW
+  local_id: $82 $7D
+- id: 163
+  name: APP_TEMPERATURE_ODD NO SIGNAL (ODD SHAFT TEMPERATURE TOO HIGH)
+  local_id: $19 $22
+- id: 164
+  name: APP_TEMPERATURE_ODD INVALID SIGNAL (ODD SHAFT COOLER TEMPERATURE TOO HIGH)
+  local_id: $19 $23
+- id: 165
+  name: APP_TEMPERATURE_EVEN TOO HIGH
+  local_id: $82 $6C
+- id: 166
+  name: APP_TEMPERATURE_EVEN TOO LOW
+  local_id: $82 $6D
+- id: 167
+  name: APP_TEMPERATURE_EVEN NO SIGNAL (EVEN SHAFT TEMPERATURE TOO HIGH)
+  local_id: $19 $24
+- id: 168
+  name: APP_TEMPERATURE_EVEN INVALID SIGNAL (EVEN SHAFT COOLER TEMPERATURE TOO HIGH)
+  local_id: $19 $25
+- id: 169
+  name: APP_ROD_MECH_ODD TOO HIGH (ODD SHAFT GEARBOX MECHANICAL DRIFT TOO OFTEN)
+  local_id: $19 $08
+- id: 170
+  name: APP_ROD_MECH_ODD TOO LOW
+  local_id: $19 $A1
+- id: 171
+  name: APP_ROD_MECH_ODD NO SIGNAL (ODD SHAFT GEARBOX MECHANICAL DRIFT TOO LONG)
+  local_id: $19 $09
+- id: 172
+  name: APP_ROD_MECH_ODD INVALID SIGNAL
+  local_id: $81 $3D
+- id: 173
+  name: APP_ROD_MECH_EVEN TOO HIGH (EVEN SHAFT GEARBOX MECHANICAL DRIFT TOO OFTEN)
+  local_id: $19 $0B
+- id: 174
+  name: APP_ROD_MECH_EVEN TOO LOW
+  local_id: $19 $A2
+- id: 175
+  name: APP_ROD_MECH_EVEN NO SIGNAL (EVEN SHAFT GEARBOX MECHANICAL DRIFT TOO LONG)
+  local_id: $19 $0C
+- id: 176
+  name: APP_ROD_MECH_EVEN INVALID SIGNAL
+  local_id: $81 $2D
+- id: 177
+  name: APP_CLUTCH_SPEED_EVEN_CONSISTENCY TOO HIGH
+  local_id: $19 $1C
+- id: 178
+  name: APP_CLUTCH_SPEED_EVEN_CONSISTENCY TOO LOW
+  local_id: $80 $4D
+- id: 179
+  name: APP_CLUTCH_SPEED_EVEN_CONSISTENCY NO SIGNAL (EVEN CLUTCH OVERSPEED FAULT)
+  local_id: $19 $10
+- id: 180
+  name: APP_CLUTCH_SPEED_EVEN_CONSISTENCY INVALID SIGNAL (EVEN CLUTCH SPEED CONSISTENCY FAULT)
+  local_id: $19 $11
+- id: 181
+  name: APP_CLUTCH_SPEED_ODD_CONSISTENCY TOO HIGH
+  local_id: $19 $1B
+- id: 182
+  name: APP_CLUTCH_SPEED_ODD_CONSISTENCY TOO LOW
+  local_id: $80 $5D
+- id: 183
+  name: APP_CLUTCH_SPEED_ODD_CONSISTENCY NO SIGNAL (ODD CLUTCH OVERSPEED FAULT)
+  local_id: $19 $0E
+- id: 184
+  name: APP_CLUTCH_SPEED_ODD_CONSISTENCY INVALID SIGNAL (ODD CLUTCH SPEED CONSISTENCY FAULT)
+  local_id: $19 $0F
+- id: 185
+  name: APP_ROD_POS_ODD TOO HIGH (ODD SHAFT ROD 1/3 POSITION FAULT)
+  local_id: $19 $12
+- id: 186
+  name: APP_ROD_POS_ODD TOO LOW (ODD SHAFT ROD 5/7 POSITION FAULT)
+  local_id: $19 $13
+- id: 187
+  name: APP_ROD_POS_ODD NO SIGNAL (ODD SHAFT ROD 1/3 AND 5/7 POSITION FAULTS)
+  local_id: $19 $56
+- id: 188
+  name: APP_ROD_POS_ODD INVALID SIGNAL
+  local_id: $81 $5D
+- id: 189
+  name: APP_ROD_POS_EVEN TOO HIGH (EVEN SHAFT ROD 4/R POSITION FAULT)
+  local_id: $19 $14
+- id: 190
+  name: APP_ROD_POS_EVEN TOO LOW (EVEN SHAFT ROD 2/6 POSITION FAULT)
+  local_id: $19 $15
+- id: 191
+  name: APP_ROD_POS_EVEN NO SIGNAL (EVEN SHAFT ROD 2/6 AND 4/R POSITION FAULTS)
+  local_id: $19 $57
+- id: 192
+  name: APP_ROD_POS_EVEN INVALID SIGNAL
+  local_id: $81 $4D
+- id: 193
+  name: DUMMY058 TOO HIGH
+  local_id: $85 $8A
+- id: 194
+  name: DUMMY058 TOO LOW (TRANSMISSION TORQUE ODD CLUTCH IN NEUTRAL)
+  local_id: $85 $8B
+- id: 195
+  name: DUMMY058 NO SIGNAL (TRANSMISSION TORQUE TARGET TOO HIGH)
+  local_id: $85 $8C
+- id: 196
+  name: DUMMY058 INVALID SIGNAL (TRANSMISSION TORQUE EVEN CLUTCH IN NEUTRAL)
+  local_id: $85 $8D
+- id: 197
+  name: APP_SELECTOR_POS TOO HIGH (GEARBOX SECTION SELECTOR TOO HIGH)
+  local_id: $19 $2A
+- id: 198
+  name: APP_SELECTOR_POS TOO LOW (GEARBOX SECTION SELECTOR TOO LOW)
+  local_id: $19 $2B
+- id: 199
+  name: APP_SELECTOR_POS NO SIGNAL
+  local_id: $81 $6C
+- id: 200
+  name: APP_SELECTOR_POS INVALID SIGNAL
+  local_id: $81 $6D
+- id: 201
+  name: DUMMY060 TOO HIGH
+  local_id: $86 $0A
+- id: 202
+  name: DUMMY060 TOO LOW
+  local_id: $86 $0B
+- id: 203
+  name: DUMMY060 NO SIGNAL
+  local_id: $86 $0C
+- id: 204
+  name: DUMMY060 INVALID SIGNAL
+  local_id: $86 $0D
+- id: 205
+  name: DUMMY061 TOO HIGH
+  local_id: $86 $1A
+- id: 206
+  name: DUMMY061 TOO LOW
+  local_id: $86 $1B
+- id: 207
+  name: DUMMY061 NO SIGNAL
+  local_id: $86 $1C
+- id: 208
+  name: DUMMY061 INVALID SIGNAL
+  local_id: $86 $1D
+- id: 209
+  name: DUMMY062 TOO HIGH
+  local_id: $86 $2A
+- id: 210
+  name: DUMMY062 TOO LOW
+  local_id: $86 $2B
+- id: 211
+  name: DUMMY062 NO SIGNAL
+  local_id: $86 $2C
+- id: 212
+  name: DUMMY062 INVALID SIGNAL
+  local_id: $86 $2D
+- id: 213
+  name: DUMMY063 TOO HIGH
+  local_id: $86 $3A
+- id: 214
+  name: DUMMY063 TOO LOW
+  local_id: $86 $3B
+- id: 215
+  name: DUMMY063 NO SIGNAL
+  local_id: $86 $3C
+- id: 216
+  name: DUMMY063 INVALID SIGNAL
+  local_id: $86 $3D
+- id: 217
+  name: HAL_CALIBRATION TOO HIGH
+  local_id: $84 $2B
+- id: 218
+  name: HAL_CALIBRATION TOO LOW
+  local_id: $84 $2C
+- id: 219
+  name: HAL_CALIBRATION NO SIGNAL
+  local_id: $84 $2D
+- id: 220
+  name: HAL_CALIBRATION INVALID SIGNAL (ELECTRONIC UNIT CALIBRATION FAULT)
+  local_id: $19 $38
+- id: 221
+  name: LEVEL2_RESET TOO HIGH (LEVEL 2 FAULT OCCURED)
+  local_id: $19 $6D
+- id: 222
+  name: LEVEL2_RESET TOO LOW
+  local_id: $88 $5B
+- id: 223
+  name: LEVEL2_RESET NO SIGNAL
+  local_id: $88 $5C
+- id: 224
+  name: LEVEL2_RESET INVALID SIGNAL
+  local_id: $88 $5D
+- id: 225
+  name: IN_ROD_POS_1_REDUNDANT TOO HIGH (REDUNDANT SHIFT POSITION SENSOR "A" HIGH)
+  local_id: $19 $65
+- id: 226
+  name: IN_ROD_POS_1_REDUNDANT TOO LOW (REDUNDANT SHIFT POSITION SENSOR "A" LOW)
+  local_id: $19 $64
+- id: 227
+  name: IN_ROD_POS_1_REDUNDANT INVALID SIGNAL
+  local_id: $86 $2D
+- id: 228
+  name: IN_ROD_POS_1_REDUNDANT NO SIGNAL
+  local_id: $19 $9A
+- id: 229
+  name: IN_ROD_POS_2_REDUNDANT TOO HIGH (REDUNDANT SHIFT POSITION SENSOR "B" HIGH)
+  local_id: $19 $67
+- id: 230
+  name: IN_ROD_POS_2_REDUNDANT TOO LOW (REDUNDANT SHIFT POSITION SENSOR "B" LOW)
+  local_id: $19 $66
+- id: 231
+  name: IN_ROD_POS_2_REDUNDANT NO SIGNAL
+  local_id: $19 $9B
+- id: 232
+  name: IN_ROD_POS_2_REDUNDANT INVALID SIGNAL
+  local_id: $86 $4D
+- id: 233
+  name: IN_ROD_POS_3_REDUNDANT TOO HIGH (REDUNDANT SHIFT POSITION SENSOR "C" HIGH)
+  local_id: $19 $69
+- id: 234
+  name: IN_ROD_POS_3_REDUNDANT TOO LOW (REDUNDANT SHIFT POSITION SENSOR "C" LOW)
+  local_id: $19 $68
+- id: 235
+  name: IN_ROD_POS_3_REDUNDANT NO SIGNAL
+  local_id: $19 $9C
+- id: 236
+  name: IN_ROD_POS_3_REDUNDANT INVALID SIGNAL
+  local_id: $86 $6D
+- id: 237
+  name: POWER_VSNS TOO HIGH (SENSOR SUPPLY VOLTAGE “D” CIRCUIT HIGH)
+  local_id: $19 $31
+- id: 238
+  name: POWER_VSNS TOO LOW (SENSOR SUPPLY VOLTAGE “D” CIRCUIT LOW)
+  local_id: $19 $30
+- id: 239
+  name: POWER_VSNS NO SIGNAL
+  local_id: $92 $1C
+- id: 240
+  name: POWER_VSNS INVALID SIGNAL
+  local_id: $92 $1D
+- id: 241
+  name: IN_ROD_POS_2_CONSISTENCY [CONGRUENCE ERROR]
+  local_id: $19 $41
+- id: 242
+  name: IN_ROD_POS_1_CONSISTENCY [CONGRUENCE ERROR]
+  local_id: $19 $40
+- id: 243
+  name: POWER_6V25 TOO LOW
+  local_id: $91 $1A
+- id: 244
+  name: POWER_6V25 TOO HIGH
+  local_id: $91 $1B
+- id: 245
+  name: POWER_MPWR TOO LOW
+  local_id: $08 $90
+- id: 246
+  name: POWER_MPWR TOO HIGH
+  local_id: $08 $91
+- id: 247
+  name: POWER_MPWR NO SIGNAL (RELAY STUCK ON WITH COMMAND OFF)
+  local_id: $08 $92
+- id: 248
+  name: POWER_MPWR INVALID SIGNAL
+  local_id: $91 $6D
+- id: 249
+  name: POWER_LPWR TOO HIGH
+  local_id: $08 $83
+- id: 250
+  name: POWER_LPWR TOO LOW
+  local_id: $08 $82
+- id: 251
+  name: POWER_LPWR NO SIGNAL
+  local_id: $91 $5C
+- id: 252
+  name: POWER_LPWR INVALID SIGNAL
+  local_id: $91 $5D
+- id: 253
+  name: POWER_SWITCHED TOO LOW
+  local_id: $91 $7A
+- id: 254
+  name: POWER_SWITCHED TOO HIGH
+  local_id: $91 $7B
+- id: 255
+  name: POWER_SWITCHED NO SIGNAL
+  local_id: $91 $7C
+- id: 256
+  name: POWER_SWITCHED INVALID SIGNAL
+  local_id: $91 $7D
+- id: 257
+  name: IN_ROD_POS_4_REDUNDANT TOO HIGH (REDUNDANT SHIFT POSITION SENSOR "D" HIGH)
+  local_id: $19 $6B
+- id: 258
+  name: IN_ROD_POS_4_REDUNDANT TOO LOW (REDUNDANT SHIFT POSITION SENSOR "D" LOW)
+  local_id: $19 $6A
+- id: 259
+  name: IN_ROD_POS_4_REDUNDANT NO SIGNAL
+  local_id: $19 $9D
+- id: 260
+  name: IN_ROD_POS_4_REDUNDANT INVALID SIGNAL
+  local_id: $86 $8D
+- id: 261
+  name: IN_LAUNCH_BUTTON
+  local_id: $85 $4B
+- id: 262
+  name: IN_LAUNCH_BUTTON
+  local_id: $85 $4C
+- id: 263
+  name: IN_LAUNCH_BUTTON NO SIGNAL (INPUT LAUNCH BUTTON SWITCH CIRCUIT)
+  local_id: $19 $4C
+- id: 264
+  name: IN_LAUNCH_BUTTON
+  local_id: $85 $4D
+- id: 265
+  name: IN_AUTO_BUTTON
+  local_id: $84 $3B
+- id: 266
+  name: IN_AUTO_BUTTON
+  local_id: $84 $3C
+- id: 267
+  name: IN_AUTO_BUTTON NO SIGNAL
+  local_id: $09 $55
+- id: 268
+  name: IN_AUTO_BUTTON
+  local_id: $84 $3D
+- id: 269
+  name: IN_BRAKE_SWITCH TOO HIGH
+  local_id: $05 $73
+- id: 270
+  name: IN_BRAKE_SWITCH TOO LOW
+  local_id: $05 $72
+- id: 271
+  name: IN_BRAKE_SWITCH NO SIGNAL
+  local_id: $84 $4D
+- id: 272
+  name: IN_BRAKE_SWITCH INVALID SIGNAL
+  local_id: $05 $71
+- id: 273
+  name: L2_SG9A_TOO_HIGH_BRAKING_TORQUE_INSIDE_SPEED_RANGE TOO HIGH
+  local_id: $19 $1D
+- id: 274
+  name: L2_SG9A_TOO_HIGH_BRAKING_TORQUE_INSIDE_SPEED_RANGE TOO LOW
+  local_id: $88 $3B
+- id: 275
+  name: L2_SG9A_TOO_HIGH_BRAKING_TORQUE_INSIDE_SPEED_RANGE NO SIGNAL
+  local_id: $88 $3C
+- id: 276
+  name: L2_SG9A_TOO_HIGH_BRAKING_TORQUE_INSIDE_SPEED_RANGE INVALID SIGNAL
+  local_id: $88 $3D
+- id: 277
+  name: L2_SG9B_TOO_HIGH_BRAKING_TORQUE_OUTSIDE_SPEED_RANGE TOO HIGH
+  local_id: $19 $1E
+- id: 278
+  name: L2_SG9B_TOO_HIGH_BRAKING_TORQUE_OUTSIDE_SPEED_RANGE TOO LOW
+  local_id: $88 $4B
+- id: 279
+  name: L2_SG9B_TOO_HIGH_BRAKING_TORQUE_OUTSIDE_SPEED_RANGE NO SIGNAL
+  local_id: $88 $4C
+- id: 280
+  name: L2_SG9B_TOO_HIGH_BRAKING_TORQUE_OUTSIDE_SPEED_RANGE INVALID SIGNAL
+  local_id: $88 $4D
+- id: 281
+  name: IN_PADDLE_UPDOWN_REDUNDANT TOO HIGH
+  local_id: $08 $28
+- id: 282
+  name: IN_PADDLE_UPDOWN_REDUNDANT TOO LOW
+  local_id: $08 $27
+- id: 283
+  name: IN_PADDLE_UPDOWN_REDUNDANT NO SIGNAL (UP AND DOWN SHIFT RED SWITCH STUCK CONTACT)
+  local_id: $19 $4E
+- id: 284
+  name: IN_PADDLE_UPDOWN_REDUNDANT INVALID SIGNAL
+  local_id: $08 $26
+- id: 285
+  name: DUMMY087 TOO HIGH
+  local_id: $88 $7A
+- id: 286
+  name: DUMMY087 TOO LOW
+  local_id: $88 $7B
+- id: 287
+  name: DUMMY087 NO SIGNAL
+  local_id: $88 $7C
+- id: 288
+  name: DUMMY087 INVALID SIGNAL
+  local_id: $88 $7D
+- id: 289
+  name: IN_EDIFF_PRESSURE TOO HIGH
+  local_id: $08 $4D
+- id: 290
+  name: IN_EDIFF_PRESSURE TOO LOW
+  local_id: $08 $4C
+- id: 291
+  name: IN_EDIFF_PRESSURE NO SIGNAL
+  local_id: $08 $4B
+- id: 292
+  name: IN_EDIFF_PRESSURE INVALID SIGNAL
+  local_id: $85 $2D
+- id: 293
+  name: IN_SYSTEM_PRESSURE TOO HIGH
+  local_id: $09 $35
+- id: 294
+  name: IN_SYSTEM_PRESSURE TOO LOW
+  local_id: $09 $34
+- id: 295
+  name: IN_SYSTEM_PRESSURE NO SIGNAL
+  local_id: $09 $33
+- id: 296
+  name: IN_SYSTEM_PRESSURE INVALID SIGNAL
+  local_id: $87 $0D
+- id: 297
+  name: IN_PARKLOCK_POSITION TOO HIGH
+  local_id: $17 $95
+- id: 298
+  name: IN_PARKLOCK_POSITION TOO LOW
+  local_id: $17 $96
+- id: 299
+  name: IN_PARKLOCK_POSITION
+  local_id: $85 $8D
+- id: 300
+  name: IN_PARKLOCK_POSITION INVALID SIGNAL (OUT OF BAND)
+  local_id: $17 $97
+- id: 301
+  name: IN_SELECTOR_POS TOO HIGH
+  local_id: $09 $86
+- id: 302
+  name: IN_SELECTOR_POS TOO LOW
+  local_id: $09 $85
+- id: 303
+  name: IN_SELECTOR_POS NO SIGNAL
+  local_id: $86 $9C
+- id: 304
+  name: IN_SELECTOR_POS INVALID SIGNAL
+  local_id: $86 $9D
+- id: 305
+  name: DUMMY092 TOO HIGH
+  local_id: $89 $2A
+- id: 306
+  name: DUMMY092 TOO LOW
+  local_id: $89 $2B
+- id: 307
+  name: DUMMY092 NO SIGNAL
+  local_id: $89 $2C
+- id: 308
+  name: DUMMY092 INVALID SIGNAL
+  local_id: $89 $2D
+- id: 309
+  name: DUMMY093 TOO HIGH
+  local_id: $89 $3A
+- id: 310
+  name: DUMMY093 TOO LOW
+  local_id: $89 $3B
+- id: 311
+  name: DUMMY093 NO SIGNAL
+  local_id: $89 $3C
+- id: 312
+  name: DUMMY093 INVALID SIGNAL
+  local_id: $89 $3D
+- id: 313
+  name: OUT_FAULT_LAMP TOO HIGH
+  local_id: $18 $99
+- id: 314
+  name: OUT_FAULT_LAMP TOO LOW
+  local_id: $18 $98
+- id: 315
+  name: OUT_FAULT_LAMP
+  local_id: $89 $8C
+- id: 316
+  name: OUT_FAULT_LAMP
+  local_id: $89 $8D
+- id: 317
+  name: OUT_SYSTEM_PRESSURE TOO HIGH
+  local_id: $09 $43
+- id: 318
+  name: OUT_SYSTEM_PRESSURE TOO LOW
+  local_id: $09 $42
+- id: 319
+  name: OUT_SYSTEM_PRESSURE NO SIGNAL
+  local_id: $09 $48
+- id: 320
+  name: OUT_SYSTEM_PRESSURE HIGH TEMP
+  local_id: $09 $46
+- id: 321
+  name: OUT_LOW_PRESSURE_BYPASS TOO HIGH
+  local_id: $18 $45
+- id: 322
+  name: OUT_LOW_PRESSURE_BYPASS TOO LOW
+  local_id: $18 $44
+- id: 323
+  name: OUT_LOW_PRESSURE_BYPASS NO SIGNAL
+  local_id: $18 $43
+- id: 324
+  name: OUT_LOW_PRESSURE_BYPASS INVALID SIGNAL
+  local_id: $90 $1D
+- id: 325
+  name: OUT_EDIFF_PRESSURE TOO HIGH
+  local_id: $27 $24
+- id: 326
+  name: OUT_EDIFF_PRESSURE TOO LOW
+  local_id: $27 $23
+- id: 327
+  name: OUT_EDIFF_PRESSURE NO SIGNAL
+  local_id: $27 $25
+- id: 328
+  name: OUT_EDIFF_PRESSURE HIGH TEMP
+  local_id: $27 $26
+- id: 329
+  name: OUT_HYDRAULIC_PARKLOCK TOO HIGH
+  local_id: $18 $01
+- id: 330
+  name: OUT_HYDRAULIC_PARKLOCK TOO LOW
+  local_id: $18 $00
+- id: 331
+  name: OUT_HYDRAULIC_PARKLOCK NO SIGNAL
+  local_id: $18 $02
+- id: 332
+  name: OUT_HYDRAULIC_PARKLOCK
+  local_id: $89 $9D
+- id: 333
+  name: OUT_ELECTRIC_PARKLOCK TOO HIGH
+  local_id: $09 $31
+- id: 334
+  name: OUT_ELECTRIC_PARKLOCK TOO LOW
+  local_id: $09 $30
+- id: 335
+  name: OUT_ELECTRIC_PARKLOCK NO SIGNAL
+  local_id: $09 $29
+- id: 336
+  name: OUT_ELECTRIC_PARKLOCK
+  local_id: $89 $6D
+- id: 337
+  name: OUT_MPWR_RELAY TOO HIGH
+  local_id: $08 $87
+- id: 338
+  name: OUT_MPWR_RELAY TOO LOW
+  local_id: $08 $86
+- id: 339
+  name: OUT_MPWR_RELAY NO SIGNAL
+  local_id: $08 $85
+- id: 340
+  name: OUT_MPWR_RELAY INVALID SIGNAL
+  local_id: $90 $2D
+- id: 341
+  name: OUT_CLUTCH_RSP_ODD TOO HIGH
+  local_id: $09 $63
+- id: 342
+  name: OUT_CLUTCH_RSP_ODD TOO LOW
+  local_id: $09 $62
+- id: 343
+  name: OUT_CLUTCH_RSP_ODD NO SIGNAL
+  local_id: $09 $60
+- id: 344
+  name: OUT_CLUTCH_RSP_ODD INVALID SIGNAL
+  local_id: $89 $2D
+- id: 345
+  name: OUT_CLUTCH_RSP_EVEN TOO HIGH
+  local_id: $09 $67
+- id: 346
+  name: OUT_CLUTCH_RSP_EVEN TOO LOW
+  local_id: $09 $66
+- id: 347
+  name: OUT_CLUTCH_RSP_EVEN NO SIGNAL
+  local_id: $09 $64
+- id: 348
+  name: OUT_CLUTCH_RSP_EVEN INVALID SIGNAL
+  local_id: $89 $1D
+- id: 349
+  name: OUT_EDIFF_RSP TOO HIGH
+  local_id: $27 $39
+- id: 350
+  name: OUT_EDIFF_RSP TOO LOW
+  local_id: $27 $38
+- id: 351
+  name: OUT_EDIFF_RSP NO SIGNAL
+  local_id: $27 $36
+- id: 352
+  name: OUT_EDIFF_RSP INVALID SIGNAL
+  local_id: $89 $5D
+- id: 353
+  name: OUT_COOLER_FAN/OUT_3RDSTOP_FAN(F150) TOO HIGH (COOLER FAN CIRCUIT HIGH)
+  local_id: $19 $37
+- id: 354
+  name: OUT_COOLER_FAN/OUT_3RDSTOP_FAN(F150) TOO LOW (COOLER FAN CIRCUIT LOW)
+  local_id: $19 $36
+- id: 355
+  name: OUT_COOLER_FAN/OUT_3RDSTOP_FAN(F150) NO SIGNAL (COOLER FAN CIRCUIT)
+  local_id: $19 $35
+- id: 356
+  name: OUT_COOLER_FAN/OUT_3RDSTOP_FAN(F150) INVALID SIGNAL
+  local_id: $89 $3D
+- id: 357
+  name: OUT_SELECTOR_POS TOO HIGH
+  local_id: $07 $72
+- id: 358
+  name: OUT_SELECTOR_POS TOO LOW
+  local_id: $07 $71
+- id: 359
+  name: OUT_SELECTOR_POS NO SIGNAL
+  local_id: $07 $73
+- id: 360
+  name: OUT_SELECTOR_POS INVALID SIGNAL
+  local_id: $90 $9D
+- id: 361
+  name: OUT_ENGINE_START_RELAY TOO HIGH (ENGINE START RELAY CIRCUIT HIGH)
+  local_id: $19 $72
+- id: 362
+  name: OUT_ENGINE_START_RELAY TOO LOW (ENGINE START RELAY CIRCUIT LOW)
+  local_id: $19 $71
+- id: 363
+  name: OUT_ENGINE_START_RELAY
+  local_id: $89 $7C
+- id: 364
+  name: OUT_ENGINE_START_RELAY
+  local_id: $89 $7D
+- id: 365
+  name: OUT_KEYLOCK TOO HIGH
+  local_id: $17 $42
+- id: 366
+  name: OUT_KEYLOCK TOO LOW
+  local_id: $17 $41
+- id: 367
+  name: OUT_KEYLOCK NO SIGNAL
+  local_id: $18 $03
+- id: 368
+  name: OUT_KEYLOCK HIGH TEMP
+  local_id: $18 $06
+- id: 369
+  name: APP_THERMAL_PROTECTION_ODD TOO HIGH
+  local_id: $82 $9C
+- id: 370
+  name: APP_THERMAL_PROTECTION_ODD TOO LOW
+  local_id: $82 $9D
+- id: 371
+  name: APP_THERMAL_PROTECTION_ODD NO SIGNAL (ODD CLUTCH THERMAL PROTECTION TOO HIGH)
+  local_id: $19 $26
+- id: 372
+  name: APP_THERMAL_PROTECTION_ODD INVALID SIGNAL (ODD CLUTCH THERMAL PROTECTION RISING TOO FAST)
+  local_id: $19 $27
+- id: 373
+  name: APP_THERMAL_PROTECTION_EVEN TOO HIGH
+  local_id: $82 $8C
+- id: 374
+  name: APP_THERMAL_PROTECTION_EVEN TOO LOW
+  local_id: $82 $8D
+- id: 375
+  name: APP_THERMAL_PROTECTION_EVEN NO SIGNAL (EVEN CLUTCH THERMAL PROTECTION TOO HIGH)
+  local_id: $19 $28
+- id: 376
+  name: APP_THERMAL_PROTECTION_EVEN INVALID SIGNAL (EVEN CLUTCH THERMAL PROTECTION RISING TOO FAST)
+  local_id: $19 $29
+- id: 377
+  name: APP_ENGINE_SPEED_CONSISTENCY TOO HIGH
+  local_id: $80 $9B
+- id: 378
+  name: APP_ENGINE_SPEED_CONSISTENCY TOO LOW (TRANSMISSION ENGINE SPEED CONSISTENCY FAULT)
+  local_id: $19 $39
+- id: 379
+  name: APP_ENGINE_SPEED_CONSISTENCY NO SIGNAL
+  local_id: $80 $9C
+- id: 380
+  name: APP_ENGINE_SPEED_CONSISTENCY INVALID SIGNAL
+  local_id: $80 $9D
+- id: 381
+  name: APP_OUTPUT_SPEED_CONSISTENCY TOO HIGH
+  local_id: $81 $0B
+- id: 382
+  name: APP_OUTPUT_SPEED_CONSISTENCY TOO LOW (TRANSMISSION OUTPUT SPEED CONSISTENCY FAULT)
+  local_id: $19 $3A
+- id: 383
+  name: APP_OUTPUT_SPEED_CONSISTENCY NO SIGNAL
+  local_id: $81 $0C
+- id: 384
+  name: APP_OUTPUT_SPEED_CONSISTENCY INVALID SIGNAL
+  local_id: $81 $0D
+- id: 385
+  name: L2_SG03_ILLEGAL_DRIVE_DIRECTION_FOR_LAUNCH TOO HIGH (ILLEGAL DRIVE DIRECTION FOR LAUNCH)
+  local_id: $19 $3B
+- id: 386
+  name: L2_SG03_ILLEGAL_DRIVE_DIRECTION_FOR_LAUNCH TOO LOW
+  local_id: $87 $4B
+- id: 387
+  name: L2_SG03_ILLEGAL_DRIVE_DIRECTION_FOR_LAUNCH NO SIGNAL
+  local_id: $87 $4C
+- id: 388
+  name: L2_SG03_ILLEGAL_DRIVE_DIRECTION_FOR_LAUNCH INVALID SIGNAL
+  local_id: $87 $4D
+- id: 389
+  name: L2_SG4A_ILLEGAL_DRIVE_DIRECTION_FOR_REVERSE_GEAR TOO HIGH (ILLEGAL DRIVE DIRECTION FOR REVERSE GEAR)
+  local_id: $19 $3C
+- id: 390
+  name: L2_SG4A_ILLEGAL_DRIVE_DIRECTION_FOR_REVERSE_GEAR TOO LOW
+  local_id: $88 $2B
+- id: 391
+  name: L2_SG4A_ILLEGAL_DRIVE_DIRECTION_FOR_REVERSE_GEAR NO SIGNAL
+  local_id: $88 $2C
+- id: 392
+  name: L2_SG4A_ILLEGAL_DRIVE_DIRECTION_FOR_REVERSE_GEAR INVALID SIGNAL
+  local_id: $88 $2D
+- id: 393
+  name: L2_SG06_ILLEGAL_LAUNCH TOO HIGH (ILLEGAL LAUNCH)
+  local_id: $19 $1A
+- id: 394
+  name: L2_SG06_ILLEGAL_LAUNCH TOO LOW
+  local_id: $87 $5B
+- id: 395
+  name: L2_SG06_ILLEGAL_LAUNCH NO SIGNAL
+  local_id: $87 $5C
+- id: 396
+  name: L2_SG06_ILLEGAL_LAUNCH INVALID SIGNAL
+  local_id: $87 $5D
+- id: 397
+  name: DUMMY116 TOO HIGH
+  local_id: $11 $6A
+- id: 398
+  name: DUMMY116 TOO LOW
+  local_id: $11 $6B
+- id: 399
+  name: DUMMY116 NO SIGNAL
+  local_id: $11 $6C
+- id: 400
+  name: DUMMY116 INVALID SIGNAL
+  local_id: $11 $6D
+- id: 401
+  name: CANDRV_VEHCAN TOO HIGH
+  local_id: $84 $0D
+- id: 402
+  name: CANDRV_VEHCAN TOO LOW
+  local_id: $C0 $03
+- id: 403
+  name: CANDRV_VEHCAN NO SIGNAL
+  local_id: $C0 $09
+- id: 404
+  name: CANDRV_VEHCAN INVALID SIGNAL
+  local_id: $C0 $01
+- id: 405
+  name: DUMMY119 TOO HIGH
+  local_id: $11 $9A
+- id: 406
+  name: DUMMY119 TOO LOW
+  local_id: $11 $9B
+- id: 407
+  name: DUMMY119 NO SIGNAL
+  local_id: $11 $9C
+- id: 408
+  name: DUMMY119 INVALID SIGNAL
+  local_id: $11 $9D
+- id: 409
+  name: VEHCAN_NODE_NBC TOO HIGH
+  local_id: $92 $6C
+- id: 410
+  name: VEHCAN_NODE_NBC TOO LOW
+  local_id: $92 $6D
+- id: 411
+  name: VEHCAN_NODE_NBC NO SIGNAL (LOST SOME COMMUNICATION WITH NBC)
+  local_id: $D9 $42
+- id: 412
+  name: VEHCAN_NODE_NBC INVALID SIGNAL (LOST ALL COMMUNICATION WITH NBC)
+  local_id: $D9 $43
+- id: 413
+  name: VEHCAN_NODE_NCMA TOO HIGH
+  local_id: $92 $7C
+- id: 414
+  name: VEHCAN_NODE_NCMA TOO LOW
+  local_id: $92 $7D
+- id: 415
+  name: VEHCAN_NODE_NCMA NO SIGNAL (LOST SOME COMMUNICATION WITH NCM)
+  local_id: $D9 $44
+- id: 416
+  name: VEHCAN_NODE_NCMA INVALID SIGNAL (LOST ALL COMMUNICATION WITH NCM)
+  local_id: $D9 $45
+- id: 417
+  name: VEHCAN_NODE_NFR TOO HIGH
+  local_id: $92 $8C
+- id: 418
+  name: VEHCAN_NODE_NFR TOO LOW
+  local_id: $92 $8D
+- id: 419
+  name: VEHCAN_NODE_NFR NO SIGNAL (LOST SOME COMMUNICATION WITH NFR)
+  local_id: $D9 $46
+- id: 420
+  name: VEHCAN_NODE_NFR INVALID SIGNAL (LOST ALL COMMUNICATION WITH NFR)
+  local_id: $D9 $47
+- id: 421
+  name: VEHCAN_NODE_NYL TOO HIGH
+  local_id: $92 $9C
+- id: 422
+  name: VEHCAN_NODE_NYL TOO LOW
+  local_id: $92 $9D
+- id: 423
+  name: VEHCAN_NODE_NYL NO SIGNAL (LOST SOME COMMUNICATION WITH NYL)
+  local_id: $D9 $48
+- id: 424
+  name: VEHCAN_NODE_NYL INVALID SIGNAL (LOST ALL COMMUNICATION WITH NYL)
+  local_id: $D9 $49
+- id: 425
+  name: VEHCAN_MSG_MOT1 TOO HIGH
+  local_id: $92 $4B
+- id: 426
+  name: VEHCAN_MSG_MOT1 TOO LOW
+  local_id: $D9 $4E
+- id: 427
+  name: VEHCAN_MSG_MOT1 NO SIGNAL
+  local_id: $92 $4D
+- id: 428
+  name: VEHCAN_MSG_MOT1 INVALID SIGNAL
+  local_id: $D9 $4D
+- id: 429
+  name: DUMMY125 TOO HIGH
+  local_id: $12 $5A
+- id: 430
+  name: DUMMY125 TOO LOW
+  local_id: $12 $5B
+- id: 431
+  name: DUMMY125 NO SIGNAL
+  local_id: $12 $5C
+- id: 432
+  name: DUMMY125 INVALID SIGNAL
+  local_id: $12 $5D
+- id: 433
+  name: DUMMY126 TOO HIGH
+  local_id: $12 $6A
+- id: 434
+  name: DUMMY126 TOO LOW
+  local_id: $12 $6B
+- id: 435
+  name: DUMMY126 NO SIGNAL
+  local_id: $12 $6C
+- id: 436
+  name: DUMMY126 INVALID SIGNAL
+  local_id: $12 $6D
+- id: 437
+  name: DUMMY127 TOO HIGH
+  local_id: $12 $7A
+- id: 438
+  name: DUMMY127 TOO LOW
+  local_id: $12 $7B
+- id: 439
+  name: DUMMY127 NO SIGNAL
+  local_id: $12 $7C
+- id: 440
+  name: DUMMY127 INVALID SIGNAL
+  local_id: $12 $7D
+- id: 441
+  name: DUMMY128 TOO HIGH
+  local_id: $12 $8A
+- id: 442
+  name: DUMMY128 TOO LOW
+  local_id: $12 $8B
+- id: 443
+  name: DUMMY128 NO SIGNAL
+  local_id: $12 $8C
+- id: 444
+  name: DUMMY128 INVALID SIGNAL
+  local_id: $12 $8D
+- id: 445
+  name: DUMMY129 TOO HIGH
+  local_id: $12 $9A
+- id: 446
+  name: DUMMY129 TOO LOW
+  local_id: $12 $9B
+- id: 447
+  name: DUMMY129 NO SIGNAL
+  local_id: $12 $9C
+- id: 448
+  name: DUMMY129 INVALID SIGNAL
+  local_id: $12 $9D
+- id: 449
+  name: VEHCAN_MSG_ASR2 TOO HIGH
+  local_id: $92 $3C
+- id: 450
+  name: VEHCAN_MSG_ASR2 TOO LOW
+  local_id: $92 $3D
+- id: 451
+  name: VEHCAN_MSG_ASR2 NO SIGNAL (LOST ASR2 MESSAGE COMMUNICATION)
+  local_id: $D9 $9C
+- id: 452
+  name: VEHCAN_MSG_ASR2 INVALID SIGNAL (INVALID ASR2 MESSAGE CONTENT)
+  local_id: $D9 $9D
+- id: 453
+  name: VEHCAN_MSG_YRSDATA TOO HIGH
+  local_id: $92 $5B
+- id: 454
+  name: VEHCAN_MSG_YRSDATA TOO LOW
+  local_id: $92 $5C
+- id: 455
+  name: VEHCAN_MSG_YRSDATA NO SIGNAL
+  local_id: $92 $5D
+- id: 456
+  name: VEHCAN_MSG_YRSDATA INVALID SIGNAL
+  local_id: $D9 $4F
+- id: 457
+  name: DUMMY132 TOO HIGH
+  local_id: $13 $2A
+- id: 458
+  name: DUMMY132 TOO LOW
+  local_id: $13 $2B
+- id: 459
+  name: DUMMY132 NO SIGNAL
+  local_id: $13 $2C
+- id: 460
+  name: DUMMY132 INVALID SIGNAL
+  local_id: $13 $2D
+- id: 461
+  name: DUMMY133 TOO HIGH
+  local_id: $13 $3A
+- id: 462
+  name: DUMMY133 TOO LOW
+  local_id: $13 $3B
+- id: 463
+  name: DUMMY133 NO SIGNAL
+  local_id: $13 $3C
+- id: 464
+  name: DUMMY133 INVALID SIGNAL
+  local_id: $13 $3D
+- id: 465
+  name: DUMMY134 TOO HIGH
+  local_id: $13 $4A
+- id: 466
+  name: DUMMY134 TOO LOW
+  local_id: $13 $4B
+- id: 467
+  name: DUMMY134 NO SIGNAL
+  local_id: $13 $4C
+- id: 468
+  name: DUMMY134 INVALID SIGNAL
+  local_id: $13 $4D
+- id: 469
+  name: APP_EDIFF_THERMAL_PROTECTION TOO HIGH (EDIFF OVER TEMPERATURE)
+  local_id: $19 $96
+- id: 470
+  name: APP_EDIFF_THERMAL_PROTECTION TOO LOW
+  local_id: $83 $0B
+- id: 471
+  name: APP_EDIFF_THERMAL_PROTECTION NO SIGNAL
+  local_id: $83 $0C
+- id: 472
+  name: APP_EDIFF_THERMAL_PROTECTION INVALID SIGNAL
+  local_id: $83 $0D
+- id: 473
+  name: VEHCAN_MSG_ASR3 TOO HIGH
+  local_id: $83 $6C
+- id: 474
+  name: VEHCAN_MSG_ASR3 TOO LOW
+  local_id: $83 $6D
+- id: 475
+  name: VEHCAN_MSG_ASR3 NO SIGNAL (LOST ASR3 MESSAGE COMMUNICATION)
+  local_id: $D9 $95
+- id: 476
+  name: VEHCAN_MSG_ASR3 INVALID SIGNAL (INVALID ASR3 MESSAGE CONTENT)
+  local_id: $D9 $9B
+- id: 477
+  name: APP_SYNCHRO_1ST TOO HIGH (1ST GEAR CONTROL FAULT CAN'T REACH)
+  local_id: $19 $74
+- id: 478
+  name: APP_SYNCHRO_1ST TOO LOW (1ST GEAR CONTROL FAULT CAN'T LEAVE)
+  local_id: $19 $75
+- id: 479
+  name: APP_SYNCHRO_1ST NO SIGNAL (1ST GEAR CONTROL FAULT BLOCKED)
+  local_id: $19 $76
+- id: 480
+  name: APP_SYNCHRO_1ST INVALID SIGNAL
+  local_id: $81 $7D
+- id: 481
+  name: APP_SYNCHRO_2ND TOO HIGH (2ND GEAR CONTROL FAULT CAN'T REACH)
+  local_id: $19 $77
+- id: 482
+  name: APP_SYNCHRO_2ND TOO LOW (2ND GEAR CONTROL FAULT CAN'T LEAVE)
+  local_id: $19 $78
+- id: 483
+  name: APP_SYNCHRO_2ND NO SIGNAL (2ND GEAR CONTROL FAULT BLOCKED)
+  local_id: $19 $79
+- id: 484
+  name: APP_SYNCHRO_2ND INVALID SIGNAL
+  local_id: $81 $8D
+- id: 485
+  name: APP_SYNCHRO_3RD TOO HIGH (3RD GEAR CONTROL FAULT CAN'T REACH)
+  local_id: $19 $7A
+- id: 486
+  name: APP_SYNCHRO_3RD TOO LOW (3RD GEAR CONTROL FAULT CAN'T LEAVE)
+  local_id: $19 $7B
+- id: 487
+  name: APP_SYNCHRO_3RD NO SIGNAL (3RD GEAR CONTROL FAULT BLOCKED)
+  local_id: $19 $7C
+- id: 488
+  name: APP_SYNCHRO_3RD INVALID SIGNAL
+  local_id: $81 $9D
+- id: 489
+  name: APP_SYNCHRO_4TH TOO HIGH (4TH GEAR CONTROL FAULT CAN'T REACH)
+  local_id: $19 $7D
+- id: 490
+  name: APP_SYNCHRO_4TH TOO LOW (4TH GEAR CONTROL FAULT CAN'T LEAVE)
+  local_id: $19 $7E
+- id: 491
+  name: APP_SYNCHRO_4TH NO SIGNAL (4TH GEAR CONTROL FAULT BLOCKED)
+  local_id: $19 $7F
+- id: 492
+  name: APP_SYNCHRO_4TH INVALID SIGNAL
+  local_id: $82 $0D
+- id: 493
+  name: APP_SYNCHRO_5TH TOO HIGH (5TH GEAR CONTROL FAULT CAN'T REACH)
+  local_id: $19 $80
+- id: 494
+  name: APP_SYNCHRO_5TH TOO LOW (5TH GEAR CONTROL FAULT CAN'T LEAVE)
+  local_id: $19 $81
+- id: 495
+  name: APP_SYNCHRO_5TH NO SIGNAL (5TH GEAR CONTROL FAULT BLOCKED)
+  local_id: $19 $82
+- id: 496
+  name: APP_SYNCHRO_5TH INVALID SIGNAL
+  local_id: $82 $1D
+- id: 497
+  name: APP_SYNCHRO_6TH TOO HIGH (6TH GEAR CONTROL FAULT CAN'T REACH)
+  local_id: $19 $83
+- id: 498
+  name: APP_SYNCHRO_6TH TOO LOW (6TH GEAR CONTROL FAULT CAN'T LEAVE)
+  local_id: $19 $84
+- id: 499
+  name: APP_SYNCHRO_6TH NO SIGNAL (6TH GEAR CONTROL FAULT BLOCKED)
+  local_id: $19 $85
+- id: 500
+  name: APP_SYNCHRO_6TH INVALID SIGNAL
+  local_id: $82 $2D
+- id: 501
+  name: APP_SYNCHRO_7TH TOO HIGH (7TH GEAR CONTROL FAULT CAN'T REACH)
+  local_id: $19 $86
+- id: 502
+  name: APP_SYNCHRO_7TH TOO LOW (7TH GEAR CONTROL FAULT CAN'T LEAVE)
+  local_id: $19 $87
+- id: 503
+  name: APP_SYNCHRO_7TH NO SIGNAL (7TH GEAR CONTROL FAULT BLOCKED)
+  local_id: $19 $88
+- id: 504
+  name: APP_SYNCHRO_7TH INVALID SIGNAL
+  local_id: $82 $3D
+- id: 505
+  name: APP_SYNCHRO_REV TOO HIGH (REV GEAR CONTROL FAULT CAN'T REACH)
+  local_id: $19 $89
+- id: 506
+  name: APP_SYNCHRO_REV TOO LOW (REV GEAR CONTROL FAULT CAN'T LEAVE)
+  local_id: $19 $8A
+- id: 507
+  name: APP_SYNCHRO_REV NO SIGNAL (REV GEAR CONTROL FAULT BLOCKED)
+  local_id: $19 $8B
+- id: 508
+  name: APP_SYNCHRO_REV INVALID SIGNAL
+  local_id: $82 $4D
+- id: 509
+  name: L2_SG13_ILLEGAL_DISENGAGEMENT_OF_PARKLOCK TOO HIGH
+  local_id: $87 $7B
+- id: 510
+  name: L2_SG13_ILLEGAL_DISENGAGEMENT_OF_PARKLOCK TOO LOW
+  local_id: $87 $7C
+- id: 511
+  name: L2_SG13_ILLEGAL_DISENGAGEMENT_OF_PARKLOCK NO SIGNAL
+  local_id: $87 $7D
+- id: 512
+  name: L2_SG13_ILLEGAL_DISENGAGEMENT_OF_PARKLOCK INVALID SIGNAL (ILLEGAL DISENGAGE OF PARKING LOCK)
+  local_id: $19 $52
+- id: 513
+  name: L2_SG14_PARKLOCK_IS_NOT_ENGAGING TOO HIGH
+  local_id: $87 $8B
+- id: 514
+  name: L2_SG14_PARKLOCK_IS_NOT_ENGAGING TOO LOW
+  local_id: $87 $8C
+- id: 515
+  name: L2_SG14_PARKLOCK_IS_NOT_ENGAGING NO SIGNAL
+  local_id: $87 $8D
+- id: 516
+  name: L2_SG14_PARKLOCK_IS_NOT_ENGAGING INVALID SIGNAL (PARKING LOCK IS NOT ENGAGING)
+  local_id: $19 $53
+- id: 517
+  name: L2_SG16_ILLEGAL_ENGAGEMENT_OF_PARKLOCK TOO HIGH
+  local_id: $87 $9B
+- id: 518
+  name: L2_SG16_ILLEGAL_ENGAGEMENT_OF_PARKLOCK TOO LOW
+  local_id: $87 $9C
+- id: 519
+  name: L2_SG16_ILLEGAL_ENGAGEMENT_OF_PARKLOCK NO SIGNAL
+  local_id: $87 $9D
+- id: 520
+  name: L2_SG16_ILLEGAL_ENGAGEMENT_OF_PARKLOCK INVALID SIGNAL (ILLEGAL ENGAGE OF PARKING LOCK)
+  local_id: $19 $54
+- id: 521
+  name: L2_SG19_ILLEGAL_INFO_ON_DISPLAY TOO HIGH
+  local_id: $88 $0B
+- id: 522
+  name: L2_SG19_ILLEGAL_INFO_ON_DISPLAY TOO LOW
+  local_id: $88 $0C
+- id: 523
+  name: L2_SG19_ILLEGAL_INFO_ON_DISPLAY NO SIGNAL
+  local_id: $88 $0D
+- id: 524
+  name: L2_SG19_ILLEGAL_INFO_ON_DISPLAY INVALID SIGNAL (ILLEGAL INFO ON DISPLAY)
+  local_id: $19 $55
+- id: 525
+  name: VEHCAN_NODE_NAS TOO HIGH
+  local_id: $83 $7C
+- id: 526
+  name: VEHCAN_NODE_NAS TOO LOW
+  local_id: $83 $7D
+- id: 527
+  name: VEHCAN_NODE_NAS NO SIGNAL (LOST SOME COMMUNICATION WITH NAS)
+  local_id: $D9 $93
+- id: 528
+  name: VEHCAN_NODE_NAS INVALID SIGNAL (LOST ALL COMMUNICATION WITH NAS)
+  local_id: $D9 $94
+- id: 529
+  name: APP_EDIFF_PRESSURE TOO HIGH
+  local_id: $19 $97
+- id: 530
+  name: APP_EDIFF_PRESSURE TOO LOW
+  local_id: $19 $98
+- id: 531
+  name: APP_EDIFF_PRESSURE NO SIGNAL (EDIFF VALVE STUCK)
+  local_id: $19 $99
+- id: 532
+  name: APP_EDIFF_PRESSURE INVALID SIGNAL
+  local_id: $80 $7D
+- id: 533
+  name: APP_PARKLOCK NO SIGNAL (DISENGAGE ERROR)
+  local_id: $19 $A8
+- id: 534
+  name: APP_PARKLOCK TOO LOW (SENSOR BELOW THRESHOLD)
+  local_id: $19 $A9
+- id: 535
+  name: APP_PARKLOCK TOO HIGH (SENSOR OVER THRESHOLD)
+  local_id: $19 $AA
+- id: 536
+  name: APP_PARKLOCK INVALID SIGNAL (CONGRUENCE ERROR)
+  local_id: $19 $6C
+- id: 537
+  name: L2_SG25_DOUBLE_GEAR_ENGAGEMENT TOO HIGH
+  local_id: $19 $9E
+- id: 538
+  name: L2_SG25_DOUBLE_GEAR_ENGAGEMENT TOO LOW
+  local_id: $19 $9F
+- id: 539
+  name: L2_SG25_DOUBLE_GEAR_ENGAGEMENT NO SIGNAL
+  local_id: $88 $1C
+- id: 540
+  name: L2_SG25_DOUBLE_GEAR_ENGAGEMENT INVALID SIGNAL
+  local_id: $88 $1D
+- id: 541
+  name: APP_COMPLEMENT_ROD_MOVE TOO HIGH (ODD COMPLEMENT ROD MOVE FAULT)
+  local_id: $19 $91
+- id: 542
+  name: APP_COMPLEMENT_ROD_MOVE TOO LOW (EVEN COMPLEMENT ROD MOVE FAULT)
+  local_id: $19 $92
+- id: 543
+  name: APP_COMPLEMENT_ROD_MOVE NO SIGNAL
+  local_id: $83 $1C
+- id: 544
+  name: APP_COMPLEMENT_ROD_MOVE INVALID SIGNAL
+  local_id: $83 $1D
+- id: 545
+  name: L2_SG01_ENGINE_TORQUE TOO HIGH (ENGINE TORQUE CONTROL FAULT)
+  local_id: $19 $1F
+- id: 546
+  name: L2_SG01_ENGINE_TORQUE TOO LOW
+  local_id: $87 $3B
+- id: 547
+  name: L2_SG01_ENGINE_TORQUE NO SIGNAL
+  local_id: $87 $3C
+- id: 548
+  name: L2_SG01_ENGINE_TORQUE INVALID SIGNAL
+  local_id: $87 $3D
+- id: 549
+  name: APP_SYSTEM_PRESSURE TOO HIGH (SYSTEM PRESSURE CONTROL TOO HIGH)
+  local_id: $19 $2C
+- id: 550
+  name: APP_SYSTEM_PRESSURE TOO LOW (SYSTEM PRESSURE CONTROL TOO LOW)
+  local_id: $19 $2D
+- id: 551
+  name: APP_SYSTEM_PRESSURE NO SIGNAL
+  local_id: $09 $44
+- id: 552
+  name: APP_SYSTEM_PRESSURE INVALID SIGNAL (SYSTEM PRESSURE CONTROL DRIFT)
+  local_id: $19 $2E
+- id: 553
+  name: APP_CLUTCH_PRESSURE_ODD TOO HIGH (ODD SHAFT PRESSURE CONTROL TOO HIGH)
+  local_id: $19 $02
+- id: 554
+  name: APP_CLUTCH_PRESSURE_ODD TOO LOW (ODD SHAFT PRESSURE CONTROL TOO LOW)
+  local_id: $19 $03
+- id: 555
+  name: APP_CLUTCH_PRESSURE_ODD NO SIGNAL
+  local_id: $80 $1D
+- id: 556
+  name: APP_CLUTCH_PRESSURE_ODD INVALID SIGNAL (ODD SHAFT PRESSURE CONTROL INVALID SIGNAL)
+  local_id: $19 $04
+- id: 557
+  name: APP_CLUTCH_PRESSURE_EVEN TOO HIGH (EVEN SHAFT PRESSURE CONTROL TOO HIGH)
+  local_id: $19 $05
+- id: 558
+  name: APP_CLUTCH_PRESSURE_EVEN TOO LOW (EVEN SHAFT PRESSURE CONTROL TOO LOW)
+  local_id: $19 $06
+- id: 559
+  name: APP_CLUTCH_PRESSURE_EVEN NO SIGNAL
+  local_id: $80 $0D
+- id: 560
+  name: APP_CLUTCH_PRESSURE_EVEN INVALID SIGNAL (EVEN SHAFT PRESSURE CONTROL INVALID SIGNAL)
+  local_id: $19 $07
+- id: 561
+  name: APP_CLUTCH_RSP_ODD TOO HIGH
+  local_id: $80 $3B
+- id: 562
+  name: APP_CLUTCH_RSP_ODD TOO LOW
+  local_id: $80 $3C
+- id: 563
+  name: APP_CLUTCH_RSP_ODD NO SIGNAL
+  local_id: $80 $3D
+- id: 564
+  name: APP_CLUTCH_RSP_ODD INVALID SIGNAL (ODD CLUTCH REDUNDANT SHUTOFF VALVE FAULT)
+  local_id: $19 $32
+- id: 565
+  name: APP_CLUTCH_RSP_EVEN TOO HIGH
+  local_id: $80 $2B
+- id: 566
+  name: APP_CLUTCH_RSP_EVEN TOO LOW
+  local_id: $80 $2C
+- id: 567
+  name: APP_CLUTCH_RSP_EVEN NO SIGNAL
+  local_id: $80 $2D
+- id: 568
+  name: APP_CLUTCH_RSP_EVEN INVALID SIGNAL (EVEN CLUTCH REDUNDANT SHUTOFF VALVE FAULT)
+  local_id: $19 $33
+- id: 569
+  name: L2_SG10_BLOCKED_REAR_AXLE TOO HIGH (REAR BLOCKED AXLE FAULT - LOSS OF DRIVE)
+  local_id: $19 $34
+- id: 570
+  name: L2_SG10_BLOCKED_REAR_AXLE TOO LOW (REAR BLOCKED AXLE RISK DURING SHIFT)
+  local_id: $19 $8E
+- id: 571
+  name: L2_SG10_BLOCKED_REAR_AXLE NO SIGNAL
+  local_id: $87 $6C
+- id: 572
+  name: L2_SG10_BLOCKED_REAR_AXLE INVALID SIGNAL
+  local_id: $87 $6D
+- id: 573
+  name: APP_EDIFF_PRESSURE_SENSOR_DRIFT TOO HIGH
+  local_id: $80 $8B
+- id: 574
+  name: APP_EDIFF_PRESSURE_SENSOR_DRIFT TOO LOW
+  local_id: $80 $8C
+- id: 575
+  name: APP_EDIFF_PRESSURE_SENSOR_DRIFT NO SIGNAL
+  local_id: $80 $8D
+- id: 576
+  name: APP_EDIFF_PRESSURE_DRIFT INVALID SIGNAL (EDIFF PRESSURE SENSOR DRIFT)
+  local_id: $19 $2F
+- id: 577
+  name: EOL_CALIBRATION TOO HIGH (SELF CALIBRATION DATA ERROR)
+  local_id: $19 $3F
+- id: 578
+  name: EOL_CALIBRATION TOO LOW
+  local_id: $84 $1B
+- id: 579
+  name: EOL_CALIBRATION NO SIGNAL
+  local_id: $84 $1C
+- id: 580
+  name: EOL_CALIBRATION INVALID SIGNAL
+  local_id: $84 $1D
+- id: 581
+  name: VEHCAN_NODE_NPB TOO HIGH
+  local_id: $83 $9C
+- id: 582
+  name: VEHCAN_NODE_NPB TOO LOW
+  local_id: $83 $9D
+- id: 583
+  name: VEHCAN_NODE_NPB NO SIGNAL (LOST SOME COMMUNICATION WITH NPB)
+  local_id: $D9 $8F
+- id: 584
+  name: VEHCAN_NODE_NPB INVALID SIGNAL (LOST ALL COMMUNICATION WITH NPB)
+  local_id: $D9 $90
+- id: 585
+  name: LEVEL3 TOO HIGH
+  local_id: $88 $6C
+- id: 586
+  name: LEVEL3 TOO LOW
+  local_id: $88 $6D
+- id: 587
+  name: LEVEL3 NO SIGNAL (LEVEL 3 OEN FAULT OCCURED)
+  local_id: $19 $6F
+- id: 588
+  name: LEVEL3 INVALID SIGNAL (LEVEL 3 RESET FAULT OCCURED)
+  local_id: $19 $6E
+- id: 589
+  name: VEHCAN_NODE_NDA TOO HIGH
+  local_id: $83 $8C
+- id: 590
+  name: VEHCAN_NODE_NDA TOO LOW
+  local_id: $83 $8D
+- id: 591
+  name: VEHCAN_NODE_NDA NO SIGNAL (LOST SOME COMMUNICATION WITH NDA)
+  local_id: $D9 $4A
+- id: 592
+  name: VEHCAN_NODE_NDA INVALID SIGNAL (LOST ALL COMMUNICATION WITH NDA)
+  local_id: $D9 $4B
+- id: 593
+  name: APP_CPC_FAULT_ODD TOO HIGH
+  local_id: $83 $3B
+- id: 594
+  name: APP_CPC_FAULT_ODD TOO LOW
+  local_id: $83 $3C
+- id: 595
+  name: APP_CPC_FAULT_ODD NO SIGNAL
+  local_id: $83 $3D
+- id: 596
+  name: APP_CPC_FAULT_ODD INVALID SIGNAL (CLUTCH PRESSURE CONTROL ODD HANGING FAULT)
+  local_id: $19 $8C
+- id: 597
+  name: APP_CPC_FAULT_EVEN TOO HIGH
+  local_id: $83 $2B
+- id: 598
+  name: APP_CPC_FAULT_EVEN TOO LOW
+  local_id: $83 $2C
+- id: 599
+  name: APP_CPC_FAULT_EVEN NO SIGNAL
+  local_id: $83 $2D
+- id: 600
+  name: APP_CPC_FAULT_EVEN INVALID SIGNAL (CLUTCH PRESSURE CONTROL EVEN HANGING FAULT)
+  local_id: $19 $8D
+- id: 601
+  name: APP_SOLENOID_PAIR_AB TOO HIGH (SYNCHRO SOLENOID A(311) STUCK ON)
+  local_id: $19 $5C
+- id: 602
+  name: APP_SOLENOID_PAIR_AB TOO LOW (SYNCHRO SOLENOID B(312) STUCK ON)
+  local_id: $19 $5D
+- id: 603
+  name: APP_SOLENOID_PAIR_AB NO SIGNAL (SYNCHRO SOLENOID A(311) STUCK OFF)
+  local_id: $19 $58
+- id: 604
+  name: APP_SOLENOID_PAIR_AB INVALID SIGNAL (SYNCHRO SOLENOID B(312) STUCK OFF)
+  local_id: $19 $59
+- id: 605
+  name: APP_SOLENOID_PAIR_CD TOO HIGH (SYNCHRO SOLENOID C(313) STUCK ON)
+  local_id: $19 $5E
+- id: 606
+  name: APP_SOLENOID_PAIR_CD TOO LOW (SYNCHRO SOLENOID D(314) STUCK ON)
+  local_id: $19 $5F
+- id: 607
+  name: APP_SOLENOID_PAIR_CD NO SIGNAL (SYNCHRO SOLENOID C(313) STUCK OFF)
+  local_id: $19 $5A
+- id: 608
+  name: APP_SOLENOID_PAIR_CD INVALID SIGNAL (SYNCHRO SOLENOID D(314) STUCK OFF)
+  local_id: $19 $5B
+- id: 609
+  name: VEHCAN_MSG_AWDDATA TOO HIGH
+  local_id: $80 $6B
+- id: 610
+  name: VEHCAN_MSG_AWDDATA TOO LOW
+  local_id: $80 $6C
+- id: 611
+  name: VEHCAN_MSG_AWDDATA NO SIGNAL
+  local_id: $80 $6D
+- id: 612
+  name: VEHCAN_MSG_AWDDATA INVALID (INVALID AWD_DATA MESSAGE CONTENT)
+  local_id: $D9 $9A
+- id: 613
+  name: APP_LATLONG_ACCEL TOO HIGH
+  local_id: $19 $A0
+- id: 614
+  name: APP_LATLONG_ACCEL TOO LOW
+  local_id: $92 $2B
+- id: 615
+  name: APP_LATLONG_ACCEL NO SIGNAL
+  local_id: $92 $2C
+- id: 616
+  name: APP_LATLONG_ACCEL INVALID SIGNAL
+  local_id: $92 $2D
+- id: 617
+  name: TCU_IDN_EEPROM TOO LOW [DAMAGED COMPONENT]
+  local_id: $06 $01
+- id: 618
+  name: TCU_IDN_EEPROM
+  local_id: $93 $2B
+- id: 619
+  name: TCU_IDN_EEPROM
+  local_id: $93 $2C
+- id: 620
+  name: TCU_IDN_EEPROM
+  local_id: $93 $2D
+- id: 621
+  name: TCU_IDN_RAM TOO LOW [HW ERROR - DATA MEMORY FAILURE]
+  local_id: $06 $04
+- id: 622
+  name: TCU_IDN_RAM
+  local_id: $93 $0B
+- id: 623
+  name: TCU_IDN_RAM
+  local_id: $93 $0C
+- id: 624
+  name: TCU_IDN_RAM
+  local_id: $93 $0D
+- id: 625
+  name: TCU_IDN_ROM TOO LOW [GENERIC FAULT]
+  local_id: $06 $05
+- id: 626
+  name: TCU_IDN_ROM TOO LOW [OUT OF TOLLERANCE]
+  local_id: $1D $80
+- id: 627
+  name: TCU_IDN_ROM
+  local_id: $93 $1C
+- id: 628
+  name: TCU_IDN_ROM
+  local_id: $93 $1D
+- id: 629
+  name: TCU_IDN_SYSTEM TOO LOW [DAMAGED COMPONENT]
+  local_id: $06 $06
+- id: 630
+  name: TCU_IDN_SYSTEM TOO HIGH [GENERIC FAULT]
+  local_id: $06 $07
+- id: 631
+  name: TCU_IDN_SYSTEM
+  local_id: $93 $3C
+- id: 632
+  name: TCU_IDN_SYSTEM
+  local_id: $93 $3D
+- id: 633
+  name: TCU_IDN_ADC TOO LOW [INTERNAL TCU - HW FAILURE]
+  local_id: $06 $0B
+- id: 634
+  name: TCU_IDN_ADC
+  local_id: $93 $4B
+- id: 635
+  name: TCU_IDN_ADC
+  local_id: $93 $4C
+- id: 636
+  name: TCU_IDN_ADC
+  local_id: $93 $4D
+- id: 637
+  name: POWER_GND_LOC_4 TOO LOW (OPEN CIRCUIT)
+  local_id: $18 $F0
+- id: 638
+  name: POWER_GND_LOC_4 TOO HIGH (SHORT TO VCC)
+  local_id: $18 $F1
+- id: 639
+  name: POWER_GND_LOC_4
+  local_id: $93 $5C
+- id: 640
+  name: POWER_GND_LOC_4
+  local_id: $93 $5D
+- id: 641
+  name: IN_ROD_POS_3_CONSISTENCY [CONGRUENCE ERROR]
+  local_id: $19 $42
+- id: 642
+  name: IN_ROD_POS_3_CONSISTENCY
+  local_id: $93 $8B
+- id: 643
+  name: IN_ROD_POS_3_CONSISTENCY
+  local_id: $93 $8C
+- id: 644
+  name: IN_ROD_POS_3_CONSISTENCY
+  local_id: $93 $8D
+- id: 645
+  name: IN_ROD_POS_4_CONSISTENCY [CONGRUENCE ERROR]
+  local_id: $19 $43
+- id: 646
+  name: IN_ROD_POS_4_CONSISTENCY
+  local_id: $93 $9B
+- id: 647
+  name: IN_ROD_POS_4_CONSISTENCY
+  local_id: $93 $9C
+- id: 648
+  name: IN_ROD_POS_4_CONSISTENCY
+  local_id: $93 $9D
+- id: 649
+  name: POWER_6V25 NO SIGNAL
+  local_id: $91 $1C
+- id: 650
+  name: POWER_6V25 INVALID SIGNAL
+  local_id: $91 $1D
+- id: 651
+  name: IN_ROD_POS_1_CONSISTENCY
+  local_id: $93 $6B
+- id: 652
+  name: IN_ROD_POS_1_CONSISTENCY
+  local_id: $93 $6C
+- id: 653
+  name: IN_ROD_POS_1_CONSISTENCY
+  local_id: $93 $6D
+- id: 654
+  name: IN_ROD_POS_2_CONSISTENCY
+  local_id: $93 $7B
+- id: 655
+  name: IN_ROD_POS_2_CONSISTENCY
+  local_id: $93 $7C
+- id: 656
+  name: IN_ROD_POS_2_CONSISTENCY
+  local_id: $93 $7D
+- id: 657
+  name: VEHCAN_MSG_ASR0 INVALID SIGNAL [MASTERCYLINDERPRESSUREVALIDDATA]
+  local_id: $D9 $A0
+- id: 658
+  name: VEHCAN_MSG_ASR0 INVALID SIGNAL [MASTERCYLINDERPRESSUREVALIDDATA] TOO HIGH
+  local_id: $94 $2B
+- id: 659
+  name: VEHCAN_MSG_ASR0 INVALID SIGNAL [MASTERCYLINDERPRESSUREVALIDDATA] TOO LOW
+  local_id: $94 $2C
+- id: 660
+  name: VEHCAN_MSG_ASR0 INVALID SIGNAL [MASTERCYLINDERPRESSUREVALIDDATA] NO SIGNAL
+  local_id: $94 $2D
+- id: 661
+  name: VEHCAN_MSG_ASR1 INVALID SIGNAL [ABSFAILSTS]
+  local_id: $D9 $A1
+- id: 662
+  name: VEHCAN_MSG_ASR1 INVALID SIGNAL [ABSFAILSTS] TOO HIGH
+  local_id: $94 $1B
+- id: 663
+  name: VEHCAN_MSG_ASR1 INVALID SIGNAL [ABSFAILSTS] TOO LOW
+  local_id: $94 $1C
+- id: 664
+  name: VEHCAN_MSG_ASR1 INVALID SIGNAL [ABSFAILSTS] NO SIGNAL
+  local_id: $94 $1D
+- id: 665
+  name: L2_SG19A_ILLEGAL_INFO_ON_DISPLAY_WHILE_DRIVING TOO HIGH
+  local_id: $19 $A3
+- id: 666
+  name: L2_SG19A_ILLEGAL_INFO_ON_DISPLAY_WHILE_DRIVING INVALID SIGNAL
+  local_id: $94 $0B
+- id: 667
+  name: L2_SG19A_ILLEGAL_INFO_ON_DISPLAY_WHILE_DRIVING TOO LOW
+  local_id: $94 $0C
+- id: 668
+  name: L2_SG19A_ILLEGAL_INFO_ON_DISPLAY_WHILE_DRIVING NO SIGNAL
+  local_id: $94 $0D
+- id: 669
+  name: CANDRV_CAN3 INVALID SIGNAL (TIMEOUT)
+  local_id: $D9 $31
+- id: 670
+  name: CANDRV_CAN3 TOO LOW (BUS OFF)
+  local_id: $D9 $33
+- id: 671
+  name: CANDRV_CAN3 NO SIGNAL (TRANSCEIVER FAILURE)
+  local_id: $D9 $39
+- id: 672
+  name: CANDRV_CAN3
+  local_id: $95 $4D
+- id: 673
+  name: CAN3_NODE_PCU NO SIGNAL
+  local_id: $D9 $30
+- id: 674
+  name: CAN3_NODE_PCU
+  local_id: $95 $5B
+- id: 675
+  name: CAN3_NODE_PCU NO SIGNAL
+  local_id: $95 $5C
+- id: 676
+  name: CAN3_NODE_PCU
+  local_id: $95 $5D
+- id: 677
+  name: CAN3_MSG_STATUSMESSAGE INVALID SIGNAL
+  local_id: $D9 $40
+- id: 678
+  name: CAN3_MSG_STATUSMESSAGE
+  local_id: $95 $6B
+- id: 679
+  name: CAN3_MSG_STATUSMESSAGE
+  local_id: $95 $6C
+- id: 680
+  name: CAN3_MSG_STATUSMESSAGE
+  local_id: $95 $6D
+- id: 681
+  name: CANDRV_PWTCAN INVALID SIGNAL (TIMEOUT)
+  local_id: $D9 $21
+- id: 682
+  name: CANDRV_PWTCAN TOO LOW (BUS OFF)
+  local_id: $D9 $23
+- id: 683
+  name: CANDRV_PWTCAN NO SIGNAL (TRANSCEIVER FAILURE)
+  local_id: $D9 $29
+- id: 684
+  name: CANDRV_PWTCAN
+  local_id: $95 $1D
+- id: 685
+  name: PWTCAN_NODE_NCM NO SIGNAL (LOST SOME MESSAGE)
+  local_id: $D9 $00
+- id: 686
+  name: PWTCAN_NODE_NCM INVALID SIGNAL (LOST ALL COMMUNICATION)
+  local_id: $D9 $01
+- id: 687
+  name: PWTCAN_NODE_NCM
+  local_id: $94 $3C
+- id: 688
+  name: PWTCAN_NODE_NCM
+  local_id: $94 $3D
+- id: 689
+  name: PWTCAN_NODE_HVB NO SIGNAL (LOST COMMUNICATION - BMC1MSG)
+  local_id: $D9 $02
+- id: 690
+  name: PWTCAN_NODE_HVB
+  local_id: $94 $4B
+- id: 691
+  name: PWTCAN_NODE_HVB
+  local_id: $94 $4C
+- id: 692
+  name: PWTCAN_NODE_HVB
+  local_id: $94 $4D
+- id: 693
+  name: PWTCAN_NODE_HPU1 NO SIGNAL (LOST SOME MESSAGE)
+  local_id: $D9 $04
+- id: 694
+  name: PWTCAN_NODE_HPU1 INVALID SIGNAL (LOST ALL MESSAGE)
+  local_id: $D9 $05
+- id: 695
+  name: PWTCAN_NODE_HPU1
+  local_id: $94 $5C
+- id: 696
+  name: PWTCAN_NODE_HPU1
+  local_id: $94 $5D
+- id: 697
+  name: PWTCAN_NODE_NFR NO SIGNAL (LOST SOME MESSAGE)
+  local_id: $D9 $06
+- id: 698
+  name: PWTCAN_NODE_NFR INVALID SIGNAL (LOST ALL MESSAGE)
+  local_id: $D9 $07
+- id: 699
+  name: PWTCAN_NODE_NFR
+  local_id: $94 $6C
+- id: 700
+  name: PWTCAN_NODE_NFR
+  local_id: $94 $6D
+- id: 701
+  name: PWTCAN_MSG_HCU1 INVALID SIGNAL (COUNTER OR CHECKSUM)
+  local_id: $D9 $10
+- id: 702
+  name: PWTCAN_MSG_HCU1
+  local_id: $94 $7B
+- id: 703
+  name: PWTCAN_MSG_HCU1
+  local_id: $94 $7C
+- id: 704
+  name: PWTCAN_MSG_HCU1
+  local_id: $94 $7D
+- id: 705
+  name: PWTCAN_MSG_EMMAIN2 INVALID SIGNAL (COUNTER OR CHECKSUM)
+  local_id: $D9 $11
+- id: 706
+  name: PWTCAN_MSG_EMMAIN2
+  local_id: $94 $8B
+- id: 707
+  name: PWTCAN_MSG_EMMAIN2
+  local_id: $94 $8C
+- id: 708
+  name: PWTCAN_MSG_EMMAIN2
+  local_id: $94 $8D
+- id: 709
+  name: PWTCAN_MSG_ASR10 INVALID SIGNAL (COUNTER OR CHECKSUM)
+  local_id: $D9 $12
+- id: 710
+  name: PWTCAN_MSG_ASR10
+  local_id: $94 $9B
+- id: 711
+  name: PWTCAN_MSG_ASR10
+  local_id: $94 $9C
+- id: 712
+  name: PWTCAN_MSG_ASR10
+  local_id: $94 $9D
+- id: 713
+  name: PWTCAN_MSG_BMC1 INVALID SIGNAL (COUNTER OR CHECKSUM)
+  local_id: $D9 $13
+- id: 714
+  name: PWTCAN_MSG_BMC1
+  local_id: $95 $0B
+- id: 715
+  name: PWTCAN_MSG_BMC1
+  local_id: $95 $0C
+- id: 716
+  name: PWTCAN_MSG_BMC1
+  local_id: $95 $0D
+- id: 717
+  name: PWTCAN_MSG_EMMAIN1 INVALID SIGNAL (COUNTER OR CHECKSUM)
+  local_id: $D9 $14
+- id: 718
+  name: PWTCAN_MSG_EMMAIN1
+  local_id: $95 $2B
+- id: 719
+  name: PWTCAN_MSG_EMMAIN1
+  local_id: $95 $2C
+- id: 720
+  name: PWTCAN_MSG_EMMAIN1
+  local_id: $95 $2D
+- id: 721
+  name: PWTCAN_MSG_HCUEMMAIN INVALID SIGNAL (COUNTER OR CHECKSUM)
+  local_id: $D9 $15
+- id: 722
+  name: PWTCAN_MSG_HCUEMMAIN
+  local_id: $95 $3B
+- id: 723
+  name: PWTCAN_MSG_HCUEMMAIN
+  local_id: $95 $3C
+- id: 724
+  name: PWTCAN_MSG_HCUEMMAIN
+  local_id: $95 $3D
+- id: 725
+  name: BLDC_BOARD NO SIGNAL (HARDWARE ERROR)
+  local_id: $1C $00
+- id: 726
+  name: BLDC_PHASE TOO LOW (SHORT TO GROUND)
+  local_id: $1C $01
+- id: 727
+  name: BLDC_PHASE TOO HIGH (SHORT TO BATTERY)
+  local_id: $1C $02
+- id: 728
+  name: BLDC_PHASE NO SIGNAL (OPEN LOAD)
+  local_id: $1C $03
+- id: 729
+  name: BLDC_OVER_CURRENT INVALID SIGNAL (>100A)
+  local_id: $1C $05
+- id: 730
+  name: PCU_BOARD_TEMPERATURE NO SIGNAL (T<-50 OR T>150)
+  local_id: $1C $06
+- id: 731
+  name: BLDC_PWR_OVER_VOLTAGE TOO HIGH (>=24V)
+  local_id: $1C $07
+- id: 732
+  name: BLDC_PWR_UNDER_VOLTAGE TOO LOW (<=8V)
+  local_id: $1C $08
+- id: 733
+  name: BLDC_FUNC_OVER_VOLTAGE TOO HIGH (>=18V)
+  local_id: $1C $18
+- id: 734
+  name: BLDC_FUNC_UNDER_VOLTAGE TOO LOW (<=7V)
+  local_id: $1C $19
+- id: 735
+  name: BLDC_LOW_IMPACT
+  local_id: $95 $7C
+- id: 736
+  name: BLDC_LOW_IMPACT
+  local_id: $95 $7D
+- id: 737
+  name: BLDC_CANDRV_CAN3 INVALID SIGNAL (BUSOFF)
+  local_id: $DA $00
+- id: 738
+  name: CAN3_TCU_CTRL_MSG NO SIGNAL (INVALID MSG COUNTER)
+  local_id: $DA $01
+- id: 739
+  name: CAN3_TCU_NODE TOO LOW (NODE ABSENT OR INVALID DLC)
+  local_id: $DA $02
+- id: 740
+  name: BLDC_CANDRV_CAN3 TOO HIGH (NODE MUTE - NO ACKNOWLEDGE)
+  local_id: $DA $03
+- id: 741
+  name: BLDC_ONEWAYCLUTCH TOO HIGH (ENGINE SIDE STUCK)
+  local_id: $1C $0E
+- id: 742
+  name: BLDC_ONEWAYCLUTCH TOO HIGH (BLDC SIDE STUCK)
+  local_id: $1C $0F
+- id: 743
+  name: BLDC_ONEWAYCLUTCH
+  local_id: $95 $8C
+- id: 744
+  name: BLDC_ONEWAYCLUTCH
+  local_id: $95 $8D
+- id: 745
+  name: PWTCAN_MSG_ASR11 INVALID SIGNAL (COUNTER OR CHECKSUM)
+  local_id: $D9 $16
+- id: 746
+  name: PWTCAN_MSG_HCU2 INVALID SIGNAL (COUNTER OR CHECKSUM)
+  local_id: $D9 $17
+- id: 747
+  name: IN_DRIVER_DOOR_SWITCH INVALID SIGNAL (CONSISTENCY)
+  local_id: $1C $10
+- id: 748
+  name: L2_SG01B_PEAK_TORQUE TOO HIGH (ENGINE TORQUE CONTROL FAULT - COUNTER 20)
+  local_id: $19 $19
+- id: 749
+  name: BLDC_TEMPERATURE_SENSOR TOO LOW (SHORT TO GROUND)
+  local_id: $1C $12
+- id: 750
+  name: BLDC_TEMPERATURE_SENSOR TOO HIGH (OL OR SHORT TO BATTERY)
+  local_id: $1C $13
+- id: 751
+  name: BLDC_MOTOR_TEMPERATURE INVALID SIGNAL (T<-50 OR T>170)
+  local_id: $1C $14
+- id: 752
+  name: BLDC_PHASE_S2_PHASE INVALID SIGNAL
+  local_id: $1C $17
+- id: 753
+  name: BLDC_BOARD TOO HIGH (HARDWARE ERROR OCCURRENCE REACH THE THRESHOLD IN THE SAME DRIVING CYCLE)
+  local_id: $1C $04
+- id: 754
+  name: BLDC_OVERCURRENT CNT TOO LOW (OVERCURRENT OCCURRENCE REACH THE THRESHOLD IN THE SAME DRIVING CYCLE)
+  local_id: $1C $20
+- id: 755
+  name: EOL_SWS_MISMATCH TOO HIGH (PCUSW NOT UPDATED)
+  local_id: $1C $16
+- id: 756
+  name: BLDC_UNKNOW_FAULT TOO LOW
+  local_id: $1C $09
+- id: 757
+  name: L2_SG01B_PEAK_TORQUE TOO LOW (ENGINE TORQUE CONTROL FAULT - COUNTER 40)
+  local_id: $19 $18
+- id: 758
+  name: BONNET_CONSISTENCY INVALID SIGNAL
+  local_id: $1C $11
+- id: 759
+  name: EOL_PROXY_MISMATCH INVALID SIGNAL
+  local_id: $1C $0D
+- id: 760
+  name: PWT_ASR0_ABSSTS NO SIGNAL (EQUAL TO INIT VALUE FOR TOO LONG TIME OR IMPLAUSIBLE VALUE)
+  local_id: $D9 $A2
+- id: 761
+  name: ASRSTS INVALID SIGNAL (ASR1_ASRFAILSTS == 1 OR PWT_ASR1_ASRSTS EQUAL TO FAIL STATUS)
+  local_id: $D9 $A3
+- id: 762
+  name: PWT_ASR1_MRSSTS NO SIGNAL (EQUAL TO FAIL STATUS)
+  local_id: $D9 $A4
+- id: 763
+  name: PWT_ASR1_ASRSTS TOO HIGH (EQUAL TO INIT VALUE FOR TOO LONG TIME OR IMPLAUSIBLE VALUE)
+  local_id: $D9 $A5
+- id: 764
+  name: PWT_ASR1_MSRSTS TOO LOW (EQUAL TO INIT VALUE FOR TOO LONG TIME OR IMPLAUSIBLE VALUE)
+  local_id: $D9 $A6
+- id: 765
+  name: PWT_ASR0 INVALID SIGNAL (INVALID CHECKSUM OR COUNTER)
+  local_id: $D9 $A7
+- id: 766
+  name: PWT_ASR1 INVALID SIGNAL (INVALID CHECKSUM OR COUNTER)
+  local_id: $D9 $A8
+- id: 767
+  name: PWT_ASR3 INVALID SIGNAL (INVALID CHECKSUM OR COUNTER)
+  local_id: $D9 $A9
+- id: 768
+  name: PWT_ESP_WSS_FRONT INVALID SIGNAL (INVALID CHECKSUM OR COUNTER)
+  local_id: $D9 $AA
+- id: 769
+  name: PWT_ESP_WSS_REAR INVALID SIGNAL (INVALID CHECKSUM OR COUNTER)
+  local_id: $D9 $AB
+- id: 770
+  name: PWT_MOT_DCT INVALID SIGNAL (INVALID CHECKSUM OR COUNTER)
+  local_id: $D9 $AC
+- id: 771
+  name: PWT_MOT1 INVALID SIGNAL (INVALID CHECKSUM OR COUNTER)
+  local_id: $D9 $AD
+- id: 772
+  name: PWT_MOT2 INVALID SIGNAL (INVALID CHECKSUM OR COUNTER)
+  local_id: $D9 $AE
+- id: 773
+  name: PWT_MOTSEL INVALID SIGNAL (INVALID CHECKSUM OR COUNTER)
+  local_id: $D9 $AF
+- id: 774
+  name: VEHCAN_MSG_ASR3 TOO LOW (EDIFFSTS EQUAL TO INIT VALUE FOR TOO LONG TIME OR EQUAL TO A NOT CODED VALUE)
+  local_id: $D9 $B0
+- id: 775
+  name: APP_DEBUG TOO HIGH (CUSTOM DEVELOPMENT FAULT)
+  local_id: $27 $13
+- id: 776
+  name: APP_ELECTRIC_PARKLOCK NO SIGNAL (DISENGAGE ERROR)
+  local_id: $19 $AC
+- id: 777
+  name: APP_ELECTRIC_PARKLOCK TOO LOW
+  local_id: $19 $AE
+- id: 778
+  name: APP_ELECTRIC_PARKLOCK TOO HIGH
+  local_id: $19 $AD
+- id: 779
+  name: APP_ELECTRIC_PARKLOCK INVALID SIGNAL
+  local_id: $19 $AB
+procedures:
+- id: 0
+  name: PROCEDURE - CLUTCH ACTUATOR TEACH-IN
+  local_id: '1'
+- id: 1
+  name: PROCEDURE - CLUTCH PARAMETERS CALIBRATION
+  local_id: '2'
+- id: 7
+  name: GEAR ACTUATOR 1 VALVE
+  local_id: $30 $1B $07 $03 $E8
+- id: 8
+  name: GEAR ACTUATOR 2 VALVE
+  local_id: $30 $1C $07 $03 $E8
+- id: 9
+  name: GEAR ACTUATOR 3 VALVE
+  local_id: $30 $1D $07 $03 $E8
+- id: 10
+  name: GEAR ACTUATOR 4 VALVE
+  local_id: $30 $1E $07 $03 $E8
+- id: 11
+  name: GEAR SELECTOR
+  local_id: $30 $1F $07 $FF
+- id: 12
+  name: GROUND LOOP 1 (HYDRAULIC CIRCUIT - CLUTCHES ACTUATION)
+  local_id: $30 $20 $07 $FF
+- id: 13
+  name: GROUND LOOP 2 (GEARS SHIFTING - PARKING LOCK HYDR. ACTUATION)
+  local_id: $30 $21 $07 $FF
+- id: 15
+  name: HIGH PRESSURE / LOW PRESSURE SELECTOR
+  local_id: $30 $15 $07 $FF
+- id: 16
+  name: KEYLOCK ELECTRIC
+  local_id: $30 $52 $07 $FF
+- id: 17
+  name: LOW PRESSURE BYPASS
+  local_id: $30 $16 $07 $FF
+- id: 18
+  name: MASTER RELAY
+  local_id: $30 $27 $07 $FF
+- id: 19
+  name: ODD CLUTCH LUBE FLOW VALVE
+  local_id: $30 $18 $07 $03 $E8
+- id: 20
+  name: ODD CLUTCH PRESSURE VALVE
+  local_id: $30 $11 $07 $03 $E8
+- id: 23
+  name: REDUNDANT SHUTDOWN PATH (RSP) EVEN CLUTCH
+  local_id: $30 $14 $07 $FF
+- id: 24
+  name: REDUNDANT SHUTDOWN PATH (RSP) ODD CLUTCH
+  local_id: $30 $13 $07 $FF
+- id: 25
+  name: REVERSE GEAR
+  local_id: $30 $53 $07 $FF
+- id: 26
+  name: SYSTEM PRESSURE VALVE
+  local_id: $30 $17 $07 $03 $E8
+- id: 27
+  name: COOLER FAN
+  local_id: $30 $25 $07 $FF
+- id: 28
+  name: EDIFF PRESSURE VALVE
+  local_id: $30 $1A $07 $03 $E8
+- id: 29
+  name: EVEN CLUTCH PRESSURE VALVE
+  local_id: $30 $12 $07 $03 $E8
+- id: 30
+  name: EVEN CLUTH LUBE FLOW VALVE
+  local_id: $30 $19 $07 $03 $E8

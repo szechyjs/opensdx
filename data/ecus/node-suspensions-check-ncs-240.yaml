@@ -1,0 +1,819 @@
+id: 240
+name: NODE SUSPENSIONS CHECK [NCS]
+protocol: kwp2000
+bus: can_c
+baud: 500000
+tester_present: true
+tester_address: 241
+can:
+  ecu_address: 148
+  tx_id: 1968
+  rx_id: 2011
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 9
+  - 4
+  - 10
+  - 0
+  - 1
+  - 2
+  - 3
+  - 5
+  - 6
+  - 7
+  - 8
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+infos:
+- id: 1
+  name: 'DRAWING NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $91)'
+  type: int
+- id: 2
+  name: 'ECU HW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $92)'
+  type: int
+- id: 3
+  name: 'ECU HW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $93)'
+  type: int
+- id: 4
+  name: 'ECU SW. NR.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $94)'
+  type: int
+- id: 5
+  name: 'ECU SW. VER.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $95)'
+  type: int
+- id: 6
+  name: 'HOMOLOG.:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $96)'
+  type: int
+- id: 7
+  name: 'ISO:'
+  local_id: ''
+  service: kwp_local
+  formula: '@b($1A $97)'
+  type: int
+- id: 8
+  name: 'TESTER:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a($1A $98)'
+  type: int
+- id: 9
+  name: 'PROG. DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@c($1A $99)'
+  type: int
+parameters:
+- id: 0
+  name: RF CAL TRIMSET
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{0,1}*0.1
+  unit: mm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 1
+  name: LF CAL TRIMSET
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{2,3}*0.1
+  unit: mm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: RR CAL TRIMSET
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{4,5}*0.1
+  unit: mm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 3
+  name: LR CAL TRIMSET
+  local_id: $20
+  service: kwp_local
+  type: float
+  formula: b{6,7}*0.1
+  unit: mm
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 4
+  name: CALIBRATION BLOCK SELECTION
+  local_id: $28
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $07) ?== $01
+    label: AUTOMATIC GEAR BOX CALIBRATIONS
+  - index: 2
+    condition: (b{0} & $07) ?== $02
+    label: MANUAL GEAR BOX CALIBRATIONS
+  - index: 3
+    condition: (b{0} & $07) ?== $03
+    label: NOT DEFINED
+  - index: 4
+    condition: (b{0} & $07) ?== $04
+    label: NOT DEFINED
+  - index: 5
+    condition: (b{0} & $07) ?!= $04
+    label: ERROR
+- id: 5
+  name: RF POSITION SENSOR READING
+  local_id: $30
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.019608 +0
+  unit: V
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 6
+  name: LF POSITION SENSOR READING
+  local_id: $31
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.019608 +0
+  unit: V
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 7
+  name: RR POSITION SENSOR READING
+  local_id: $32
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.019608 +0
+  unit: V
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 8
+  name: LR POSITION SENSOR READING
+  local_id: $33
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.019608 +0
+  unit: V
+  decimals: 3
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: BATTERY VOLTAGE
+  local_id: $34
+  service: kwp_local
+  type: float
+  formula: b{0,1} * 0.0298632 +0
+  unit: V
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: OPERATING DAMP. TEMP. ESTIM. METHOD
+  local_id: $35
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $07) ?== $00
+    label: INITIALISATION VALUE
+  - index: 2
+    condition: (b{0} & $07)?== $01
+    label: EBTE
+  - index: 3
+    condition: (b{0} & $07) ?== $02
+    label: RBTE
+  - index: 4
+    condition: (b{0} & $07) ?== $03
+    label: RISE OVER AMBIENT
+  - index: 5
+    condition: (b{0} & $07) ?== $04
+    label: MEASURED TEMPERATURE
+  - index: 6
+    condition: (b{0} & $07) ?!= $04
+    label: ERROR
+- id: 11
+  name: RIGHT-HAND FRONT NORMAL FORCE
+  local_id: $36
+  service: kwp_local
+  type: float
+  formula: b{0} * 78.125
+  unit: N
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: NORMAL LEFT-HAND FRONT FORCE
+  local_id: $37
+  service: kwp_local
+  type: float
+  formula: b{0} * 78.125
+  unit: N
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: RIGHT-HAND REAR NORMAL FORCE
+  local_id: $38
+  service: kwp_local
+  type: float
+  formula: b{0} *78.125
+  unit: N
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: LEFT-HAND REAR NORMAL FORCE
+  local_id: $39
+  service: kwp_local
+  type: float
+  formula: b{0} * 78.125
+  unit: N
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: RF DAMPER DAMPING LEVEL
+  local_id: $40
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.390625 +0
+  unit: '%'
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 16
+  name: LF DAMPER DAMPING LEVEL
+  local_id: $41
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.390625 +0
+  unit: '%'
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 17
+  name: RR DAMPER DAMPING LEVEL
+  local_id: $42
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.390625 +0
+  unit: '%'
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 18
+  name: LR DAMPER DAMPING LEVEL
+  local_id: $43
+  service: kwp_local
+  type: float
+  formula: b{0} * 0.390625 +0
+  unit: '%'
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+- id: 19
+  name: DRIVER PREFERENCE STATE
+  local_id: $44
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $07) ?== $01
+    label: ICE
+  - index: 2
+    condition: (b{0} & $07) ?== $02
+    label: WET
+  - index: 3
+    condition: (b{0} & $07) ?== $03
+    label: COMFORT
+  - index: 4
+    condition: (b{0} & $07) ?== $04
+    label: SPORT
+  - index: 5
+    condition: (b{0} & $07) ?!=$04
+    label: ERROR
+- id: 28
+  name: ELECTRONIC CIRCUIT BOARD PRODUCTION SR. NO.
+  local_id: $83
+  service: kwp_local
+  type: int
+  formula: b{0,1,2,3,4,5,6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 29
+  name: 'VIN: (VEHICLE IDENTIF.IDENTIF. NUMBER)'
+  local_id: $90
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 30
+  name: SINCOM AND FACTORY
+  local_id: $82
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 31
+  name: 'SW VER.:'
+  local_id: $95
+  service: kwp_local
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 32
+  name: 'HOMOLOG.:'
+  local_id: $96
+  service: kwp_local
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 0
+  name: ECU ERROR
+  local_id: $50 $01
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 1
+  name: BATTERY VOLTAGE
+  local_id: $50 $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 2
+  name: ECU CODING ERROR
+  local_id: $50 $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 3
+  name: ECU/DAMPER THERMAL FAULT
+  local_id: $50 $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 4
+  name: DAMPER TEMPERATURE PLAUSIBILITY
+  local_id: $50 $14
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 5
+  name: LF POSITION SENSOR FAULT
+  local_id: $50 $21
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 6
+  name: RF POSITION SENSOR FAULT
+  local_id: $50 $22
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 7
+  name: LR POSITION SENSOR FAULT
+  local_id: $50 $23
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 8
+  name: RR POSITION SENSOR FAULT
+  local_id: $50 $24
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 9
+  name: LF DAMPER COIL FAULT
+  local_id: $52 $01
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 10
+  name: RF DAMPER COIL FAULT
+  local_id: $52 $02
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 11
+  name: LR DAMPER COIL FAULT
+  local_id: $52 $03
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 12
+  name: RR DAMPER COIL FAULT
+  local_id: $52 $04
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 13
+  name: LF RESISTANCE FAULT
+  local_id: $52 $05
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 14
+  name: RF RESISTANCE FAULT
+  local_id: $52 $06
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 15
+  name: LR RESISTANCE FAULT
+  local_id: $52 $07
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 16
+  name: RR RESISTANCE FAULT
+  local_id: $52 $08
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 17
+  name: POWER SUPPLY VOLTAGE SENSOR
+  local_id: $53 $01
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 18
+  name: BUS CAN OFF
+  local_id: $D6 $01
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 19
+  name: NO SIGNAL FROM NBC
+  local_id: $D7 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 20
+  name: NO SIGNAL FROM NCM
+  local_id: $D7 $01
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 21
+  name: NO SIGNAL FROM NFR
+  local_id: $D7 $06
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 22
+  name: NO SIGNAL FROM NCR
+  local_id: $D7 $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 23
+  name: NO SIGNAL FROM NAS
+  local_id: $D7 $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 24
+  name: NO SIGNAL FROM NYL
+  local_id: $D7 $15
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 25
+  name: 'VERT. BODY ACCEL SENSOR #1 FAULT'
+  local_id: $54 $01
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 26
+  name: 'VERT. BODY ACCEL SENSOR #2 FAULT'
+  local_id: $54 $02
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 27
+  name: 'VERT. BODY ACCEL SENSOR #3 FAULT'
+  local_id: $54 $03
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+environmental_conditions:
+- id: 1
+  name: HOURS
+  local_id: ''
+  service: kwp_local
+  type: int
+  formula: b{7}
+  unit: h
+  decimals: 0
+- id: 2
+  name: MINUTES
+  local_id: ''
+  service: kwp_local
+  type: int
+  formula: b{8}
+  unit: min
+  decimals: 0
+- id: 3
+  name: 'DATE:'
+  local_id: ''
+  service: kwp_local
+  type: int
+  formula: b{9,10,11}
+  decimals: 0
+- id: 4
+  name: VEHICLE SPEED
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{12,13}
+  unit: km/h
+  decimals: 2
+- id: 5
+  name: BATTERY VOLTAGE
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{14}*0.121569
+  unit: V
+  decimals: 2
+- id: 6
+  name: POWER SUPPLY VOLTAGE SENSOR
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{15}*0.039216
+  unit: V
+  decimals: 2
+- id: 7
+  name: INTERNAL ERRORS
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{16}
+  decimals: 0
+- id: 8
+  name: COUNTER
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: b{17}
+  unit: event
+  decimals: 0
+procedures:
+- id: 0
+  name: RF DAMPER COIL ON
+  local_id: $30$01$07$FF
+- id: 1
+  name: RF DAMPER COIL OFF
+  local_id: $30$01$00
+- id: 2
+  name: LF DAMPER COIL ON
+  local_id: $30$02$07$FF
+- id: 3
+  name: LF DAMPER COIL OFF
+  local_id: $30$02$00
+- id: 4
+  name: RR DAMPER COIL ON
+  local_id: $30$03$07$FF
+- id: 5
+  name: RR DAMPER COIL OFF
+  local_id: $30$03$00
+- id: 6
+  name: LR DAMPER COIL ON
+  local_id: $30$04$07$FF
+- id: 7
+  name: LR DAMPER COIL OFF
+  local_id: $30$04$00

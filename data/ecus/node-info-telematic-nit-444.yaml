@@ -1,0 +1,16 @@
+id: 444
+name: NODE INFO TELEMATIC [NIT]
+protocol: kwp2000
+bus: can_b
+baud: 50000
+tester_address: 241
+can:
+  ecu_address: 134
+  tx_id: 1968
+  rx_id: 2008
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0

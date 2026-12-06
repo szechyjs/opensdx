@@ -1,0 +1,51 @@
+id: 48
+name: FERRARI CALIFORNIA
+code: F149
+make: ferrari
+cable: L3 (HW10DIAG-L3)
+key_ecu_id: 297
+dashboard_ecu_id: 413
+vin:
+  ecu_id: 412
+  rli_id: 531
+ecus:
+- ecu_id: 412
+  eol_order: 0
+- ecu_id: 445
+  eol_order: 1
+- ecu_id: 433
+  eol_order: 1
+- ecu_id: 171
+  eol_order: 2
+- ecu_id: 413
+  eol_order: 3
+- ecu_id: 419
+  eol_order: 4
+- ecu_id: 414
+  eol_order: 6
+- ecu_id: 417
+  eol_order: 8
+- ecu_id: 418
+  eol_order: 17
+- ecu_id: 416
+  eol_order: 10
+- ecu_id: 434
+  eol_order: 11
+- ecu_id: 442
+  eol_order: 13
+- ecu_id: 435
+  eol_order: 18
+- ecu_id: 436
+  eol_order: 23
+- ecu_id: 443
+  eol_order: 24
+- ecu_id: 415
+  eol_order: 26
+- ecu_id: 438
+  eol_order: 27
+- ecu_id: 441
+  eol_order: 28
+- ecu_id: 439
+  eol_order: 29
+- ecu_id: 469
+  eol_order: 31

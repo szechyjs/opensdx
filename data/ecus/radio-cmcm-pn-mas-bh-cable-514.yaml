@@ -1,0 +1,9422 @@
+id: 514
+name: Radio (CMCM_PN) - [MAS_BH_CABLE]
+protocol: uds
+bus: can_c
+baud: 125000
+tester_address: 241
+can:
+  ecu_address: 1
+  tx_id: 1983
+  rx_id: 1343
+  isotp:
+    block_size: 0
+    st_min: 0
+    wft_max: 0
+    use_padding: false
+    padding_byte: 0
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 38
+  - 39
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+  - 130
+  - 131
+  - 132
+  - 133
+  - 134
+  - 135
+  - 136
+  - 137
+  - 138
+  - 139
+  - 140
+  - 141
+  - 142
+  - 143
+  - 144
+  - 145
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 153
+  - 154
+  - 155
+  - 156
+  - 157
+  - 158
+  - 159
+  - 160
+  - 161
+  - 162
+  - 163
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  - 170
+  - 171
+  - 172
+  - 173
+  - 174
+  - 175
+  - 176
+  - 177
+  - 178
+  - 179
+  - 180
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 188
+  - 189
+  - 190
+  - 191
+  - 192
+  - 193
+  - 194
+  - 195
+  - 196
+  - 197
+  - 198
+  - 199
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+  - 230
+  - 231
+  - 232
+  - 233
+  - 234
+  - 235
+  - 236
+  - 237
+  - 238
+  - 239
+  - 240
+  - 241
+  - 242
+  - 243
+  - 244
+  - 245
+  - 246
+  - 247
+  - 248
+  - 249
+  - 250
+  - 251
+  - 252
+  - 253
+  - 254
+  - 255
+  - 256
+  - 257
+  - 258
+  - 259
+  - 260
+  - 261
+  - 262
+  - 263
+  - 264
+  - 265
+  - 266
+  - 267
+  - 268
+  - 269
+  - 270
+  - 271
+  - 272
+  - 273
+  - 274
+  - 275
+  - 276
+  - 277
+  - 278
+  - 279
+  - 280
+  - 281
+  - 282
+  - 283
+  - 284
+  - 285
+  - 286
+  - 287
+  - 288
+  - 289
+  - 290
+  - 291
+  - 292
+  - 293
+  - 294
+  - 295
+  - 296
+  - 297
+  - 298
+  - 299
+  - 300
+  - 301
+  - 302
+  - 303
+  - 304
+  - 305
+  - 306
+  - 307
+  - 308
+  - 309
+  - 310
+  - 311
+  - 312
+  - 313
+  - 314
+  - 315
+  - 316
+  - 317
+  - 318
+  - 319
+  - 320
+  - 321
+  - 322
+  - 323
+  - 324
+  - 325
+  - 326
+  - 327
+  - 328
+  - 329
+  - 330
+  - 331
+  - 332
+  - 333
+  - 334
+  - 335
+  - 336
+  - 337
+  - 338
+  - 339
+  - 340
+  - 341
+  - 342
+  - 343
+  - 344
+  - 345
+  - 346
+  - 347
+  - 348
+  - 349
+  - 350
+  - 351
+  - 352
+  - 353
+  - 354
+  - 355
+  - 356
+  - 357
+  - 358
+  - 359
+  - 360
+  - 361
+  - 362
+  - 363
+  - 364
+  - 365
+  - 366
+  - 367
+  - 368
+  - 369
+  - 370
+  - 371
+  - 372
+  - 373
+  - 374
+  - 375
+  - 376
+  - 377
+  - 378
+  - 379
+  - 380
+  - 381
+  - 382
+  - 383
+  - 384
+  - 385
+  - 386
+  - 387
+  - 388
+  - 389
+  - 390
+  - 391
+  - 392
+  - 393
+  - 394
+  - 395
+  - 396
+  - 397
+  - 398
+  - 399
+  - 400
+  - 401
+  - 402
+  - 403
+  - 404
+  - 405
+  - 406
+  - 407
+  - 408
+  - 409
+  - 410
+  - 411
+  - 412
+  - 413
+  - 414
+  - 415
+  - 416
+  - 417
+  - 418
+  - 419
+  - 420
+  - 421
+  - 422
+  - 423
+  - 424
+  - 425
+  - 426
+  - 427
+  - 428
+  - 429
+  - 430
+  - 431
+  - 432
+  - 433
+  - 434
+  - 435
+  - 436
+  - 437
+  - 438
+  - 439
+  - 440
+  - 441
+  - 442
+  - 443
+  - 444
+  - 445
+  - 446
+  - 447
+  - 448
+  - 449
+  - 450
+  - 451
+  - 452
+  - 453
+  - 454
+  - 455
+  - 456
+  - 457
+  - 458
+  - 459
+  - 460
+  - 461
+  - 462
+  - 463
+  - 464
+  - 465
+  - 466
+  - 467
+  - 468
+  - 469
+  - 470
+  - 471
+  - 472
+  - 473
+  - 474
+  - 475
+  - 476
+  - 477
+  - 478
+  - 479
+infos:
+- id: 1
+  name: ECU Serial Number
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $8C)'
+  type: int
+- id: 2
+  name: Hardware Version
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $50)'
+  type: int
+- id: 3
+  name: Software Version
+  local_id: ''
+  service: kwp_local
+  formula: '@b($22 $F1 $51)'
+  type: int
+- id: 4
+  name: VIN Original
+  local_id: ''
+  service: kwp_local
+  formula: '@v($22 $F1 $90)'
+  type: int
+- id: 5
+  name: VIN Current
+  local_id: ''
+  service: kwp_local
+  formula: '@v($22 $F1 $A0)'
+  type: int
+parameters:
+- id: 1
+  name: VIN Odometer (Counter) - VIN Odometer Counter
+  local_id: $01 $03
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 2
+  name: VIN Odometer (Counter) - VIN Locked
+  local_id: $01 $03
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: No
+  - index: 2
+    condition: (b{1})?==$01
+    label: Yes
+- id: 3
+  name: Response on Event - light activation state
+  local_id: $01 $07
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: deactivated
+  - index: 2
+    condition: (b{0})?==$01
+    label: activated
+- id: 4
+  name: Vehicle Speed
+  local_id: $10 $02
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: km/hr
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: km/hr
+- id: 5
+  name: Battery Voltage
+  local_id: $10 $04
+  service: uds_by_id
+  type: float
+  formula: (b{0}*0.1)
+  unit: V
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: V
+- id: 6
+  name: RAM stamps
+  local_id: $10 $08
+  service: uds_by_id
+  type: float
+  formula: (b{0,1,2,3}*1)
+  unit: min
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: min
+- id: 7
+  name: RAM stamps keyOn
+  local_id: $10 $09
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*15)
+  unit: sec
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: sec
+- id: 8
+  name: Check EOL Configuration Data - First Error Found
+  local_id: $10 $2A
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 9
+  name: Check EOL Configuration Data - First Byte with error
+  local_id: $10 $2A
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 10
+  name: Check EOL Configuration Data - First Bit information mask
+  local_id: $10 $2A
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 11
+  name: Check EOL Configuration Data - Second error found
+  local_id: $10 $2A
+  service: uds_by_id
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 12
+  name: Check EOL Configuration Data - Second Byte with error
+  local_id: $10 $2A
+  service: uds_by_id
+  type: int
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 13
+  name: Check EOL Configuration Data - Second Bit information mask
+  local_id: $10 $2A
+  service: uds_by_id
+  type: int
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 14
+  name: Check EOL Configuration Data - Third error found
+  local_id: $10 $2A
+  service: uds_by_id
+  type: int
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 15
+  name: Check EOL Configuration Data - Third Byte with error
+  local_id: $10 $2A
+  service: uds_by_id
+  type: int
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 16
+  name: Check EOL Configuration Data - Third Bit information mask
+  local_id: $10 $2A
+  service: uds_by_id
+  type: int
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 17
+  name: Video Test Patterns
+  local_id: $18 $01
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Off
+  - index: 2
+    condition: (b{0})?==$01
+    label: White Raster
+  - index: 3
+    condition: (b{0})?==$02
+    label: Black Raster
+  - index: 4
+    condition: (b{0})?==$03
+    label: Ten Step
+  - index: 5
+    condition: (b{0})?==$04
+    label: Y-Ramp
+  - index: 6
+    condition: (b{0})?==$05
+    label: One Dot Oblique Line and Square Line
+- id: 18
+  name: Tuner Signal Strength
+  local_id: $18 $03
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: dBuV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: dBuV
+- id: 19
+  name: Current Frequency Settings - Actual LW Frequency
+  local_id: $18 $06
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: KHz
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: KHz
+- id: 20
+  name: Current Frequency Settings - Actual MW Frequency
+  local_id: $18 $06
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: KHz
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: KHz
+- id: 21
+  name: Current Frequency Settings - Actual FM Frequency
+  local_id: $18 $06
+  service: uds_by_id
+  type: float
+  formula: (b{4,5}*0.1)
+  unit: MHz
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: MHz
+- id: 22
+  name: Current Frequency Settings - Actual SW Frequency
+  local_id: $18 $06
+  service: uds_by_id
+  type: float
+  formula: (b{6,7}*1)
+  unit: KHz
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: KHz
+- id: 23
+  name: Current Frequency Settings - Actual HD Sub-Channel
+  local_id: $18 $06
+  service: uds_by_id
+  type: float
+  formula: (b{8}*1)
+  unit: No Units
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: No Units
+- id: 24
+  name: Current Frequency Settings - Actual DAB Channel
+  local_id: $18 $06
+  service: uds_by_id
+  type: ascii
+  formula: b{9,10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 25
+  name: FM2 Signal Strength
+  local_id: $18 $08
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: dBuV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: dBuV
+- id: 26
+  name: Radio Audio Output Settings - Radio Volume Setting
+  local_id: $18 $0C
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 27
+  name: Radio Audio Output Settings - Bass Setting
+  local_id: $18 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$0B
+    label: '+1'
+  - index: 2
+    condition: (b{1})?==$0C
+    label: '+2'
+  - index: 3
+    condition: (b{1})?==$0D
+    label: '+3'
+  - index: 4
+    condition: (b{1})?==$0E
+    label: '+4'
+  - index: 5
+    condition: (b{1})?==$0F
+    label: '+5'
+  - index: 6
+    condition: (b{1})?==$10
+    label: '+6'
+  - index: 7
+    condition: (b{1})?==$11
+    label: '+7'
+  - index: 8
+    condition: (b{1})?==$12
+    label: '+8'
+  - index: 9
+    condition: (b{1})?==$13
+    label: '+9'
+  - index: 10
+    condition: (b{1})?==$09
+    label: '-1'
+  - index: 11
+    condition: (b{1})?==$08
+    label: '-2'
+  - index: 12
+    condition: (b{1})?==$07
+    label: '-3'
+  - index: 13
+    condition: (b{1})?==$06
+    label: '-4'
+  - index: 14
+    condition: (b{1})?==$05
+    label: '-5'
+  - index: 15
+    condition: (b{1})?==$04
+    label: '-6'
+  - index: 16
+    condition: (b{1})?==$03
+    label: '-7'
+  - index: 17
+    condition: (b{1})?==$02
+    label: '-8'
+  - index: 18
+    condition: (b{1})?==$01
+    label: '-9'
+  - index: 19
+    condition: (b{1})?==$0A
+    label: Neutral
+  - index: 20
+    condition: (b{1})?==$FF
+    label: SNA / Not Programmed
+- id: 28
+  name: Radio Audio Output Settings - Treble Setting
+  local_id: $18 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2})?==$0B
+    label: '+1'
+  - index: 2
+    condition: (b{2})?==$0C
+    label: '+2'
+  - index: 3
+    condition: (b{2})?==$0D
+    label: '+3'
+  - index: 4
+    condition: (b{2})?==$0E
+    label: '+4'
+  - index: 5
+    condition: (b{2})?==$0F
+    label: '+5'
+  - index: 6
+    condition: (b{2})?==$10
+    label: '+6'
+  - index: 7
+    condition: (b{2})?==$11
+    label: '+7'
+  - index: 8
+    condition: (b{2})?==$12
+    label: '+8'
+  - index: 9
+    condition: (b{2})?==$13
+    label: '+9'
+  - index: 10
+    condition: (b{2})?==$09
+    label: '-1'
+  - index: 11
+    condition: (b{2})?==$08
+    label: '-2'
+  - index: 12
+    condition: (b{2})?==$07
+    label: '-3'
+  - index: 13
+    condition: (b{2})?==$06
+    label: '-4'
+  - index: 14
+    condition: (b{2})?==$05
+    label: '-5'
+  - index: 15
+    condition: (b{2})?==$04
+    label: '-6'
+  - index: 16
+    condition: (b{2})?==$03
+    label: '-7'
+  - index: 17
+    condition: (b{2})?==$02
+    label: '-8'
+  - index: 18
+    condition: (b{2})?==$01
+    label: '-9'
+  - index: 19
+    condition: (b{2})?==$0A
+    label: Neutral
+  - index: 20
+    condition: (b{2})?==$FF
+    label: SNA / Not Programmed
+- id: 29
+  name: Radio Audio Output Settings - Balance Setting
+  local_id: $18 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3})?==$FF
+    label: SNA / Not Programmed
+  - index: 2
+    condition: (b{3})?==$0A
+    label: Neutral
+  - index: 3
+    condition: (b{3})?==$0B
+    label: R1
+  - index: 4
+    condition: (b{3})?==$0C
+    label: R2
+  - index: 5
+    condition: (b{3})?==$0D
+    label: R3
+  - index: 6
+    condition: (b{3})?==$0E
+    label: R4
+  - index: 7
+    condition: (b{3})?==$0F
+    label: R5
+  - index: 8
+    condition: (b{3})?==$10
+    label: R6
+  - index: 9
+    condition: (b{3})?==$11
+    label: R7
+  - index: 10
+    condition: (b{3})?==$12
+    label: R8
+  - index: 11
+    condition: (b{3})?==$13
+    label: R9
+  - index: 12
+    condition: (b{3})?==$01
+    label: L9
+  - index: 13
+    condition: (b{3})?==$02
+    label: L8
+  - index: 14
+    condition: (b{3})?==$03
+    label: L7
+  - index: 15
+    condition: (b{3})?==$04
+    label: L6
+  - index: 16
+    condition: (b{3})?==$05
+    label: L5
+  - index: 17
+    condition: (b{3})?==$06
+    label: L4
+  - index: 18
+    condition: (b{3})?==$07
+    label: L3
+  - index: 19
+    condition: (b{3})?==$08
+    label: L2
+  - index: 20
+    condition: (b{3})?==$09
+    label: L1
+- id: 30
+  name: Radio Audio Output Settings - Fade Setting
+  local_id: $18 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{4})?==$FF
+    label: SNA / Not Programmed
+  - index: 2
+    condition: (b{4})?==$0A
+    label: Neutral
+  - index: 3
+    condition: (b{4})?==$01
+    label: F9
+  - index: 4
+    condition: (b{4})?==$02
+    label: F8
+  - index: 5
+    condition: (b{4})?==$03
+    label: F7
+  - index: 6
+    condition: (b{4})?==$04
+    label: F6
+  - index: 7
+    condition: (b{4})?==$05
+    label: F5
+  - index: 8
+    condition: (b{4})?==$06
+    label: F4
+  - index: 9
+    condition: (b{4})?==$07
+    label: F3
+  - index: 10
+    condition: (b{4})?==$08
+    label: F2
+  - index: 11
+    condition: (b{4})?==$09
+    label: F1
+  - index: 12
+    condition: (b{4})?==$0B
+    label: R1
+  - index: 13
+    condition: (b{4})?==$0C
+    label: R2
+  - index: 14
+    condition: (b{4})?==$0D
+    label: R3
+  - index: 15
+    condition: (b{4})?==$0E
+    label: R4
+  - index: 16
+    condition: (b{4})?==$0F
+    label: R5
+  - index: 17
+    condition: (b{4})?==$10
+    label: R6
+  - index: 18
+    condition: (b{4})?==$11
+    label: R7
+  - index: 19
+    condition: (b{4})?==$12
+    label: R8
+  - index: 20
+    condition: (b{4})?==$13
+    label: R9
+- id: 31
+  name: Radio Audio Output Settings - Mid-Range Setting
+  local_id: $18 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{5})?==$0B
+    label: '+1'
+  - index: 2
+    condition: (b{5})?==$0C
+    label: '+2'
+  - index: 3
+    condition: (b{5})?==$0D
+    label: '+3'
+  - index: 4
+    condition: (b{5})?==$0E
+    label: '+4'
+  - index: 5
+    condition: (b{5})?==$0F
+    label: '+5'
+  - index: 6
+    condition: (b{5})?==$10
+    label: '+6'
+  - index: 7
+    condition: (b{5})?==$11
+    label: '+7'
+  - index: 8
+    condition: (b{5})?==$12
+    label: '+8'
+  - index: 9
+    condition: (b{5})?==$13
+    label: '+9'
+  - index: 10
+    condition: (b{5})?==$09
+    label: '-1'
+  - index: 11
+    condition: (b{5})?==$08
+    label: '-2'
+  - index: 12
+    condition: (b{5})?==$07
+    label: '-3'
+  - index: 13
+    condition: (b{5})?==$06
+    label: '-4'
+  - index: 14
+    condition: (b{5})?==$05
+    label: '-5'
+  - index: 15
+    condition: (b{5})?==$04
+    label: '-6'
+  - index: 16
+    condition: (b{5})?==$03
+    label: '-7'
+  - index: 17
+    condition: (b{5})?==$02
+    label: '-8'
+  - index: 18
+    condition: (b{5})?==$01
+    label: '-9'
+  - index: 19
+    condition: (b{5})?==$0A
+    label: Neutral
+  - index: 20
+    condition: (b{5})?==$FF
+    label: SNA / Not Programmed
+- id: 32
+  name: Push Button Control Interface - Volume Up
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Pressed
+- id: 33
+  name: Push Button Control Interface - Volume Down
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: Pressed
+- id: 34
+  name: Push Button Control Interface - Power
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: Pressed
+- id: 35
+  name: Push Button Control Interface - Up
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $08)?==$01
+    label: Pressed
+- id: 36
+  name: Push Button Control Interface - Down
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $10)?==$01
+    label: Pressed
+- id: 37
+  name: Push Button Control Interface - Select
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $20)?==$01
+    label: Pressed
+- id: 38
+  name: Push Button Control Interface - Dark
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $40)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $40)?==$01
+    label: Pressed
+- id: 39
+  name: Push Button Control Interface - Mute
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $80)?==$01
+    label: Pressed
+- id: 40
+  name: Push Button Control Interface - Back
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $01)?==$01
+    label: Pressed
+- id: 41
+  name: Push Button Control Interface - Radio
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $02)?==$01
+    label: Pressed
+- id: 42
+  name: Push Button Control Interface - Player
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $04)?==$01
+    label: Pressed
+- id: 43
+  name: Push Button Control Interface - Nav
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $08)?==$01
+    label: Pressed
+- id: 44
+  name: Push Button Control Interface - Phone
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $10)?==$01
+    label: Pressed
+- id: 45
+  name: Push Button Control Interface - More
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $20)?==$01
+    label: Pressed
+- id: 46
+  name: Push Button Control Interface - Reserved
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $40)?==$00
+    label: Reserved
+- id: 47
+  name: Push Button Control Interface - Reserved
+  local_id: $18 $20
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $80)?==$00
+    label: Reserved
+- id: 48
+  name: Steering Wheel Module Interface - Volume Up SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Active
+- id: 49
+  name: Steering Wheel Module Interface - Volume Down SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: Active
+- id: 50
+  name: Steering Wheel Module Interface - Power SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: Active
+- id: 51
+  name: Steering Wheel Module Interface - Scan Up SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{0} & $08)?==$01
+    label: Active
+- id: 52
+  name: Steering Wheel Module Interface - Scan Down SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{0} & $10)?==$01
+    label: Active
+- id: 53
+  name: Steering Wheel Module Interface - Source SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{0} & $20)?==$01
+    label: Active
+- id: 54
+  name: Steering Wheel Module Interface - Voice SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $40)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{0} & $40)?==$01
+    label: Active
+- id: 55
+  name: Steering Wheel Module Interface - Menu SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{0} & $80)?==$01
+    label: Active
+- id: 56
+  name: Steering Wheel Module Interface - Pick Up SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $01)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{1} & $01)?==$01
+    label: Active
+- id: 57
+  name: Steering Wheel Module Interface - Hang Up SWS
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $02)?==$00
+    label: Not Active
+  - index: 2
+    condition: (b{1} & $02)?==$01
+    label: Active
+- id: 58
+  name: Steering Wheel Module Interface - Reserved
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $04)?==$00
+    label: Reserved
+- id: 59
+  name: Steering Wheel Module Interface - Reserved
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $08)?==$00
+    label: Reserved
+- id: 60
+  name: Steering Wheel Module Interface - Reserved
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $10)?==$00
+    label: Reserved
+- id: 61
+  name: Steering Wheel Module Interface - Reserved
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $20)?==$00
+    label: Reserved
+- id: 62
+  name: Steering Wheel Module Interface - Reserved
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $40)?==$00
+    label: Reserved
+- id: 63
+  name: Steering Wheel Module Interface - Reserved
+  local_id: $18 $21
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $80)?==$00
+    label: Reserved
+- id: 64
+  name: ECU Functional Status - Key Status
+  local_id: $18 $22
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $07)?==$00
+    label: Ignition Lock
+  - index: 2
+    condition: (b{0} & $07)?==$01
+    label: Ignition Off
+  - index: 3
+    condition: (b{0} & $07)?==$02
+    label: Ignition Accessory
+  - index: 4
+    condition: (b{0} & $07)?==$04
+    label: Ignition On
+  - index: 5
+    condition: (b{0} & $07)?==$05
+    label: Ignition Start
+  - index: 6
+    condition: (b{0} & $07)?==$07
+    label: Signal Not Available
+- id: 65
+  name: ECU Functional Status - Reserved
+  local_id: $18 $22
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $78)?==$00
+    label: Reserved
+- id: 66
+  name: ECU Functional Status - Standby Status
+  local_id: $18 $22
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $80)?==$01
+    label: 'True'
+- id: 67
+  name: ECU Functional Status - Reserved
+  local_id: $18 $22
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: Reserved
+- id: 68
+  name: Internal Temperature
+  local_id: $18 $23
+  service: uds_by_id
+  type: float
+  formula: ((b{0}*1)-40)
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: °C
+- id: 69
+  name: Signal Strength Tuner DAB [FG] - Signal stregth of DAB
+  local_id: $18 $A5
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: dBuV
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: dBuV
+- id: 70
+  name: Signal Strength Tuner DAB [FG] - BER of DAB Signal
+  local_id: $18 $A5
+  service: uds_by_id
+  type: ascii
+  formula: b{1,2,3,4,5,6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 71
+  name: Actual FM2 Frequency
+  local_id: $18 $A7
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*0.1)
+  unit: MHz
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: MHz
+- id: 72
+  name: Actual DAB Channel
+  local_id: $18 $A8
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 73
+  name: Push Button Controls Interface [FG] - INFO
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Pressed
+- id: 74
+  name: Push Button Controls Interface [FG] - Audio
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: Pressed
+- id: 75
+  name: Push Button Controls Interface [FG] - Power On
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: Pressed
+- id: 76
+  name: Push Button Controls Interface [FG] - Scan Up
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $08)?==$01
+    label: Pressed
+- id: 77
+  name: Push Button Controls Interface [FG] - Scan Down
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $10)?==$01
+    label: Pressed
+- id: 78
+  name: Push Button Controls Interface [FG] - Enter
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $20)?==$01
+    label: Pressed
+- id: 79
+  name: Push Button Controls Interface [FG] - Lighting
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $40)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $40)?==$01
+    label: Pressed
+- id: 80
+  name: Push Button Controls Interface [FG] - Mute
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $80)?==$01
+    label: Pressed
+- id: 81
+  name: Push Button Controls Interface [FG] - Back/Esc
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $01)?==$01
+    label: Pressed
+- id: 82
+  name: Push Button Controls Interface [FG] - Radio
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $02)?==$01
+    label: Pressed
+- id: 83
+  name: Push Button Controls Interface [FG] - Player/Media
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $04)?==$01
+    label: Pressed
+- id: 84
+  name: Push Button Controls Interface [FG] - Nav
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $08)?==$01
+    label: Pressed
+- id: 85
+  name: Push Button Controls Interface [FG] - Phone
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $10)?==$01
+    label: Pressed
+- id: 86
+  name: Push Button Controls Interface [FG] - More
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $20)?==$01
+    label: Pressed
+- id: 87
+  name: Push Button Controls Interface [FG] - Disc Eject
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $40)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $40)?==$01
+    label: Pressed
+- id: 88
+  name: Push Button Controls Interface [FG] - ABC
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $80)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $80)?==$01
+    label: Pressed
+- id: 89
+  name: Push Button Controls Interface [FG] - MEM 1
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $01)?==$01
+    label: Pressed
+- id: 90
+  name: Push Button Controls Interface [FG] - MEM 2
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $02)?==$01
+    label: Pressed
+- id: 91
+  name: Push Button Controls Interface [FG] - MEM 3
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $04)?==$01
+    label: Pressed
+- id: 92
+  name: Push Button Controls Interface [FG] - MEM 4
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $08)?==$01
+    label: Pressed
+- id: 93
+  name: Push Button Controls Interface [FG] - MEM 5
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $10)?==$01
+    label: Pressed
+- id: 94
+  name: Push Button Controls Interface [FG] - MEM 6
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $20)?==$01
+    label: Pressed
+- id: 95
+  name: Push Button Controls Interface [FG] - Reserved 2_6
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $40)?==$00
+    label: Reserved
+- id: 96
+  name: Push Button Controls Interface [FG] - Reserved 2_7
+  local_id: $18 $C0
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $80)?==$00
+    label: Reserved
+- id: 97
+  name: Steering Wheel Module Interface  [FG] - Volume Up
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Pressed
+- id: 98
+  name: Steering Wheel Module Interface  [FG] - Volume Down
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: Pressed
+- id: 99
+  name: Steering Wheel Module Interface  [FG] - Mute
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: Pressed
+- id: 100
+  name: Steering Wheel Module Interface  [FG] - Scan Up
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $08)?==$01
+    label: Pressed
+- id: 101
+  name: Steering Wheel Module Interface  [FG] - Scan Down
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $10)?==$01
+    label: Pressed
+- id: 102
+  name: Steering Wheel Module Interface  [FG] - Source
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $20)?==$01
+    label: Pressed
+- id: 103
+  name: Steering Wheel Module Interface  [FG] - Voice
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $40)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $40)?==$01
+    label: Pressed
+- id: 104
+  name: Steering Wheel Module Interface  [FG] - Menu
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{0} & $80)?==$01
+    label: Pressed
+- id: 105
+  name: Steering Wheel Module Interface  [FG] - Pick Up
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $01)?==$01
+    label: Pressed
+- id: 106
+  name: Steering Wheel Module Interface  [FG] - Hang Up
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $02)?==$01
+    label: Pressed
+- id: 107
+  name: Steering Wheel Module Interface  [FG] - Mute
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $04)?==$01
+    label: Pressed
+- id: 108
+  name: Steering Wheel Module Interface  [FG] - Preset
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $08)?==$01
+    label: Pressed
+- id: 109
+  name: Steering Wheel Module Interface  [FG] - OK
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $10)?==$01
+    label: Pressed
+- id: 110
+  name: Steering Wheel Module Interface  [FG] - Back/ESC
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $20)?==$01
+    label: Pressed
+- id: 111
+  name: Steering Wheel Module Interface  [FG] - Up
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $40)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $40)?==$01
+    label: Pressed
+- id: 112
+  name: Steering Wheel Module Interface  [FG] - Down
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1} & $80)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{1} & $80)?==$01
+    label: Pressed
+- id: 113
+  name: Steering Wheel Module Interface  [FG] - Left
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $01)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $01)?==$01
+    label: Pressed
+- id: 114
+  name: Steering Wheel Module Interface  [FG] - Right
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $02)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $02)?==$01
+    label: Pressed
+- id: 115
+  name: Steering Wheel Module Interface  [FG] - Reset
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $04)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $04)?==$01
+    label: Pressed
+- id: 116
+  name: Steering Wheel Module Interface  [FG] - Set/OK
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $08)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $08)?==$01
+    label: Pressed
+- id: 117
+  name: Steering Wheel Module Interface  [FG] - OK
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $10)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $10)?==$01
+    label: Pressed
+- id: 118
+  name: Steering Wheel Module Interface  [FG] - Back/ESC
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $20)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $20)?==$01
+    label: Pressed
+- id: 119
+  name: Steering Wheel Module Interface  [FG] - Up
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $40)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $40)?==$01
+    label: Pressed
+- id: 120
+  name: Steering Wheel Module Interface  [FG] - Down
+  local_id: $18 $C1
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $80)?==$00
+    label: Not Pressed
+  - index: 2
+    condition: (b{2} & $80)?==$01
+    label: Pressed
+- id: 121
+  name: Odometer
+  local_id: $20 $01
+  service: uds_by_id
+  type: float
+  formula: (b{0,1,2}*0.1)
+  unit: Km
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Km
+- id: 122
+  name: Odometer content to the last F-ROM updating
+  local_id: $20 $02
+  service: uds_by_id
+  type: float
+  formula: (b{0,1,2}*0.1)
+  unit: Km
+  decimals: 1
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Km
+- id: 123
+  name: EEPROM stamps
+  local_id: $20 $08
+  service: uds_by_id
+  type: float
+  formula: (b{0,1,2,3}*1)
+  unit: min
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: min
+- id: 124
+  name: EEPROM stamps keyOn
+  local_id: $20 $09
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*15)
+  unit: sec
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: sec
+- id: 125
+  name: KeyOn counter
+  local_id: $20 $0A
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 126
+  name: EEPROM time of first DTC
+  local_id: $20 $0B
+  service: uds_by_id
+  type: float
+  formula: (b{0,1,2,3}*1)
+  unit: min
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: min
+- id: 127
+  name: EEPROM keyOn time of first DTC
+  local_id: $20 $0C
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*15)
+  unit: sec
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: sec
+- id: 128
+  name: KeyOn Counter Status (EEPROM) - Counter
+  local_id: $20 $0F
+  service: uds_by_id
+  type: int
+  formula: (b{0} & $7F)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 129
+  name: KeyOn Counter Status (EEPROM) - Realignment  Status
+  local_id: $20 $0F
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: Not Realignment Done
+  - index: 2
+    condition: (b{0} & $80)?==$01
+    label: Realignment  Done
+- id: 130
+  name: PROXI Data
+  local_id: $20 $24
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 131
+  name: Cabin EQ Major/Minor Version
+  local_id: $28 $05
+  service: uds_by_id
+  type: int
+  formula: b{0,1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 132
+  name: SCL/PCL/Sales Code Configuration - SCL
+  local_id: $28 $0B
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 133
+  name: SCL/PCL/Sales Code Configuration - PCL
+  local_id: $28 $0B
+  service: uds_by_id
+  type: ascii
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 134
+  name: SCL/PCL/Sales Code Configuration - Sales Code
+  local_id: $28 $0B
+  service: uds_by_id
+  type: ascii
+  formula: b{4,5,6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 135
+  name: ECU Current Internal Settings - Reserved
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Undefined
+- id: 136
+  name: ECU Current Internal Settings - Clock Defeat
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Off
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: On
+- id: 137
+  name: ECU Current Internal Settings - Reserved
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: Undefined
+- id: 138
+  name: ECU Current Internal Settings - Reserved
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: Undefined
+- id: 139
+  name: ECU Current Internal Settings - Automated Loudness
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10)?==$00
+    label: Off
+  - index: 2
+    condition: (b{0} & $10)?==$01
+    label: On
+- id: 140
+  name: ECU Current Internal Settings - Anti-Theft Enable Status
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20)?==$00
+    label: Off
+  - index: 2
+    condition: (b{0} & $20)?==$01
+    label: On
+- id: 141
+  name: ECU Current Internal Settings - 12/24 Time Selection
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $40)?==$00
+    label: 12 Hour Time
+  - index: 2
+    condition: (b{0} & $40)?==$01
+    label: 24 Hour Time
+- id: 142
+  name: ECU Current Internal Settings - Front Seat Video Playback
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: Enabled
+  - index: 2
+    condition: (b{0} & $80)?==$01
+    label: Disabled
+- id: 143
+  name: ECU Current Internal Settings - Cabin EQ Curve Number Currently Used by Radio
+  local_id: $28 $0C
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 144
+  name: ECU Current Internal Settings - Reserved
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $01)?==$00
+    label: Undefined
+- id: 145
+  name: ECU Current Internal Settings - reserved
+  local_id: $28 $0C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2} & $FE)?==$00
+    label: Undefined
+- id: 146
+  name: Market Selection Configuration
+  local_id: $28 $0D
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 147
+  name: Splash Screen
+  local_id: $28 $0E
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Automatic
+  - index: 2
+    condition: (b{0})?==$01
+    label: Chrysler
+  - index: 3
+    condition: (b{0})?==$02
+    label: Dodge
+  - index: 4
+    condition: (b{0})?==$03
+    label: Jeep
+  - index: 5
+    condition: (b{0})?==$04
+    label: Mercedes-Benz
+  - index: 6
+    condition: (b{0})?==$05
+    label: Mitsubishi
+  - index: 7
+    condition: (b{0})?==$06
+    label: Volkswagon
+  - index: 8
+    condition: (b{0})?==$07
+    label: FREIGHTLINER
+  - index: 9
+    condition: (b{0})?==$08
+    label: Alpha Romeo
+  - index: 10
+    condition: (b{0})?==$09
+    label: Fiat
+  - index: 11
+    condition: (b{0})?==$0A
+    label: Lancia
+  - index: 12
+    condition: (b{0})?==$0B
+    label: Maserati
+  - index: 13
+    condition: (b{0})?==$0C
+    label: Ram
+  - index: 14
+    condition: (b{0})?==$FF
+    label: Signal SNA
+- id: 148
+  name: Radio Country Code Configuration - Override Country Code from FCM
+  local_id: $28 $0F
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Disabled
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Enabled
+- id: 149
+  name: Radio Country Code Configuration - Reserved
+  local_id: $28 $0F
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $FE)?==$00
+    label: Reserved
+- id: 150
+  name: Cell Signal Data 1 - Signal Strength
+  local_id: $28 $11
+  service: uds_by_id
+  type: float
+  formula: ((b{0}*1)-113)
+  unit: dBm
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: dBm
+- id: 151
+  name: Cell Signal Data 1 - Reserved
+  local_id: $28 $11
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24})?==$00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00
+    label: Reserved
+- id: 152
+  name: Cell Signal Data 1 - Roaming Status
+  local_id: $28 $11
+  service: uds_by_id
+  type: int
+  formula: b{25}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 153
+  name: Cell Signal Data 1 - In Use Indicator
+  local_id: $28 $11
+  service: uds_by_id
+  type: int
+  formula: b{26}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 154
+  name: Cell Signal Data 1 - No Service Indicator
+  local_id: $28 $11
+  service: uds_by_id
+  type: int
+  formula: b{27}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 155
+  name: GPS Signal Data 1 - GPS DateYear
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: Year/Bit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Year/Bit
+- id: 156
+  name: GPS Signal Data 1 - GPS Date Month
+  local_id: $28 $12
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2})?==$01
+    label: '1'
+  - index: 2
+    condition: (b{2})?==$02
+    label: '2'
+  - index: 3
+    condition: (b{2})?==$03
+    label: '3'
+  - index: 4
+    condition: (b{2})?==$04
+    label: '4'
+  - index: 5
+    condition: (b{2})?==$05
+    label: '5'
+  - index: 6
+    condition: (b{2})?==$06
+    label: '6'
+  - index: 7
+    condition: (b{2})?==$07
+    label: '7'
+  - index: 8
+    condition: (b{2})?==$08
+    label: '8'
+  - index: 9
+    condition: (b{2})?==$09
+    label: '9'
+  - index: 10
+    condition: (b{2})?==$0A
+    label: '10'
+  - index: 11
+    condition: (b{2})?==$0B
+    label: '11'
+  - index: 12
+    condition: (b{2})?==$0C
+    label: '12'
+- id: 157
+  name: GPS Signal Data 1 - GPS Date Day
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: (b{3}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 158
+  name: GPS Signal Data 1 - GPS UTC Hours
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: (b{4}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 159
+  name: GPS Signal Data 1 - GPS UTC Minutes
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: (b{5}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 160
+  name: GPS Signal Data 1 - GPS UTC Seconds
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: (b{6,7}*0.01)
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+- id: 161
+  name: GPS Signal Data 1 - GPS Latitude (Means South)
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: ((b{8,9,10,11}*0.301748602979405)-324000000)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 162
+  name: GPS Signal Data 1 - GPS Longitude (Means West)
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: ((b{12,13,14,15}*0.301748602979405)-648000000)
+  unit: Mas/Bit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Mas/Bit
+- id: 163
+  name: GPS Signal Data 1 - GPS Fix
+  local_id: $28 $12
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{16})?==$01
+    label: No Fix
+  - index: 2
+    condition: (b{16})?==$02
+    label: 2D Fix
+  - index: 3
+    condition: (b{16})?==$03
+    label: 3D Fix
+  - index: 4
+    condition: (b{16})?==$04
+    label: DR Fix
+  - index: 5
+    condition: (b{16})?==$0F
+    label: SNA
+- id: 164
+  name: GPS Signal Data 1 - GPS Speed
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: (b{17,18}*1)
+  unit: cm/sec/bit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: cm/sec/bit
+- id: 165
+  name: GPS Signal Data 1 - GPS Heading
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: (b{19,20}*0.1)
+  unit: Deg
+  decimals: 2
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Deg
+- id: 166
+  name: GPS Signal Data 1 - GPS Ellipsoid Height
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: ((b{21,22}*0.289926083345051)-1000)
+  unit: m
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: m
+- id: 167
+  name: GPS Signal Data 1 - Reserved
+  local_id: $28 $12
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{23,24})?==$00 $00
+    label: Reserved
+- id: 168
+  name: GPS Signal Data 1 - GPS Visible Satellites
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: ((b{25} & $0F)*1)
+  unit: Sat/Bit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Sat/Bit
+- id: 169
+  name: GPS Signal Data 1 - GPS Satellites Currently Tracked
+  local_id: $28 $12
+  service: uds_by_id
+  type: float
+  formula: ((b{25} & $F0)*1)
+  unit: Sat/Bit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Sat/Bit
+- id: 170
+  name: READ CDMA IMSI - SPC Data
+  local_id: $28 $15
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 171
+  name: READ CDMA IMSI - IMSI Number
+  local_id: $28 $15
+  service: uds_by_id
+  type: ascii
+  formula: b{6,7,8,9,10,11,12,13,14,15,16,17,18,19,20}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 172
+  name: End of TTY Call Timer Value
+  local_id: $28 $18
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: seconds
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: seconds
+- id: 173
+  name: MEID Hex
+  local_id: $28 $19
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 174
+  name: Meid Number
+  local_id: $28 $1A
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 175
+  name: Primary Uconnect Guardian Number
+  local_id: $28 $1B
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 176
+  name: Read CDMA MDN_MSISDN - SPC Data
+  local_id: $28 $1C
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 177
+  name: Read CDMA MDN_MSISDN - CDMA MDN_MSISDN Number
+  local_id: $28 $1C
+  service: uds_by_id
+  type: ascii
+  formula: b{6,7,8,9,10,11,12,13,14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 178
+  name: Secondary Uconnect Guardian Number
+  local_id: $28 $1D
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 179
+  name: PSAP Number
+  local_id: $28 $1E
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 180
+  name: SMS Destination Number
+  local_id: $28 $20
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 181
+  name: PRL Number
+  local_id: $28 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 182
+  name: Read NAI - SPC Data
+  local_id: $28 $22
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 183
+  name: Read NAI - NAI
+  local_id: $28 $22
+  service: uds_by_id
+  type: ascii
+  formula: b{6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 184
+  name: GPS/Compass Bus Status - Compass on the bus messaging Authorization
+  local_id: $28 $29
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Allowed
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Allowed
+- id: 185
+  name: GPS/Compass Bus Status - GPS on the Bus messaging Authorization
+  local_id: $28 $29
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Not Allowed
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: Allowed
+- id: 186
+  name: GPS/Compass Bus Status - Reserved
+  local_id: $28 $29
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $FC)?==$00
+    label: Undefined
+- id: 187
+  name: Phone Book 1 - Phone Book 1 Name
+  local_id: $28 $2B
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 188
+  name: Phone Book 1 - Phone Book 1 Number
+  local_id: $28 $2B
+  service: uds_by_id
+  type: ascii
+  formula: b{20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 189
+  name: Phone Book 1 - Number Type
+  local_id: $28 $2B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{44})?==$00
+    label: Home
+  - index: 2
+    condition: (b{44})?==$01
+    label: Cellular
+  - index: 3
+    condition: (b{44})?==$02
+    label: Work
+  - index: 4
+    condition: (b{44})?==$03
+    label: Pager
+- id: 190
+  name: Phone Book 2 - Phone Book 2 Name
+  local_id: $28 $2C
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 191
+  name: Phone Book 2 - Phone Book 2 Number
+  local_id: $28 $2C
+  service: uds_by_id
+  type: ascii
+  formula: b{20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 192
+  name: Phone Book 2 - Number Type
+  local_id: $28 $2C
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{44})?==$00
+    label: Home
+  - index: 2
+    condition: (b{44})?==$01
+    label: Cellular
+  - index: 3
+    condition: (b{44})?==$02
+    label: Work
+  - index: 4
+    condition: (b{44})?==$03
+    label: Pager
+- id: 193
+  name: Phone Book 3 - Phone Book 3 Name
+  local_id: $28 $2D
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 194
+  name: Phone Book 3 - Phone Book 3 Number
+  local_id: $28 $2D
+  service: uds_by_id
+  type: ascii
+  formula: b{20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 195
+  name: Phone Book 3 - Number Type
+  local_id: $28 $2D
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{44})?==$00
+    label: Home
+  - index: 2
+    condition: (b{44})?==$01
+    label: Cellular
+  - index: 3
+    condition: (b{44})?==$02
+    label: Work
+  - index: 4
+    condition: (b{44})?==$03
+    label: Pager
+- id: 196
+  name: Phone Book 4 - Phone Book 4 Name
+  local_id: $28 $2E
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 197
+  name: Phone Book 4 - Phone Book 4 Number
+  local_id: $28 $2E
+  service: uds_by_id
+  type: ascii
+  formula: b{20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 198
+  name: Phone Book 4 - Number Type
+  local_id: $28 $2E
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{44})?==$00
+    label: Home
+  - index: 2
+    condition: (b{44})?==$01
+    label: Cellular
+  - index: 3
+    condition: (b{44})?==$02
+    label: Work
+  - index: 4
+    condition: (b{44})?==$03
+    label: Pager
+- id: 199
+  name: Phone Book 5 - Phone Book 5 Name
+  local_id: $28 $2F
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 200
+  name: Phone Book 5 - Phone Book 5 Number
+  local_id: $28 $2F
+  service: uds_by_id
+  type: ascii
+  formula: b{20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 201
+  name: Phone Book 5 - Number Type
+  local_id: $28 $2F
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{44})?==$00
+    label: Home
+  - index: 2
+    condition: (b{44})?==$01
+    label: Cellular
+  - index: 3
+    condition: (b{44})?==$02
+    label: Work
+  - index: 4
+    condition: (b{44})?==$03
+    label: Pager
+- id: 202
+  name: Phone Book 6 - Phone Book 6 Name
+  local_id: $28 $30
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 203
+  name: Phone Book 6 - Phone Book 6 Number
+  local_id: $28 $30
+  service: uds_by_id
+  type: ascii
+  formula: b{20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 204
+  name: Phone Book 6 - Number Type
+  local_id: $28 $30
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{44})?==$00
+    label: Home
+  - index: 2
+    condition: (b{44})?==$01
+    label: Cellular
+  - index: 3
+    condition: (b{44})?==$02
+    label: Work
+  - index: 4
+    condition: (b{44})?==$03
+    label: Pager
+- id: 205
+  name: Phone Book 7 - Phone Book 7 Name
+  local_id: $28 $31
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 206
+  name: Phone Book 7 - Phone Book 7 Number
+  local_id: $28 $31
+  service: uds_by_id
+  type: ascii
+  formula: b{20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 207
+  name: Phone Book 7 - Number Type
+  local_id: $28 $31
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{44})?==$00
+    label: Home
+  - index: 2
+    condition: (b{44})?==$01
+    label: Cellular
+  - index: 3
+    condition: (b{44})?==$02
+    label: Work
+  - index: 4
+    condition: (b{44})?==$03
+    label: Pager
+- id: 208
+  name: Blue Tooth Device Registration 1
+  local_id: $28 $35
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 209
+  name: Blue Tooth Device Registration 2
+  local_id: $28 $36
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 210
+  name: Blue Tooth Device Registration 3
+  local_id: $28 $37
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 211
+  name: Blue Tooth Device Registration 4
+  local_id: $28 $38
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 212
+  name: Blue Tooth Device Registration 5
+  local_id: $28 $39
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 213
+  name: Blue Tooth Device Registration 6
+  local_id: $28 $3A
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 214
+  name: Blue Tooth Device Registration 7
+  local_id: $28 $3B
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 215
+  name: Blue Tooth Device Registration 8
+  local_id: $28 $3C
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 216
+  name: Blue Tooth Device Registration 9
+  local_id: $28 $3D
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 217
+  name: Blue Tooth Device Registration 10
+  local_id: $28 $3E
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 218
+  name: Camera Level Brightness
+  local_id: $28 $3F
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: '%'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: '%'
+- id: 219
+  name: X65 Antenna Status Diagnostics - Signal Status
+  local_id: $28 $40
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: 0 Bars - No Signal
+  - index: 2
+    condition: (b{0})?==$01
+    label: 1 Bar - Weak Signal
+  - index: 3
+    condition: (b{0})?==$02
+    label: 2 Bars - Marginal Signal
+  - index: 4
+    condition: (b{0})?==$03
+    label: 3 Bars - Good Signal
+- id: 220
+  name: X65 Antenna Status Diagnostics - Antenna Status
+  local_id: $28 $40
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: Antenna OK
+  - index: 2
+    condition: (b{1})?==$01
+    label: Antenna Disconnected
+  - index: 3
+    condition: (b{1})?==$02
+    label: Antenna Shorted
+- id: 221
+  name: X65 Antenna Status Diagnostics - Satellite Signal
+  local_id: $28 $40
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 222
+  name: X65 Antenna Status Diagnostics - Terrestrial Signal
+  local_id: $28 $40
+  service: uds_by_id
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 223
+  name: X65 Antenna Status Diagnostics - Audio Decoder Bitrate
+  local_id: $28 $40
+  service: uds_by_id
+  type: int
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 224
+  name: X65 Signal Quality Diagnostics - Signal Strength
+  local_id: $28 $41
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: No Signal
+  - index: 2
+    condition: (b{0})?==$01
+    label: Very Weak Signal
+  - index: 3
+    condition: (b{0})?==$02
+    label: Weak Signal
+  - index: 4
+    condition: (b{0})?==$03
+    label: Marginal Signal
+  - index: 5
+    condition: (b{0})?==$04
+    label: Good Signal
+- id: 225
+  name: X65 Signal Quality Diagnostics - Tuner Status
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 226
+  name: X65 Signal Quality Diagnostics - ENSA Lock Status
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 227
+  name: X65 Signal Quality Diagnostics - ENSB Lock Status
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 228
+  name: X65 Signal Quality Diagnostics - BER S1
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 229
+  name: X65 Signal Quality Diagnostics - BER S2
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 230
+  name: X65 Signal Quality Diagnostics - BER T
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 231
+  name: X65 Signal Quality Diagnostics - C/N S1A
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 232
+  name: X65 Signal Quality Diagnostics - C/N S1B
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 233
+  name: X65 Signal Quality Diagnostics - C/N S2A
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 234
+  name: X65 Signal Quality Diagnostics - C/N S2B
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 235
+  name: X65 Signal Quality Diagnostics - RSErrs Words
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{14,15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 236
+  name: X65 Signal Quality Diagnostics - RSErrs Sat Symbol
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{16,17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 237
+  name: X65 Signal Quality Diagnostics - RSErrs Terr Symbol
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{18,19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 238
+  name: X65 Signal Quality Diagnostics - Tuner Carrier Freq Offset
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{20,21}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 239
+  name: X65 Signal Quality Diagnostics - RSSI
+  local_id: $28 $41
+  service: uds_by_id
+  type: int
+  formula: b{22,23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 240
+  name: X65 Overlay Signal Quality Diagnostics - Receiver State
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 241
+  name: X65 Overlay Signal Quality Diagnostics - OBER S1A
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 242
+  name: X65 Overlay Signal Quality Diagnostics - OBER S2A
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 243
+  name: X65 Overlay Signal Quality Diagnostics - OBER TA
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{5,6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 244
+  name: X65 Overlay Signal Quality Diagnostics - OBER S1B
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{7,8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 245
+  name: X65 Overlay Signal Quality Diagnostics - OBER S2B
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 246
+  name: X65 Overlay Signal Quality Diagnostics - OBER TB
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{11,12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 247
+  name: X65 Overlay Signal Quality Diagnostics - TWER Pipe 0A
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{13,14}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 248
+  name: X65 Overlay Signal Quality Diagnostics - TWER Pipe 1A
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 249
+  name: X65 Overlay Signal Quality Diagnostics - TWER Pipe 2A
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{17,18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 250
+  name: X65 Overlay Signal Quality Diagnostics - TWER Pipe 0B
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{19,20}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 251
+  name: X65 Overlay Signal Quality Diagnostics - TWER Pipe 1B
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{21,22}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 252
+  name: X65 Overlay Signal Quality Diagnostics - TWER Pipe 2B
+  local_id: $28 $42
+  service: uds_by_id
+  type: int
+  formula: b{23,24}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 253
+  name: X65 Module Version - Module Type ID A
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 254
+  name: X65 Module Version - Module Type ID B
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 255
+  name: X65 Module Version - Module Type ID C
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 256
+  name: X65 Module Version - Module HW Rev A
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 257
+  name: X65 Module Version - Module HW Rev B
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 258
+  name: X65 Module Version - Module HW Rev C
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 259
+  name: X65 Module Version - Mod SW Rev Major
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 260
+  name: X65 Module Version - Mod SW Rev Minor
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 261
+  name: X65 Module Version - Mod SW Rev Inc
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{8}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 262
+  name: X65 Module Version - SXI Rev Major
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 263
+  name: X65 Module Version - SXI Rev Minor
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 264
+  name: X65 Module Version - SXI Rev Inc
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 265
+  name: X65 Module Version - BB Rev Major
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 266
+  name: X65 Module Version - BB Rev Minor
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 267
+  name: X65 Module Version - BB Rev Inc
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{14}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 268
+  name: X65 Module Version - HDEC Rev Major
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 269
+  name: X65 Module Version - HDEC Rev Minor
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 270
+  name: X65 Module Version - HDEC Rev Inc
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{17}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 271
+  name: X65 Module Version - RF Rev Major
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 272
+  name: X65 Module Version - RF Rev Minor
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 273
+  name: X65 Module Version - RF Rev Inc
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{20}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 274
+  name: X65 Module Version - Capability
+  local_id: $28 $43
+  service: uds_by_id
+  type: int
+  formula: b{21,22,23,24}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 275
+  name: X65 Subscription Status - Satellite Subscription ID
+  local_id: $28 $44
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 276
+  name: X65 Subscription Status - Subscription Status
+  local_id: $28 $44
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{8})?==$00
+    label: Not Subscribed
+  - index: 2
+    condition: (b{8})?==$01
+    label: Subscribed
+  - index: 3
+    condition: (b{8})?==$02
+    label: Suspend Alert
+  - index: 4
+    condition: (b{8})?==$03
+    label: Suspended
+- id: 277
+  name: X65 Subscription Status - Reason Code
+  local_id: $28 $44
+  service: uds_by_id
+  type: int
+  formula: b{9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 278
+  name: X65 Subscription Status - Suspend Day
+  local_id: $28 $44
+  service: uds_by_id
+  type: int
+  formula: b{10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 279
+  name: X65 Subscription Status - Suspend Month
+  local_id: $28 $44
+  service: uds_by_id
+  type: int
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 280
+  name: X65 Subscription Status - Suspend Year
+  local_id: $28 $44
+  service: uds_by_id
+  type: int
+  formula: b{12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 281
+  name: X65 Subscription Status - Reason Text
+  local_id: $28 $44
+  service: uds_by_id
+  type: ascii
+  formula: b{13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 282
+  name: X65 Subscription Status - Phone Number
+  local_id: $28 $44
+  service: uds_by_id
+  type: ascii
+  formula: b{77,78,79,80,81,82,83,84,85,86}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 283
+  name: X65 Event Indication - Transaction ID
+  local_id: $28 $45
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 284
+  name: X65 Event Indication - Event Code
+  local_id: $28 $45
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 285
+  name: X65 Event Indication - Event Data
+  local_id: $28 $45
+  service: uds_by_id
+  type: int
+  formula: b{2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 286
+  name: 50 Byte Pellet
+  local_id: $28 $46
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 287
+  name: Package Index ID
+  local_id: $28 $47
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 288
+  name: 50 Byte Pellet
+  local_id: $28 $48
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 289
+  name: WiFi Device Registration 1
+  local_id: $28 $49
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 290
+  name: WiFi Device Registration 2
+  local_id: $28 $4A
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 291
+  name: WiFi Device Registration 3
+  local_id: $28 $4B
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 292
+  name: WiFi Device Registration 3
+  local_id: $28 $4C
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 293
+  name: WiFi Device Registration 5
+  local_id: $28 $4D
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 294
+  name: WiFi Device Registration 6
+  local_id: $28 $4E
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 295
+  name: WiFi Device Registration 7
+  local_id: $28 $4F
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 296
+  name: Applet Software Version
+  local_id: $28 $50
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 297
+  name: Connectivity Polling Interval 1
+  local_id: $28 $52
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: Minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Minutes
+- id: 298
+  name: Connectivity Polling Interval 2
+  local_id: $28 $53
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: Minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Minutes
+- id: 299
+  name: Connectivity Polling Interval 3
+  local_id: $28 $54
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: Minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Minutes
+- id: 300
+  name: Connectivity Polling Interval 4
+  local_id: $28 $55
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: Minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Minutes
+- id: 301
+  name: Connectivity Polling Interval 5
+  local_id: $28 $56
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: Minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Minutes
+- id: 302
+  name: Connectivity Polling Interval 6
+  local_id: $28 $57
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: Minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Minutes
+- id: 303
+  name: Connectivity Polling Interval 7
+  local_id: $28 $59
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: Minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Minutes
+- id: 304
+  name: Connectivity Polling Duration 1
+  local_id: $28 $5A
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 305
+  name: Connectivity Polling Duration 2
+  local_id: $28 $5B
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 306
+  name: Connectivity Polling Duration 3
+  local_id: $28 $5C
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 307
+  name: Connectivity Polling Duration 4
+  local_id: $28 $5D
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 308
+  name: Connectivity Polling Duration 5
+  local_id: $28 $5E
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 309
+  name: Connectivity Polling Duration 6
+  local_id: $28 $5F
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 310
+  name: Connectivity Polling Duration 7
+  local_id: $28 $60
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 311
+  name: NAV Activation Request Code
+  local_id: $28 $61
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 312
+  name: Thermal Temperature Information - Gyro
+  local_id: $28 $62
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: °C
+- id: 313
+  name: Thermal Temperature Information - MB1 - OMAP
+  local_id: $28 $62
+  service: uds_by_id
+  type: float
+  formula: (b{1}*1)
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: °C
+- id: 314
+  name: Thermal Temperature Information - MB2 - Ecell
+  local_id: $28 $62
+  service: uds_by_id
+  type: float
+  formula: (b{2}*1)
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: °C
+- id: 315
+  name: Thermal Temperature Information - Disp_Driver
+  local_id: $28 $62
+  service: uds_by_id
+  type: float
+  formula: (b{3}*1)
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: °C
+- id: 316
+  name: Thermal Temperature Information - Disp_Backlighting
+  local_id: $28 $62
+  service: uds_by_id
+  type: float
+  formula: (b{4}*1)
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: °C
+- id: 317
+  name: Thermal Temperature Information - Ecell
+  local_id: $28 $62
+  service: uds_by_id
+  type: float
+  formula: (b{5}*1)
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: °C
+- id: 318
+  name: Thermal Temperature Information - OMAP
+  local_id: $28 $62
+  service: uds_by_id
+  type: float
+  formula: (b{6}*1)
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: °C
+- id: 319
+  name: Thermal Temperature Information - Reserved
+  local_id: $28 $62
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{7})?==$00
+    label: Reserved
+- id: 320
+  name: Thermal Temperature Information - Temp Offset
+  local_id: $28 $62
+  service: uds_by_id
+  type: float
+  formula: (b{8}*1)
+  unit: °C
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: °C
+- id: 321
+  name: Thermal Temperature Information - Internal AMP Thermal Pre-Warning
+  local_id: $28 $62
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{9})?==$00
+    label: No Warning
+  - index: 2
+    condition: (b{9})?==$01
+    label: Warning
+- id: 322
+  name: Media Hub Config - USB Hubs Detected
+  local_id: $28 $70
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: No Unit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: No Unit
+- id: 323
+  name: Media Hub Config - SD Card Readers Detected
+  local_id: $28 $70
+  service: uds_by_id
+  type: float
+  formula: (b{1}*1)
+  unit: No Unit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: No Unit
+- id: 324
+  name: Media Hub Config - Enumerated USB Devices
+  local_id: $28 $70
+  service: uds_by_id
+  type: float
+  formula: (b{2}*1)
+  unit: No Unit
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: No Unit
+- id: 325
+  name: Media Hub Config - Aux Jack
+  local_id: $28 $70
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3} & $01)?==$00
+    label: Not Inserted
+  - index: 2
+    condition: (b{3} & $01)?==$01
+    label: Inserted
+- id: 326
+  name: Media Hub Config - Reserved
+  local_id: $28 $70
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3} & $FE)?==$00
+    label: Reserved
+- id: 327
+  name: Resume Mode Timer
+  local_id: $28 $71
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $1F)?==$00
+    label: 0 Minutes
+  - index: 2
+    condition: (b{0} & $1F)?==$0F
+    label: 15 Minutes
+  - index: 3
+    condition: (b{0} & $1F)?==$1E
+    label: 30 Minutes
+- id: 328
+  name: Radio Historical Data [FG] - AM tuner
+  local_id: $29 $00
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*15)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 329
+  name: Radio Historical Data [FG] - FM tuner
+  local_id: $29 $00
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*15)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 330
+  name: Radio Historical Data [FG] - DAB tuner
+  local_id: $29 $00
+  service: uds_by_id
+  type: float
+  formula: (b{4,5}*15)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 331
+  name: Radio Historical Data [FG] - SDARS tuner
+  local_id: $29 $00
+  service: uds_by_id
+  type: float
+  formula: (b{6,7}*15)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 332
+  name: External Source Historical Data [FG] - USB & SD  elapsed time
+  local_id: $29 $01
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*15)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 333
+  name: External Source Historical Data [FG] - AUX Input elapsed time
+  local_id: $29 $01
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*15)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 334
+  name: External Source Historical Data [FG] - USB & SD Mem insertions
+  local_id: $29 $01
+  service: uds_by_id
+  type: float
+  formula: (b{4,5}*1)
+  unit: '#'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: '#'
+- id: 335
+  name: External Source Historical Data [FG] - USB & SD Mem Indexing
+  local_id: $29 $01
+  service: uds_by_id
+  type: float
+  formula: (b{6,7}*1)
+  unit: '#'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: '#'
+- id: 336
+  name: Bluetooth Historical Data [FG] - Total number of calls
+  local_id: $29 $02
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  unit: '#'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: '#'
+- id: 337
+  name: Bluetooth Historical Data [FG] - Total number of PhoneBook entries downloaded
+  local_id: $29 $02
+  service: uds_by_id
+  type: float
+  formula: (b{2,3}*1)
+  unit: '#'
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: '#'
+- id: 338
+  name: Bluetooth Historical Data [FG] - Total elapsed time of Audio Playing
+  local_id: $29 $02
+  service: uds_by_id
+  type: float
+  formula: (b{4,5}*15)
+  unit: minutes
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: minutes
+- id: 339
+  name: Bluetooth Disconnections Counter [FG] - disconnections occurred in the current cycle of Key-On
+  local_id: $29 $03
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 340
+  name: Bluetooth Disconnections Counter [FG] - disconnections occurred in the previous cycle of Key-On
+  local_id: $29 $03
+  service: uds_by_id
+  type: float
+  formula: (b{1}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 341
+  name: Bluetooth Disconnections Counter [FG] - disconnections occurred in the 2nd previous cycle of Key-On
+  local_id: $29 $03
+  service: uds_by_id
+  type: float
+  formula: (b{2}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 342
+  name: Bluetooth Disconnections Counter [FG] - disconnections occurred in the 3nd previous cycle of Key-On
+  local_id: $29 $03
+  service: uds_by_id
+  type: float
+  formula: (b{3}*1)
+  unit: Counts
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Counts
+- id: 343
+  name: Available Languages [FG] - Language Tag 1
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 344
+  name: Available Languages [FG] - Language Availibility 1
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 345
+  name: Available Languages [FG] - Language Tag 2
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{4,5,6}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 346
+  name: Available Languages [FG] - Language Availibility 2
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{7}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 347
+  name: Available Languages [FG] - Language Tag 3
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 348
+  name: Available Languages [FG] - Language Availibility 3
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 349
+  name: Available Languages [FG] - Language Tag 4
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{12,13,14}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 350
+  name: Available Languages [FG] - Language Availibility 4
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{15}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 351
+  name: Available Languages [FG] - Language Tag 5
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{16,17,18}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 352
+  name: Available Languages [FG] - Language Availibility 5
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{19}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 353
+  name: Available Languages [FG] - Language Tag 6
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{20,21,22}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 354
+  name: Available Languages [FG] - Language Availibility 6
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{23}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 355
+  name: Available Languages [FG] - Language Tag 7
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{24,25,26}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 356
+  name: Available Languages [FG] - Language Availibility 7
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{27}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 357
+  name: Available Languages [FG] - Language Tag 8
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{28,29,30}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 358
+  name: Available Languages [FG] - Language Availibility 8
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{31}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 359
+  name: Available Languages [FG] - Language Tag 9
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{32,33,34}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 360
+  name: Available Languages [FG] - Language Availibility 9
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{35}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 361
+  name: Available Languages [FG] - Language Tag 10
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{36,37,38}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 362
+  name: Available Languages [FG] - Language Availibility 10
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{39}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 363
+  name: Available Languages [FG] - Language Tag 11
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{40,41,42}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 364
+  name: Available Languages [FG] - Language Availibility 11
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{43}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 365
+  name: Available Languages [FG] - Language Tag 12
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{44,45,46}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 366
+  name: Available Languages [FG] - Language Availibility 12
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{47}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 367
+  name: Available Languages [FG] - Language Tag 13
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{48,49,50}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 368
+  name: Available Languages [FG] - Language Availibility 13
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{51}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 369
+  name: Available Languages [FG] - Language Tag 14
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{52,53,54}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 370
+  name: Available Languages [FG] - Language Availibility 14
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{55}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 371
+  name: Available Languages [FG] - Language Tag 15
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{56,57,58}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 372
+  name: Available Languages [FG] - Language Availibility 15
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{59}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 373
+  name: Available Languages [FG] - Language Tag 16
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{60,61,62}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 374
+  name: Available Languages [FG] - Language Availibility 16
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{63}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 375
+  name: Available Languages [FG] - Language Tag 17
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{64,65,66}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 376
+  name: Available Languages [FG] - Language Availibility 17
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{67}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 377
+  name: Available Languages [FG] - Language Tag 18
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{68,69,70}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 378
+  name: Available Languages [FG] - Language Availibility 18
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{71}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 379
+  name: Available Languages [FG] - Language Tag 19
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{72,73,74}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 380
+  name: Available Languages [FG] - Language Availibility 19
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{75}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 381
+  name: Available Languages [FG] - Language Tag 20
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{76,77,78}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 382
+  name: Available Languages [FG] - Language Availibility 20
+  local_id: $29 $21
+  service: uds_by_id
+  type: ascii
+  formula: b{79}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 383
+  name: PROXI Write Count
+  local_id: $29 $2E
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: Count
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: Count
+- id: 384
+  name: Software Inventory
+  local_id: $29 $51
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 385
+  name: Build & Type [FG] - Build Flavor
+  local_id: $29 $52
+  service: uds_by_id
+  type: ascii
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 386
+  name: Build & Type [FG] - Build Version
+  local_id: $29 $52
+  service: uds_by_id
+  type: int
+  formula: b{1,2,3}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 387
+  name: DTV Short Term Configuration - DTV Short Term Configuration
+  local_id: $29 $61
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Disabled
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Enabled
+- id: 388
+  name: DTV Short Term Configuration - Reserved
+  local_id: $29 $61
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $FE)?==$00
+    label: Reserved
+- id: 389
+  name: Connectivity Services Enable - 911 Button
+  local_id: $30 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Off
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: On
+- id: 390
+  name: Connectivity Services Enable - Reserved
+  local_id: $30 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: Undefined
+- id: 391
+  name: Connectivity Services Enable - Reserved
+  local_id: $30 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: Undefined
+- id: 392
+  name: Connectivity Services Enable - Reserved
+  local_id: $30 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: Undefined
+- id: 393
+  name: Connectivity Services Enable - Reserved
+  local_id: $30 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10)?==$00
+    label: Undefined
+- id: 394
+  name: Connectivity Services Enable - Reserved
+  local_id: $30 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20)?==$00
+    label: Undefined
+- id: 395
+  name: Connectivity Services Enable - Reserved
+  local_id: $30 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $40)?==$00
+    label: Undefined
+- id: 396
+  name: Connectivity Services Enable - Reserved
+  local_id: $30 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: Undefined
+- id: 397
+  name: In Vehicle Help (IVH) Version - Identifier 1
+  local_id: $40 $00
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  unit: None
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: None
+- id: 398
+  name: In Vehicle Help (IVH) Version - Identifier 2
+  local_id: $40 $00
+  service: uds_by_id
+  type: float
+  formula: (b{1}*1)
+  unit: None
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: None
+- id: 399
+  name: In Vehicle Help (IVH) Version - Identifier 3
+  local_id: $40 $00
+  service: uds_by_id
+  type: float
+  formula: (b{2}*1)
+  unit: None
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  unit_write: None
+- id: 400
+  name: Buzzer Output
+  local_id: $50 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$08
+    label: 1 KHz, 120 mV Tone
+  - index: 2
+    condition: (b{0})?==$01
+    label: 200 Hz Radio Controlled Speaker Switching
+  - index: 3
+    condition: (b{0})?==$03
+    label: 200 Hz Tool Controlled Speaker Switching
+  - index: 4
+    condition: (b{0})?==$06
+    label: 60 Hz Radio Controlled Speaker Switching
+  - index: 5
+    condition: (b{0})?==$07
+    label: 60 Hz Tool Controlled Speaker Switching
+  - index: 6
+    condition: (b{0})?==$02
+    label: 7 kHz Radio Controlled Speaker Switching
+  - index: 7
+    condition: (b{0})?==$04
+    label: 7 kHz Tool Controlled Speaker Switching
+  - index: 8
+    condition: (b{0})?==$00
+    label: Buzzer Off
+  - index: 9
+    condition: (b{0})?==$05
+    label: External Transmitter.  No Internal Tone.
+  - index: 10
+    condition: (b{0})?==$09
+    label: 200 Hz, 120mV Tone
+- id: 401
+  name: Speaker Quadrant
+  local_id: $50 $01
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Front Left
+  - index: 2
+    condition: (b{0})?==$01
+    label: Front Right
+  - index: 3
+    condition: (b{0})?==$02
+    label: Rear Left
+  - index: 4
+    condition: (b{0})?==$03
+    label: Rear Right
+  - index: 5
+    condition: (b{0})?==$04
+    label: Center
+  - index: 6
+    condition: (b{0})?==$05
+    label: Low Frequency Effects (Subwoofer)
+- id: 402
+  name: Seek Status - Seek Status
+  local_id: $50 $08
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Not Set
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Set
+- id: 403
+  name: Seek Status - Reserved
+  local_id: $50 $08
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $FE)?==$00
+    label: Undefined
+- id: 404
+  name: Frequency Step Selection
+  local_id: $50 $09
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 405
+  name: Mode 2
+  local_id: $50 $0A
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Internet Radio
+  - index: 2
+    condition: (b{0})?==$01
+    label: AM/MW/HD
+  - index: 3
+    condition: (b{0})?==$02
+    label: FM/HD
+  - index: 4
+    condition: (b{0})?==$03
+    label: VES
+  - index: 5
+    condition: (b{0})?==$06
+    label: CD/DVD
+  - index: 6
+    condition: (b{0})?==$07
+    label: SDARS
+  - index: 7
+    condition: (b{0})?==$08
+    label: Aux
+  - index: 8
+    condition: (b{0})?==$09
+    label: USB
+  - index: 9
+    condition: (b{0})?==$0A
+    label: SD Card
+  - index: 10
+    condition: (b{0})?==$0B
+    label: IPOD
+  - index: 11
+    condition: (b{0})?==$0C
+    label: DAB
+  - index: 12
+    condition: (b{0})?==$0D
+    label: Bluetooth Audio
+- id: 406
+  name: Menu Options
+  local_id: $50 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Disable In-Motion Menu Options
+  - index: 2
+    condition: (b{0})?==$01
+    label: Enable In-Motion Menu Options
+- id: 407
+  name: Station Selection
+  local_id: $50 $0C
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 408
+  name: Active Diagnostic Information - Active Diagnostic Status Of ECU
+  local_id: $F1 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: Running in Application
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: Running in Boot
+- id: 409
+  name: Active Diagnostic Information - Gateway
+  local_id: $F1 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: 'True'
+- id: 410
+  name: Active Diagnostic Information - Reserved
+  local_id: $F1 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $FC)?==$00
+    label: Reserved
+- id: 411
+  name: Active Diagnostic Information - Active Diagnostic Variant
+  local_id: $F1 $00
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 412
+  name: Active Diagnostic Information - Active Diagnostic Version
+  local_id: $F1 $00
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 413
+  name: Active Diagnostic Information - Active Diagnostic Session
+  local_id: $F1 $00
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3})?==$01
+    label: Default session
+  - index: 2
+    condition: (b{3})?==$02
+    label: programming session
+  - index: 3
+    condition: (b{3})?==$03
+    label: Extended Diagnostic Session
+  - index: 4
+    condition: ((b{3})?>=$60) && ((b{3})?<=$7E)
+    label: Supplier Specific
+- id: 414
+  name: ECU Qualification - SDARS
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $01)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $01)?==$01
+    label: 'True'
+- id: 415
+  name: ECU Qualification - Navigation Active
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $02)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $02)?==$01
+    label: 'True'
+- id: 416
+  name: ECU Qualification - Cellular
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $04)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $04)?==$01
+    label: 'True'
+- id: 417
+  name: ECU Qualification - Internal CD Player
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $08)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $08)?==$01
+    label: 'True'
+- id: 418
+  name: ECU Qualification - Wi-Fi
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $10)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $10)?==$01
+    label: 'True'
+- id: 419
+  name: ECU Qualification - Bluetooth
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $20)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $20)?==$01
+    label: 'True'
+- id: 420
+  name: ECU Qualification - Application Framework
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $40)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $40)?==$01
+    label: 'True'
+- id: 421
+  name: ECU Qualification - FM Diversity
+  local_id: $F1 $0B
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0} & $80)?==$00
+    label: 'False'
+  - index: 2
+    condition: (b{0} & $80)?==$01
+    label: 'True'
+- id: 422
+  name: Diagnostic Specification Information - DCX Unified Diagnostic Services - Diagnostic Protocol Version DC-10747
+  local_id: $F1 $0D
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$00
+    label: Reserved
+  - index: 2
+    condition: (b{0})?==$01
+    label: DC-10747
+  - index: 3
+    condition: (b{0})?==$02
+    label: DC-10747 Rev. A
+  - index: 4
+    condition: (b{0})?==$03
+    label: DC-10747 Rev. B
+  - index: 5
+    condition: (b{0})?==$04
+    label: DC-10747 Rev. C
+  - index: 6
+    condition: (b{0})?==$05
+    label: DC-10747 Rev. D
+  - index: 7
+    condition: (b{0})?==$06
+    label: DC-10747 Rev. E
+  - index: 8
+    condition: (b{0})?==$07
+    label: CS-11729 Rev. _
+  - index: 9
+    condition: (b{0})?==$08
+    label: CS-11729 Rev. A
+  - index: 10
+    condition: (b{0})?==$09
+    label: CS-11729 Rev. B
+  - index: 11
+    condition: (b{0})?==$0A
+    label: CS-11729 Rev. C
+  - index: 12
+    condition: (b{0})?==$0B
+    label: CS-11729 Rev. D
+  - index: 13
+    condition: (b{0})?==$0C
+    label: CS-11729 Rev. E
+  - index: 14
+    condition: ((b{0})?>=$0D) && ((b{0})?<=$60)
+    label: Reserved
+  - index: 15
+    condition: (b{0})?==$61
+    label: DC-10761
+  - index: 16
+    condition: (b{0})?==$62
+    label: DC-10761 Rev. A
+  - index: 17
+    condition: (b{0})?==$63
+    label: DC-10761 Rev. B
+  - index: 18
+    condition: (b{0})?==$64
+    label: DC-10761 Rev. C
+  - index: 19
+    condition: (b{0})?==$65
+    label: DC-10761 Rev. D
+  - index: 20
+    condition: (b{0})?==$66
+    label: DC-10761 Rev. E
+  - index: 21
+    condition: (b{0})?==$67
+    label: CS-11825 Rev. _
+  - index: 22
+    condition: (b{0})?==$68
+    label: CS-11825 Rev. A
+  - index: 23
+    condition: (b{0})?==$69
+    label: CS-11825 Rev. B
+  - index: 24
+    condition: (b{0})?==$6A
+    label: CS-11825 Rev. C
+  - index: 25
+    condition: (b{0})?==$6B
+    label: CS-11825 Rev. D
+  - index: 26
+    condition: (b{0})?==$6C
+    label: CS-11825 Rev. E
+  - index: 27
+    condition: ((b{0})?>=$6D) && ((b{0})?<=$B0)
+    label: Reserved
+  - index: 28
+    condition: (b{0})?==$B1
+    label: DC-10746
+  - index: 29
+    condition: (b{0})?==$B2
+    label: DC-10746 Rev. A
+  - index: 30
+    condition: (b{0})?==$B3
+    label: DC-10746 Rev. B
+  - index: 31
+    condition: (b{0})?==$B4
+    label: DC-10746 Rev. C
+  - index: 32
+    condition: (b{0})?==$B5
+    label: DC-10746 Rev. D
+  - index: 33
+    condition: (b{0})?==$B6
+    label: DC-10746 Rev. E
+  - index: 34
+    condition: (b{0})?==$B7
+    label: DC-10746 Rev. F
+  - index: 35
+    condition: (b{0})?==$B8
+    label: CS-11736 Rev. _
+  - index: 36
+    condition: (b{0})?==$B9
+    label: CS-11736 Rev. A
+  - index: 37
+    condition: (b{0})?==$BA
+    label: CS-11736 Rev. B
+  - index: 38
+    condition: (b{0})?==$BB
+    label: CS-11736 Rev. C
+  - index: 39
+    condition: (b{0})?==$BC
+    label: CS-11736 Rev. D
+  - index: 40
+    condition: (b{0})?==$BD
+    label: CS-11736 Rev. E
+  - index: 41
+    condition: ((b{0})?>=$BE) && ((b{0})?<=$CF)
+    label: Reserved
+  - index: 42
+    condition: (b{0})?==$D0
+    label: CS-11737 Rev. _
+  - index: 43
+    condition: (b{0})?==$D1
+    label: CS-11737 Rev. A
+  - index: 44
+    condition: (b{0})?==$D2
+    label: CS-11737 Rev. B
+  - index: 45
+    condition: (b{0})?==$D3
+    label: CS-11737 Rev. C
+  - index: 46
+    condition: (b{0})?==$D4
+    label: CS-11737 Rev. D
+  - index: 47
+    condition: ((b{0})?>=$D5) && ((b{0})?<=$FE)
+    label: Reserved
+  - index: 48
+    condition: (b{0})?==$FF
+    label: Not Supported
+- id: 423
+  name: Diagnostic Specification Information - DCX ECU Flash Reprogramming Requirements Definition Version DC-10761
+  local_id: $F1 $0D
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: Reserved
+  - index: 2
+    condition: (b{1})?==$01
+    label: DC-10747
+  - index: 3
+    condition: (b{1})?==$02
+    label: DC-10747 Rev. A
+  - index: 4
+    condition: (b{1})?==$03
+    label: DC-10747 Rev. B
+  - index: 5
+    condition: (b{1})?==$04
+    label: DC-10747 Rev. C
+  - index: 6
+    condition: (b{1})?==$05
+    label: DC-10747 Rev. D
+  - index: 7
+    condition: (b{1})?==$06
+    label: DC-10747 Rev. E
+  - index: 8
+    condition: (b{1})?==$07
+    label: CS-11729 Rev. _
+  - index: 9
+    condition: (b{1})?==$08
+    label: CS-11729 Rev. A
+  - index: 10
+    condition: (b{1})?==$09
+    label: CS-11729 Rev. B
+  - index: 11
+    condition: (b{1})?==$0A
+    label: CS-11729 Rev. C
+  - index: 12
+    condition: (b{1})?==$0B
+    label: CS-11729 Rev. D
+  - index: 13
+    condition: (b{1})?==$0C
+    label: CS-11729 Rev. E
+  - index: 14
+    condition: ((b{1})?>=$0D) && ((b{1})?<=$60)
+    label: Reserved
+  - index: 15
+    condition: (b{1})?==$61
+    label: DC-10761
+  - index: 16
+    condition: (b{1})?==$62
+    label: DC-10761 Rev. A
+  - index: 17
+    condition: (b{1})?==$63
+    label: DC-10761 Rev. B
+  - index: 18
+    condition: (b{1})?==$64
+    label: DC-10761 Rev. C
+  - index: 19
+    condition: (b{1})?==$65
+    label: DC-10761 Rev. D
+  - index: 20
+    condition: (b{1})?==$66
+    label: DC-10761 Rev. E
+  - index: 21
+    condition: (b{1})?==$67
+    label: CS-11825 Rev. _
+  - index: 22
+    condition: (b{1})?==$68
+    label: CS-11825 Rev. A
+  - index: 23
+    condition: (b{1})?==$69
+    label: CS-11825 Rev. B
+  - index: 24
+    condition: (b{1})?==$6A
+    label: CS-11825 Rev. C
+  - index: 25
+    condition: (b{1})?==$6B
+    label: CS-11825 Rev. D
+  - index: 26
+    condition: (b{1})?==$6C
+    label: CS-11825 Rev. E
+  - index: 27
+    condition: ((b{1})?>=$6D) && ((b{1})?<=$B0)
+    label: Reserved
+  - index: 28
+    condition: (b{1})?==$B1
+    label: DC-10746
+  - index: 29
+    condition: (b{1})?==$B2
+    label: DC-10746 Rev. A
+  - index: 30
+    condition: (b{1})?==$B3
+    label: DC-10746 Rev. B
+  - index: 31
+    condition: (b{1})?==$B4
+    label: DC-10746 Rev. C
+  - index: 32
+    condition: (b{1})?==$B5
+    label: DC-10746 Rev. D
+  - index: 33
+    condition: (b{1})?==$B6
+    label: DC-10746 Rev. E
+  - index: 34
+    condition: (b{1})?==$B7
+    label: DC-10746 Rev. F
+  - index: 35
+    condition: (b{1})?==$B8
+    label: CS-11736 Rev. _
+  - index: 36
+    condition: (b{1})?==$B9
+    label: CS-11736 Rev. A
+  - index: 37
+    condition: (b{1})?==$BA
+    label: CS-11736 Rev. B
+  - index: 38
+    condition: (b{1})?==$BB
+    label: CS-11736 Rev. C
+  - index: 39
+    condition: (b{1})?==$BC
+    label: CS-11736 Rev. D
+  - index: 40
+    condition: (b{1})?==$BD
+    label: CS-11736 Rev. E
+  - index: 41
+    condition: ((b{1})?>=$BE) && ((b{1})?<=$CF)
+    label: Reserved
+  - index: 42
+    condition: (b{1})?==$D0
+    label: CS-11737 Rev. _
+  - index: 43
+    condition: (b{1})?==$D1
+    label: CS-11737 Rev. A
+  - index: 44
+    condition: (b{1})?==$D2
+    label: CS-11737 Rev. B
+  - index: 45
+    condition: (b{1})?==$D3
+    label: CS-11737 Rev. C
+  - index: 46
+    condition: (b{1})?==$D4
+    label: CS-11737 Rev. D
+  - index: 47
+    condition: ((b{1})?>=$D5) && ((b{1})?<=$FE)
+    label: Reserved
+  - index: 48
+    condition: (b{1})?==$FF
+    label: Not Supported
+- id: 424
+  name: Diagnostic Specification Information - DCX Diagnostic Performance Requirements Standard DC-10746
+  local_id: $F1 $0D
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2})?==$00
+    label: Reserved
+  - index: 2
+    condition: (b{2})?==$01
+    label: DC-10747
+  - index: 3
+    condition: (b{2})?==$02
+    label: DC-10747 Rev. A
+  - index: 4
+    condition: (b{2})?==$03
+    label: DC-10747 Rev. B
+  - index: 5
+    condition: (b{2})?==$04
+    label: DC-10747 Rev. C
+  - index: 6
+    condition: (b{2})?==$05
+    label: DC-10747 Rev. D
+  - index: 7
+    condition: (b{2})?==$06
+    label: DC-10747 Rev. E
+  - index: 8
+    condition: (b{2})?==$07
+    label: CS-11729 Rev. _
+  - index: 9
+    condition: (b{2})?==$08
+    label: CS-11729 Rev. A
+  - index: 10
+    condition: (b{2})?==$09
+    label: CS-11729 Rev. B
+  - index: 11
+    condition: (b{2})?==$0A
+    label: CS-11729 Rev. C
+  - index: 12
+    condition: (b{2})?==$0B
+    label: CS-11729 Rev. D
+  - index: 13
+    condition: (b{2})?==$0C
+    label: CS-11729 Rev. E
+  - index: 14
+    condition: ((b{2})?>=$0D) && ((b{2})?<=$60)
+    label: Reserved
+  - index: 15
+    condition: (b{2})?==$61
+    label: DC-10761
+  - index: 16
+    condition: (b{2})?==$62
+    label: DC-10761 Rev. A
+  - index: 17
+    condition: (b{2})?==$63
+    label: DC-10761 Rev. B
+  - index: 18
+    condition: (b{2})?==$64
+    label: DC-10761 Rev. C
+  - index: 19
+    condition: (b{2})?==$65
+    label: DC-10761 Rev. D
+  - index: 20
+    condition: (b{2})?==$66
+    label: DC-10761 Rev. E
+  - index: 21
+    condition: (b{2})?==$67
+    label: CS-11825 Rev. _
+  - index: 22
+    condition: (b{2})?==$68
+    label: CS-11825 Rev. A
+  - index: 23
+    condition: (b{2})?==$69
+    label: CS-11825 Rev. B
+  - index: 24
+    condition: (b{2})?==$6A
+    label: CS-11825 Rev. C
+  - index: 25
+    condition: (b{2})?==$6B
+    label: CS-11825 Rev. D
+  - index: 26
+    condition: (b{2})?==$6C
+    label: CS-11825 Rev. E
+  - index: 27
+    condition: ((b{2})?>=$6D) && ((b{2})?<=$B0)
+    label: Reserved
+  - index: 28
+    condition: (b{2})?==$B1
+    label: DC-10746
+  - index: 29
+    condition: (b{2})?==$B2
+    label: DC-10746 Rev. A
+  - index: 30
+    condition: (b{2})?==$B3
+    label: DC-10746 Rev. B
+  - index: 31
+    condition: (b{2})?==$B4
+    label: DC-10746 Rev. C
+  - index: 32
+    condition: (b{2})?==$B5
+    label: DC-10746 Rev. D
+  - index: 33
+    condition: (b{2})?==$B6
+    label: DC-10746 Rev. E
+  - index: 34
+    condition: (b{2})?==$B7
+    label: DC-10746 Rev. F
+  - index: 35
+    condition: (b{2})?==$B8
+    label: CS-11736 Rev. _
+  - index: 36
+    condition: (b{2})?==$B9
+    label: CS-11736 Rev. A
+  - index: 37
+    condition: (b{2})?==$BA
+    label: CS-11736 Rev. B
+  - index: 38
+    condition: (b{2})?==$BB
+    label: CS-11736 Rev. C
+  - index: 39
+    condition: (b{2})?==$BC
+    label: CS-11736 Rev. D
+  - index: 40
+    condition: (b{2})?==$BD
+    label: CS-11736 Rev. E
+  - index: 41
+    condition: ((b{2})?>=$BE) && ((b{2})?<=$CF)
+    label: Reserved
+  - index: 42
+    condition: (b{2})?==$D0
+    label: CS-11737 Rev. _
+  - index: 43
+    condition: (b{2})?==$D1
+    label: CS-11737 Rev. A
+  - index: 44
+    condition: (b{2})?==$D2
+    label: CS-11737 Rev. B
+  - index: 45
+    condition: (b{2})?==$D3
+    label: CS-11737 Rev. C
+  - index: 46
+    condition: (b{2})?==$D4
+    label: CS-11737 Rev. D
+  - index: 47
+    condition: ((b{2})?>=$D5) && ((b{2})?<=$FE)
+    label: Reserved
+  - index: 48
+    condition: (b{2})?==$FF
+    label: Not Supported
+- id: 425
+  name: Hardware Part Number
+  local_id: $F1 $12
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 426
+  name: Software Part Number
+  local_id: $F1 $22
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 427
+  name: ECU Part Number
+  local_id: $F1 $32
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 428
+  name: Hardware Version Information - HW - year
+  local_id: $F1 $50
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 429
+  name: Hardware Version Information - HW - week
+  local_id: $F1 $50
+  service: uds_by_id
+  type: float
+  formula: (b{1}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 430
+  name: Hardware Version Information - HW - patch level
+  local_id: $F1 $50
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 431
+  name: Software Version Information - SW - year
+  local_id: $F1 $51
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 432
+  name: Software Version Information - SW - week
+  local_id: $F1 $51
+  service: uds_by_id
+  type: float
+  formula: (b{1}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 433
+  name: Software Version Information - SW - patch level
+  local_id: $F1 $51
+  service: uds_by_id
+  type: int
+  formula: b{2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 434
+  name: Hardware Supplier Identification
+  local_id: $F1 $54
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0,1})?==$00 $01
+    label: Becker
+  - index: 2
+    condition: (b{0,1})?==$00 $02
+    label: Blaupunkt
+  - index: 3
+    condition: (b{0,1})?==$00 $03
+    label: Bosch
+  - index: 4
+    condition: (b{0,1})?==$00 $04
+    label: MB / DCS
+  - index: 5
+    condition: (b{0,1})?==$00 $05
+    label: HuF
+  - index: 6
+    condition: (b{0,1})?==$00 $06
+    label: Kammerer
+  - index: 7
+    condition: (b{0,1})?==$00 $07
+    label: Kostal
+  - index: 8
+    condition: (b{0,1})?==$00 $08
+    label: Siemens
+  - index: 9
+    condition: (b{0,1})?==$00 $09
+    label: Stribel
+  - index: 10
+    condition: (b{0,1})?==$00 $0A
+    label: MicroHeat
+  - index: 11
+    condition: (b{0,1})?==$00 $0B
+    label: JATCO
+  - index: 12
+    condition: (b{0,1})?==$00 $0C
+    label: Cummins
+  - index: 13
+    condition: (b{0,1})?==$00 $10
+    label: SWF
+  - index: 14
+    condition: (b{0,1})?==$00 $11
+    label: VDO
+  - index: 15
+    condition: (b{0,1})?==$00 $12
+    label: Webasto
+  - index: 16
+    condition: (b{0,1})?==$00 $13
+    label: Dornier
+  - index: 17
+    condition: (b{0,1})?==$00 $14
+    label: TEG
+  - index: 18
+    condition: (b{0,1})?==$00 $15
+    label: Hella
+  - index: 19
+    condition: (b{0,1})?==$00 $16
+    label: Lucas
+  - index: 20
+    condition: (b{0,1})?==$00 $17
+    label: GKR
+  - index: 21
+    condition: (b{0,1})?==$00 $18
+    label: MBB
+  - index: 22
+    condition: (b{0,1})?==$00 $19
+    label: Motometer
+  - index: 23
+    condition: (b{0,1})?==$00 $20
+    label: Borg
+  - index: 24
+    condition: (b{0,1})?==$00 $21
+    label: Temic
+  - index: 25
+    condition: (b{0,1})?==$00 $22
+    label: Teves
+  - index: 26
+    condition: (b{0,1})?==$00 $23
+    label: BorgWarner
+  - index: 27
+    condition: (b{0,1})?==$00 $24
+    label: MED S.P.A
+  - index: 28
+    condition: (b{0,1})?==$00 $25
+    label: DENSO
+  - index: 29
+    condition: (b{0,1})?==$00 $26
+    label: ZF
+  - index: 30
+    condition: (b{0,1})?==$00 $27
+    label: TRW
+  - index: 31
+    condition: (b{0,1})?==$00 $28
+    label: Dunlop
+  - index: 32
+    condition: (b{0,1})?==$00 $29
+    label: LUK
+  - index: 33
+    condition: (b{0,1})?==$00 $2B
+    label: Freightliner
+  - index: 34
+    condition: (b{0,1})?==$00 $2C
+    label: TAKATA-PETRI
+  - index: 35
+    condition: (b{0,1})?==$00 $2D
+    label: Haldex
+  - index: 36
+    condition: (b{0,1})?==$00 $2E
+    label: Hirschmann
+  - index: 37
+    condition: (b{0,1})?==$00 $30
+    label: Magneti Marelli
+  - index: 38
+    condition: (b{0,1})?==$00 $31
+    label: DODUCO
+  - index: 39
+    condition: (b{0,1})?==$00 $32
+    label: Alpine
+  - index: 40
+    condition: (b{0,1})?==$00 $33
+    label: AMC (AEG Mobile Com.)
+  - index: 41
+    condition: (b{0,1})?==$00 $34
+    label: Bose
+  - index: 42
+    condition: (b{0,1})?==$00 $35
+    label: Dasa
+  - index: 43
+    condition: (b{0,1})?==$00 $36
+    label: Motorola
+  - index: 44
+    condition: (b{0,1})?==$00 $37
+    label: Nokia
+  - index: 45
+    condition: (b{0,1})?==$00 $38
+    label: Panasonic
+  - index: 46
+    condition: (b{0,1})?==$00 $39
+    label: APAG
+  - index: 47
+    condition: (b{0,1})?==$00 $3A
+    label: Rialtosoft
+  - index: 48
+    condition: (b{0,1})?==$00 $3B
+    label: Applicom
+  - index: 49
+    condition: (b{0,1})?==$00 $3C
+    label: Conti Temic
+  - index: 50
+    condition: (b{0,1})?==$00 $3D
+    label: Cherry
+  - index: 51
+    condition: (b{0,1})?==$00 $3E
+    label: TI Automotive
+  - index: 52
+    condition: (b{0,1})?==$00 $3F
+    label: Kongsberg Automotive
+  - index: 53
+    condition: (b{0,1})?==$00 $40
+    label: Delphi
+  - index: 54
+    condition: (b{0,1})?==$00 $41
+    label: Alfmeier
+  - index: 55
+    condition: (b{0,1})?==$00 $42
+    label: Sidler
+  - index: 56
+    condition: (b{0,1})?==$00 $43
+    label: Marquardt
+  - index: 57
+    condition: (b{0,1})?==$00 $44
+    label: Wehrle
+  - index: 58
+    condition: (b{0,1})?==$00 $45
+    label: megamos
+  - index: 59
+    condition: (b{0,1})?==$00 $46
+    label: ADC
+  - index: 60
+    condition: (b{0,1})?==$00 $47
+    label: BERU
+  - index: 61
+    condition: (b{0,1})?==$00 $48
+    label: Valeo
+  - index: 62
+    condition: (b{0,1})?==$00 $49
+    label: Magna
+  - index: 63
+    condition: (b{0,1})?==$00 $4A
+    label: Allison
+  - index: 64
+    condition: (b{0,1})?==$00 $4B
+    label: Isringhausen
+  - index: 65
+    condition: (b{0,1})?==$00 $4C
+    label: Grammer
+  - index: 66
+    condition: (b{0,1})?==$00 $4D
+    label: Funkwerk Dabendorf
+  - index: 67
+    condition: (b{0,1})?==$00 $4E
+    label: Hella-Behr
+  - index: 68
+    condition: (b{0,1})?==$00 $4F
+    label: Pollak
+  - index: 69
+    condition: (b{0,1})?==$00 $50
+    label: AKG
+  - index: 70
+    condition: (b{0,1})?==$00 $51
+    label: Automotive Lighting
+  - index: 71
+    condition: (b{0,1})?==$00 $52
+    label: TAG
+  - index: 72
+    condition: (b{0,1})?==$00 $53
+    label: UNITED PARTS
+  - index: 73
+    condition: (b{0,1})?==$00 $54
+    label: catem
+  - index: 74
+    condition: (b{0,1})?==$00 $55
+    label: Alge
+  - index: 75
+    condition: (b{0,1})?==$00 $56
+    label: Pierburg
+  - index: 76
+    condition: (b{0,1})?==$00 $57
+    label: Brusa
+  - index: 77
+    condition: (b{0,1})?==$00 $58
+    label: Ecostar
+  - index: 78
+    condition: (b{0,1})?==$00 $59
+    label: Xcellsis
+  - index: 79
+    condition: (b{0,1})?==$00 $5A
+    label: Wabco Automotive
+  - index: 80
+    condition: (b{0,1})?==$00 $5B
+    label: Voith
+  - index: 81
+    condition: (b{0,1})?==$00 $5C
+    label: Knorr
+  - index: 82
+    condition: (b{0,1})?==$00 $5D
+    label: TVI
+  - index: 83
+    condition: (b{0,1})?==$00 $5E
+    label: Stoneridge
+  - index: 84
+    condition: (b{0,1})?==$00 $5F
+    label: Telma
+  - index: 85
+    condition: (b{0,1})?==$00 $60
+    label: STW
+  - index: 86
+    condition: (b{0,1})?==$00 $61
+    label: Koyo
+  - index: 87
+    condition: (b{0,1})?==$00 $62
+    label: Eberspächer
+  - index: 88
+    condition: (b{0,1})?==$00 $63
+    label: ADVICS
+  - index: 89
+    condition: (b{0,1})?==$00 $64
+    label: OMRON
+  - index: 90
+    condition: (b{0,1})?==$00 $65
+    label: Mitsubishi Heavy Industry
+  - index: 91
+    condition: (b{0,1})?==$00 $66
+    label: Methode
+  - index: 92
+    condition: (b{0,1})?==$00 $67
+    label: UNISIAJECS
+  - index: 93
+    condition: (b{0,1})?==$00 $68
+    label: UNISIA JKC Steering Systems
+  - index: 94
+    condition: (b{0,1})?==$00 $69
+    label: AISIN
+  - index: 95
+    condition: (b{0,1})?==$00 $6A
+    label: Zexel Valeo
+  - index: 96
+    condition: (b{0,1})?==$00 $6B
+    label: Schrader
+  - index: 97
+    condition: (b{0,1})?==$00 $6C
+    label: Ballard
+  - index: 98
+    condition: (b{0,1})?==$00 $6D
+    label: Alcoa Fujikura
+  - index: 99
+    condition: (b{0,1})?==$00 $6E
+    label: Transtron
+  - index: 100
+    condition: (b{0,1})?==$00 $6F
+    label: Iteris
+  - index: 101
+    condition: (b{0,1})?==$00 $70
+    label: SFT
+  - index: 102
+    condition: (b{0,1})?==$00 $71
+    label: Kieckert AG
+  - index: 103
+    condition: (b{0,1})?==$00 $72
+    label: Behr
+  - index: 104
+    condition: (b{0,1})?==$00 $73
+    label: MB Lenkungen
+  - index: 105
+    condition: (b{0,1})?==$00 $75
+    label: Peiker
+  - index: 106
+    condition: (b{0,1})?==$00 $76
+    label: Petri
+  - index: 107
+    condition: (b{0,1})?==$00 $77
+    label: Autoliv
+  - index: 108
+    condition: (b{0,1})?==$00 $78
+    label: Thien Electronic
+  - index: 109
+    condition: (b{0,1})?==$00 $79
+    label: Siemens VDO
+  - index: 110
+    condition: (b{0,1})?==$00 $7A
+    label: Dornier Consulting GmbH
+  - index: 111
+    condition: (b{0,1})?==$00 $7B
+    label: Alps
+  - index: 112
+    condition: (b{0,1})?==$00 $7C
+    label: PREH
+  - index: 113
+    condition: (b{0,1})?==$00 $7D
+    label: Hitachi Unisia
+  - index: 114
+    condition: (b{0,1})?==$00 $7E
+    label: Hitachi
+  - index: 115
+    condition: (b{0,1})?==$00 $80
+    label: Huntsville
+  - index: 116
+    condition: (b{0,1})?==$00 $81
+    label: Yazaki
+  - index: 117
+    condition: (b{0,1})?==$00 $82
+    label: Lear
+  - index: 118
+    condition: (b{0,1})?==$00 $83
+    label: Johnson Controls
+  - index: 119
+    condition: (b{0,1})?==$00 $84
+    label: Harman / Becker
+  - index: 120
+    condition: (b{0,1})?==$00 $85
+    label: Mitsubishi Electric
+  - index: 121
+    condition: (b{0,1})?==$00 $86
+    label: Tokico USA Inc.
+  - index: 122
+    condition: (b{0,1})?==$00 $87
+    label: Nippon Seiki (NS Intl)
+  - index: 123
+    condition: (b{0,1})?==$00 $88
+    label: Inalfa
+  - index: 124
+    condition: (b{0,1})?==$00 $89
+    label: Nippon Seiki ( UK )
+  - index: 125
+    condition: (b{0,1})?==$00 $8A
+    label: GHSP
+  - index: 126
+    condition: (b{0,1})?==$00 $8B
+    label: Vector
+  - index: 127
+    condition: (b{0,1})?==$00 $8C
+    label: Gentex
+  - index: 128
+    condition: (b{0,1})?==$00 $8D
+    label: Visteon
+  - index: 129
+    condition: (b{0,1})?==$00 $8E
+    label: Tochigi Fuji
+  - index: 130
+    condition: (b{0,1})?==$00 $8F
+    label: DCA
+  - index: 131
+    condition: (b{0,1})?==$00 $90
+    label: May and Scofield
+  - index: 132
+    condition: (b{0,1})?==$00 $91
+    label: DaimlerChrysler Hamburg Plant
+  - index: 133
+    condition: (b{0,1})?==$00 $92
+    label: AISIN AW
+  - index: 134
+    condition: (b{0,1})?==$00 $93
+    label: TOYODA MACHINE WORKS
+  - index: 135
+    condition: (b{0,1})?==$00 $94
+    label: Solectron-Invotronics
+  - index: 136
+    condition: (b{0,1})?==$00 $95
+    label: Kicker
+  - index: 137
+    condition: (b{0,1})?==$00 $96
+    label: American Axle Company
+  - index: 138
+    condition: (b{0,1})?==$00 $97
+    label: GETRAG
+  - index: 139
+    condition: (b{0,1})?==$00 $98
+    label: Promate
+  - index: 140
+    condition: (b{0,1})?==$00 $99
+    label: ArvinMeritor
+  - index: 141
+    condition: (b{0,1})?==$00 $9A
+    label: Autometer
+  - index: 142
+    condition: (b{0,1})?==$00 $9B
+    label: Valeo Sylvania
+  - index: 143
+    condition: (b{0,1})?==$00 $9C
+    label: Cobasys
+  - index: 144
+    condition: (b{0,1})?==$00 $B0
+    label: M/A-COM
+  - index: 145
+    condition: (b{0,1})?==$00 $B1
+    label: TBK (Tokai Bussan Corp)
+  - index: 146
+    condition: (b{0,1})?==$00 $B2
+    label: DDC
+  - index: 147
+    condition: (b{0,1})?==$00 $B3
+    label: 3SOFT
+  - index: 148
+    condition: (b{0,1})?==$00 $B4
+    label: MB-Tech
+  - index: 149
+    condition: (b{0,1})?==$00 $B5
+    label: E-T-A
+  - index: 150
+    condition: (b{0,1})?==$00 $B6
+    label: Ssangyong
+  - index: 151
+    condition: (b{0,1})?==$00 $B7
+    label: Chrysler - IBOX
+  - index: 152
+    condition: (b{0,1})?==$00 $B8
+    label: Chrysler - Production Line
+  - index: 153
+    condition: (b{0,1})?==$00 $B9
+    label: Chrysler - EDT2
+  - index: 154
+    condition: (b{0,1})?==$00 $BA
+    label: Chrysler - Unknown
+  - index: 155
+    condition: (b{0,1})?==$00 $BB
+    label: Chrysler - StarSCAN
+  - index: 156
+    condition: (b{0,1})?==$00 $BC
+    label: Chrysler - StarMOBILE
+  - index: 157
+    condition: (b{0,1})?==$00 $BD
+    label: Chrysler - Vector HW
+  - index: 158
+    condition: (b{0,1})?==$00 $BE
+    label: Chrysler - MPVCI
+  - index: 159
+    condition: (b{0,1})?==$00 $BF
+    label: Chrysler - J2534 Blue Streak
+  - index: 160
+    condition: (b{0,1})?==$00 $C0
+    label: Chrysler - J2534 Actia
+  - index: 161
+    condition: (b{0,1})?==$00 $C1
+    label: Chrysler - J2534 DrewTech
+  - index: 162
+    condition: (b{0,1})?==$00 $C2
+    label: Chrysler - J2534 Other
+  - index: 163
+    condition: (b{0,1})?==$00 $C3
+    label: BHTC
+  - index: 164
+    condition: (b{0,1})?==$00 $C4
+    label: HUGHES
+- id: 435
+  name: Software Logical Block Supplier Identification
+  local_id: $F1 $55
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0,1})?==$00 $01
+    label: Becker
+  - index: 2
+    condition: (b{0,1})?==$00 $02
+    label: Blaupunkt
+  - index: 3
+    condition: (b{0,1})?==$00 $03
+    label: Bosch
+  - index: 4
+    condition: (b{0,1})?==$00 $04
+    label: MB / DCS
+  - index: 5
+    condition: (b{0,1})?==$00 $05
+    label: HuF
+  - index: 6
+    condition: (b{0,1})?==$00 $06
+    label: Kammerer
+  - index: 7
+    condition: (b{0,1})?==$00 $07
+    label: Kostal
+  - index: 8
+    condition: (b{0,1})?==$00 $08
+    label: Siemens
+  - index: 9
+    condition: (b{0,1})?==$00 $09
+    label: Stribel
+  - index: 10
+    condition: (b{0,1})?==$00 $0A
+    label: MicroHeat
+  - index: 11
+    condition: (b{0,1})?==$00 $0B
+    label: JATCO
+  - index: 12
+    condition: (b{0,1})?==$00 $0C
+    label: Cummins
+  - index: 13
+    condition: (b{0,1})?==$00 $10
+    label: SWF
+  - index: 14
+    condition: (b{0,1})?==$00 $11
+    label: VDO
+  - index: 15
+    condition: (b{0,1})?==$00 $12
+    label: Webasto
+  - index: 16
+    condition: (b{0,1})?==$00 $13
+    label: Dornier
+  - index: 17
+    condition: (b{0,1})?==$00 $14
+    label: TEG
+  - index: 18
+    condition: (b{0,1})?==$00 $15
+    label: Hella
+  - index: 19
+    condition: (b{0,1})?==$00 $16
+    label: Lucas
+  - index: 20
+    condition: (b{0,1})?==$00 $17
+    label: GKR
+  - index: 21
+    condition: (b{0,1})?==$00 $18
+    label: MBB
+  - index: 22
+    condition: (b{0,1})?==$00 $19
+    label: Motometer
+  - index: 23
+    condition: (b{0,1})?==$00 $20
+    label: Borg
+  - index: 24
+    condition: (b{0,1})?==$00 $21
+    label: Temic
+  - index: 25
+    condition: (b{0,1})?==$00 $22
+    label: Teves
+  - index: 26
+    condition: (b{0,1})?==$00 $23
+    label: BorgWarner
+  - index: 27
+    condition: (b{0,1})?==$00 $24
+    label: MED S.P.A
+  - index: 28
+    condition: (b{0,1})?==$00 $25
+    label: DENSO
+  - index: 29
+    condition: (b{0,1})?==$00 $26
+    label: ZF
+  - index: 30
+    condition: (b{0,1})?==$00 $27
+    label: TRW
+  - index: 31
+    condition: (b{0,1})?==$00 $28
+    label: Dunlop
+  - index: 32
+    condition: (b{0,1})?==$00 $29
+    label: LUK
+  - index: 33
+    condition: (b{0,1})?==$00 $2B
+    label: Freightliner
+  - index: 34
+    condition: (b{0,1})?==$00 $2C
+    label: TAKATA-PETRI
+  - index: 35
+    condition: (b{0,1})?==$00 $2D
+    label: Haldex
+  - index: 36
+    condition: (b{0,1})?==$00 $2E
+    label: Hirschmann
+  - index: 37
+    condition: (b{0,1})?==$00 $30
+    label: Magneti Marelli
+  - index: 38
+    condition: (b{0,1})?==$00 $31
+    label: DODUCO
+  - index: 39
+    condition: (b{0,1})?==$00 $32
+    label: Alpine
+  - index: 40
+    condition: (b{0,1})?==$00 $33
+    label: AMC (AEG Mobile Com.)
+  - index: 41
+    condition: (b{0,1})?==$00 $34
+    label: Bose
+  - index: 42
+    condition: (b{0,1})?==$00 $35
+    label: Dasa
+  - index: 43
+    condition: (b{0,1})?==$00 $36
+    label: Motorola
+  - index: 44
+    condition: (b{0,1})?==$00 $37
+    label: Nokia
+  - index: 45
+    condition: (b{0,1})?==$00 $38
+    label: Panasonic
+  - index: 46
+    condition: (b{0,1})?==$00 $39
+    label: APAG
+  - index: 47
+    condition: (b{0,1})?==$00 $3A
+    label: Rialtosoft
+  - index: 48
+    condition: (b{0,1})?==$00 $3B
+    label: Applicom
+  - index: 49
+    condition: (b{0,1})?==$00 $3C
+    label: Conti Temic
+  - index: 50
+    condition: (b{0,1})?==$00 $3D
+    label: Cherry
+  - index: 51
+    condition: (b{0,1})?==$00 $3E
+    label: TI Automotive
+  - index: 52
+    condition: (b{0,1})?==$00 $3F
+    label: Kongsberg Automotive
+  - index: 53
+    condition: (b{0,1})?==$00 $40
+    label: Delphi
+  - index: 54
+    condition: (b{0,1})?==$00 $41
+    label: Alfmeier
+  - index: 55
+    condition: (b{0,1})?==$00 $42
+    label: Sidler
+  - index: 56
+    condition: (b{0,1})?==$00 $43
+    label: Marquardt
+  - index: 57
+    condition: (b{0,1})?==$00 $44
+    label: Wehrle
+  - index: 58
+    condition: (b{0,1})?==$00 $45
+    label: megamos
+  - index: 59
+    condition: (b{0,1})?==$00 $46
+    label: ADC
+  - index: 60
+    condition: (b{0,1})?==$00 $47
+    label: BERU
+  - index: 61
+    condition: (b{0,1})?==$00 $48
+    label: Valeo
+  - index: 62
+    condition: (b{0,1})?==$00 $49
+    label: Magna
+  - index: 63
+    condition: (b{0,1})?==$00 $4A
+    label: Allison
+  - index: 64
+    condition: (b{0,1})?==$00 $4B
+    label: Isringhausen
+  - index: 65
+    condition: (b{0,1})?==$00 $4C
+    label: Grammer
+  - index: 66
+    condition: (b{0,1})?==$00 $4D
+    label: Funkwerk Dabendorf
+  - index: 67
+    condition: (b{0,1})?==$00 $4E
+    label: Hella-Behr
+  - index: 68
+    condition: (b{0,1})?==$00 $4F
+    label: Pollak
+  - index: 69
+    condition: (b{0,1})?==$00 $50
+    label: AKG
+  - index: 70
+    condition: (b{0,1})?==$00 $51
+    label: Automotive Lighting
+  - index: 71
+    condition: (b{0,1})?==$00 $52
+    label: TAG
+  - index: 72
+    condition: (b{0,1})?==$00 $53
+    label: UNITED PARTS
+  - index: 73
+    condition: (b{0,1})?==$00 $54
+    label: catem
+  - index: 74
+    condition: (b{0,1})?==$00 $55
+    label: Alge
+  - index: 75
+    condition: (b{0,1})?==$00 $56
+    label: Pierburg
+  - index: 76
+    condition: (b{0,1})?==$00 $57
+    label: Brusa
+  - index: 77
+    condition: (b{0,1})?==$00 $58
+    label: Ecostar
+  - index: 78
+    condition: (b{0,1})?==$00 $59
+    label: Xcellsis
+  - index: 79
+    condition: (b{0,1})?==$00 $5A
+    label: Wabco Automotive
+  - index: 80
+    condition: (b{0,1})?==$00 $5B
+    label: Voith
+  - index: 81
+    condition: (b{0,1})?==$00 $5C
+    label: Knorr
+  - index: 82
+    condition: (b{0,1})?==$00 $5D
+    label: TVI
+  - index: 83
+    condition: (b{0,1})?==$00 $5E
+    label: Stoneridge
+  - index: 84
+    condition: (b{0,1})?==$00 $5F
+    label: Telma
+  - index: 85
+    condition: (b{0,1})?==$00 $60
+    label: STW
+  - index: 86
+    condition: (b{0,1})?==$00 $61
+    label: Koyo
+  - index: 87
+    condition: (b{0,1})?==$00 $62
+    label: Eberspächer
+  - index: 88
+    condition: (b{0,1})?==$00 $63
+    label: ADVICS
+  - index: 89
+    condition: (b{0,1})?==$00 $64
+    label: OMRON
+  - index: 90
+    condition: (b{0,1})?==$00 $65
+    label: Mitsubishi Heavy Industry
+  - index: 91
+    condition: (b{0,1})?==$00 $66
+    label: Methode
+  - index: 92
+    condition: (b{0,1})?==$00 $67
+    label: UNISIAJECS
+  - index: 93
+    condition: (b{0,1})?==$00 $68
+    label: UNISIA JKC Steering Systems
+  - index: 94
+    condition: (b{0,1})?==$00 $69
+    label: AISIN
+  - index: 95
+    condition: (b{0,1})?==$00 $6A
+    label: Zexel Valeo
+  - index: 96
+    condition: (b{0,1})?==$00 $6B
+    label: Schrader
+  - index: 97
+    condition: (b{0,1})?==$00 $6C
+    label: Ballard
+  - index: 98
+    condition: (b{0,1})?==$00 $6D
+    label: Alcoa Fujikura
+  - index: 99
+    condition: (b{0,1})?==$00 $6E
+    label: Transtron
+  - index: 100
+    condition: (b{0,1})?==$00 $6F
+    label: Iteris
+  - index: 101
+    condition: (b{0,1})?==$00 $70
+    label: SFT
+  - index: 102
+    condition: (b{0,1})?==$00 $71
+    label: Kieckert AG
+  - index: 103
+    condition: (b{0,1})?==$00 $72
+    label: Behr
+  - index: 104
+    condition: (b{0,1})?==$00 $73
+    label: MB Lenkungen
+  - index: 105
+    condition: (b{0,1})?==$00 $75
+    label: Peiker
+  - index: 106
+    condition: (b{0,1})?==$00 $76
+    label: Petri
+  - index: 107
+    condition: (b{0,1})?==$00 $77
+    label: Autoliv
+  - index: 108
+    condition: (b{0,1})?==$00 $78
+    label: Thien Electronic
+  - index: 109
+    condition: (b{0,1})?==$00 $79
+    label: Siemens VDO
+  - index: 110
+    condition: (b{0,1})?==$00 $7A
+    label: Dornier Consulting GmbH
+  - index: 111
+    condition: (b{0,1})?==$00 $7B
+    label: Alps
+  - index: 112
+    condition: (b{0,1})?==$00 $7C
+    label: PREH
+  - index: 113
+    condition: (b{0,1})?==$00 $7D
+    label: Hitachi Unisia
+  - index: 114
+    condition: (b{0,1})?==$00 $7E
+    label: Hitachi
+  - index: 115
+    condition: (b{0,1})?==$00 $80
+    label: Huntsville
+  - index: 116
+    condition: (b{0,1})?==$00 $81
+    label: Yazaki
+  - index: 117
+    condition: (b{0,1})?==$00 $82
+    label: Lear
+  - index: 118
+    condition: (b{0,1})?==$00 $83
+    label: Johnson Controls
+  - index: 119
+    condition: (b{0,1})?==$00 $84
+    label: Harman / Becker
+  - index: 120
+    condition: (b{0,1})?==$00 $85
+    label: Mitsubishi Electric
+  - index: 121
+    condition: (b{0,1})?==$00 $86
+    label: Tokico USA Inc.
+  - index: 122
+    condition: (b{0,1})?==$00 $87
+    label: Nippon Seiki (NS Intl)
+  - index: 123
+    condition: (b{0,1})?==$00 $88
+    label: Inalfa
+  - index: 124
+    condition: (b{0,1})?==$00 $89
+    label: Nippon Seiki ( UK )
+  - index: 125
+    condition: (b{0,1})?==$00 $8A
+    label: GHSP
+  - index: 126
+    condition: (b{0,1})?==$00 $8B
+    label: Vector
+  - index: 127
+    condition: (b{0,1})?==$00 $8C
+    label: Gentex
+  - index: 128
+    condition: (b{0,1})?==$00 $8D
+    label: Visteon
+  - index: 129
+    condition: (b{0,1})?==$00 $8E
+    label: Tochigi Fuji
+  - index: 130
+    condition: (b{0,1})?==$00 $8F
+    label: DCA
+  - index: 131
+    condition: (b{0,1})?==$00 $90
+    label: May and Scofield
+  - index: 132
+    condition: (b{0,1})?==$00 $91
+    label: DaimlerChrysler Hamburg Plant
+  - index: 133
+    condition: (b{0,1})?==$00 $92
+    label: AISIN AW
+  - index: 134
+    condition: (b{0,1})?==$00 $93
+    label: TOYODA MACHINE WORKS
+  - index: 135
+    condition: (b{0,1})?==$00 $94
+    label: Solectron-Invotronics
+  - index: 136
+    condition: (b{0,1})?==$00 $95
+    label: Kicker
+  - index: 137
+    condition: (b{0,1})?==$00 $96
+    label: American Axle Company
+  - index: 138
+    condition: (b{0,1})?==$00 $97
+    label: GETRAG
+  - index: 139
+    condition: (b{0,1})?==$00 $98
+    label: Promate
+  - index: 140
+    condition: (b{0,1})?==$00 $99
+    label: ArvinMeritor
+  - index: 141
+    condition: (b{0,1})?==$00 $9A
+    label: Autometer
+  - index: 142
+    condition: (b{0,1})?==$00 $9B
+    label: Valeo Sylvania
+  - index: 143
+    condition: (b{0,1})?==$00 $9C
+    label: Cobasys
+  - index: 144
+    condition: (b{0,1})?==$00 $B0
+    label: M/A-COM
+  - index: 145
+    condition: (b{0,1})?==$00 $B1
+    label: TBK (Tokai Bussan Corp)
+  - index: 146
+    condition: (b{0,1})?==$00 $B2
+    label: DDC
+  - index: 147
+    condition: (b{0,1})?==$00 $B3
+    label: 3SOFT
+  - index: 148
+    condition: (b{0,1})?==$00 $B4
+    label: MB-Tech
+  - index: 149
+    condition: (b{0,1})?==$00 $B5
+    label: E-T-A
+  - index: 150
+    condition: (b{0,1})?==$00 $B6
+    label: Ssangyong
+  - index: 151
+    condition: (b{0,1})?==$00 $B7
+    label: Chrysler - IBOX
+  - index: 152
+    condition: (b{0,1})?==$00 $B8
+    label: Chrysler - Production Line
+  - index: 153
+    condition: (b{0,1})?==$00 $B9
+    label: Chrysler - EDT2
+  - index: 154
+    condition: (b{0,1})?==$00 $BA
+    label: Chrysler - Unknown
+  - index: 155
+    condition: (b{0,1})?==$00 $BB
+    label: Chrysler - StarSCAN
+  - index: 156
+    condition: (b{0,1})?==$00 $BC
+    label: Chrysler - StarMOBILE
+  - index: 157
+    condition: (b{0,1})?==$00 $BD
+    label: Chrysler - Vector HW
+  - index: 158
+    condition: (b{0,1})?==$00 $BE
+    label: Chrysler - MPVCI
+  - index: 159
+    condition: (b{0,1})?==$00 $BF
+    label: Chrysler - J2534 Blue Streak
+  - index: 160
+    condition: (b{0,1})?==$00 $C0
+    label: Chrysler - J2534 Actia
+  - index: 161
+    condition: (b{0,1})?==$00 $C1
+    label: Chrysler - J2534 DrewTech
+  - index: 162
+    condition: (b{0,1})?==$00 $C2
+    label: Chrysler - J2534 Other
+  - index: 163
+    condition: (b{0,1})?==$00 $C3
+    label: BHTC
+  - index: 164
+    condition: (b{0,1})?==$00 $C4
+    label: HUGHES
+- id: 436
+  name: Vehicle Information - Model Year
+  local_id: $F1 $58
+  service: uds_by_id
+  type: float
+  formula: ((b{0}*1)+2000)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 437
+  name: Vehicle Information - Vehicle Line
+  local_id: $F1 $58
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{1})?==$00
+    label: Not Initialized
+  - index: 2
+    condition: (b{1})?==$01
+    label: WK
+  - index: 3
+    condition: (b{1})?==$02
+    label: LX
+  - index: 4
+    condition: (b{1})?==$16
+    label: JC
+  - index: 5
+    condition: (b{1})?==$1D
+    label: DS
+  - index: 6
+    condition: (b{1})?==$1F
+    label: D2
+  - index: 7
+    condition: (b{1})?==$20
+    label: DD
+  - index: 8
+    condition: (b{1})?==$21
+    label: DP
+  - index: 9
+    condition: (b{1})?==$22
+    label: DJ
+  - index: 10
+    condition: (b{1})?==$24
+    label: WD
+  - index: 11
+    condition: (b{1})?==$27
+    label: DX
+  - index: 12
+    condition: (b{1})?==$29
+    label: LD
+  - index: 13
+    condition: (b{1})?==$2A
+    label: M156
+  - index: 14
+    condition: (b{1})?==$2B
+    label: ZD
+  - index: 15
+    condition: (b{1})?==$2C
+    label: LA
+  - index: 16
+    condition: (b{1})?==$2D
+    label: RU
+  - index: 17
+    condition: (b{1})?==$2E
+    label: M161
+  - index: 18
+    condition: (b{1})?==$2F
+    label: WS
+  - index: 19
+    condition: (b{1})?==$30
+    label: DF
+  - index: 20
+    condition: (b{1})?==$32
+    label: M157
+  - index: 21
+    condition: (b{1})?==$50
+    label: PF
+  - index: 22
+    condition: (b{1})?==$51
+    label: KL
+  - index: 23
+    condition: (b{1})?==$52
+    label: UF
+  - index: 24
+    condition: (b{1})?==$53
+    label: UT
+  - index: 25
+    condition: (b{1})?==$54
+    label: M145
+  - index: 26
+    condition: (b{1})?==$55
+    label: M145BD
+  - index: 27
+    condition: (b{1})?==$FF
+    label: SNA
+- id: 438
+  name: Vehicle Information - Body Style
+  local_id: $F1 $58
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{2})?==$00
+    label: Response If Not Initialized
+  - index: 2
+    condition: (b{2})?==$01
+    label: 4-Door Sedan
+  - index: 3
+    condition: (b{2})?==$02
+    label: 2-Door sedan
+  - index: 4
+    condition: (b{2})?==$03
+    label: Convertible
+  - index: 5
+    condition: (b{2})?==$04
+    label: Station Wagon
+  - index: 6
+    condition: (b{2})?==$05
+    label: 4-Door Hatchback
+  - index: 7
+    condition: (b{2})?==$06
+    label: 2-Door Pickup
+  - index: 8
+    condition: (b{2})?==$07
+    label: 4-Door Pickup
+  - index: 9
+    condition: (b{2})?==$08
+    label: 4-Door Mega Pickup
+  - index: 10
+    condition: (b{2})?==$0F
+    label: SNA
+- id: 439
+  name: Vehicle Information - Country Code
+  local_id: $F1 $58
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{3})?==$00
+    label: Rest of world / ROW
+  - index: 2
+    condition: (b{3})?==$02
+    label: USA / USA
+  - index: 3
+    condition: (b{3})?==$03
+    label: Europe / EU
+  - index: 4
+    condition: (b{3})?==$04
+    label: Canada / CND
+  - index: 5
+    condition: (b{3})?==$05
+    label: England / GB
+  - index: 6
+    condition: (b{3})?==$06
+    label: Japan / JPN
+  - index: 7
+    condition: (b{3})?==$07
+    label: Germany / GER
+  - index: 8
+    condition: (b{3})?==$08
+    label: Switzerland / SWISS
+  - index: 9
+    condition: (b{3})?==$09
+    label: Malaysia / MLY
+  - index: 10
+    condition: (b{3})?==$0A
+    label: Australia / AUS
+  - index: 11
+    condition: (b{3})?==$0B
+    label: Indonesia / IND
+  - index: 12
+    condition: (b{3})?==$0C
+    label: Gulf coast countries / GULF
+  - index: 13
+    condition: (b{3})?==$0D
+    label: Venezuela / VEN
+  - index: 14
+    condition: (b{3})?==$0E
+    label: Mexico / MEX
+  - index: 15
+    condition: (b{3})?==$0F
+    label: Brazil / BRZ
+  - index: 16
+    condition: (b{3})?==$10
+    label: China / CHINA
+  - index: 17
+    condition: (b{3})?==$11
+    label: Egypt / EGYPT
+  - index: 18
+    condition: (b{3})?==$1F
+    label: Not programmed / COUNTRY_SNA
+  - index: 19
+    condition: (b{3})?==$14
+    label: South Korea
+  - index: 20
+    condition: (b{3})?==$15
+    label: ECE
+- id: 440
+  name: BootSoftwareIdentification - Number of modules
+  local_id: $F1 $80
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 441
+  name: BootSoftwareIdentification - moduleID
+  local_id: $F1 $80
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 442
+  name: BootSoftwareIdentification - versionModuleId
+  local_id: $F1 $80
+  service: uds_by_id
+  type: int
+  formula: b{2,3,4,5,6,7,8,9,10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 443
+  name: BootSoftwareIdentification - supplier
+  local_id: $F1 $80
+  service: uds_by_id
+  type: int
+  formula: b{12,13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 444
+  name: ApplicationSoftwareIdentification - Number of modules
+  local_id: $F1 $81
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 445
+  name: ApplicationSoftwareIdentification - moduleID
+  local_id: $F1 $81
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 446
+  name: ApplicationSoftwareIdentification - versionModuleId
+  local_id: $F1 $81
+  service: uds_by_id
+  type: int
+  formula: b{2,3,4,5,6,7,8,9,10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 447
+  name: ApplicationSoftwareIdentification - supplier
+  local_id: $F1 $81
+  service: uds_by_id
+  type: int
+  formula: b{12,13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 448
+  name: ApplicationDataIdentification - Number of modules
+  local_id: $F1 $82
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 449
+  name: ApplicationDataIdentification - moduleID
+  local_id: $F1 $82
+  service: uds_by_id
+  type: int
+  formula: b{1}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 450
+  name: ApplicationDataIdentification - versionModuleId
+  local_id: $F1 $82
+  service: uds_by_id
+  type: int
+  formula: b{2,3,4,5,6,7,8,9,10,11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 451
+  name: ApplicationDataIdentification - supplier
+  local_id: $F1 $82
+  service: uds_by_id
+  type: int
+  formula: b{12,13}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 452
+  name: ApplicationSoftwareFingerprint - ModuleID
+  local_id: $F1 $84
+  service: uds_by_id
+  type: int
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 453
+  name: ApplicationSoftwareFingerprint - TesterCode
+  local_id: $F1 $84
+  service: uds_by_id
+  type: ascii
+  formula: b{1,2,3,4,5,6,7,8,9}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 454
+  name: ApplicationSoftwareFingerprint - programmingDate year (yy)
+  local_id: $F1 $84
+  service: uds_by_id
+  type: binary
+  formula: b{10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 455
+  name: ApplicationSoftwareFingerprint - programmingDate month (mm)
+  local_id: $F1 $84
+  service: uds_by_id
+  type: binary
+  formula: b{11}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 456
+  name: ApplicationSoftwareFingerprint - programmingDate day (dd)
+  local_id: $F1 $84
+  service: uds_by_id
+  type: binary
+  formula: b{12}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 457
+  name: Diagnostic Session
+  local_id: $F1 $86
+  service: uds_by_id
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 1
+    condition: (b{0})?==$01
+    label: Default session
+  - index: 2
+    condition: (b{0})?==$02
+    label: programming session
+  - index: 3
+    condition: (b{0})?==$03
+    label: Extended session
+- id: 458
+  name: SparePartNumber
+  local_id: $F1 $87
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 459
+  name: ECU Serial Number
+  local_id: $F1 $8C
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 460
+  name: VIN
+  local_id: $F1 $90
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 461
+  name: ECU Hardware Number
+  local_id: $F1 $92
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 462
+  name: ECU Hardware Version Number
+  local_id: $F1 $93
+  service: uds_by_id
+  type: float
+  formula: (b{0}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 463
+  name: ECU Software Number
+  local_id: $F1 $94
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 464
+  name: ECU Software Version Number
+  local_id: $F1 $95
+  service: uds_by_id
+  type: float
+  formula: (b{0,1}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 465
+  name: HomologationRef
+  local_id: $F1 $96
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 466
+  name: IdentificationCode - Spare Part Number
+  local_id: $F1 $A0
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 467
+  name: IdentificationCode - VIN
+  local_id: $F1 $A0
+  service: uds_by_id
+  type: ascii
+  formula: b{11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 468
+  name: IdentificationCode - ECU Hw Number
+  local_id: $F1 $A0
+  service: uds_by_id
+  type: ascii
+  formula: b{28,29,30,31,32,33,34,35,36,37,38}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 469
+  name: IdentificationCode - ECU Hw Version Number
+  local_id: $F1 $A0
+  service: uds_by_id
+  type: float
+  formula: (b{39}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 470
+  name: IdentificationCode - ECU Sw Number
+  local_id: $F1 $A0
+  service: uds_by_id
+  type: ascii
+  formula: b{40,41,42,43,44,45,46,47,48,49,50}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 471
+  name: IdentificationCode - ECU Sw Version Number
+  local_id: $F1 $A0
+  service: uds_by_id
+  type: float
+  formula: (b{51,52}*1)
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 472
+  name: IdentificationCode - Homologation Ref
+  local_id: $F1 $A0
+  service: uds_by_id
+  type: ascii
+  formula: b{53,54,55,56,57,58}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 473
+  name: IdentificationCode - ISO Code
+  local_id: $F1 $A0
+  service: uds_by_id
+  type: int
+  formula: b{59,60,61,62,63}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 474
+  name: EOL Configuration Code
+  local_id: $F1 $A1
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4,5,6,7,8,9,10}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 475
+  name: SincomAndFactory - Sincom
+  local_id: $F1 $A4
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 476
+  name: SincomAndFactory - Factory
+  local_id: $F1 $A4
+  service: uds_by_id
+  type: ascii
+  formula: b{3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 477
+  name: SincomAndFactory - Series
+  local_id: $F1 $A4
+  service: uds_by_id
+  type: ascii
+  formula: b{5}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 478
+  name: ISOCode
+  local_id: $F1 $A5
+  service: uds_by_id
+  type: int
+  formula: b{0,1,2,3,4}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+- id: 479
+  name: VIN Current
+  local_id: $F1 $B0
+  service: uds_by_id
+  type: ascii
+  formula: b{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+faults:
+- id: 1
+  name: Front Left Audio Speaker Output-Circuit Short to Ground
+  local_id: $94 $00 $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 2
+  name: Front Left Audio Speaker Output-Circuit Short to Battery
+  local_id: $94 $00 $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 3
+  name: Front Left Audio Speaker Output-Circuit Open
+  local_id: $94 $00 $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 4
+  name: Front Left Audio Speaker Output-Circuit Resistance Below Threshold
+  local_id: $94 $00 $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 5
+  name: Front Left Audio Speaker Output-Performance or Incorrect Operation
+  local_id: $94 $00 $92
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 6
+  name: Front Right Audio Speaker Output-Circuit Short to Ground
+  local_id: $94 $04 $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 7
+  name: Front Right Audio Speaker Output-Circuit Short to Battery
+  local_id: $94 $04 $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 8
+  name: Front Right Audio Speaker Output-Circuit Open
+  local_id: $94 $04 $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 9
+  name: Front Right Audio Speaker Output-Circuit Resistance Below Threshold
+  local_id: $94 $04 $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 10
+  name: Front Right Audio Speaker Output-Performance or Incorrect Operation
+  local_id: $94 $04 $92
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 11
+  name: Rear Left Audio Speaker Output-Circuit Short to Ground
+  local_id: $94 $08 $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 12
+  name: Rear Left Audio Speaker Output-Circuit Short to Battery
+  local_id: $94 $08 $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 13
+  name: Rear Left Audio Speaker Output-Circuit Open
+  local_id: $94 $08 $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 14
+  name: Rear Left Audio Speaker Output-Circuit Resistance Below Threshold
+  local_id: $94 $08 $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 15
+  name: Rear Left Audio Speaker Output-Performance or Incorrect Operation
+  local_id: $94 $08 $92
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 16
+  name: Rear Right Audio Speaker Output-Circuit Short to Ground
+  local_id: $94 $0C $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 17
+  name: Rear Right Audio Speaker Output-Circuit Short to Battery
+  local_id: $94 $0C $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 18
+  name: Rear Right Audio Speaker Output-Circuit Open
+  local_id: $94 $0C $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 19
+  name: Rear Right Audio Speaker Output-Circuit Resistance Below Threshold
+  local_id: $94 $0C $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 20
+  name: Rear Right Audio Speaker Output-Performance or Incorrect Operation
+  local_id: $94 $0C $92
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 21
+  name: Radio Unit High Temperature-Over Temperature
+  local_id: $94 $2A $4B
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 22
+  name: Microphone 1-Circuit Short to Ground
+  local_id: $94 $3A $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 23
+  name: Microphone 1-Circuit Short to Battery
+  local_id: $94 $3A $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 24
+  name: Microphone 1-Circuit Open
+  local_id: $94 $3A $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 25
+  name: Microphone 1-Circuit Resistance Below Threshold
+  local_id: $94 $3A $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 26
+  name: Microphone 2-Circuit Short to Ground
+  local_id: $94 $3D $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 27
+  name: Microphone 2-Circuit Short to Battery
+  local_id: $94 $3D $12
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 28
+  name: Microphone 2-Circuit Open
+  local_id: $94 $3D $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 29
+  name: Microphone 2-Circuit Resistance Below Threshold
+  local_id: $94 $3D $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 30
+  name: Cabin EQ Mismatch Performance-
+  local_id: $94 $88 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 31
+  name: Cellular Antenna 1-Circuit Short to Ground
+  local_id: $95 $60 $11
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 32
+  name: Cellular Antenna 1-Circuit Open
+  local_id: $95 $60 $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 33
+  name: GPS Antenna-Circuit Open
+  local_id: $95 $62 $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 34
+  name: GPS Antenna-Circuit Resistance Below Threshold
+  local_id: $95 $62 $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 35
+  name: Satellite Radio Antenna-Circuit Open
+  local_id: $95 $6B $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 36
+  name: Satellite Radio Antenna-Circuit Resistance Below Threshold
+  local_id: $95 $6B $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 37
+  name: USB Communication-Overcurrent
+  local_id: $95 $70 $19
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 38
+  name: Audio Antenna-Circuit Open
+  local_id: $95 $78 $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 39
+  name: Audio Antenna-Circuit Resistance Below Threshold
+  local_id: $95 $78 $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 40
+  name: Diversity Antenna-Circuit Open
+  local_id: $95 $79 $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 41
+  name: Diversity Antenna-Circuit Resistance Below Threshold
+  local_id: $95 $79 $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 42
+  name: DAB Antenna-Circuit Open
+  local_id: $95 $7A $13
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 43
+  name: DAB Antenna-Circuit Resistance Below Threshold
+  local_id: $95 $7A $1A
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 44
+  name: System Voltage Low-Circuit Voltage Below Threshold
+  local_id: $A1 $0A $16
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 45
+  name: System Voltage High-Circuit Voltage Above Threshold
+  local_id: $A1 $0B $17
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 46
+  name: Current VIN Missing / Mismatch-
+  local_id: $A2 $06 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 47
+  name: Radio Internal-
+  local_id: $A2 $1E $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 48
+  name: Vehicle Configuration Not Programmed-
+  local_id: $A2 $2C $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 49
+  name: NTSC Video Input-
+  local_id: $A8 $0B $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 50
+  name: CAN C Bus Off Performance-
+  local_id: $C0 $02 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 51
+  name: CAN Interior Bus-
+  local_id: $C0 $10 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 52
+  name: CAN Interior Bus Off Performance-
+  local_id: $C0 $11 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 53
+  name: Lost Communication With ECM/PCM-
+  local_id: $C1 $00 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 54
+  name: Lost Communication with TCM-
+  local_id: $C1 $01 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 55
+  name: Lost Communication With Anti-Lock Brake System (ABS) Control Module "A"-
+  local_id: $C1 $21 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 56
+  name: Lost Communication With Body Control Module-
+  local_id: $C1 $40 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 57
+  name: Lost Communication with Occupant Restraint Controller (ORC)-
+  local_id: $C1 $51 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 58
+  name: Lost Communication With Cluster/CCN-
+  local_id: $C1 $55 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 59
+  name: Lost Communication With HVAC Control Module-
+  local_id: $C1 $64 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 60
+  name: Lost Communication With Audio Amplifier-
+  local_id: $C1 $86 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 61
+  name: Lost Communication With Digital Television Module-
+  local_id: $C1 $91 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 62
+  name: Open-
+  local_id: $C1 $98 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 63
+  name: Lost Communication With Driver Door Module-
+  local_id: $C1 $99 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 64
+  name: Lost Communication With Heated Seat Control Module-
+  local_id: $C2 $08 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 65
+  name: Lost Communication With Memory Seat Control Module-
+  local_id: $C2 $09 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 66
+  name: Lost Communication with Blind Spot Detection Module-
+  local_id: $C2 $32 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 67
+  name: Lost Communication with Integrated Center Stack (ICS)-
+  local_id: $D1 $B8 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+- id: 68
+  name: Lost Communication with Forward Facing Camera-
+  local_id: $D2 $15 $00
+  environmental_conditions:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+environmental_conditions:
+- id: 1
+  name: Front Left Audio Speaker Output-Circuit Short to Ground
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: (b{7} & $01)?==$00
+    label: Error
+  - index: 2
+    condition: (b{7} & $01)?==$01
+    label: Occurrence
+- id: 2
+  name: Reserved
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: (b{7} & $FE)?==$00
+    label: Reserved
+- id: 3
+  name: Front Left Audio Speaker Output-Circuit Short to Ground
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: (b{8,9}*16)
+  unit: km
+  decimals: 0
+- id: 4
+  name: Front Left Audio Speaker Output-Circuit Short to Ground
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: (b{10,11}*16)
+  unit: km
+  decimals: 0
+- id: 5
+  name: Front Left Audio Speaker Output-Circuit Short to Ground
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: (b{12}*1)
+  decimals: 0
+- id: 6
+  name: Front Left Audio Speaker Output-Circuit Short to Ground
+  local_id: ''
+  service: kwp_local
+  type: float
+  formula: (b{13}*1)
+  decimals: 0
+- id: 7
+  name: Front Left Audio Speaker Output-Circuit Short to Ground
+  local_id: ''
+  service: kwp_local
+  type: int
+  formula: b{14,15}
+  decimals: 0
+- id: 8
+  name: Front Left Audio Speaker Output-Circuit Short to Ground
+  local_id: ''
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  lookup_entries:
+  - index: 1
+    condition: ((b{16})?>=$00) && ((b{16})?<=$28)
+    label: Event counter for clear DTC memory
+procedures:
+- id: 1
+  name: Buzzer Control - 1 KHz, 120 mV Tone
+  local_id: $2F $50 $00 $03 $08
+  init_bytes: $2F $50 $00 $00
+- id: 2
+  name: Buzzer Control - 200 Hz Radio Controlled Speaker Switching
+  local_id: $2F $50 $00 $03 $01
+  init_bytes: $2F $50 $00 $00
+- id: 3
+  name: Buzzer Control - 200 Hz Tool Controlled Speaker Switching
+  local_id: $2F $50 $00 $03 $03
+  init_bytes: $2F $50 $00 $00
+- id: 4
+  name: Buzzer Control - 60 Hz Radio Controlled Speaker Switching
+  local_id: $2F $50 $00 $03 $06
+  init_bytes: $2F $50 $00 $00
+- id: 5
+  name: Buzzer Control - 60 Hz Tool Controlled Speaker Switching
+  local_id: $2F $50 $00 $03 $07
+  init_bytes: $2F $50 $00 $00
+- id: 6
+  name: Buzzer Control - 7 kHz Radio Controlled Speaker Switching
+  local_id: $2F $50 $00 $03 $02
+  init_bytes: $2F $50 $00 $00
+- id: 7
+  name: Buzzer Control - 7 kHz Tool Controlled Speaker Switching
+  local_id: $2F $50 $00 $03 $04
+  init_bytes: $2F $50 $00 $00
+- id: 8
+  name: Buzzer Control - Buzzer Off
+  local_id: $2F $50 $00 $03 $00
+  init_bytes: $2F $50 $00 $00
+- id: 9
+  name: Buzzer Control - External Transmitter.  No Internal Tone.
+  local_id: $2F $50 $00 $03 $05
+  init_bytes: $2F $50 $00 $00
+- id: 10
+  name: Buzzer Control - 200 Hz, 120mV Tone
+  local_id: $2F $50 $00 $03 $09
+  init_bytes: $2F $50 $00 $00
+- id: 11
+  name: Speaker Quadrant Selection - Front Left
+  local_id: $2F $50 $01 $03 $00
+  init_bytes: $2F $50 $01 $00
+- id: 12
+  name: Speaker Quadrant Selection - Front Right
+  local_id: $2F $50 $01 $03 $01
+  init_bytes: $2F $50 $01 $00
+- id: 13
+  name: Speaker Quadrant Selection - Rear Left
+  local_id: $2F $50 $01 $03 $02
+  init_bytes: $2F $50 $01 $00
+- id: 14
+  name: Speaker Quadrant Selection - Rear Right
+  local_id: $2F $50 $01 $03 $03
+  init_bytes: $2F $50 $01 $00
+- id: 15
+  name: Speaker Quadrant Selection - Center
+  local_id: $2F $50 $01 $03 $04
+  init_bytes: $2F $50 $01 $00
+- id: 16
+  name: Speaker Quadrant Selection - Low Frequency Effects (Subwoofer)
+  local_id: $2F $50 $01 $03 $05
+  init_bytes: $2F $50 $01 $00
+- id: 17
+  name: Radio Volume - Off
+  local_id: $2F $50 $02 $03 $00
+  init_bytes: $2F $50 $02 $00
+- id: 18
+  name: Radio Volume - On
+  local_id: $2F $50 $02 $03 $FF
+  init_bytes: $2F $50 $02 $00
+- id: 19
+  name: Bass Settings - +1
+  local_id: $2F $50 $03 $03 $0B
+  init_bytes: $2F $50 $03 $00
+- id: 20
+  name: Bass Settings - +2
+  local_id: $2F $50 $03 $03 $0C
+  init_bytes: $2F $50 $03 $00
+- id: 21
+  name: Bass Settings - +3
+  local_id: $2F $50 $03 $03 $0D
+  init_bytes: $2F $50 $03 $00
+- id: 22
+  name: Bass Settings - +4
+  local_id: $2F $50 $03 $03 $0E
+  init_bytes: $2F $50 $03 $00
+- id: 23
+  name: Bass Settings - +5
+  local_id: $2F $50 $03 $03 $0F
+  init_bytes: $2F $50 $03 $00
+- id: 24
+  name: Bass Settings - +6
+  local_id: $2F $50 $03 $03 $10
+  init_bytes: $2F $50 $03 $00
+- id: 25
+  name: Bass Settings - +7
+  local_id: $2F $50 $03 $03 $11
+  init_bytes: $2F $50 $03 $00
+- id: 26
+  name: Bass Settings - +8
+  local_id: $2F $50 $03 $03 $12
+  init_bytes: $2F $50 $03 $00
+- id: 27
+  name: Bass Settings - +9
+  local_id: $2F $50 $03 $03 $13
+  init_bytes: $2F $50 $03 $00
+- id: 28
+  name: Bass Settings - -1
+  local_id: $2F $50 $03 $03 $09
+  init_bytes: $2F $50 $03 $00
+- id: 29
+  name: Bass Settings - -2
+  local_id: $2F $50 $03 $03 $08
+  init_bytes: $2F $50 $03 $00
+- id: 30
+  name: Bass Settings - -3
+  local_id: $2F $50 $03 $03 $07
+  init_bytes: $2F $50 $03 $00
+- id: 31
+  name: Bass Settings - -4
+  local_id: $2F $50 $03 $03 $06
+  init_bytes: $2F $50 $03 $00
+- id: 32
+  name: Bass Settings - -5
+  local_id: $2F $50 $03 $03 $05
+  init_bytes: $2F $50 $03 $00
+- id: 33
+  name: Bass Settings - -6
+  local_id: $2F $50 $03 $03 $04
+  init_bytes: $2F $50 $03 $00
+- id: 34
+  name: Bass Settings - -7
+  local_id: $2F $50 $03 $03 $03
+  init_bytes: $2F $50 $03 $00
+- id: 35
+  name: Bass Settings - -8
+  local_id: $2F $50 $03 $03 $02
+  init_bytes: $2F $50 $03 $00
+- id: 36
+  name: Bass Settings - -9
+  local_id: $2F $50 $03 $03 $01
+  init_bytes: $2F $50 $03 $00
+- id: 37
+  name: Bass Settings - Neutral
+  local_id: $2F $50 $03 $03 $0A
+  init_bytes: $2F $50 $03 $00
+- id: 38
+  name: Bass Settings - SNA / Not Programmed
+  local_id: $2F $50 $03 $03 $FF
+  init_bytes: $2F $50 $03 $00
+- id: 39
+  name: Treble Settings - +1
+  local_id: $2F $50 $04 $03 $0B
+  init_bytes: $2F $50 $04 $00
+- id: 40
+  name: Treble Settings - +2
+  local_id: $2F $50 $04 $03 $0C
+  init_bytes: $2F $50 $04 $00
+- id: 41
+  name: Treble Settings - +3
+  local_id: $2F $50 $04 $03 $0D
+  init_bytes: $2F $50 $04 $00
+- id: 42
+  name: Treble Settings - +4
+  local_id: $2F $50 $04 $03 $0E
+  init_bytes: $2F $50 $04 $00
+- id: 43
+  name: Treble Settings - +5
+  local_id: $2F $50 $04 $03 $0F
+  init_bytes: $2F $50 $04 $00
+- id: 44
+  name: Treble Settings - +6
+  local_id: $2F $50 $04 $03 $10
+  init_bytes: $2F $50 $04 $00
+- id: 45
+  name: Treble Settings - +7
+  local_id: $2F $50 $04 $03 $11
+  init_bytes: $2F $50 $04 $00
+- id: 46
+  name: Treble Settings - +8
+  local_id: $2F $50 $04 $03 $12
+  init_bytes: $2F $50 $04 $00
+- id: 47
+  name: Treble Settings - +9
+  local_id: $2F $50 $04 $03 $13
+  init_bytes: $2F $50 $04 $00
+- id: 48
+  name: Treble Settings - -1
+  local_id: $2F $50 $04 $03 $09
+  init_bytes: $2F $50 $04 $00
+- id: 49
+  name: Treble Settings - -2
+  local_id: $2F $50 $04 $03 $08
+  init_bytes: $2F $50 $04 $00
+- id: 50
+  name: Treble Settings - -3
+  local_id: $2F $50 $04 $03 $07
+  init_bytes: $2F $50 $04 $00
+- id: 51
+  name: Treble Settings - -4
+  local_id: $2F $50 $04 $03 $06
+  init_bytes: $2F $50 $04 $00
+- id: 52
+  name: Treble Settings - -5
+  local_id: $2F $50 $04 $03 $05
+  init_bytes: $2F $50 $04 $00
+- id: 53
+  name: Treble Settings - -6
+  local_id: $2F $50 $04 $03 $04
+  init_bytes: $2F $50 $04 $00
+- id: 54
+  name: Treble Settings - -7
+  local_id: $2F $50 $04 $03 $03
+  init_bytes: $2F $50 $04 $00
+- id: 55
+  name: Treble Settings - -8
+  local_id: $2F $50 $04 $03 $02
+  init_bytes: $2F $50 $04 $00
+- id: 56
+  name: Treble Settings - -9
+  local_id: $2F $50 $04 $03 $01
+  init_bytes: $2F $50 $04 $00
+- id: 57
+  name: Treble Settings - Neutral
+  local_id: $2F $50 $04 $03 $0A
+  init_bytes: $2F $50 $04 $00
+- id: 58
+  name: Treble Settings - SNA / Not Programmed
+  local_id: $2F $50 $04 $03 $FF
+  init_bytes: $2F $50 $04 $00
+- id: 59
+  name: Balance Settings - SNA / Not Programmed
+  local_id: $2F $50 $05 $03 $FF
+  init_bytes: $2F $50 $05 $00
+- id: 60
+  name: Balance Settings - Neutral
+  local_id: $2F $50 $05 $03 $0A
+  init_bytes: $2F $50 $05 $00
+- id: 61
+  name: Balance Settings - R1
+  local_id: $2F $50 $05 $03 $0B
+  init_bytes: $2F $50 $05 $00
+- id: 62
+  name: Balance Settings - R2
+  local_id: $2F $50 $05 $03 $0C
+  init_bytes: $2F $50 $05 $00
+- id: 63
+  name: Balance Settings - R3
+  local_id: $2F $50 $05 $03 $0D
+  init_bytes: $2F $50 $05 $00
+- id: 64
+  name: Balance Settings - R4
+  local_id: $2F $50 $05 $03 $0E
+  init_bytes: $2F $50 $05 $00
+- id: 65
+  name: Balance Settings - R5
+  local_id: $2F $50 $05 $03 $0F
+  init_bytes: $2F $50 $05 $00
+- id: 66
+  name: Balance Settings - R6
+  local_id: $2F $50 $05 $03 $10
+  init_bytes: $2F $50 $05 $00
+- id: 67
+  name: Balance Settings - R7
+  local_id: $2F $50 $05 $03 $11
+  init_bytes: $2F $50 $05 $00
+- id: 68
+  name: Balance Settings - R8
+  local_id: $2F $50 $05 $03 $12
+  init_bytes: $2F $50 $05 $00
+- id: 69
+  name: Balance Settings - R9
+  local_id: $2F $50 $05 $03 $13
+  init_bytes: $2F $50 $05 $00
+- id: 70
+  name: Balance Settings - L9
+  local_id: $2F $50 $05 $03 $01
+  init_bytes: $2F $50 $05 $00
+- id: 71
+  name: Balance Settings - L8
+  local_id: $2F $50 $05 $03 $02
+  init_bytes: $2F $50 $05 $00
+- id: 72
+  name: Balance Settings - L7
+  local_id: $2F $50 $05 $03 $03
+  init_bytes: $2F $50 $05 $00
+- id: 73
+  name: Balance Settings - L6
+  local_id: $2F $50 $05 $03 $04
+  init_bytes: $2F $50 $05 $00
+- id: 74
+  name: Balance Settings - L5
+  local_id: $2F $50 $05 $03 $05
+  init_bytes: $2F $50 $05 $00
+- id: 75
+  name: Balance Settings - L4
+  local_id: $2F $50 $05 $03 $06
+  init_bytes: $2F $50 $05 $00
+- id: 76
+  name: Balance Settings - L3
+  local_id: $2F $50 $05 $03 $07
+  init_bytes: $2F $50 $05 $00
+- id: 77
+  name: Balance Settings - L2
+  local_id: $2F $50 $05 $03 $08
+  init_bytes: $2F $50 $05 $00
+- id: 78
+  name: Balance Settings - L1
+  local_id: $2F $50 $05 $03 $09
+  init_bytes: $2F $50 $05 $00
+- id: 79
+  name: Fade Settings - SNA / Not Programmed
+  local_id: $2F $50 $06 $03 $FF
+  init_bytes: $2F $50 $06 $00
+- id: 80
+  name: Fade Settings - Neutral
+  local_id: $2F $50 $06 $03 $0A
+  init_bytes: $2F $50 $06 $00
+- id: 81
+  name: Fade Settings - F9
+  local_id: $2F $50 $06 $03 $01
+  init_bytes: $2F $50 $06 $00
+- id: 82
+  name: Fade Settings - F8
+  local_id: $2F $50 $06 $03 $02
+  init_bytes: $2F $50 $06 $00
+- id: 83
+  name: Fade Settings - F7
+  local_id: $2F $50 $06 $03 $03
+  init_bytes: $2F $50 $06 $00
+- id: 84
+  name: Fade Settings - F6
+  local_id: $2F $50 $06 $03 $04
+  init_bytes: $2F $50 $06 $00
+- id: 85
+  name: Fade Settings - F5
+  local_id: $2F $50 $06 $03 $05
+  init_bytes: $2F $50 $06 $00
+- id: 86
+  name: Fade Settings - F4
+  local_id: $2F $50 $06 $03 $06
+  init_bytes: $2F $50 $06 $00
+- id: 87
+  name: Fade Settings - F3
+  local_id: $2F $50 $06 $03 $07
+  init_bytes: $2F $50 $06 $00
+- id: 88
+  name: Fade Settings - F2
+  local_id: $2F $50 $06 $03 $08
+  init_bytes: $2F $50 $06 $00
+- id: 89
+  name: Fade Settings - F1
+  local_id: $2F $50 $06 $03 $09
+  init_bytes: $2F $50 $06 $00
+- id: 90
+  name: Fade Settings - R1
+  local_id: $2F $50 $06 $03 $0B
+  init_bytes: $2F $50 $06 $00
+- id: 91
+  name: Fade Settings - R2
+  local_id: $2F $50 $06 $03 $0C
+  init_bytes: $2F $50 $06 $00
+- id: 92
+  name: Fade Settings - R3
+  local_id: $2F $50 $06 $03 $0D
+  init_bytes: $2F $50 $06 $00
+- id: 93
+  name: Fade Settings - R4
+  local_id: $2F $50 $06 $03 $0E
+  init_bytes: $2F $50 $06 $00
+- id: 94
+  name: Fade Settings - R5
+  local_id: $2F $50 $06 $03 $0F
+  init_bytes: $2F $50 $06 $00
+- id: 95
+  name: Fade Settings - R6
+  local_id: $2F $50 $06 $03 $10
+  init_bytes: $2F $50 $06 $00
+- id: 96
+  name: Fade Settings - R7
+  local_id: $2F $50 $06 $03 $11
+  init_bytes: $2F $50 $06 $00
+- id: 97
+  name: Fade Settings - R8
+  local_id: $2F $50 $06 $03 $12
+  init_bytes: $2F $50 $06 $00
+- id: 98
+  name: Fade Settings - R9
+  local_id: $2F $50 $06 $03 $13
+  init_bytes: $2F $50 $06 $00
+- id: 99
+  name: Mid-Range Settings - +1
+  local_id: $2F $50 $07 $03 $0B
+  init_bytes: $2F $50 $07 $00
+- id: 100
+  name: Mid-Range Settings - +2
+  local_id: $2F $50 $07 $03 $0C
+  init_bytes: $2F $50 $07 $00
+- id: 101
+  name: Mid-Range Settings - +3
+  local_id: $2F $50 $07 $03 $0D
+  init_bytes: $2F $50 $07 $00
+- id: 102
+  name: Mid-Range Settings - +4
+  local_id: $2F $50 $07 $03 $0E
+  init_bytes: $2F $50 $07 $00
+- id: 103
+  name: Mid-Range Settings - +5
+  local_id: $2F $50 $07 $03 $0F
+  init_bytes: $2F $50 $07 $00
+- id: 104
+  name: Mid-Range Settings - +6
+  local_id: $2F $50 $07 $03 $10
+  init_bytes: $2F $50 $07 $00
+- id: 105
+  name: Mid-Range Settings - +7
+  local_id: $2F $50 $07 $03 $11
+  init_bytes: $2F $50 $07 $00
+- id: 106
+  name: Mid-Range Settings - +8
+  local_id: $2F $50 $07 $03 $12
+  init_bytes: $2F $50 $07 $00
+- id: 107
+  name: Mid-Range Settings - +9
+  local_id: $2F $50 $07 $03 $13
+  init_bytes: $2F $50 $07 $00
+- id: 108
+  name: Mid-Range Settings - -1
+  local_id: $2F $50 $07 $03 $09
+  init_bytes: $2F $50 $07 $00
+- id: 109
+  name: Mid-Range Settings - -2
+  local_id: $2F $50 $07 $03 $08
+  init_bytes: $2F $50 $07 $00
+- id: 110
+  name: Mid-Range Settings - -3
+  local_id: $2F $50 $07 $03 $07
+  init_bytes: $2F $50 $07 $00
+- id: 111
+  name: Mid-Range Settings - -4
+  local_id: $2F $50 $07 $03 $06
+  init_bytes: $2F $50 $07 $00
+- id: 112
+  name: Mid-Range Settings - -5
+  local_id: $2F $50 $07 $03 $05
+  init_bytes: $2F $50 $07 $00
+- id: 113
+  name: Mid-Range Settings - -6
+  local_id: $2F $50 $07 $03 $04
+  init_bytes: $2F $50 $07 $00
+- id: 114
+  name: Mid-Range Settings - -7
+  local_id: $2F $50 $07 $03 $03
+  init_bytes: $2F $50 $07 $00
+- id: 115
+  name: Mid-Range Settings - -8
+  local_id: $2F $50 $07 $03 $02
+  init_bytes: $2F $50 $07 $00
+- id: 116
+  name: Mid-Range Settings - -9
+  local_id: $2F $50 $07 $03 $01
+  init_bytes: $2F $50 $07 $00
+- id: 117
+  name: Mid-Range Settings - Neutral
+  local_id: $2F $50 $07 $03 $0A
+  init_bytes: $2F $50 $07 $00
+- id: 118
+  name: Mid-Range Settings - SNA / Not Programmed
+  local_id: $2F $50 $07 $03 $FF
+  init_bytes: $2F $50 $07 $00
+- id: 119
+  name: Seek Status - Not Set
+  local_id: $2F $50 $08 $03 $00
+  init_bytes: $2F $50 $08 $00
+- id: 120
+  name: Seek Status - Set
+  local_id: $2F $50 $08 $03 $01
+  init_bytes: $2F $50 $08 $00
+- id: 121
+  name: Frequency Step Selection - Off
+  local_id: $2F $50 $09 $03 $00
+  init_bytes: $2F $50 $09 $00
+- id: 122
+  name: Frequency Step Selection - On
+  local_id: $2F $50 $09 $03 $FF
+  init_bytes: $2F $50 $09 $00
+- id: 123
+  name: Mode Selection - Internet Radio
+  local_id: $2F $50 $0A $03 $00
+  init_bytes: $2F $50 $0A $00
+- id: 124
+  name: Mode Selection - AM/MW/HD
+  local_id: $2F $50 $0A $03 $01
+  init_bytes: $2F $50 $0A $00
+- id: 125
+  name: Mode Selection - FM/HD
+  local_id: $2F $50 $0A $03 $02
+  init_bytes: $2F $50 $0A $00
+- id: 126
+  name: Mode Selection - VES
+  local_id: $2F $50 $0A $03 $03
+  init_bytes: $2F $50 $0A $00
+- id: 127
+  name: Mode Selection - CD/DVD
+  local_id: $2F $50 $0A $03 $06
+  init_bytes: $2F $50 $0A $00
+- id: 128
+  name: Mode Selection - SDARS
+  local_id: $2F $50 $0A $03 $07
+  init_bytes: $2F $50 $0A $00
+- id: 129
+  name: Mode Selection - Aux
+  local_id: $2F $50 $0A $03 $08
+  init_bytes: $2F $50 $0A $00
+- id: 130
+  name: Mode Selection - USB
+  local_id: $2F $50 $0A $03 $09
+  init_bytes: $2F $50 $0A $00
+- id: 131
+  name: Mode Selection - SD Card
+  local_id: $2F $50 $0A $03 $0A
+  init_bytes: $2F $50 $0A $00
+- id: 132
+  name: Mode Selection - IPOD
+  local_id: $2F $50 $0A $03 $0B
+  init_bytes: $2F $50 $0A $00
+- id: 133
+  name: Mode Selection - DAB
+  local_id: $2F $50 $0A $03 $0C
+  init_bytes: $2F $50 $0A $00
+- id: 134
+  name: Mode Selection - Bluetooth Audio
+  local_id: $2F $50 $0A $03 $0D
+  init_bytes: $2F $50 $0A $00
+- id: 135
+  name: In Motion Menu Control - Disable In-Motion Menu Options
+  local_id: $2F $50 $0B $03 $00
+  init_bytes: $2F $50 $0B $00
+- id: 136
+  name: In Motion Menu Control - Enable In-Motion Menu Options
+  local_id: $2F $50 $0B $03 $01
+  init_bytes: $2F $50 $0B $00
+- id: 137
+  name: SDAR Station Selection - Off
+  local_id: $2F $50 $0C $03 $00
+  init_bytes: $2F $50 $0C $00
+- id: 138
+  name: SDAR Station Selection - On
+  local_id: $2F $50 $0C $03 $FF
+  init_bytes: $2F $50 $0C $00
+- id: 139
+  name: Video Input Settings - Rear Camera Video Input
+  local_id: $2F $50 $0D $03 $01
+  init_bytes: $2F $50 $0D $00
+- id: 140
+  name: Video Input Settings - VES Video Input
+  local_id: $2F $50 $0D $03 $02
+  init_bytes: $2F $50 $0D $00
+- id: 141
+  name: Video Input Settings - RDC2 Video Input
+  local_id: $2F $50 $0D $03 $03
+  init_bytes: $2F $50 $0D $00
+- id: 142
+  name: Video Input Settings - 04
+  local_id: $2F $50 $0D $03 $04
+  init_bytes: $2F $50 $0D $00
+- id: 143
+  name: Video Input Settings - 05
+  local_id: $2F $50 $0D $03 $05
+  init_bytes: $2F $50 $0D $00
+- id: 144
+  name: Video Input - Rear Camera Video Input
+  local_id: $2F $51 $00 $03 $01
+  init_bytes: $2F $51 $00 $00
+- id: 145
+  name: Video Input - VES Video Input
+  local_id: $2F $51 $00 $03 $02
+  init_bytes: $2F $51 $00 $00
+- id: 146
+  name: Video Input - RDC2 Video Input
+  local_id: $2F $51 $00 $03 $03
+  init_bytes: $2F $51 $00 $00
+- id: 147
+  name: Video Input - 04
+  local_id: $2F $51 $00 $03 $04
+  init_bytes: $2F $51 $00 $00
+- id: 148
+  name: Video Input - 05
+  local_id: $2F $51 $00 $03 $05
+  init_bytes: $2F $51 $00 $00

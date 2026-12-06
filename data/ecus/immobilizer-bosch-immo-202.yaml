@@ -1,0 +1,566 @@
+id: 202
+name: IMMOBILIZER BOSCH [IMMO]
+protocol: bridge_sd3
+bus: k_line_iso2
+baud: 4800
+module_function: 7
+tester_address: 6
+kline:
+  ecu_address: 140
+  keyword: 1
+  session_byte: -1
+  timing:
+    w0_min: 400000
+    w0_max: 50000
+    w1_min: 15000000
+    w1_max: 300000
+    w2_min: 300000
+    w2_max: 20000
+    w3_min: 0
+    w3_max: 20000
+    w4_min: 25000
+    w4_max: 50000
+    w5_min: 300000
+    w5_max: 0
+    p1_min: 0
+    p1_max: 20000
+    p2_min: 25000
+    p2_max: 50000
+    p3_min: 55000
+    p3_max: 5000000
+    p4_min: 5000
+    p4_max: 20000
+  max_block_length: 0
+  init_retry: 2
+  char_retry: 0
+  block_retry: 2
+groups:
+- id: 0
+  name: PERSONAL
+- id: 1
+  name: GENERAL
+  parameter_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+infos:
+- id: 1
+  name: 'VER. HW:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(4-8)'
+  type: int
+- id: 2
+  name: 'VER. SW:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(2-3)'
+  type: int
+- id: 3
+  name: 'PART:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(9-17)'
+  type: int
+- id: 4
+  name: 'DATE:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(18-23)'
+  type: int
+- id: 5
+  name: 'S/N:'
+  local_id: ''
+  service: kwp_local
+  formula: '@a(24-28)'
+  type: int
+parameters:
+- id: 0
+  name: IMMO STATE
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $03) ?==0
+    label: PLANT
+  - index: 1
+    condition: (b{0} & $03) ?==1
+    label: SPARE
+  - index: 2
+    condition: (b{0} & $03) ?==2
+    label: NORMAL
+  - index: 3
+    condition: (b{0} & $03) ?==3
+    label: '-----'
+- id: 1
+  name: BAUDRATE
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $04) ?==0
+    label: '1200'
+  - index: 1
+    condition: (b{0} & $04) ?!=0
+    label: '4800'
+- id: 2
+  name: LAMP
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $08) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $08) ?!=0
+    label: ON
+- id: 3
+  name: RELAY
+  local_id: $01
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $10) ?==0
+    label: OFF
+  - index: 1
+    condition: (b{0} & $10) ?!=0
+    label: ON
+- id: 4
+  name: KEY STATUS
+  local_id: $03
+  service: kwp_local
+  type: lookup
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  lookup_entries:
+  - index: 0
+    condition: (b{0} & $0F) ?==0
+    label: TRA.ABS.
+  - index: 1
+    condition: (b{0} & $0F) ?==1
+    label: PRESENT
+  - index: 2
+    condition: (b{0} & $0F) ?==5
+    label: UNKNOWN
+  - index: 3
+    condition: (b{0} & $0F) ?==7
+    label: S. CODE ERR.
+  - index: 4
+    condition: (b{0} & $0F) ?==$0F
+    label: SUITABLE
+- id: 5
+  name: AUTHORIZED KEYS
+  local_id: $02
+  service: kwp_local
+  type: float
+  formula: b{0}
+  decimals: 0
+  min_value: 0.0
+  max_value: 0.0
+  formula_write: b{0}
+faults:
+- id: 0
+  name: ECU
+  local_id: $00
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F)?==$01
+      label: OPEN CIRCUIT
+    - index: 1
+      condition: (b{0} & $1F)?==$02
+      label: CC GND
+    - index: 2
+      condition: (b{0} & $1F)?==$03
+      label: CC VBATT
+    - index: 3
+      condition: (b{0} & $1F)?==$04
+      label: CA - CC GND
+    - index: 4
+      condition: (b{0} & $1F)?==$05
+      label: CA - CC VBATT
+    - index: 5
+      condition: (b{0} & $1F)?==$06
+      label: VALUE TOO LOW
+    - index: 6
+      condition: (b{0} & $1F)?==$07
+      label: VALUE TOO HIGH
+    - index: 7
+      condition: (b{0} & $1F)?==$08
+      label: CONSTANT VALUE
+    - index: 8
+      condition: (b{0} & $1F)?==$09
+      label: PLAUSIBILITY
+    - index: 9
+      condition: (b{0} & $1F)?==$0A
+      label: ABSENT
+    - index: 10
+      condition: (b{0} & $1F)?==$0B
+      label: NOT PROGRAMMED
+    - index: 11
+      condition: (b{0} & $1F)?==$0C
+      label: NOT STORED
+    - index: 12
+      condition: (b{0} & $1F)?==$0D
+      label: CANCELLED
+    - index: 13
+      condition: (b{0} & $1F)?==$0E
+      label: NO COMMUNICATION ON W LINE
+    - index: 14
+      condition: (b{0} & $1F)?==$0F
+      label: THERMAL PROTECTION
+  - id: 1
+    name: COUNTER
+    local_id: ''
+    service: kwp_local
+    formula: (b{1})
+    type: lookup
+- id: 1
+  name: AERIAL
+  local_id: $01
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F)?==$01
+      label: OPEN CIRCUIT
+    - index: 1
+      condition: (b{0} & $1F)?==$02
+      label: CC GND
+    - index: 2
+      condition: (b{0} & $1F)?==$03
+      label: CC VBATT
+    - index: 3
+      condition: (b{0} & $1F)?==$04
+      label: CA - CC GND
+    - index: 4
+      condition: (b{0} & $1F)?==$05
+      label: CA - CC VBATT
+    - index: 5
+      condition: (b{0} & $1F)?==$06
+      label: VALUE TOO LOW
+    - index: 6
+      condition: (b{0} & $1F)?==$07
+      label: VALUE TOO HIGH
+    - index: 7
+      condition: (b{0} & $1F)?==$08
+      label: CONSTANT VALUE
+    - index: 8
+      condition: (b{0} & $1F)?==$09
+      label: PLAUSIBILITY
+    - index: 9
+      condition: (b{0} & $1F)?==$0A
+      label: ABSENT
+    - index: 10
+      condition: (b{0} & $1F)?==$0B
+      label: NOT PROGRAMMED
+    - index: 11
+      condition: (b{0} & $1F)?==$0C
+      label: NOT STORED
+    - index: 12
+      condition: (b{0} & $1F)?==$0D
+      label: CANCELLED
+    - index: 13
+      condition: (b{0} & $1F)?==$0E
+      label: NO COMMUNICATION ON W LINE
+    - index: 14
+      condition: (b{0} & $1F)?==$0F
+      label: THERMAL PROTECTION
+  - id: 1
+    name: COUNTER
+    local_id: ''
+    service: kwp_local
+    formula: (b{1})
+    type: lookup
+- id: 2
+  name: TRANSPONDER
+  local_id: $02
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F)?==$01
+      label: OPEN CIRCUIT
+    - index: 1
+      condition: (b{0} & $1F)?==$02
+      label: CC GND
+    - index: 2
+      condition: (b{0} & $1F)?==$03
+      label: CC VBATT
+    - index: 3
+      condition: (b{0} & $1F)?==$04
+      label: CA - CC GND
+    - index: 4
+      condition: (b{0} & $1F)?==$05
+      label: CA - CC VBATT
+    - index: 5
+      condition: (b{0} & $1F)?==$06
+      label: VALUE TOO LOW
+    - index: 6
+      condition: (b{0} & $1F)?==$07
+      label: VALUE TOO HIGH
+    - index: 7
+      condition: (b{0} & $1F)?==$08
+      label: CONSTANT VALUE
+    - index: 8
+      condition: (b{0} & $1F)?==$09
+      label: PLAUSIBILITY
+    - index: 9
+      condition: (b{0} & $1F)?==$0A
+      label: ABSENT
+    - index: 10
+      condition: (b{0} & $1F)?==$0B
+      label: NOT PROGRAMMED
+    - index: 11
+      condition: (b{0} & $1F)?==$0C
+      label: NOT STORED
+    - index: 12
+      condition: (b{0} & $1F)?==$0D
+      label: CANCELLED
+    - index: 13
+      condition: (b{0} & $1F)?==$0E
+      label: NO COMMUNICATION ON W LINE
+    - index: 14
+      condition: (b{0} & $1F)?==$0F
+      label: THERMAL PROTECTION
+  - id: 1
+    name: COUNTER
+    local_id: ''
+    service: kwp_local
+    formula: (b{1})
+    type: lookup
+- id: 3
+  name: SERIAL LINE
+  local_id: $03
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F)?==$01
+      label: OPEN CIRCUIT
+    - index: 1
+      condition: (b{0} & $1F)?==$02
+      label: CC GND
+    - index: 2
+      condition: (b{0} & $1F)?==$03
+      label: CC VBATT
+    - index: 3
+      condition: (b{0} & $1F)?==$04
+      label: CA - CC GND
+    - index: 4
+      condition: (b{0} & $1F)?==$05
+      label: CA - CC VBATT
+    - index: 5
+      condition: (b{0} & $1F)?==$06
+      label: VALUE TOO LOW
+    - index: 6
+      condition: (b{0} & $1F)?==$07
+      label: VALUE TOO HIGH
+    - index: 7
+      condition: (b{0} & $1F)?==$08
+      label: CONSTANT VALUE
+    - index: 8
+      condition: (b{0} & $1F)?==$09
+      label: PLAUSIBILITY
+    - index: 9
+      condition: (b{0} & $1F)?==$0A
+      label: ABSENT
+    - index: 10
+      condition: (b{0} & $1F)?==$0B
+      label: NOT PROGRAMMED
+    - index: 11
+      condition: (b{0} & $1F)?==$0C
+      label: NOT STORED
+    - index: 12
+      condition: (b{0} & $1F)?==$0D
+      label: CANCELLED
+    - index: 13
+      condition: (b{0} & $1F)?==$0E
+      label: NO COMMUNICATION ON W LINE
+    - index: 14
+      condition: (b{0} & $1F)?==$0F
+      label: THERMAL PROTECTION
+  - id: 1
+    name: COUNTER
+    local_id: ''
+    service: kwp_local
+    formula: (b{1})
+    type: lookup
+- id: 4
+  name: BATTERY VOLTAGE
+  local_id: $04
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F)?==$01
+      label: OPEN CIRCUIT
+    - index: 1
+      condition: (b{0} & $1F)?==$02
+      label: CC GND
+    - index: 2
+      condition: (b{0} & $1F)?==$03
+      label: CC VBATT
+    - index: 3
+      condition: (b{0} & $1F)?==$04
+      label: CA - CC GND
+    - index: 4
+      condition: (b{0} & $1F)?==$05
+      label: CA - CC VBATT
+    - index: 5
+      condition: (b{0} & $1F)?==$06
+      label: VALUE TOO LOW
+    - index: 6
+      condition: (b{0} & $1F)?==$07
+      label: VALUE TOO HIGH
+    - index: 7
+      condition: (b{0} & $1F)?==$08
+      label: CONSTANT VALUE
+    - index: 8
+      condition: (b{0} & $1F)?==$09
+      label: PLAUSIBILITY
+    - index: 9
+      condition: (b{0} & $1F)?==$0A
+      label: ABSENT
+    - index: 10
+      condition: (b{0} & $1F)?==$0B
+      label: NOT PROGRAMMED
+    - index: 11
+      condition: (b{0} & $1F)?==$0C
+      label: NOT STORED
+    - index: 12
+      condition: (b{0} & $1F)?==$0D
+      label: CANCELLED
+    - index: 13
+      condition: (b{0} & $1F)?==$0E
+      label: NO COMMUNICATION ON W LINE
+    - index: 14
+      condition: (b{0} & $1F)?==$0F
+      label: THERMAL PROTECTION
+  - id: 1
+    name: COUNTER
+    local_id: ''
+    service: kwp_local
+    formula: (b{1})
+    type: lookup
+- id: 5
+  name: EEPROM/RAM/EPROM
+  local_id: $05
+  details:
+  - id: 0
+    name: Unknown
+    local_id: ''
+    service: kwp_local
+    type: lookup
+    lookup_entries:
+    - index: 0
+      condition: (b{0} & $1F)?==$01
+      label: OPEN CIRCUIT
+    - index: 1
+      condition: (b{0} & $1F)?==$02
+      label: CC GND
+    - index: 2
+      condition: (b{0} & $1F)?==$03
+      label: CC VBATT
+    - index: 3
+      condition: (b{0} & $1F)?==$04
+      label: CA - CC GND
+    - index: 4
+      condition: (b{0} & $1F)?==$05
+      label: CA - CC VBATT
+    - index: 5
+      condition: (b{0} & $1F)?==$06
+      label: VALUE TOO LOW
+    - index: 6
+      condition: (b{0} & $1F)?==$07
+      label: VALUE TOO HIGH
+    - index: 7
+      condition: (b{0} & $1F)?==$08
+      label: CONSTANT VALUE
+    - index: 8
+      condition: (b{0} & $1F)?==$09
+      label: PLAUSIBILITY
+    - index: 9
+      condition: (b{0} & $1F)?==$0A
+      label: ABSENT
+    - index: 10
+      condition: (b{0} & $1F)?==$0B
+      label: NOT PROGRAMMED
+    - index: 11
+      condition: (b{0} & $1F)?==$0C
+      label: NOT STORED
+    - index: 12
+      condition: (b{0} & $1F)?==$0D
+      label: CANCELLED
+    - index: 13
+      condition: (b{0} & $1F)?==$0E
+      label: NO COMMUNICATION ON W LINE
+    - index: 14
+      condition: (b{0} & $1F)?==$0F
+      label: THERMAL PROTECTION
+  - id: 1
+    name: COUNTER
+    local_id: ''
+    service: kwp_local
+    formula: (b{1})
+    type: lookup
+procedures:
+- id: 0
+  name: LAMP ACTIVATION
+  local_id: $01
+  steps:
+  - seq: 1
+    title: LAMP ACTIVATION
+    instruction: LAMP ACTIVATION
+    reference: LAMP ACTIVATION
+    request_type: 0
+    wait_time_ms: 0
+    min_value: 0.0
+    max_value: 0.0
+    phase: 0
+- id: 1
+  name: OUTSIDE RELAY
+  local_id: $02
+- id: 2
+  name: SPARE PARTS ENVIRONMENT
