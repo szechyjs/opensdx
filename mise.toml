@@ -30,5 +30,7 @@ run = "cargo clippy --all-targets --locked -- -D warnings"
 description = "Full app build with the real frontend embedded"
 run = "cargo tauri build --no-bundle --debug --ci"
 
+# Run in order, not in parallel: test, clippy and build share one target/
+# directory, and a concurrent build breaks cargo test's doc-test step.
 [tasks.ci]
-depends = ["lint", "test", "clippy", "build"]
+run = [{ task = "lint" }, { task = "test" }, { task = "clippy" }, { task = "build" }]
