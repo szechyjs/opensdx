@@ -9,28 +9,33 @@
 //! - `s{off1,off2,...}` - Multi-byte big-endian with sign extension on first byte
 
 use crate::formula::eval::error::{ParseError, ParseResult};
+use crate::formula::eval::evaluator::integer::evaluate_integer_expression;
 use crate::formula::eval::types::FormulaType;
 
 /// Parse a buffer pattern to extract offsets
 /// Examples: "0" -> [0], "0,1" -> [0, 1], "2+1" -> [3]
+///
+/// Each offset may be an integer expression over digits and `+ - * /`
+/// (the SDX data contains offsets such as `b{0 + 4}`); anything else, e.g.
+/// `b{3 & $20}`, is rejected.
 fn parse_buffer_pattern(pattern: &str) -> ParseResult<Vec<usize>> {
-    let parts: Vec<&str> = pattern.split(',').collect();
-    let mut offsets = Vec::new();
+    pattern.split(',').map(|part| parse_offset(part.trim())).collect()
+}
 
-    for part in parts {
-        let trimmed = part.trim();
+fn parse_offset(offset: &str) -> ParseResult<usize> {
+    let offset: String = offset.chars().filter(|c| !c.is_whitespace()).collect();
+    let offset = offset.as_str();
+    let invalid = || ParseError::InvalidBufferPattern(format!("Invalid offset: '{}'", offset));
 
-        // For now, we'll do simple parsing (just numbers)
-        // In Phase 5, we'll need to evaluate expressions like "2+1"
-        let offset = trimmed.parse::<usize>()
-            .map_err(|_| ParseError::InvalidBufferPattern(
-                format!("Invalid offset: '{}'", trimmed)
-            ))?;
-
-        offsets.push(offset);
+    if let Ok(n) = offset.parse::<usize>() {
+        return Ok(n);
     }
-
-    Ok(offsets)
+    if offset.is_empty() || !offset.chars().all(|c| c.is_ascii_digit() || "+-*/".contains(c)) {
+        return Err(invalid());
+    }
+    let mut expr = format!("({})", offset);
+    let value = evaluate_integer_expression(&mut expr, &[])?;
+    value.trim().parse::<usize>().map_err(|_| invalid())
 }
 
 /// Read a single unsigned byte from buffer
@@ -180,6 +185,13 @@ mod tests {
         assert_eq!(parse_buffer_pattern("10,20,30").unwrap(), vec![10, 20, 30]);
 
         // Invalid patterns
+        assert_eq!(parse_buffer_pattern("0 + 4").unwrap(), vec![4]);
+        assert_eq!(parse_buffer_pattern("0+0,0+1").unwrap(), vec![0, 1]);
+        assert_eq!(parse_buffer_pattern("+0").unwrap(), vec![0]);
+        assert_eq!(parse_buffer_pattern("2*3").unwrap(), vec![6]);
+        assert!(parse_buffer_pattern("1-5").is_err());
+        assert!(parse_buffer_pattern("3&$20").is_err());
+        assert!(parse_buffer_pattern("").is_err());
         assert!(parse_buffer_pattern("abc").is_err());
         assert!(parse_buffer_pattern("1,xyz").is_err());
     }

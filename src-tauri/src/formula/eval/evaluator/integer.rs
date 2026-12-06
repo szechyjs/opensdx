@@ -53,6 +53,19 @@ pub fn evaluate_bitwise_not(formula: &mut String) -> ParseResult<()> {
     Ok(())
 }
 
+/// Operands of the bitwise passes may carry a float-style `.0` suffix when a
+/// float formula masks a buffer byte, e.g. `5.0&15`.
+fn is_number_char(c: char) -> bool {
+    c.is_ascii_digit() || c == '.'
+}
+
+fn parse_bit_operand(s: &str, side: &str) -> ParseResult<u32> {
+    match s.parse::<f64>() {
+        Ok(v) if v.fract() == 0.0 && (0.0..=u32::MAX as f64).contains(&v) => Ok(v as u32),
+        _ => Err(ParseError::InvalidOperand(format!("Invalid {side} operand: '{s}'"))),
+    }
+}
+
 /// Evaluates bitwise logical operations: & (AND), | (OR), ^ (XOR)
 /// Finds the specified operator within parentheses and replaces with the result
 pub fn evaluate_bitwise_logical(formula: &mut String, operator: char) -> ParseResult<()> {
@@ -84,14 +97,14 @@ pub fn evaluate_bitwise_logical(formula: &mut String, operator: char) -> ParseRe
                             // Find left operand (digits before operator)
                             let mut left_start = op_pos;
                             while left_start > open_pos + 1 &&
-                                  formula.chars().nth(left_start - 1).unwrap().is_ascii_digit() {
+                                  is_number_char(formula.chars().nth(left_start - 1).unwrap()) {
                                 left_start -= 1;
                             }
 
                             // Find right operand (digits after operator)
                             let mut right_end = op_pos + 1;
                             while right_end < i &&
-                                  formula.chars().nth(right_end).unwrap().is_ascii_digit() {
+                                  is_number_char(formula.chars().nth(right_end).unwrap()) {
                                 right_end += 1;
                             }
 
@@ -99,15 +112,9 @@ pub fn evaluate_bitwise_logical(formula: &mut String, operator: char) -> ParseRe
                             let left_str = &formula[left_start..op_pos];
                             let right_str = &formula[op_pos + 1..right_end];
 
-                            let left: u32 = left_str.parse()
-                                .map_err(|_| ParseError::InvalidOperand(
-                                    format!("Invalid left operand: '{}'", left_str)
-                                ))?;
+                            let left = parse_bit_operand(left_str, "left")?;
 
-                            let right: u32 = right_str.parse()
-                                .map_err(|_| ParseError::InvalidOperand(
-                                    format!("Invalid right operand: '{}'", right_str)
-                                ))?;
+                            let right = parse_bit_operand(right_str, "right")?;
 
                             // Calculate result
                             let result = match operator {
@@ -162,14 +169,14 @@ pub fn evaluate_bit_shifts(formula: &mut String) -> ParseResult<()> {
                         // Find left operand
                         let mut left_start = shift_pos;
                         while left_start > open_pos + 1 &&
-                              formula.chars().nth(left_start - 1).unwrap().is_ascii_digit() {
+                              is_number_char(formula.chars().nth(left_start - 1).unwrap()) {
                             left_start -= 1;
                         }
 
                         // Find right operand (skip the two-character operator)
                         let mut right_end = shift_pos + 2;
                         while right_end < i &&
-                              formula.chars().nth(right_end).unwrap().is_ascii_digit() {
+                              is_number_char(formula.chars().nth(right_end).unwrap()) {
                             right_end += 1;
                         }
 
@@ -177,15 +184,9 @@ pub fn evaluate_bit_shifts(formula: &mut String) -> ParseResult<()> {
                         let left_str = &formula[left_start..shift_pos];
                         let right_str = &formula[shift_pos + 2..right_end];
 
-                        let left: u32 = left_str.parse()
-                            .map_err(|_| ParseError::InvalidOperand(
-                                format!("Invalid left operand: '{}'", left_str)
-                            ))?;
+                        let left = parse_bit_operand(left_str, "left")?;
 
-                        let right: u32 = right_str.parse()
-                            .map_err(|_| ParseError::InvalidOperand(
-                                format!("Invalid right operand: '{}'", right_str)
-                            ))?;
+                        let right = parse_bit_operand(right_str, "right")?;
 
                         // Calculate result
                         let result = if is_left_shift {

@@ -22,7 +22,7 @@
 //! // Check a condition
 //! let matches = eval_check("i", "b{0}?>3", &buffer).unwrap();
 //! assert!(matches);
-//! ```ignore
+//! ```
 
 mod types;
 mod error;
@@ -61,7 +61,7 @@ use utils::hex_to_decimal;
 /// let buffer = vec![0x05, 0x10];
 /// let result = eval_value("i(b{0}+b{1})", &buffer, 0).unwrap();
 /// assert_eq!(result, "21"); // 5 + 16 = 21
-/// ```ignore
+/// ```
 ///
 /// ```ignore
 /// use crate::formula::eval::eval_value;
@@ -69,7 +69,7 @@ use utils::hex_to_decimal;
 /// let buffer = vec![0x0A, 0x14];
 /// let result = eval_value("f((b{0}+b{1})/2.0)", &buffer, 2).unwrap();
 /// assert_eq!(result, "15.00"); // (10 + 20) / 2.0 = 15.0
-/// ```ignore
+/// ```
 pub fn eval_value(formula: &str, buffer_data: &[u8], decimals: i32) -> ParseResult<String> {
     // Validate input
     if formula.is_empty() {
@@ -155,7 +155,7 @@ pub fn eval_value(formula: &str, buffer_data: &[u8], decimals: i32) -> ParseResu
 /// let buffer = vec![0x0A]; // 10 in decimal
 /// let result = eval_check("i", "b{0}?>5", &buffer).unwrap();
 /// assert!(result);
-/// ```ignore
+/// ```
 ///
 /// ```ignore
 /// use crate::formula::eval::eval_check;
@@ -163,7 +163,7 @@ pub fn eval_value(formula: &str, buffer_data: &[u8], decimals: i32) -> ParseResu
 /// let buffer = vec![0x05];
 /// let result = eval_check("i", "b{0}?==5", &buffer).unwrap();
 /// assert!(result);
-/// ```ignore
+/// ```
 pub fn eval_check(formula_type: &str, condition: &str, buffer_data: &[u8]) -> CheckResult<bool> {
     // Validate formula type
     if formula_type.is_empty() {
@@ -177,38 +177,115 @@ pub fn eval_check(formula_type: &str, condition: &str, buffer_data: &[u8]) -> Ch
     // Remove all spaces from condition
     let condition_clean: String = condition.chars().filter(|c| *c != ' ').collect();
 
+    check(ftype, &condition_clean, buffer_data)
+}
+
+fn check(ftype: FormulaType, condition: &str, buffer_data: &[u8]) -> CheckResult<bool> {
+    let condition = strip_wrapping_parens(condition);
+    match split_conjunction(condition) {
+        Some(parts) => {
+            for part in parts {
+                if !check(ftype, part, buffer_data)? {
+                    return Ok(false);
+                }
+            }
+            Ok(true)
+        }
+        None => check_single(ftype, condition, buffer_data),
+    }
+}
+
+/// Removes parentheses that wrap the whole string, e.g. `((b{0})?>=$0D)` ->
+/// `(b{0})?>=$0D`, but leaves `(b{0})?>=(5)` alone.
+fn strip_wrapping_parens(s: &str) -> &str {
+    let mut s = s;
+    while s.starts_with('(') && s.ends_with(')') {
+        let mut depth = 0;
+        let wraps_all = s.char_indices().all(|(i, c)| {
+            match c {
+                '(' => depth += 1,
+                ')' => depth -= 1,
+                _ => {}
+            }
+            depth > 0 || i == s.len() - 1
+        });
+        if !wraps_all {
+            break;
+        }
+        s = &s[1..s.len() - 1];
+    }
+    s
+}
+
+/// The SDX data joins comparisons with `&&`, e.g.
+/// `((b{0})?>=$0D) && ((b{0})?<=$60)`, and sometimes with a single `&` between
+/// parenthesized comparisons. A single `&` is otherwise the bitwise operator,
+/// so it only splits a condition that has no `?` outside parentheses.
+fn split_conjunction(condition: &str) -> Option<Vec<&str>> {
+    split_at_depth0(condition, true).or_else(|| split_at_depth0(condition, false))
+}
+
+fn split_at_depth0(condition: &str, double: bool) -> Option<Vec<&str>> {
+    let bytes = condition.as_bytes();
+    let mut parts = Vec::new();
+    let (mut depth, mut start, mut i) = (0i32, 0, 0);
+    while i < bytes.len() {
+        let is_double = bytes.get(i + 1) == Some(&b'&');
+        match bytes[i] {
+            b'(' => depth += 1,
+            b')' => depth -= 1,
+            b'?' if depth == 0 && !double => return None,
+            b'&' if depth == 0 && double == is_double => {
+                parts.push(&condition[start..i]);
+                i += usize::from(is_double);
+                start = i + 1;
+            }
+            b'&' if is_double => i += 1,
+            _ => {}
+        }
+        i += 1;
+    }
+    if parts.is_empty() {
+        return None;
+    }
+    parts.push(&condition[start..]);
+    Some(parts)
+}
+
+fn eval_side(ftype: FormulaType, expr: &str, buffer_data: &[u8], side: &str) -> CheckResult<String> {
+    // Auto-wrap in parentheses if needed for proper evaluation
+    let mut formula = if expr.starts_with('(') && expr.ends_with(')') {
+        expr.to_string()
+    } else {
+        format!("({})", expr)
+    };
+    match ftype {
+        FormulaType::Integer => evaluator::integer::evaluate_integer_expression(&mut formula, buffer_data),
+        FormulaType::Float => evaluator::float::evaluate_float_expression(&mut formula, buffer_data),
+    }
+    .map_err(|e| CheckError::EvaluationFailed(format!("{side}: {e}")))
+}
+
+/// Evaluates one `<expression>?<operator><value>` comparison.
+fn check_single(ftype: FormulaType, condition_clean: &str, buffer_data: &[u8]) -> CheckResult<bool> {
     // Find the comparison operator (look for ? followed by comparison)
     // Operators: ?==, ?!=, ?>, ?<, ?>=, ?<=
-    let (left_expr, op, right_expr) = parse_condition(&condition_clean)?;
+    let (left_expr, op, right_expr) = parse_condition(condition_clean)?;
 
-    // Evaluate the left expression
-    // Auto-wrap in parentheses if needed for proper evaluation
-    let mut left_formula = if left_expr.starts_with('(') && left_expr.ends_with(')') {
-        left_expr.to_string()
+    let left_result = eval_side(ftype, left_expr, buffer_data, "Left expression")?;
+
+    // The right side is normally a number or `$hex` value, but step
+    // conditions can compare against another buffer value (`b{0,1}?<=b{2,3}`).
+    let right_formula = if right_expr.contains("b{") || right_expr.contains("s{") {
+        eval_side(ftype, right_expr, buffer_data, "Right expression")?
     } else {
-        format!("({})", left_expr)
-    };
-
-    let left_result = match ftype {
-        FormulaType::Integer => {
-            evaluator::integer::evaluate_integer_expression(&mut left_formula, buffer_data)
-                .map_err(|e| CheckError::EvaluationFailed(format!("Left expression: {}", e)))?
+        let mut right_formula = right_expr.to_string();
+        if right_formula.starts_with('$') {
+            hex_to_decimal(&mut right_formula)
+                .map_err(|e| CheckError::EvaluationFailed(format!("Right value hex: {}", e)))?;
         }
-        FormulaType::Float => {
-            evaluator::float::evaluate_float_expression(&mut left_formula, buffer_data)
-                .map_err(|e| CheckError::EvaluationFailed(format!("Left expression: {}", e)))?
-        }
+        right_formula
     };
-
-    // Parse the right value (it's already a number or hex value)
-    let mut right_formula = right_expr.to_string();
-
-    // Check if right side is hex
-    if right_formula.starts_with('$') {
-        // Convert hex to decimal for evaluation
-        hex_to_decimal(&mut right_formula)
-            .map_err(|e| CheckError::EvaluationFailed(format!("Right value hex: {}", e)))?;
-    }
 
     // Parse values as floats for comparison
     let left_value: f64 = left_result.trim().parse()
@@ -221,9 +298,7 @@ pub fn eval_check(formula_type: &str, condition: &str, buffer_data: &[u8]) -> Ch
             format!("Failed to parse right value: '{}'", right_formula)
         ))?;
 
-    // Perform the comparison
-    let result = op.evaluate(left_value, right_value);
-    Ok(result)
+    Ok(op.evaluate(left_value, right_value))
 }
 
 /// Parses a condition string into left expression, operator, and right value

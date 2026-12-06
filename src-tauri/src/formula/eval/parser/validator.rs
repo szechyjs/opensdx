@@ -13,14 +13,9 @@ use crate::formula::eval::types::FormulaType;
 /// - Braces { }
 /// - Comma ,
 ///
-/// Float formulas allow:
-/// - Digits (0-9)
-/// - Decimal point (.)
-/// - Arithmetic operators (+, -, *, /)
-/// - Parentheses ( )
-/// - Letters: b, p, s (for buffer/power/signed operations)
-/// - Braces { }
-/// - Comma ,
+/// Float formulas allow the same set plus the decimal point (.). Bitwise
+/// operators and `$` hex appear in float-typed formulas in the SDX data (for
+/// example `(b{0} & $0F) / 3`), where they mask a byte before float arithmetic.
 pub fn check_chars(formula: &str, formula_type: FormulaType) -> ParseResult<()> {
     if formula.is_empty() {
         return Ok(());
@@ -57,13 +52,11 @@ pub fn check_chars(formula: &str, formula_type: FormulaType) -> ParseResult<()> 
                 });
             }
             FormulaType::Float => {
-                // Check for digits and decimal point
-                if ch.is_ascii_digit() || ch == '.' {
+                if ch.is_ascii_hexdigit() || ch == '.' {
                     continue;
                 }
 
-                // Check for float-specific characters
-                if matches!(ch, 'b' | 'p' | 's') {
+                if matches!(ch, '&' | '^' | '|' | '$' | '<' | '>') {
                     continue;
                 }
 
@@ -200,10 +193,13 @@ mod tests {
         assert!(check_chars("p{2,3}+1", FormulaType::Float).is_ok());
         assert!(check_chars("s{0,1}", FormulaType::Float).is_ok());
 
-        // Invalid float characters (bitwise operators)
-        assert!(check_chars("5&3", FormulaType::Float).is_err());
+        // Bitwise masking and hex are allowed (see doc comment)
+        assert!(check_chars("(b{0}&$0F)/3", FormulaType::Float).is_ok());
+        assert!(check_chars("b{0}>>4", FormulaType::Float).is_ok());
+
+        // Bitwise NOT and stray characters are not
         assert!(check_chars("~5", FormulaType::Float).is_err());
-        assert!(check_chars("$FF", FormulaType::Float).is_err());
+        assert!(check_chars("5#3", FormulaType::Float).is_err());
     }
 
     #[test]

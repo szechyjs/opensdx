@@ -1,10 +1,11 @@
 //! Float expression evaluation
 //!
 //! This module handles the evaluation of floating-point expressions.
-//! Unlike integer expressions, float expressions don't support bitwise operations.
 //!
 //! Supported operations:
 //! - Arithmetic: +, -, *, /
+//! - Bitwise: &, |, ^, <<, >> (operands must be whole numbers, e.g. a masked
+//!   buffer byte; the result feeds the surrounding float arithmetic)
 //! - Power operations: p{base,exp}
 //! - Buffer substitution: b{}, s{}
 //! - Hex conversion: $XX
@@ -12,6 +13,7 @@
 use crate::formula::eval::error::{ParseError, ParseResult};
 use crate::formula::eval::buffer::substitute_buffer_data;
 use crate::formula::eval::utils::{hex_to_decimal, remove_double_tildes, remove_innermost_parentheses, simplify_consecutive_signs};
+use crate::formula::eval::evaluator::integer::{evaluate_bit_shifts, evaluate_bitwise_logical};
 use crate::formula::eval::evaluator::operators::evaluate_power_operation;
 use crate::formula::eval::types::FormulaType;
 
@@ -268,6 +270,11 @@ pub fn evaluate_float_expression(formula: &mut String, buffer_data: &[u8]) -> Pa
     while formula.contains('(') {
         // Simplify consecutive signs
         simplify_consecutive_signs(formula);
+
+        evaluate_bit_shifts(formula)?;
+        evaluate_bitwise_logical(formula, '&')?;
+        evaluate_bitwise_logical(formula, '^')?;
+        evaluate_bitwise_logical(formula, '|')?;
 
         // Evaluate arithmetic operations (with precedence)
         evaluate_arithmetic_in_parens(formula)?;

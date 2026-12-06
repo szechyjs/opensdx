@@ -362,11 +362,11 @@ fn evaluate_from_bytes(
             match eval::eval_check("i", cand.condition, data) {
                 Ok(true) => return Ok(cand.label.to_string()),
                 Ok(false) => continue,
+                // SDX treats an unevaluable condition as "not matched" and moves
+                // on; the data has a few malformed rows (see the DB corpus test).
                 Err(e) => {
-                    return Err(format!(
-                        "error evaluating lookup condition {:?}: {e}",
-                        cand.condition
-                    ));
+                    log::warn!("skipping lookup condition {:?}: {e}", cand.condition);
+                    continue;
                 }
             }
         }
@@ -413,6 +413,16 @@ fn evaluate_from_bytes(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lookup_skips_malformed_condition_and_uses_next_match() {
+        let lookups = [
+            LookupCandidate { condition: "b{0}&FF ?== $01", label: "malformed" },
+            LookupCandidate { condition: "(b{0} & $0F) ?== $01", label: "ok" },
+        ];
+        let v = evaluate_from_bytes(&[0x01], "lookup", None, 0, &lookups).unwrap();
+        assert_eq!(v, "ok");
+    }
 
     #[test]
     fn evaluate_bare_response_uses_entire_body_matching_expected_width() {

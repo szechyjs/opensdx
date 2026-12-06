@@ -39,8 +39,8 @@ The type indicator is case-insensitive (`i` or `I`, `f` or `F`), though lowercas
   - Returns: Integer result as string
 
 - **`f`** - Float formula
-  - Supports: arithmetic (+, -, *, /), buffer substitution, hex values, power operations
-  - Does NOT support: bitwise operations
+  - Supports: arithmetic (+, -, *, /), buffer substitution, hex values, power operations, and bitwise `&`, `|`, `^`, `<<`, `>>` on whole-number operands (e.g. masking a byte before float math: `f((b{0}&$0F)/3)`)
+  - Does NOT support: `~`
   - Returns: Float result as string (formatted with specified decimal places)
 
 ## Expression Components
@@ -52,13 +52,15 @@ The type indicator is case-insensitive (`i` or `I`, `f` or `F`), though lowercas
 - `s{offset}` - Read signed byte at offset
 
 **Multi-byte (big-endian):**
-- `b{start,length}` - Read multiple unsigned bytes
-- `s{start,length}` - Read multiple signed bytes
+- `b{off1,off2,...}` - Read the listed offsets as one unsigned big-endian value (the offsets need not be consecutive or ascending, e.g. `b{3,2,1,0}`)
+- `s{off1,off2,...}` - Same, sign-extended from the first listed byte
+
+Each offset may be an integer expression over digits and `+ - * /`, e.g. `b{0 + 4}` or `b{0 + 0,0 + 1}`.
 
 **Examples:**
 ```
 i(b{0})           # Read byte at offset 0
-i(b{0,2})         # Read 2 bytes starting at offset 0 (16-bit big-endian)
+i(b{0,1})         # Bytes 0 and 1 as a 16-bit big-endian value
 i(s{1})           # Read signed byte at offset 1
 f(b{0}+b{1})      # Sum of bytes at offsets 0 and 1
 ```
@@ -101,7 +103,7 @@ i((b{0}*2)+3)          # Multiplication before addition
 f((b{0}+b{1})/2.0)     # Average (division)
 ```
 
-### Bitwise Operations (Integer Only)
+### Bitwise Operations
 
 - `~` Bitwise NOT
 - `&` Bitwise AND
@@ -109,6 +111,8 @@ f((b{0}+b{1})/2.0)     # Average (division)
 - `^` Bitwise XOR
 - `<<` Left shift
 - `>>` Right shift
+
+All of these work in integer formulas; float formulas support everything except `~`.
 
 **Examples:**
 ```
@@ -130,6 +134,20 @@ For `eval_check()`, conditions use the format: `<expression>?<operator><value>`
 - `?<` Less than
 - `?>=` Greater than or equal
 - `?<=` Less than or equal
+- `?<<` / `?>>` Strictly less / greater (same result as `?<` / `?>`)
+
+The value after the operator is normally a number or `$hex` value, but may also be a buffer expression: `b{0,1}?<=b{2,3}`.
+
+### Combining Conditions
+
+Whole comparisons can be joined with `&&`, and every part must hold. A single `&` between parenthesized comparisons behaves the same way, since the data uses both:
+
+```
+((b{9})?>=$00) && ((b{9})?<=$28)
+(b{0}&$01 ?== $01) & (b{1}&$02 ?== $02)
+```
+
+A single `&` anywhere else is the bitwise operator.
 
 **Examples:**
 ```rust
@@ -206,7 +224,7 @@ eval_check("i", "(b{0}/2)?==6", &buffer);  // true (12/2 = 6)
 3. **Use descriptive variable names** in your code when building formulas
 4. **Validate buffer sizes** before calling eval_value/eval_check
 5. **Handle errors** appropriately - all functions return Result types
-6. **Use appropriate types** - don't use bitwise operations on floats
+6. **Use appropriate types** - bitwise operands in float formulas must be whole numbers
 7. **Format floats** with appropriate decimal places for your use case
 8. **Test edge cases** - division by zero, buffer out of bounds, etc.
 
