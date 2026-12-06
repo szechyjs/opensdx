@@ -122,6 +122,30 @@ i(b{0}|b{1})          # Bitwise OR
 i(b{0}^$FF)           # Bitwise XOR
 ```
 
+## Numeric Behavior
+
+Results match the original DLL, which is built on the Visual C++ 2010 C runtime, including its quirks. These
+are verified against the DLL itself (see `tools/formula-oracle/README.md`).
+
+- **Integer arithmetic** is signed 32-bit with wraparound; operands are read with `atoi`, which saturates at
+  the `i32` limits. Results print as signed (`%d`), so `255*16777216` gives `-16777216`.
+- **Bitwise `& | ^`** read their operands with `strtoul` and print the result signed. Operands are digits only,
+  so `b{0}&FF` (no `$`) is `b{0} & 0` with `FF` left behind.
+- **Shifts** use the low 5 bits of the count (x86), and `>>` is arithmetic.
+- **Multi-byte reads** add `byte << shift` in 32 bits, with the shift also masked to 5 bits, so a read of more
+  than 4 bytes wraps around (`b{0,1,2,3,4}` is not a 40-bit value). `b{}` prints unsigned, `s{}` signed.
+- **Float arithmetic** rounds every intermediate result to 6 decimals (the DLL formats each with `%f`), and the
+  final value is formatted with the requested decimals. Both use the old C runtime's `printf`, which converts to
+  17 significant digits and then rounds half away from zero: `44.5` at 0 decimals is `45`, `1.5605` at 3 is
+  `1.561`.
+- **Conditions** compare with `atoi`/`strtol` (integer type) or `atof` (float type), each reading only the
+  numeric prefix of its side. `$00 $01` on the right is `$00`, because spaces are removed and `strtol` stops at
+  the second `$`.
+
+Constructs the DLL rejects but this evaluator accepts (the data relies on them): bitwise operators and `$hex`
+in float formulas, `&&` and a single `&` between comparisons, a buffer expression on the right of `?op`, and the
+plain `?>` / `?<` operators (the DLL only accepts `?>=`, `?>>`, `?<=`, `?<<`).
+
 ## Conditional Expressions
 
 For `eval_check()`, conditions use the format: `<expression>?<operator><value>`

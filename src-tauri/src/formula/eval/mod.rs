@@ -30,6 +30,7 @@ mod utils;
 mod parser;
 mod evaluator;
 mod buffer;
+mod crt;
 #[cfg(test)]
 mod suites;
 
@@ -39,7 +40,6 @@ pub use error::{ParseError, CheckError};
 // Internal imports
 use error::{ParseResult, CheckResult};
 use types::{FormulaType, ComparisonOp};
-use utils::hex_to_decimal;
 
 /// Parses and evaluates a formula with buffer data substitution
 ///
@@ -124,7 +124,7 @@ pub fn eval_value(formula: &str, buffer_data: &[u8], decimals: i32) -> ParseResu
         // Parse as float and format with specified decimal places
         let value: f64 = result.trim().parse()
             .map_err(|_| ParseError::ParseFloatError(result.clone()))?;
-        format!("{:.prec$}", value, prec = decimals as usize)
+        crt::format_fixed(value, decimals as usize)
     } else {
         // Integer or unformatted float
         result.trim().to_string()
@@ -274,29 +274,27 @@ fn check_single(ftype: FormulaType, condition_clean: &str, buffer_data: &[u8]) -
 
     let left_result = eval_side(ftype, left_expr, buffer_data, "Left expression")?;
 
-    // The right side is normally a number or `$hex` value, but step
-    // conditions can compare against another buffer value (`b{0,1}?<=b{2,3}`).
-    let right_formula = if right_expr.contains("b{") || right_expr.contains("s{") {
-        eval_side(ftype, right_expr, buffer_data, "Right expression")?
+    // fncheck reads both sides with the C library: atoi/strtol for integer
+    // checks, atof for float checks, each taking just the numeric prefix.
+    let (left_value, right_value) = if right_expr.contains("b{") || right_expr.contains("s{") {
+        // Extension: step conditions compare against another buffer value
+        // (`b{0,1}?<=b{2,3}`), which the DLL cannot do.
+        let right = eval_side(ftype, right_expr, buffer_data, "Right expression")?;
+        (crt::atof(&left_result), crt::atof(&right))
     } else {
-        let mut right_formula = right_expr.to_string();
-        if right_formula.starts_with('$') {
-            hex_to_decimal(&mut right_formula)
-                .map_err(|e| CheckError::EvaluationFailed(format!("Right value hex: {}", e)))?;
+        match ftype {
+            FormulaType::Integer => {
+                let right = match right_expr.strip_prefix('$') {
+                    Some(hex) => crt::strtol16(hex),
+                    None => crt::atoi(right_expr),
+                };
+                (f64::from(crt::atoi(&left_result)), f64::from(right))
+            }
+            FormulaType::Float => {
+                (crt::atof(&left_result), crt::atof(right_expr))
+            }
         }
-        right_formula
     };
-
-    // Parse values as floats for comparison
-    let left_value: f64 = left_result.trim().parse()
-        .map_err(|_| CheckError::EvaluationFailed(
-            format!("Failed to parse left value: '{}'", left_result)
-        ))?;
-
-    let right_value: f64 = right_formula.trim().parse()
-        .map_err(|_| CheckError::EvaluationFailed(
-            format!("Failed to parse right value: '{}'", right_formula)
-        ))?;
 
     Ok(op.evaluate(left_value, right_value))
 }

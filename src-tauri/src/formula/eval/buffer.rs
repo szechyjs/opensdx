@@ -54,44 +54,51 @@ fn read_signed_byte(buffer: &[u8], offset: usize) -> ParseResult<i8> {
     Ok(byte as i8)
 }
 
-/// Read multiple bytes as big-endian unsigned integer
+/// Shift count the DLL uses for the byte at `index` of `count` bytes. It is a
+/// `char` that starts at 8 * (count - 1) and drops by 8, and x86 only honors
+/// its low 5 bits, so a read of more than 4 bytes wraps around.
+fn byte_shift(count: usize, index: usize) -> u32 {
+    (8 * (count - 1 - index)) as u32 & 31
+}
+
+/// Read multiple bytes as a big-endian 32-bit value, the way the DLL sums
+/// them: `byte << shift` added with wraparound.
 /// Example: offsets=[0,1] with buffer=[0x12, 0x34] -> 0x1234 = 4660
-fn read_unsigned_bytes(buffer: &[u8], offsets: &[usize]) -> ParseResult<u64> {
+fn read_unsigned_bytes(buffer: &[u8], offsets: &[usize]) -> ParseResult<u32> {
     if offsets.is_empty() {
         return Err(ParseError::InvalidBufferPattern(
             "No offsets provided".to_string()
         ));
     }
 
-    let mut result: u64 = 0;
-
-    for &offset in offsets {
-        let byte = read_unsigned_byte(buffer, offset)?;
-        result = (result << 8) | (byte as u64);
+    let mut result: u32 = 0;
+    for (i, &offset) in offsets.iter().enumerate() {
+        let byte = read_unsigned_byte(buffer, offset)? as u32;
+        result = result.wrapping_add(byte.wrapping_shl(byte_shift(offsets.len(), i)));
     }
 
     Ok(result)
 }
 
-/// Read multiple bytes as big-endian signed integer
-/// The FIRST byte listed gets sign-extended, others are unsigned
+/// Like [`read_unsigned_bytes`], but the FIRST byte listed is sign-extended
+/// and the result is a signed 32-bit value.
 /// Example: offsets=[0,1] with buffer=[0xFF, 0x10]
-///   -> ((i8)0xFF as i64) << 8 | 0x10 = -256 + 16 = -240
-fn read_signed_bytes(buffer: &[u8], offsets: &[usize]) -> ParseResult<i64> {
+///   -> ((i8)0xFF as i32) << 8 | 0x10 = -256 + 16 = -240
+fn read_signed_bytes(buffer: &[u8], offsets: &[usize]) -> ParseResult<i32> {
     if offsets.is_empty() {
         return Err(ParseError::InvalidBufferPattern(
             "No offsets provided".to_string()
         ));
     }
 
-    // First byte is sign-extended
-    let first_byte = read_signed_byte(buffer, offsets[0])? as i64;
-    let mut result = first_byte;
-
-    // Remaining bytes are unsigned
-    for &offset in &offsets[1..] {
-        let byte = read_unsigned_byte(buffer, offset)?;
-        result = (result << 8) | (byte as i64);
+    let mut result: i32 = 0;
+    for (i, &offset) in offsets.iter().enumerate() {
+        let byte = if i == 0 {
+            read_signed_byte(buffer, offset)? as i32
+        } else {
+            read_unsigned_byte(buffer, offset)? as i32
+        };
+        result = result.wrapping_add(byte.wrapping_shl(byte_shift(offsets.len(), i)));
     }
 
     Ok(result)

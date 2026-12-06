@@ -6,6 +6,7 @@
 //! - Arithmetic operations (+, -, *, /)
 //! - Operator precedence handling
 
+use crate::formula::eval::crt::{atof, atoi, strtoul10};
 use crate::formula::eval::error::{ParseError, ParseResult};
 use crate::formula::eval::utils::{simplify_consecutive_signs, remove_double_tildes, remove_innermost_parentheses};
 
@@ -59,11 +60,14 @@ fn is_number_char(c: char) -> bool {
     c.is_ascii_digit() || c == '.'
 }
 
-fn parse_bit_operand(s: &str, side: &str) -> ParseResult<u32> {
-    match s.parse::<f64>() {
-        Ok(v) if v.fract() == 0.0 && (0.0..=u32::MAX as f64).contains(&v) => Ok(v as u32),
-        _ => Err(ParseError::InvalidOperand(format!("Invalid {side} operand: '{s}'"))),
-    }
+/// Operand of `&`, `|`, `^`: the DLL reads digits only with `strtoul`.
+fn logical_operand(s: &str) -> u32 {
+    if s.contains('.') { atof(s) as u32 } else { strtoul10(s) }
+}
+
+/// Operand of `<<`, `>>`: the DLL reads digits only with `atoi`.
+fn shift_operand(s: &str) -> i32 {
+    if s.contains('.') { atof(s) as i32 } else { atoi(s) }
 }
 
 /// Evaluates bitwise logical operations: & (AND), | (OR), ^ (XOR)
@@ -112,9 +116,9 @@ pub fn evaluate_bitwise_logical(formula: &mut String, operator: char) -> ParseRe
                             let left_str = &formula[left_start..op_pos];
                             let right_str = &formula[op_pos + 1..right_end];
 
-                            let left = parse_bit_operand(left_str, "left")?;
+                            let left = logical_operand(left_str);
 
-                            let right = parse_bit_operand(right_str, "right")?;
+                            let right = logical_operand(right_str);
 
                             // Calculate result
                             let result = match operator {
@@ -125,7 +129,7 @@ pub fn evaluate_bitwise_logical(formula: &mut String, operator: char) -> ParseRe
                             };
 
                             // Replace operation with result
-                            formula.replace_range(left_start..right_end, &result.to_string());
+                            formula.replace_range(left_start..right_end, &(result as i32).to_string());
                             found = true;
                             break;
                         }
@@ -184,13 +188,12 @@ pub fn evaluate_bit_shifts(formula: &mut String) -> ParseResult<()> {
                         let left_str = &formula[left_start..shift_pos];
                         let right_str = &formula[shift_pos + 2..right_end];
 
-                        let left = parse_bit_operand(left_str, "left")?;
+                        let left = shift_operand(left_str);
+                        let right = shift_operand(right_str) as u32 & 31;
 
-                        let right = parse_bit_operand(right_str, "right")?;
-
-                        // Calculate result
+                        // x86 masks the shift count to 5 bits; `>>` is arithmetic
                         let result = if is_left_shift {
-                            left << right
+                            left.wrapping_shl(right)
                         } else {
                             left >> right
                         };
@@ -290,26 +293,20 @@ fn evaluate_arithmetic_in_parens(formula: &mut String, operator: char) -> ParseR
                         let left_str = &formula[left_start..op_pos];
                         let right_str = &formula[op_pos + 1..right_end];
 
-                        let left: i64 = left_str.parse()
-                            .map_err(|_| ParseError::InvalidOperand(
-                                format!("Invalid left operand: '{}'", left_str)
-                            ))?;
-
-                        let right: i64 = right_str.parse()
-                            .map_err(|_| ParseError::InvalidOperand(
-                                format!("Invalid right operand: '{}'", right_str)
-                            ))?;
+                        // 32-bit signed arithmetic with wraparound, as in the DLL
+                        let left = atoi(left_str);
+                        let right = atoi(right_str);
 
                         // Calculate result
                         let result = match operator {
-                            '+' => left + right,
-                            '-' => left - right,
-                            '*' => left * right,
+                            '+' => left.wrapping_add(right),
+                            '-' => left.wrapping_sub(right),
+                            '*' => left.wrapping_mul(right),
                             '/' => {
                                 if right == 0 {
                                     return Err(ParseError::DivisionByZero);
                                 }
-                                left / right
+                                left.wrapping_div(right)
                             }
                             _ => unreachable!(),
                         };

@@ -9,7 +9,7 @@ use rusqlite::{Connection, OpenFlags};
 use super::super::{eval_check, eval_value};
 use crate::formula::eval::error::{CheckError, ParseError};
 
-fn open_db() -> Connection {
+pub(super) fn open_db() -> Connection {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/opensdx.sqlite");
     Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY).expect("opensdx.sqlite")
 }
@@ -33,35 +33,38 @@ fn distinct(db: &Connection, sql: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-/// Rows in the source data that are malformed (typos), so evaluating them is
-/// expected to fail. Everything else in the database must evaluate.
+/// Rows in the source data too malformed to have meaningful behavior (typos,
+/// several conditions run together). The original DLL returns arbitrary
+/// results for them, so they are neither required to evaluate nor compared.
+pub(super) const GARBAGE_FORMULAS: [&str; 3] = [
+    "s{1,0} * / 64",   // stray operator
+    "bs0,1} * 0.0039", // missing `{`
+    "b(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33)", // `(` for `{`
+];
+
+pub(super) const GARBAGE_CONDITIONS: [&str; 8] = [
+    "",
+    "( b{0} & $08) ?== 0 \nb{0}",
+    "(b{1}&$03 ?== $00) & (b{0}&$07 ?!== $05)",
+    "(b{3} & $02)} ?==0",
+    "1!== 1",
+    "s{0,1}*2.5) ?<= -2.8",
+    "(b{0} & $04) ?==$00(b{0} & $02) ?==$0 0(b{0} & $02) ?== $00(b{1} & $80) ?== $00(b{0} & $20) ?== $00",
+    "(b{0} & $04) ?== $04(b{1} & $80) ?==  $80(b{0} & $20) ?== $20",
+];
+
 fn known_bad_formula(f: &str) -> bool {
-    [
-        "s{1,0} * / 64",      // stray operator
-        "bs0,1} * 0.0039",    // missing `{`
-        "b(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33)", // `(` for `{`
-    ]
-    .contains(&f.trim())
+    GARBAGE_FORMULAS.contains(&f.trim())
 }
 
+/// Garbage rows plus the two typo families the DLL happens to evaluate
+/// (`&FF`) or reject (`b{3 & $20}`): evaluating them is not a requirement.
 fn known_bad_condition(c: &str) -> bool {
     let amp_in_braces = c
         .split('{')
         .skip(1)
         .any(|rest| rest.split('}').next().is_some_and(|inside| inside.contains('&')));
-    amp_in_braces // `b{3 & $20}`
-        || c.contains("&FF") // `&FF` where `&$FF` was meant
-        || [
-            "",
-            "( b{0} & $08) ?== 0 \nb{0}",
-            "(b{1}&$03 ?== $00) & (b{0}&$07 ?!== $05)",
-            "(b{3} & $02)} ?==0",
-            "1!== 1",
-            "s{0,1}*2.5) ?<= -2.8",
-            "(b{0} & $04) ?==$00(b{0} & $02) ?==$0 0(b{0} & $02) ?== $00(b{1} & $80) ?== $00(b{0} & $20) ?== $00",
-            "(b{0} & $04) ?== $04(b{1} & $80) ?==  $80(b{0} & $20) ?== $20",
-        ]
-        .contains(&c)
+    amp_in_braces || c.contains("&FF") || GARBAGE_CONDITIONS.contains(&c)
 }
 
 fn report(kind: &str, total: usize, failures: BTreeMap<String, Vec<String>>) {

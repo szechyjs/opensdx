@@ -12,6 +12,7 @@
 
 use crate::formula::eval::error::{ParseError, ParseResult};
 use crate::formula::eval::buffer::substitute_buffer_data;
+use crate::formula::eval::crt::format_fixed;
 use crate::formula::eval::utils::{hex_to_decimal, remove_double_tildes, remove_innermost_parentheses, simplify_consecutive_signs};
 use crate::formula::eval::evaluator::integer::{evaluate_bit_shifts, evaluate_bitwise_logical};
 use crate::formula::eval::evaluator::operators::evaluate_power_operation;
@@ -106,7 +107,7 @@ fn evaluate_mul_div(expr: &str) -> ParseResult<Option<String>> {
             if left_start > 0 {
                 result_expr.push_str(&chars[0..left_start].iter().collect::<String>());
             }
-            result_expr.push_str(&result.to_string());
+            result_expr.push_str(&format_fixed(result, 6));
             if right_end < chars.len() {
                 result_expr.push_str(&chars[right_end..].iter().collect::<String>());
             }
@@ -156,7 +157,7 @@ fn evaluate_add_sub(expr: &str) -> ParseResult<Option<String>> {
                 if left_start > 0 {
                     result_expr.push_str(&chars[0..left_start].iter().collect::<String>());
                 }
-                result_expr.push_str(&result.to_string());
+                result_expr.push_str(&format_fixed(result, 6));
                 if right_end < chars.len() {
                     result_expr.push_str(&chars[right_end..].iter().collect::<String>());
                 }
@@ -305,28 +306,28 @@ mod tests {
     fn test_arithmetic_addition() {
         let mut formula = String::from("(2.5+3.5)");
         evaluate_arithmetic_in_parens(&mut formula).unwrap();
-        assert_eq!(formula, "6");
+        assert_eq!(formula, "6.000000");
     }
 
     #[test]
     fn test_arithmetic_subtraction() {
         let mut formula = String::from("(10.5-3.5)");
         evaluate_arithmetic_in_parens(&mut formula).unwrap();
-        assert_eq!(formula, "7");
+        assert_eq!(formula, "7.000000");
     }
 
     #[test]
     fn test_arithmetic_multiplication() {
         let mut formula = String::from("(4.0*2.5)");
         evaluate_arithmetic_in_parens(&mut formula).unwrap();
-        assert_eq!(formula, "10");
+        assert_eq!(formula, "10.000000");
     }
 
     #[test]
     fn test_arithmetic_division() {
         let mut formula = String::from("(10.0/2.0)");
         evaluate_arithmetic_in_parens(&mut formula).unwrap();
-        assert_eq!(formula, "5");
+        assert_eq!(formula, "5.000000");
     }
 
     #[test]
@@ -340,14 +341,14 @@ mod tests {
     fn test_operator_precedence() {
         let mut formula = String::from("(2.0+3.0*4.0)");
         evaluate_arithmetic_in_parens(&mut formula).unwrap();
-        assert_eq!(formula, "14");
+        assert_eq!(formula, "14.000000");
     }
 
     #[test]
     fn test_negative_numbers() {
         let mut formula = String::from("(-5.0+3.0)");
         evaluate_arithmetic_in_parens(&mut formula).unwrap();
-        assert_eq!(formula, "-2");
+        assert_eq!(formula, "-2.000000");
     }
 
     #[test]
@@ -355,7 +356,7 @@ mod tests {
         let buffer = vec![];
         let mut formula = String::from("((5.0+3.0)*(2.0+2.0))");
         let result = evaluate_float_expression(&mut formula, &buffer).unwrap();
-        assert_eq!(result, "32");
+        assert_eq!(result, "32.000000");
     }
 
     #[test]
@@ -363,7 +364,7 @@ mod tests {
         let buffer = vec![];
         let mut formula = String::from("(((10.0+5.0)*2.0)-10.0)");
         let result = evaluate_float_expression(&mut formula, &buffer).unwrap();
-        assert_eq!(result, "20");
+        assert_eq!(result, "20.000000");
     }
 
     #[test]
@@ -371,7 +372,7 @@ mod tests {
         let buffer = vec![0x0A, 0x14]; // 10, 20
         let mut formula = String::from("((b{0}+b{1})*2.0)");
         let result = evaluate_float_expression(&mut formula, &buffer).unwrap();
-        assert_eq!(result, "60");
+        assert_eq!(result, "60.000000");
     }
 
     #[test]
@@ -379,7 +380,7 @@ mod tests {
         let buffer = vec![];
         let mut formula = String::from("($0A+$14)"); // 10 + 20
         let result = evaluate_float_expression(&mut formula, &buffer).unwrap();
-        assert_eq!(result, "30");
+        assert_eq!(result, "30.000000");
     }
 
     #[test]
@@ -387,7 +388,7 @@ mod tests {
         let buffer = vec![];
         let mut formula = String::from("(p{2.0,3.0}+2.0)"); // 8.0 + 2.0
         let result = evaluate_float_expression(&mut formula, &buffer).unwrap();
-        assert_eq!(result, "10");
+        assert_eq!(result, "10.000000");
     }
 
     #[test]

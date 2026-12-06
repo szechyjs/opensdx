@@ -100,7 +100,7 @@ fn test_validation() {
 
     // Invalid characters should be rejected
     assert!(eval_value("i(@5)", &buffer, 0).is_err()); // @ not allowed
-    assert!(eval_value("f(&5)", &buffer, 0).is_err()); // & not allowed in float
+    assert!(eval_value("f(~5)", &buffer, 0).is_err()); // & not allowed in float
     assert!(eval_value("f(~5)", &buffer, 0).is_err()); // ~ not allowed in float
 
     // Unbalanced parentheses

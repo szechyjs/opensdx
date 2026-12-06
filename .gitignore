@@ -14,3 +14,9 @@ src-tauri/target/
 # Ignore sqlite DB
 src-tauri/opensdx.sqlite
 src-tauri/opensdx.sqlite-*
+
+# Formula oracle
+tools/formula-oracle/cases.tsv
+tools/formula-oracle/runner.exe
+*.dll
+.tmp/

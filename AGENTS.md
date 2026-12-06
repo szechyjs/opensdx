@@ -50,7 +50,9 @@ src-tauri/
       eval/           # pure formula-language evaluator (eval_value / eval_check)
         FORMAT.md     # formula syntax reference
         suites/       # integration tests, production constructs with expected values,
-                      # and db_corpus (every formula/condition in opensdx.sqlite must evaluate)
+                      # db_corpus (every formula/condition in opensdx.sqlite must evaluate),
+                      # and oracle (comparison with the original DLL's recorded results)
+tools/formula-oracle/ # Windows runner + recorded DLL results; see its README
 ```
 
 ## Data flow
@@ -79,11 +81,14 @@ src-tauri/
 - Formula semantics (`ID_TYPE`-driven output: lookup / float / ascii / int / hex / binary /
   string-table) come from SDX's formula language; syntax is `b0`, `b0*256+b1`,
   `& $0F`, `>> 4`. See `src-tauri/src/formula/eval/FORMAT.md`.
-- The evaluator accepts more than SDX's formula DLL did: bitwise ops and `$hex` inside float
-  (`f(...)`) formulas, `&&` / `&` between conditions, arithmetic in `b{...}` offsets, and a
-  buffer expression on the right of `?op`. The data relies on all of these. A lookup
-  condition that fails to evaluate is skipped (not matched), as SDX does; `db_corpus.rs`
-  keeps the short list of malformed source rows that are expected to fail.
+- The evaluator reproduces the original formula DLL (VC++ 2010 C runtime): 32-bit integer wraparound,
+  6-decimal float intermediates, `printf` rounding. `tools/formula-oracle` records the DLL's answers for
+  every formula and condition in the data; `replay_dll_results` must show no differences. See
+  `eval/FORMAT.md` ("Numeric Behavior").
+- It also accepts more than the DLL did, because the data relies on it: bitwise ops and `$hex` inside
+  float (`f(...)`) formulas, `&&` / `&` between conditions, a buffer expression on the right of `?op`, and
+  plain `?>` / `?<`. A lookup condition that fails to evaluate is skipped (not matched), as SDX does;
+  `db_corpus.rs` keeps the short list of malformed source rows that are expected to fail.
 - macOS limitation: FTDI BREAK-driven fast init and true 5-baud init are unreliable via the
   Apple USB-serial driver. Don't assume K-Line init works on macOS without hardware proof.
 - Everything hardware-facing is derived from the SDX database; only verify-on-hardware
