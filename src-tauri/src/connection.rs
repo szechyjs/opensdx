@@ -75,7 +75,7 @@ impl ConnectionManager {
 
 /// Tauri-managed state holding at most one open connection per ECU.
 #[derive(Default)]
-pub struct ConnectionManager(pub Mutex<HashMap<i32, OpenConnection>>);
+pub struct ConnectionManager(Mutex<HashMap<i32, OpenConnection>>);
 
 #[derive(Debug, Serialize)]
 pub struct ConnectResult {

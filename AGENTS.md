@@ -37,7 +37,7 @@ src-tauri/
   src/
     lib.rs            # app setup + command registration
     db.rs             # opens bundled opensdx.sqlite read-only via SeaORM
-    entities/         # SeaORM entities (one per table)
+    entities/         # SeaORM entities for the tables the app reads
     commands/         # Tauri commands: vehicles, ecus, diagnostics, hardware, reads, procedures
     connection.rs     # per-ECU connection lifecycle, keyed by ecu_id, held in Tauri state
     transport.rs      # KwpTransport trait: KWP2000 over K-Line or CAN/ISO-TP

@@ -134,11 +134,6 @@ impl Slcan {
         self.send_cmd(format_filter_cmd(id, mask, extended).as_bytes())
     }
 
-    /// Clear all hardware acceptance filters (channel must be closed).
-    pub fn clear_host_filters(&mut self) -> Result<(), String> {
-        self.send_cmd(b"f\r")
-    }
-
 
     /// Close the CAN channel (puts the adapter off-bus).
     pub fn close(&mut self) {

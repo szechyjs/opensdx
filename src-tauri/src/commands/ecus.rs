@@ -1,9 +1,9 @@
-use sea_orm::{ColumnTrait, EntityTrait, QueryFilter, QueryOrder, QuerySelect};
+use sea_orm::{ColumnTrait, EntityTrait, QueryFilter, QueryOrder};
 use serde::Serialize;
 use tauri::State;
 
 use crate::db::DbState;
-use crate::entities::{prelude::*, vehicle_ecus, ecus};
+use crate::entities::{prelude::*, vehicle_ecus};
 
 #[derive(Debug, Serialize)]
 pub struct EcuSummary {

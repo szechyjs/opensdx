@@ -5,7 +5,7 @@ use tauri::State;
 use crate::db::DbState;
 use crate::entities::{prelude::*, infos, faults, fault_details, fault_detail_lookup_entries,
                        parameters, parameter_lookup_entries, groups, group_parameters,
-                       procedures, procedure_steps, step_branches, ecus};
+                       procedures, procedure_steps, step_branches};
 
 #[derive(Debug, Serialize)]
 pub struct InfoRow {
