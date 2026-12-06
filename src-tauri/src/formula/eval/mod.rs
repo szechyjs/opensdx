@@ -73,15 +73,13 @@ use utils::hex_to_decimal;
 pub fn eval_value(formula: &str, buffer_data: &[u8], decimals: i32) -> ParseResult<String> {
     // Validate input
     if formula.is_empty() {
-        return Err(ParseError::EvaluationError("Empty formula".to_string()));
+        return Err(ParseError::EmptyFormula);
     }
 
     // Extract and validate formula type
     let formula_type_char = formula.chars().next().unwrap().to_ascii_uppercase();
     let formula_type = FormulaType::from_char(formula_type_char)
-        .ok_or_else(|| ParseError::EvaluationError(
-            format!("Invalid formula type: '{}'. Expected 'I' or 'F'", formula_type_char)
-        ))?;
+        .ok_or_else(|| ParseError::InvalidFormulaType(formula_type_char.to_string()))?;
 
     // Extract the formula body (everything after the type character)
     let formula_body = &formula[1..];
@@ -125,9 +123,7 @@ pub fn eval_value(formula: &str, buffer_data: &[u8], decimals: i32) -> ParseResu
     let formatted = if formula_type == FormulaType::Float && decimals >= 0 {
         // Parse as float and format with specified decimal places
         let value: f64 = result.trim().parse()
-            .map_err(|_| ParseError::EvaluationError(
-                format!("Failed to parse float result: '{}'", result)
-            ))?;
+            .map_err(|_| ParseError::ParseFloatError(result.clone()))?;
         format!("{:.prec$}", value, prec = decimals as usize)
     } else {
         // Integer or unformatted float
@@ -171,14 +167,12 @@ pub fn eval_value(formula: &str, buffer_data: &[u8], decimals: i32) -> ParseResu
 pub fn eval_check(formula_type: &str, condition: &str, buffer_data: &[u8]) -> CheckResult<bool> {
     // Validate formula type
     if formula_type.is_empty() {
-        return Err(CheckError::InvalidConditionFormat("Empty formula type".to_string()));
+        return Err(ParseError::EmptyFormula.into());
     }
 
     let type_char = formula_type.chars().next().unwrap().to_ascii_uppercase();
     let ftype = FormulaType::from_char(type_char)
-        .ok_or_else(|| CheckError::InvalidConditionFormat(
-            format!("Invalid formula type: '{}'. Expected 'I' or 'F'", type_char)
-        ))?;
+        .ok_or_else(|| ParseError::InvalidFormulaType(type_char.to_string()))?;
 
     // Remove all spaces from condition
     let condition_clean: String = condition.chars().filter(|c| *c != ' ').collect();
@@ -269,9 +263,7 @@ fn parse_condition(condition: &str) -> CheckResult<(&str, ComparisonOp, &str)> {
     } else if op_and_right.starts_with('<') {
         (ComparisonOp::Less, 1)
     } else {
-        return Err(CheckError::InvalidConditionFormat(
-            format!("Invalid comparison operator in: '{}'", op_and_right)
-        ));
+        return Err(CheckError::InvalidOperator(op_and_right.to_string()));
     };
 
     let right_expr = &op_and_right[right_start..];
@@ -283,9 +275,7 @@ fn parse_condition(condition: &str) -> CheckResult<(&str, ComparisonOp, &str)> {
     }
 
     if right_expr.is_empty() {
-        return Err(CheckError::InvalidConditionFormat(
-            "Empty right value".to_string()
-        ));
+        return Err(CheckError::MissingComparisonValue);
     }
 
     Ok((left_expr, op, right_expr))

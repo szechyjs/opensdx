@@ -13,17 +13,14 @@ pub enum ParseError {
     #[error("Invalid formula type: '{0}'. Expected 'I' (Integer) or 'F' (Float)")]
     InvalidFormulaType(String),
 
-    #[error("Buffer substitution error: {0}")]
-    BufferSubstitutionError(String),
+    #[error("Empty formula")]
+    EmptyFormula,
 
     #[error("Buffer access out of bounds: offset {offset}, buffer size {size}")]
     BufferOutOfBounds { offset: usize, size: usize },
 
     #[error("Invalid buffer pattern: {0}")]
     InvalidBufferPattern(String),
-
-    #[error("Evaluation error: {0}")]
-    EvaluationError(String),
 
     #[error("Division by zero")]
     DivisionByZero,
@@ -37,20 +34,11 @@ pub enum ParseError {
     #[error("Invalid operand: {0}")]
     InvalidOperand(String),
 
-    #[error("Empty formula")]
-    EmptyFormula,
-
     #[error("Invalid power operation: {0}")]
     InvalidPowerOperation(String),
 
     #[error("Invalid decimal point placement")]
     InvalidDecimalPoint,
-
-    #[error("Bitwise operators not allowed in float expressions")]
-    BitwiseInFloat,
-
-    #[error("Parse integer error: {0}")]
-    ParseIntError(String),
 
     #[error("Parse float error: {0}")]
     ParseFloatError(String),

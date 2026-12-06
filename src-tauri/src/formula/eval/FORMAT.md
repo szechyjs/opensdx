@@ -231,4 +231,3 @@ Common errors:
 - `DivisionByZero` - Attempted to divide by zero
 - `BufferOutOfBounds` - Buffer access beyond available data
 - `InvalidOperand` - Malformed expression
-- `BitwiseInFloat` - Bitwise operation used in float formula
