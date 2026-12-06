@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 459
 name: NODE SUSPENSIONS CHECK [NCS]
 protocol: uds

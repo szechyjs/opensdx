@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 515
 name: Central Vision Processing Module (CVPM_PN) - [MAS_BH_CABLE]
 protocol: uds

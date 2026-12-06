@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 267
 name: 'MOTRONIC ME 7 MY06 BANK #1 [NCM_RH]'
 protocol: kwp2000

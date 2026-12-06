@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 19
 name: MASERATI GranTurismo S  - M149OL
 code: M145OL

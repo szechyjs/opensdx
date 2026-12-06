@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 527
 name: Integrated Center Stack (ICS_PN) - [MAS_BH_CABLE]
 protocol: uds

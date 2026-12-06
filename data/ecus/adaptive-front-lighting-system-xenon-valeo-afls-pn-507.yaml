@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 507
 name: Adaptive Front Lighting System [XENON VALEO] (AFLS_PN)
 protocol: uds

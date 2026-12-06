@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 219
 name: PARKING SENSORS NODE [NSP]
 protocol: bridge_sd3

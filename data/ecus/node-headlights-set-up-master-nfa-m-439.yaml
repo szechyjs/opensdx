@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 439
 name: NODE HEADLIGHTS SET-UP MASTER [NFA_M]
 protocol: kwp2000

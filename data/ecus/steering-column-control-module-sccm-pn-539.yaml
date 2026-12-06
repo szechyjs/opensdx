@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 539
 name: Steering Column Control Module (SCCM_PN)
 protocol: uds

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 508
 name: Amplifier [16 CH] (AMP_PN) - [MAS_BH_CABLE]
 protocol: uds

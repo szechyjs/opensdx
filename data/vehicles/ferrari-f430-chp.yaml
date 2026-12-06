@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 44
 name: FERRARI F430 CHP
 code: F131ECHP

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 47
 name: MASERATI Levante - M161
 code: M161

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 280
 name: AIR CONDITIONG SYSTEM MY06 [NCL]
 protocol: kwp2000

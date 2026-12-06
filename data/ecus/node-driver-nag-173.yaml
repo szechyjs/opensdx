@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 173
 name: NODE DRIVER [NAG]
 protocol: kwp2000

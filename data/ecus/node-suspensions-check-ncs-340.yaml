@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 340
 name: NODE SUSPENSIONS CHECK [NCS]
 protocol: kwp2000

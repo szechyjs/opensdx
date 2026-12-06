@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 41
 name: FERRARI F458
 code: F142

@@ -77,7 +77,7 @@ opensdx/
 
 ECU definitions live in `data/ecus/` as human-readable YAML files. Each file corresponds to one ECU and contains its connection parameters, live data parameters, fault codes, and diagnostic procedures. The JSON Schema at `data/schema/ecu.schema.json` documents the format.
 
-To add or correct an ECU definition, edit or create the relevant YAML file and test with `cargo tauri dev`; the database is rebuilt automatically.
+To add or correct an ECU definition, edit or create the relevant YAML file and test with `cargo tauri dev`; the database is rebuilt automatically. Run `cargo test --test data_schemas` (from `src-tauri/`) to validate your file against the schema; editors with the YAML language server also validate as you type.
 
 ## License
 

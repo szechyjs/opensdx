@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 450
 name: STEERING NODE [NPI]
 protocol: kwp2000

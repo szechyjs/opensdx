@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 506
 name: Adaptive Front Lighting System [FULL LED AL] (AFLS_PN)
 protocol: uds

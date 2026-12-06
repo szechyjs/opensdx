@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 36
 name: FERRARI F430 SPIDER
 code: F131E_SPIDER

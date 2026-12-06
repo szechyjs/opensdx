@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 452
 name: DISPLAY MARELLI DDU-310 [DDU]
 protocol: bridge_sd3

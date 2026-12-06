@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 35
 name: FERRARI F430 MY08
 code: F131EEV08

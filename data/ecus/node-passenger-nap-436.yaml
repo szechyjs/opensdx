@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 436
 name: NODE PASSENGER [NAP]
 protocol: kwp2000

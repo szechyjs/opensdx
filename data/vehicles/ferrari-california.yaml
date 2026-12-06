@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 48
 name: FERRARI CALIFORNIA
 code: F149

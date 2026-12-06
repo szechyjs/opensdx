@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 543
 name: Tire Pressure Monitor (TPM_PN)
 protocol: uds

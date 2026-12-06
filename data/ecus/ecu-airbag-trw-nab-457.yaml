@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 457
 name: ECU AIRBAG TRW [NAB]
 protocol: kwp2000

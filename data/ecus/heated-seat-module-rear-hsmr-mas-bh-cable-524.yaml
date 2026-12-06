@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 524
 name: Heated Seat Module Rear (HSMR) - [MAS_BH_CABLE]
 protocol: uds

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 456
 name: NODE DUAL-CLUTCH GEARBOX [NCR]
 protocol: kwp2000

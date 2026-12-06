@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 545
 name: Trailer Tow Module (TTM_PN) - [MAS_BH_CABLE]
 protocol: uds

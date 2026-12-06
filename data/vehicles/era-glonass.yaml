@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 51
 name: ERA_GLONASS
 code: ERA_GLONASS

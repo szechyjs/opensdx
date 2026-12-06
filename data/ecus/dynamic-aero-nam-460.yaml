@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 460
 name: DYNAMIC AERO [NAM]
 protocol: uds

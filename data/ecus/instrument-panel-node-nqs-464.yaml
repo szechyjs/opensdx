@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 464
 name: INSTRUMENT PANEL NODE [NQS]
 protocol: uds_np

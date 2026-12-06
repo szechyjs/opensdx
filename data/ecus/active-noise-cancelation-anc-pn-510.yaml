@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 510
 name: Active Noise Cancelation (ANC_PN)
 protocol: uds

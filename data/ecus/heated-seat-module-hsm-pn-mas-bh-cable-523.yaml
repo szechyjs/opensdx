@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 523
 name: Heated Seat Module (HSM_PN) - [MAS_BH_CABLE]
 protocol: uds

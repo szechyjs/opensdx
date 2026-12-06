@@ -64,6 +64,9 @@ tools/formula-oracle/ # Windows runner + recorded DLL results; see its README
   YAML structs.
 - Never hand-edit the sqlite file. Schema changes must update `migrations/001_initial.sql`,
   the YAML schema, and the SeaORM entities together.
+- `tests/data_schemas.rs` validates every ECU and vehicle YAML against `data/schema/*.json`; keep the
+  schemas in step with `build/models.rs` (the serde structs ignore unknown keys, the schemas do not).
+  Each YAML file starts with a `# yaml-language-server: $schema=...` line so editors validate too.
 - `build.rs` rewrites `src-tauri/opensdx.sqlite` only if its bytes changed. Tauri tracks it
   as a resource, so an unconditional write makes every build rerun the script. Keep the
   inserts in one transaction (otherwise ~15x slower).

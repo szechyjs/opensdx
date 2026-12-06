@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 541
 name: Emergency Assistance Module (TBM_PN) - [MAS_BH_CABLE]
 protocol: uds

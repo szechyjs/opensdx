@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 297
 name: NODE BODY COMPUTER [NBC]
 protocol: kwp2000

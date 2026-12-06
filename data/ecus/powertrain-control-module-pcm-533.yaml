@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 533
 name: Powertrain Control Module (PCM)
 protocol: uds

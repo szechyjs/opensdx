@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 440
 name: LIFTING ECU [NSV]
 protocol: kwp2000

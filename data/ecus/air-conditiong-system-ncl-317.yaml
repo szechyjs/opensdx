@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 317
 name: AIR CONDITIONG SYSTEM [NCL]
 protocol: bridge_sd3

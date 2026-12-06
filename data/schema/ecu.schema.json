@@ -33,6 +33,10 @@
       "type": "integer",
       "description": "Communication baud rate (e.g. 10400 for K-Line, 500000 for CAN-C)."
     },
+    "tester_address": {
+      "type": "integer",
+      "description": "Tester physical address byte, e.g. 241 (0xF1)."
+    },
     "tester_present": {
       "type": "boolean",
       "description": "Whether TesterPresent must be sent to keep the session alive.",
@@ -52,10 +56,6 @@
         "ecu_address": {
           "type": "integer",
           "description": "ECU physical K-Line address byte."
-        },
-        "tester_address": {
-          "type": "integer",
-          "description": "Tester physical address byte."
         },
         "keyword": {
           "type": "integer",

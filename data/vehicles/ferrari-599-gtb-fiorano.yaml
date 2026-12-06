@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 9
 name: FERRARI 599 GTB Fiorano
 code: F141

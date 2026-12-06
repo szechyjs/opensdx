@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 33
 name: FERRARI 612 Scaglietti MY08
 code: F137MY08

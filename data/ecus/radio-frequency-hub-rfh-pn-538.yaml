@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 538
 name: Radio Frequency Hub (RFH_PN)
 protocol: uds

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 202
 name: IMMOBILIZER BOSCH [IMMO]
 protocol: bridge_sd3

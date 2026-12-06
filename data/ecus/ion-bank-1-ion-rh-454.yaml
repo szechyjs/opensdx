@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 454
 name: 'ION BANK #1 [ION_RH]'
 protocol: kwp2000

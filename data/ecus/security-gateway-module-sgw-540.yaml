@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 540
 name: Security Gateway Module (SGW)
 protocol: uds

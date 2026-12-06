@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 511
 name: Air Suspension Control Module (ASCM_PN)
 protocol: uds

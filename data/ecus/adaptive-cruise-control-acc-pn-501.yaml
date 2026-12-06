@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 501
 name: Adaptive Cruise Control (ACC_PN)
 protocol: uds

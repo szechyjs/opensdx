@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 207
 name: DIFFERENTIAL [EDIFF]
 protocol: bridge_sd3

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 303
 name: NODE INFO TELEMATIC BOSE [NIT]
 protocol: kwp2000

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 200
 name: METASYSTEM ALARM SYSTEM
 protocol: bridge_sd3

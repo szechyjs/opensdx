@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 448
 name: FRONT ELECTRONIC DIFFERENTIAL CONTROL MODULE [NDA]
 protocol: kwp2000

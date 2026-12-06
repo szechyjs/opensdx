@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 203
 name: ECU AIRBAG TRW [NAB]
 protocol: bridge_sd3

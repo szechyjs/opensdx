@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 423
 name: NODE HEADLIGHTS SET-UP SLAVE [NFA_S]
 protocol: kwp2000

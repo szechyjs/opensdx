@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 426
 name: AUTOMATIC GEARBOX NODE [NCA]
 protocol: kwp2000

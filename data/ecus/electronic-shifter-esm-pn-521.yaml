@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 521
 name: Electronic Shifter (ESM_PN)
 protocol: uds

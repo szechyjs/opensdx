@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 465
 name: PARKING SENSORS NODE [NSP]
 protocol: kwp2000

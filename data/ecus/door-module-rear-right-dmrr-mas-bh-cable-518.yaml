@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 518
 name: Door Module Rear Right (DMRR) - [MAS_BH_CABLE]
 protocol: uds

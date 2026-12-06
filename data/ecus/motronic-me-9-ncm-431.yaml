@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 431
 name: MOTRONIC ME 9 [NCM]
 protocol: kwp2000

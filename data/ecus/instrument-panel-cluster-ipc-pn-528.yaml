@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 528
 name: Instrument Panel Cluster (IPC_PN)
 protocol: uds

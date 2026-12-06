@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 171
 name: NODE POWER STEERING [CSG]
 protocol: kwp2000

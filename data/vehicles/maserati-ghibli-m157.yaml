@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 46
 name: MASERATI Ghibli - M157
 code: M157

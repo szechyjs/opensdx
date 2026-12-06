@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 424
 name: NODE INFO TELEMATIC MARELLI [NIT]
 protocol: kwp2000

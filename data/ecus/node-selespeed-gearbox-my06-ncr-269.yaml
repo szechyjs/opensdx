@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 269
 name: NODE SELESPEED GEARBOX MY06 [NCR]
 protocol: kwp2000

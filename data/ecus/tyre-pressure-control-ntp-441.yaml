@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 441
 name: TYRE PRESSURE CONTROL [NTP]
 protocol: kwp2000

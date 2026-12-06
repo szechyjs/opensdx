@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 525
 name: Heat, Ventilation and A/C [FRONT] (HVAC_PN) - [MAS_BH_CABLE]
 protocol: uds

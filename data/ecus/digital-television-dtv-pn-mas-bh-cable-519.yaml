@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 519
 name: Digital Television (DTV_PN) - [MAS_BH_CABLE]
 protocol: uds

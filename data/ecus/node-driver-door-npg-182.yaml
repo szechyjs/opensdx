@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 182
 name: NODE DRIVER DOOR [NPG]
 protocol: kwp2000

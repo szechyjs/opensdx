@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/vehicle.schema.json
 id: 21
 name: MASERATI QuattroPorte - M139FQ-GQ
 code: M139FQ-GQ

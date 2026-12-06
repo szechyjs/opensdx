@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 526
 name: Heat, Ventilation and A/C [REAR] (HVACR) - [MAS_BH_CABLE]
 protocol: uds

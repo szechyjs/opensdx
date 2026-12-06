@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema/ecu.schema.json
 id: 522
 name: Forward Facing Camera Module (HALF_PN)
 protocol: uds
