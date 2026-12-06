@@ -1,5 +1,6 @@
 [tools]
-"cargo:tauri-cli" = "latest"
+# Prebuilt release binary (seconds) instead of `cargo:tauri-cli`, which compiles it from source.
+"github:tauri-apps/tauri" = { version = "latest", version_prefix = "tauri-cli-v" }
 rust = { version = "1.100", components = "clippy" }
 node = "lts"
 hk = "latest"

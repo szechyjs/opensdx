@@ -33,7 +33,7 @@ jobs:
       # Rust, Node and tauri-cli at the versions pinned in mise.toml.
       - uses: jdx/mise-action@v5
         with:
-          install_args: node rust cargo:tauri-cli
+          install_args: node rust github:tauri-apps/tauri
 
       - uses: Swatinem/rust-cache@v2
         with:
