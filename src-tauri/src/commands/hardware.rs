@@ -70,16 +70,9 @@ fn all_usb_serial_ports() -> Vec<serialport::SerialPortInfo> {
         .unwrap_or_default()
         .into_iter()
         .filter(|p| {
-            if !matches!(p.port_type, SerialPortType::UsbPort(_)) {
-                return false;
-            }
-            #[cfg(target_os = "macos")]
-            {
-                if p.port_name.contains("tty.") {
-                    return false;
-                }
-            }
-            true
+            // macOS lists each adapter as both tty.* and cu.*; keep the cu.* one
+            matches!(p.port_type, SerialPortType::UsbPort(_))
+                && !(cfg!(target_os = "macos") && p.port_name.contains("tty."))
         })
         .collect()
 }
