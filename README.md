@@ -1,5 +1,7 @@
 # OpenSDX
 
+[![CI](https://github.com/szechyjs/opensdx/actions/workflows/ci.yml/badge.svg)](https://github.com/szechyjs/opensdx/actions/workflows/ci.yml)
+
 Open-source diagnostic tool for Ferrari and Maserati vehicles. It talks to ECUs over K-Line and CAN using commodity serial and CAN adapters, and uses the SDX diagnostic data as its data source.
 
 Supported today: KWP2000 over K-Line (FTDI serial cable) and over CAN (CANable/SLCAN adapter). J2534 adapter support is work in progress.
