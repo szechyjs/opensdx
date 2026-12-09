@@ -25,8 +25,8 @@ use super::diagnostics::ecu_supports_bare_procedures;
 /// supported and are rejected.
 #[tauri::command]
 pub async fn run_procedure(
-    ecu_id: i32,
-    procedure_id: i32,
+    ecu_id: i64,
+    procedure_id: i64,
     db: State<'_, DbState>,
     conn: State<'_, ConnectionManager>,
 ) -> Result<Vec<u8>, String> {

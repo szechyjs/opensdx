@@ -12,8 +12,8 @@ use crate::formula::{self, LookupCandidate};
 /// Read and evaluate a single Parameter row (from the "Parameters" tab).
 #[tauri::command]
 pub async fn read_parameter(
-    ecu_id: i32,
-    parameter_id: i32,
+    ecu_id: i64,
+    parameter_id: i64,
     db: State<'_, DbState>,
     conn: State<'_, ConnectionManager>,
 ) -> Result<String, String> {
@@ -51,8 +51,8 @@ pub async fn read_parameter(
 /// Read and evaluate a single Info row (from the "Info" tab).
 #[tauri::command]
 pub async fn read_info(
-    ecu_id: i32,
-    info_id: i32,
+    ecu_id: i64,
+    info_id: i64,
     db: State<'_, DbState>,
     conn: State<'_, ConnectionManager>,
 ) -> Result<String, String> {

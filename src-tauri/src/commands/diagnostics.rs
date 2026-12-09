@@ -9,39 +9,39 @@ use crate::entities::{prelude::*, infos, faults, fault_details, fault_detail_loo
 
 #[derive(Debug, Serialize)]
 pub struct InfoRow {
-    pub id: i32,
+    pub id: i64,
     pub name: String,
     pub local_id: String,
     pub service: String,
     pub formula: Option<String>,
     pub data_type: String,
     pub unit: Option<String>,
-    pub decimals: Option<i32>,
+    pub decimals: Option<i64>,
 }
 
 #[derive(Debug, Serialize, Clone)]
 pub struct LookupEntry {
-    pub idx: i32,
+    pub idx: i64,
     pub condition: String,
     pub label: String,
 }
 
 #[derive(Debug, Serialize, Clone)]
 pub struct FaultDetailRow {
-    pub id: i32,
+    pub id: i64,
     pub name: String,
     pub local_id: String,
     pub service: String,
     pub data_type: String,
     pub formula: Option<String>,
     pub unit: Option<String>,
-    pub decimals: Option<i32>,
+    pub decimals: Option<i64>,
     pub lookup_entries: Vec<LookupEntry>,
 }
 
 #[derive(Debug, Serialize)]
 pub struct FaultRow {
-    pub id: i32,
+    pub id: i64,
     pub name: String,
     pub local_id: String,
     pub details: Vec<FaultDetailRow>,
@@ -49,49 +49,49 @@ pub struct FaultRow {
 
 #[derive(Debug, Serialize, Clone)]
 pub struct ParameterRow {
-    pub id: i32,
+    pub id: i64,
     pub name: String,
     pub local_id: String,
     pub service: String,
     pub data_type: String,
     pub formula: Option<String>,
     pub unit: Option<String>,
-    pub decimals: i32,
+    pub decimals: i64,
     pub writable: bool,
     pub lookup_entries: Vec<LookupEntry>,
 }
 
 #[derive(Debug, Serialize)]
 pub struct GroupRow {
-    pub id: i32,
+    pub id: i64,
     pub name: String,
     pub parameters: Vec<ParameterRow>,
 }
 
 #[derive(Debug, Serialize)]
 pub struct StepBranchRow {
-    pub idx: i32,
+    pub idx: i64,
     pub condition: String,
-    pub target_seq: i32,
-    pub status: i32,
+    pub target_seq: i64,
+    pub status: i64,
 }
 
 #[derive(Debug, Serialize)]
 pub struct ProcedureStepRow {
-    pub seq: i32,
+    pub seq: i64,
     pub title: String,
     pub instruction: Option<String>,
     pub reference: Option<String>,
-    pub request_type: i32,
+    pub request_type: i64,
     pub local_id: Option<String>,
-    pub wait_time_ms: Option<i32>,
+    pub wait_time_ms: Option<i64>,
     pub ends_cycle: bool,
     pub branches: Vec<StepBranchRow>,
 }
 
 #[derive(Debug, Serialize)]
 pub struct ProcedureRow {
-    pub id: i32,
+    pub id: i64,
     pub name: String,
     pub local_id: Option<String>,
     pub reboot_after: bool,
@@ -112,7 +112,7 @@ pub(crate) fn ecu_supports_bare_procedures(protocol: &str, bus: &str) -> bool {
 // ── Commands ──────────────────────────────────────────────────────────────────
 
 #[tauri::command]
-pub async fn get_infos(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<InfoRow>, String> {
+pub async fn get_infos(ecu_id: i64, db: State<'_, DbState>) -> Result<Vec<InfoRow>, String> {
     let rows = Infos::find()
         .filter(infos::Column::EcuId.eq(ecu_id))
         .order_by_asc(infos::Column::Id)
@@ -136,7 +136,7 @@ pub async fn get_infos(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<InfoRo
 }
 
 #[tauri::command]
-pub async fn get_faults(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<FaultRow>, String> {
+pub async fn get_faults(ecu_id: i64, db: State<'_, DbState>) -> Result<Vec<FaultRow>, String> {
     let fault_rows = Faults::find()
         .filter(faults::Column::EcuId.eq(ecu_id))
         .order_by_asc(faults::Column::Id)
@@ -159,7 +159,7 @@ pub async fn get_faults(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<Fault
         .map_err(|e| e.to_string())?;
 
     // Build detail lookup map: detail_id → Vec<LookupEntry>
-    let mut detail_lookups: std::collections::HashMap<i32, Vec<LookupEntry>> =
+    let mut detail_lookups: std::collections::HashMap<i64, Vec<LookupEntry>> =
         std::collections::HashMap::new();
     for e in detail_lookup_rows {
         detail_lookups.entry(e.fault_detail_id).or_default().push(LookupEntry {
@@ -200,7 +200,7 @@ pub async fn get_faults(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<Fault
 }
 
 #[tauri::command]
-pub async fn get_parameters(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<GroupRow>, String> {
+pub async fn get_parameters(ecu_id: i64, db: State<'_, DbState>) -> Result<Vec<GroupRow>, String> {
     let group_rows = Groups::find()
         .filter(groups::Column::EcuId.eq(ecu_id))
         .order_by_asc(groups::Column::Id)
@@ -230,7 +230,7 @@ pub async fn get_parameters(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<G
         .map_err(|e| e.to_string())?;
 
     // Build lookup map: param_id → Vec<LookupEntry>
-    let mut param_lookups: std::collections::HashMap<i32, Vec<LookupEntry>> =
+    let mut param_lookups: std::collections::HashMap<i64, Vec<LookupEntry>> =
         std::collections::HashMap::new();
     for e in lookup_rows {
         param_lookups.entry(e.parameter_id).or_default().push(LookupEntry {
@@ -241,7 +241,7 @@ pub async fn get_parameters(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<G
     }
 
     // Build param map: param_id → ParameterRow
-    let mut param_map: std::collections::HashMap<i32, ParameterRow> =
+    let mut param_map: std::collections::HashMap<i64, ParameterRow> =
         std::collections::HashMap::new();
     for p in param_rows {
         param_map.insert(p.id, ParameterRow {
@@ -259,7 +259,7 @@ pub async fn get_parameters(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<G
     }
 
     // Build group_id → ordered param_ids map
-    let mut group_params: std::collections::HashMap<i32, Vec<i32>> =
+    let mut group_params: std::collections::HashMap<i64, Vec<i64>> =
         std::collections::HashMap::new();
     for gp in group_param_rows {
         group_params.entry(gp.group_id).or_default().push(gp.parameter_id);
@@ -280,7 +280,7 @@ pub async fn get_parameters(ecu_id: i32, db: State<'_, DbState>) -> Result<Vec<G
 
 #[tauri::command]
 pub async fn get_procedures(
-    ecu_id: i32,
+    ecu_id: i64,
     db: State<'_, DbState>,
 ) -> Result<Vec<ProcedureRow>, String> {
     let ecu = Ecus::find_by_id(ecu_id)
@@ -312,7 +312,7 @@ pub async fn get_procedures(
         .map_err(|e| e.to_string())?;
 
     // Build branch map: (procedure_id, step_seq) → Vec<StepBranchRow>
-    let mut branch_map: std::collections::HashMap<(i32, i32), Vec<StepBranchRow>> =
+    let mut branch_map: std::collections::HashMap<(i64, i64), Vec<StepBranchRow>> =
         std::collections::HashMap::new();
     for b in branch_rows {
         branch_map.entry((b.procedure_id, b.step_seq)).or_default().push(StepBranchRow {
@@ -324,7 +324,7 @@ pub async fn get_procedures(
     }
 
     // Build step map: procedure_id → Vec<ProcedureStepRow>
-    let mut step_map: std::collections::HashMap<i32, Vec<ProcedureStepRow>> =
+    let mut step_map: std::collections::HashMap<i64, Vec<ProcedureStepRow>> =
         std::collections::HashMap::new();
     for s in step_rows {
         let branches = branch_map.remove(&(s.procedure_id, s.seq)).unwrap_or_default();

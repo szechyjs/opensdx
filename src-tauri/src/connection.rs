@@ -62,7 +62,7 @@ impl ConnectionManager {
     /// don't need to know whether the underlying transport is K-Line or CAN.
     pub fn with_transport<T>(
         &self,
-        ecu_id: i32,
+        ecu_id: i64,
         f: impl FnOnce(&mut dyn KwpTransport) -> Result<T, String>,
     ) -> Result<T, String> {
         let mut guard = self.0.lock().map_err(|_| "connection lock poisoned".to_string())?;
@@ -75,11 +75,11 @@ impl ConnectionManager {
 
 /// Tauri-managed state holding at most one open connection per ECU.
 #[derive(Default)]
-pub struct ConnectionManager(Mutex<HashMap<i32, OpenConnection>>);
+pub struct ConnectionManager(Mutex<HashMap<i64, OpenConnection>>);
 
 #[derive(Debug, Serialize)]
 pub struct ConnectResult {
-    pub ecu_id: i32,
+    pub ecu_id: i64,
     pub transport: String,
     pub init_method: Option<String>,
 }
@@ -101,7 +101,7 @@ fn init_method_str(m: &InitMethod) -> String {
 /// Map an ECU's `baud` column to an SLCAN bitrate index (see
 /// `slcan::Slcan::open`), erroring on any value we don't recognize instead
 /// of silently guessing.
-fn slcan_bitrate_index(baud: Option<i32>) -> Result<u8, String> {
+fn slcan_bitrate_index(baud: Option<i64>) -> Result<u8, String> {
     match baud {
         Some(50_000) => Ok(2),
         Some(500_000) => Ok(6),
@@ -116,7 +116,7 @@ fn slcan_bitrate_index(baud: Option<i32>) -> Result<u8, String> {
 /// connection for this ECU.
 #[tauri::command]
 pub async fn connect_ecu(
-    ecu_id: i32,
+    ecu_id: i64,
     port: String,
     db: State<'_, DbState>,
     conn: State<'_, ConnectionManager>,
@@ -134,7 +134,7 @@ pub async fn connect_ecu(
         ));
     }
 
-    let tester_addr = ecu.tester_address.unwrap_or(DEFAULT_TESTER_ADDR as i32) as u8;
+    let tester_addr = ecu.tester_address.unwrap_or(DEFAULT_TESTER_ADDR as i64) as u8;
 
     let (mut boxed_transport, kind, init_method): (
         Box<dyn KwpTransport + Send>,
@@ -203,7 +203,7 @@ pub async fn connect_ecu(
 
 /// Close the connection (if any) for `ecu_id`.
 #[tauri::command]
-pub fn disconnect_ecu(ecu_id: i32, conn: State<'_, ConnectionManager>) -> Result<(), String> {
+pub fn disconnect_ecu(ecu_id: i64, conn: State<'_, ConnectionManager>) -> Result<(), String> {
     let mut guard = conn.0.lock().map_err(|_| "connection lock poisoned".to_string())?;
     guard.remove(&ecu_id);
     Ok(())
@@ -211,7 +211,7 @@ pub fn disconnect_ecu(ecu_id: i32, conn: State<'_, ConnectionManager>) -> Result
 
 /// Report whether `ecu_id` currently has an open connection.
 #[tauri::command]
-pub fn connection_status(ecu_id: i32, conn: State<'_, ConnectionManager>) -> Result<ConnectionStatus, String> {
+pub fn connection_status(ecu_id: i64, conn: State<'_, ConnectionManager>) -> Result<ConnectionStatus, String> {
     let guard = conn.0.lock().map_err(|_| "connection lock poisoned".to_string())?;
     Ok(match guard.get(&ecu_id) {
         Some(open) => ConnectionStatus {

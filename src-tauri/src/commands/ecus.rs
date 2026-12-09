@@ -7,42 +7,42 @@ use crate::entities::{prelude::*, vehicle_ecus};
 
 #[derive(Debug, Serialize)]
 pub struct EcuSummary {
-    pub id: i32,
+    pub id: i64,
     pub name: String,
     pub supplier: Option<String>,
     pub protocol: String,
     pub bus: String,
     pub tester_present: bool,
-    pub eol_order: i32,
+    pub eol_order: i64,
 }
 
 #[derive(Debug, Serialize)]
 pub struct EcuDetail {
-    pub id: i32,
+    pub id: i64,
     pub name: String,
     pub supplier: Option<String>,
     pub protocol: String,
     pub bus: String,
-    pub baud: Option<i32>,
+    pub baud: Option<i64>,
     pub tester_present: bool,
-    pub module_function: i32,
+    pub module_function: i64,
     // K-Line params
-    pub kline_ecu_address: Option<i32>,
-    pub tester_address: Option<i32>,
-    pub kline_session_byte: Option<i32>,
+    pub kline_ecu_address: Option<i64>,
+    pub tester_address: Option<i64>,
+    pub kline_session_byte: Option<i64>,
     // CAN params
-    pub can_ecu_address: Option<i32>,
-    pub can_tx_id: Option<i32>,
-    pub can_rx_id: Option<i32>,
+    pub can_ecu_address: Option<i64>,
+    pub can_tx_id: Option<i64>,
+    pub can_rx_id: Option<i64>,
     pub can_extended_addr: bool,
     // Security access
     pub has_security_access: bool,
-    pub sa_seed_bytes: Option<i32>,
+    pub sa_seed_bytes: Option<i64>,
 }
 
 #[tauri::command]
 pub async fn get_ecus_for_vehicle(
-    vehicle_id: i32,
+    vehicle_id: i64,
     db: State<'_, DbState>,
 ) -> Result<Vec<EcuSummary>, String> {
     // Join vehicle_ecus → ecus, ordered by display_order
@@ -71,7 +71,7 @@ pub async fn get_ecus_for_vehicle(
 }
 
 #[tauri::command]
-pub async fn get_ecu(ecu_id: i32, db: State<'_, DbState>) -> Result<EcuDetail, String> {
+pub async fn get_ecu(ecu_id: i64, db: State<'_, DbState>) -> Result<EcuDetail, String> {
     let ecu = Ecus::find_by_id(ecu_id)
         .one(&db.0)
         .await

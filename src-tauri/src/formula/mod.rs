@@ -58,7 +58,7 @@ use crate::transport::KwpTransport;
 /// offset.
 pub fn derive_info_request(
     formula: &str,
-    info_id: i32,
+    info_id: i64,
 ) -> Result<(String, &'static str, (usize, usize)), String> {
     let chars: Vec<char> = formula.chars().collect();
     let mut tokens = Vec::new();
@@ -135,7 +135,7 @@ pub fn evaluate(
     local_id: &str,
     data_type: &str,
     formula: Option<&str>,
-    decimals: i32,
+    decimals: i64,
     lookups: &[LookupCandidate],
 ) -> Result<String, String> {
     let ids = kwp::parse_local_id_tokens(local_id)?;
@@ -327,7 +327,7 @@ fn evaluate_from_bytes(
     data: &[u8],
     data_type: &str,
     formula: Option<&str>,
-    decimals: i32,
+    decimals: i64,
     lookups: &[LookupCandidate],
 ) -> Result<String, String> {
     if data.is_empty() {
@@ -405,7 +405,7 @@ fn evaluate_from_bytes(
         format!("i({formula})")
     };
 
-    eval::eval_value(&wrapped, data, decimals)
+    eval::eval_value(&wrapped, data, decimals as i32)
         .map_err(|e| format!("error evaluating formula {formula:?}: {e}"))
 }
 

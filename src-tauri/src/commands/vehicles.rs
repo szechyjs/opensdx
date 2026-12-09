@@ -7,7 +7,7 @@ use crate::entities::{prelude::*, vehicles};
 
 #[derive(Debug, Serialize)]
 pub struct VehicleSummary {
-    pub id: i32,
+    pub id: i64,
     pub name: String,
     pub code: String,
     pub make: String,
