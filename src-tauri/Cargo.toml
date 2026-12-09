@@ -31,7 +31,7 @@ serde = { version = "1.0", features = ["derive"] }
 log = "0.4"
 tauri = { version = "2.13.0", features = [] }
 tauri-plugin-log = "2"
-sea-orm = { version = "1.1", features = [
+sea-orm = { version = "2.0", features = [
   "sqlx-sqlite",
   "runtime-tokio-native-tls",
   "macros",
