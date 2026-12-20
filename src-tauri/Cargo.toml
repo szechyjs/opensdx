@@ -23,7 +23,7 @@ anyhow = "1"
 rusqlite = { version = "0.32", features = ["bundled"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_yaml = "0.9"
-walkdir = "2"
+walkdir = "3"
 
 [dependencies]
 serde_json = "1.0"
